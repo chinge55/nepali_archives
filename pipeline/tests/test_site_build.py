@@ -319,7 +319,7 @@ class FullBuildTests(unittest.TestCase):
         self.assertIn('id="poem"', chhanda)
         self.assertIn('<h1>छन्दमा कविता लेखन</h1>', chhanda)
         self.assertIn('छन्दमा कविता लेखन — नेपाली अभिलेख', chhanda)
-        self.assertIn('href="../kavita-lekhan/" class=on>कविता लेखन</a>', chhanda)
+        self.assertIn('href="../kavita-lekhan/" class="on" aria-current="page">कविता लेखन</a>', chhanda)
         self.assertIn('href="chhanda.css?v=', chhanda)
         self.assertTrue((context.site / "kavita-lekhan/engine.js").is_file())
         definitions = json.loads((context.site / "kavita-lekhan/writer-data.json").read_text())["metres"]
@@ -390,6 +390,21 @@ class FullBuildTests(unittest.TestCase):
             context.site / "authors/test_author/index.html"
         ).read_text(encoding="utf-8")
         home_browse = (context.site / "index.html").read_text(encoding="utf-8")
+        # Every page shares navigation/accessibility; compact lists stay catalogue-only.
+        for route in ("index.html", "authors/index.html", "authors/test_author/index.html",
+                      "genres/index.html", "collections/index.html", "chhandas/index.html"):
+            html = (context.site / route).read_text(encoding="utf-8")
+            self.assertIn('archive.css?v=', html, route)
+            self.assertIn('catalogue.css?v=', html, route)
+            self.assertIn('id="main-content"', html, route)
+        for route in ("authors/test_author/verse_work/index.html", "type/index.html",
+                      "kavita-lekhan/index.html"):
+            html = (context.site / route).read_text()
+            self.assertNotIn('catalogue.css', html, route)
+            self.assertIn('archive.css?v=', html, route)
+            self.assertIn('id="main-content"', html, route)
+        self.assertIn('<label for="q">', home_browse)
+        self.assertLess(home_browse.index('id="q"'), home_browse.index('class="browse-links"'))
         search_source = (context.site / "search.js").read_text(encoding="utf-8")
         self.assertEqual(author_browse.count('<li><a class="row-link"'), 3)
         self.assertIn(

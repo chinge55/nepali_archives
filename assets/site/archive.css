@@ -1,0 +1,107 @@
+/* Shared archive presentation. Original palette remains in style.css. */
+/* Inherit the archive's paper, ink, amber and genre colors from style.css.
+   Keeping one palette also preserves system and saved dark-mode preferences. */
+.archive-page {
+  --wash: color-mix(in srgb, var(--accent) 7%, var(--bg));
+  --frame-width: 60rem;
+  --page-width: 44rem;
+  caret-color: var(--accent);
+  scrollbar-color: var(--mut) var(--bg);
+}
+.archive-page ::selection { background: var(--accent); color: var(--bg); }
+.archive-page a { text-underline-offset: .22em; text-decoration-thickness: 1px; }
+.archive-page :where(a, button, input, select, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.archive-page .skip-link {
+  position: fixed;
+  top: .5rem;
+  left: 1rem;
+  z-index: 60;
+  padding: .6rem 1rem;
+  background: var(--bg);
+  color: var(--link);
+  transform: translateY(-200%);
+}
+.archive-page .skip-link:focus { transform: none; }
+.archive-page header.site {
+  max-width: var(--frame-width);
+  padding: 1rem 1.25rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: .4rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.archive-page header.site nav { gap: .15rem; justify-content: flex-end; }
+.archive-page header.site nav a, .archive-page .themebtn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: .35rem .55rem;
+  border-radius: 0;
+  font-size: .88rem;
+}
+.archive-page .themebtn { min-width: 44px; }
+.archive-page header.site nav a.on { text-decoration: underline; text-underline-offset: .45em; }
+.archive-page header.site nav a:hover, .archive-page .themebtn:hover { background: var(--wash); }
+.archive-page main { max-width: var(--page-width); }
+.archive-page footer.site { max-width: var(--frame-width); }
+.archive-page main { padding-top: 1.4rem; animation: none; }
+.archive-page :where(h1) { font-size: 2.35rem; line-height: 1.5; text-wrap: balance; overflow-wrap: anywhere; }
+.archive-page main h2 { font-size: 1.15rem; line-height: 1.6; margin: 2.5rem 0 .65rem; }
+.archive-page .home-sec h2, .archive-page .group h2 {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: .35rem;
+}
+.archive-page .group h2 { color: var(--fg); }
+.archive-page .genre-intro { max-width: 65ch; }
+.archive-page .crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .65rem; margin: 0 0 .8rem; color: var(--mut); }
+.archive-page .crumb a { display: inline-block; min-height: 44px; padding: .3rem 0; margin: 0; }
+
+.page-scan { --page-width: 64rem; }
+.page-chhanda { --page-width: 52rem; }
+.page-patro { --page-width: 46rem; }
+.page-overview { --page-width: 60rem; }
+.archive-page footer.site { margin-top: 1rem; padding-block: 1.4rem 2rem; }
+.archive-page .seqnav { gap: .75rem; }
+.archive-page .seqnav a { min-height: 44px; padding-block: .45rem; overflow-wrap: anywhere; }
+.archive-page .downloads a { display: inline-flex; align-items: center; min-height: 44px; }
+.archive-page .pdfread { display: inline-flex; align-items: center; gap: .35rem; max-width: 100%; min-height: 44px; }
+.action-icon { display: inline-block; flex: none; vertical-align: -.16em; }
+.archive-page .pdf-choice-controls label { margin-bottom: .3rem; }
+.archive-page .pdf-edition { min-height: 44px; }
+.archive-page :where(input, textarea)::placeholder { color: var(--mut); opacity: 1; }
+.archive-page .aboutcall, .archive-page .agent-boundary { border-left-width: 1px; }
+/* The workflow explanation uses the same quiet heading as the archive. */
+.archive-page .ocr-hero { padding: 0; border: 0; border-radius: 0; background: none; }
+.archive-page .ocr-hero::after { content: none; }
+.archive-page .ocr-hero h1 { font-size: 2.35rem; line-height: 1.5; letter-spacing: normal; }
+@media (max-width: 760px) {
+  .archive-page .ocr-hero h1 { font-size: 2rem; }
+  .archive-page header.site { padding: .6rem 1.25rem .35rem; grid-template-columns: 1fr auto; gap: .2rem .8rem; }
+  .archive-page header.site nav { grid-column: 1 / -1; grid-row: 2; width: 100%; justify-content: flex-start; }
+  .archive-page header.site > .themebtn { grid-column: 2; grid-row: 1; }
+  .archive-page header.site nav a { font-size: .8rem; padding-inline: .4rem; }
+  .archive-page :where(h1) { font-size: 2rem; }
+}
+@media (max-width: 480px) {
+  .archive-page header.site { padding-inline: .9rem; }
+  .archive-page main { padding-top: 1rem; }
+}
+/* One chapter-opening grammar for authors, works and sections. */
+.archive-page .page-heading { border-bottom: 1px solid var(--line); padding-bottom: 1.3rem; margin-bottom: 1.25rem; }
+.archive-page .page-heading h1 { margin-top: 0; }
+.archive-page .page-heading .byline a { color: inherit; text-decoration: none; }
+.archive-page .page-heading .byline a:hover { color: var(--link); text-decoration: underline; }
+.archive-page .page-heading .work-intro { max-width: 65ch; margin: .8rem 0 0; }
+.archive-page .page-heading .lead { margin-bottom: 0; }
+.archive-page .return-to-author { margin: 2rem 0 0; font-size: .9rem; }
+.archive-page .return-to-author a { display: inline-block; min-height: 44px; padding-block: .4rem; }
+.archive-page .return-to-author + .seqnav { margin-top: .75rem; }
+@media print {
+  .archive-page .skip-link, .archive-page header.site, .archive-page footer.site { display: none; }
+  .archive-page main { max-width: none; padding: 0; }
+}

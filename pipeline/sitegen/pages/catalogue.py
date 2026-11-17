@@ -1,13 +1,15 @@
 """Home, collection, genre, and author browse pages."""
 
+from functools import partial
 from pathlib import Path
 
-from ..config import AUTHOR_GROUPS, GENRE, GENRE_ORDER, SITE_NAME, SITE_TAGLINE, SITE_TAGLINE_EN
+from ..config import AUTHOR_GROUPS, GENRE, GENRE_ORDER, SITE_NAME
 from ..introductions import GENRE_INTROS
-from ..text import DEVNUM, devnum, esc
+from ..text import devnum, esc
 
 
 def write_catalogue_pages(context, page, assets, catalogue):
+    page = partial(page, surface="catalogue")
     site = context.site
 
     collection_dir = site / "collections"
@@ -82,8 +84,8 @@ def write_catalogue_pages(context, page, assets, catalogue):
         body = (
             f'<nav class="crumb"><a href="../">← सङ्ग्रह</a></nav>'
             f'<h1>{esc(collection)}</h1><p class="genre-intro">यस सङ्ग्रहबाट अभिलेखमा उपलब्ध {devnum(len(items))} कृति छुट्टाछुट्टै पढ्नुहोस्।</p>'
-            '<p><input id="q" type="search" placeholder="यस सङ्ग्रहभित्र खोज्नुहोस् — शीर्षक वा पाठ" '
-            'autocomplete="off" aria-label="खोज"></p><p class="hint" id="hint"></p>'
+            '<div class="catalogue-search"><label for="q">यस सङ्ग्रहभित्र खोज्नुहोस्</label><input id="q" type="search" placeholder="शीर्षक वा पाठ (रोमनमा पनि)" '
+            'autocomplete="off" aria-describedby="hint"></div><p class="hint" id="hint"></p>'
             f'<div id="ft" data-base="../../" data-scope-collection="{esc(collection)}"></div>'
             f'<ul class="works">{list_items}</ul>'
             f'<script src="../../search.js?v={assets.search_version}" defer></script>'
@@ -140,8 +142,8 @@ def write_catalogue_pages(context, page, assets, catalogue):
             f'<h1>{esc(genre_name)}</h1><p class="byline">{esc(genre_english)}</p>'
             f'<p class="genre-intro">{esc(GENRE_INTROS.get(genre, ""))}</p>'
             f'<p class="lead">{devnum(len(genre_items))} कृति।</p>'
-            f'<p><input id="q" type="search" placeholder="{esc(genre_name)}भित्र खोज्नुहोस् — शीर्षक वा पाठ" '
-            'autocomplete="off" aria-label="खोज"></p><p class="hint" id="hint"></p>'
+            f'<div class="catalogue-search"><label for="q">{esc(genre_name)}भित्र खोज्नुहोस्</label><input id="q" type="search" placeholder="शीर्षक वा पाठ (रोमनमा पनि)" '
+            'autocomplete="off" aria-describedby="hint"></div><p class="hint" id="hint"></p>'
             f'<div id="ft" data-base="../../" data-scope-genre="{genre}"></div>'
             f'{"".join(groups)}'
             f'<script src="../../search.js?v={assets.search_version}" defer></script>'
@@ -248,16 +250,18 @@ def write_catalogue_pages(context, page, assets, catalogue):
                     for _, meta, _ in author_records)
             else ""
         )
-        body = f"""<nav class="crumb"><a href="../../">← {esc(SITE_NAME)}</a></nav>
+        body = f"""<nav class="crumb" aria-label="पढाइको बाटो"><a href="../../">गृह</a><span aria-hidden="true">/</span><a href="../">लेखकहरू</a></nav>
+<header class="page-heading">
 <h1>{esc(author_name)}</h1>
 <p class="byline">{esc(author_roman)}{' · ' + author_dates if author_dates else ''}</p>
-<p class="lead">{len(author_records)} कृति।</p>
+<p class="lead">{devnum(len(author_records))} कृति</p>
 {contribution_note}
-<p><input id="q" type="search" placeholder="{esc(author_name)}का कृतिभित्र खोज्नुहोस् — शीर्षक वा पाठ (रोमनमा पनि)" autocomplete="off" aria-label="खोज"></p>
+</header>
+<div class="catalogue-search"><label for="q">{esc(author_name)}का कृतिभित्र खोज्नुहोस्</label><input id="q" type="search" placeholder="शीर्षक वा पाठ (रोमनमा पनि)" autocomplete="off" aria-describedby="hint"></div>
 <p class="hint" id="hint"></p>
 <div id="ft" data-base="../../" data-scope-author="{esc(author_name)}"></div>
-<p class="toc">{toc}</p>
-{f'<p class="meta">सङ्ग्रह: {collection_links}</p>' if collection_links else ''}
+<nav class="section-index" aria-label="लेखकका विधा">{toc}</nav>
+{f'<details class="collection-index"><summary>सङ्ग्रहअनुसार हेर्नुहोस्</summary><p>{collection_links}</p></details>' if collection_links else ''}
 {''.join(groups)}
 <script src="../../search.js?v={assets.search_version}" defer></script>"""
         output = site / "authors" / author
@@ -280,16 +284,16 @@ def write_catalogue_pages(context, page, assets, catalogue):
             author, catalogue.by_author[author][0][1]
         )
         return (
-            f'<li><a class="row-link" href="{base}authors/{author}/">{esc(name)}'
-            f'<span class="r">{esc(roman)} · '
-            f"{len(catalogue.by_author[author])} कृति</span></a></li>"
+            f'<li><a class="row-link" href="{base}authors/{author}/"><span class="author-name">{esc(name)}</span>'
+            f'<span class="r">{esc(roman)}</span>'
+            f'<span class="author-count">{devnum(len(catalogue.by_author[author]))} कृति</span></a></li>'
         )
 
-    def author_sections(base):
+    def author_sections(base, heading_level=2):
         return "".join(
             f'<section class="home-sec author-section" id="authors-{key}" '
             f'aria-labelledby="authors-{key}-title">'
-            f'<h2 id="authors-{key}-title">{esc(title)}</h2>'
+            f'<h{heading_level} id="authors-{key}-title">{esc(title)}</h{heading_level}>'
             f'<p class="genre-intro">{esc(intro)}</p><ul class="works">'
             + "".join(author_list_item(author, base) for author in authors)
             + '</ul></section>'
@@ -318,25 +322,26 @@ def write_catalogue_pages(context, page, assets, catalogue):
         encoding="utf-8",
     )
 
-    home_body = f"""<div class="home-hero">
-<h1 class="home-title">{SITE_TAGLINE}</h1>
-<p class="tagline-en">{SITE_TAGLINE_EN}</p>
-</div>
+    home_body = f"""<section class="home-hero" aria-labelledby="home-title">
+<h1 class="home-title" id="home-title">नेपाली साहित्य,<span>सबैका लागि।</span></h1>
+<p class="home-intro">नेपाली साहित्यका संरक्षित कृतिहरू यहाँ नि:शुल्क पढ्नुहोस्, खोज्नुहोस् र डाउनलोड गर्नुहोस्।</p>
 <div class="home-discovery">
-<nav class="browse-links" aria-label="कृति खोज्ने तरिका"><a href="authors/">लेखकअनुसार</a><a href="genres/">विधाअनुसार</a><a href="collections/">सङ्ग्रहअनुसार</a><a href="chhandas/">छन्दअनुसार</a></nav>
-<p class="lead home-summary">{str(len(catalogue.by_author)).translate(DEVNUM)} लेखकका {str(len(catalogue.records)).translate(DEVNUM)} कृति — नि:शुल्क, सधैँभरि। दर्ता छैन, विज्ञापन छैन।</p>
-<p class="home-search"><input id="q" type="search" placeholder="खोज्नुहोस् — शीर्षक, पाठ वा रोमन" autocomplete="off" aria-label="खोज"></p>
-<p class="hint" id="hint">जस्तै: <a href="?q=pagal">pagal</a><a href="?q=muna madan">muna madan</a><a href="?q=hunxa">hunxa</a><a href="?q=फूल">फूल</a></p>
+<div class="home-search"><label for="q">पढ्न चाहनुभएको कृति खोज्नुहोस्</label><input id="q" type="search" placeholder="शीर्षक, लेखक वा सम्झनुभएको पङ्क्ति" autocomplete="off" aria-describedby="hint"></div>
+<p class="hint" id="hint">रोमनमा पनि: <a href="?q=muna madan">muna madan</a><a href="?q=pagal">pagal</a></p>
 <ul class="works" id="results" data-base=""></ul>
 <div id="ft"></div>
 </div>
-<div class="home-browse">
+<a class="library-link" href="#library">अभिलेख हेर्नुहोस् <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+</section>
+<div class="home-browse" id="library" tabindex="-1">
+<div class="library-heading"><h2>लेखकहरू</h2><p>{devnum(len(catalogue.by_author))} लेखक · {devnum(len(catalogue.records))} कृति</p></div>
+<nav class="browse-links" aria-label="कृति खोज्ने तरिका"><a href="authors/">लेखकअनुसार</a><a href="genres/">विधाअनुसार</a><a href="collections/">सङ्ग्रहअनुसार</a><a href="chhandas/">छन्दअनुसार</a></nav>
+{author_sections("", heading_level=3)}
 <div class="home-sec"><h2><a href="genres/">विधा</a></h2>{catalogue.genre_cards("")}</div>
 <div class="home-sec"><h2><a href="collections/">सङ्ग्रह</a></h2>
 {collection_cards(sorted(catalogue.collections.items(), key=lambda item: (-len(item[1]), item[0]))[:6], "collections/")}
 <p><a href="collections/">सबै {devnum(len(catalogue.collections))} सङ्ग्रह हेर्नुहोस् →</a></p></div>
-{author_sections("")}
-<p class="statlink"><a href="stats/">📊 अभिलेख एक नजरमा — तथ्याङ्क र रोचक तथ्य →</a></p>
+<p class="statlink"><a href="stats/">अभिलेख एक नजरमा — तथ्याङ्क र रोचक तथ्य →</a></p>
 </div>
 <script src="search.js?v={assets.search_version}" defer></script>"""
     (site / "index.html").write_text(
@@ -347,6 +352,7 @@ def write_catalogue_pages(context, page, assets, catalogue):
                   "लेखक, विधा वा सङ्ग्रहअनुसार खोज्नुहोस्; नेपाली वा रोमनमा पाठभित्र पनि खोज्न सकिन्छ।"),
             css_depth=0,
             active="home",
+            surface="home",
             canon="",
         ),
         encoding="utf-8",

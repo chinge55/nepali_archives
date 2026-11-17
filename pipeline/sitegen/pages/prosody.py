@@ -1,5 +1,6 @@
 """Static discovery pages for reviewed metres and located passages."""
 
+from functools import partial
 from pathlib import Path
 
 from prosody import FREE_VERSE, POETIC_GENRES, published_metres
@@ -33,6 +34,7 @@ def passage_details(annotation, targets, metres, up):
 
 
 def write_prosody_pages(context, page, assets, catalogue):
+    page = partial(page, surface="catalogue")
     output = context.site / "chhandas"
     output.mkdir(exist_ok=True)
     present = sorted(catalogue.by_metre, key=lambda key: catalogue.metres[key]["name"])

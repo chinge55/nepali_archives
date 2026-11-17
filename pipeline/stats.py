@@ -326,6 +326,6 @@ def build_stats_page(recs, collections, *, page, GENRE, PROSE_GENRES, metres, si
 </article>"""
     (site / "stats").mkdir(parents=True, exist_ok=True)
     (site / "stats" / "index.html").write_text(
-        page("अभिलेख एक नजरमा — " + site_name, body,
+        page("अभिलेख एक नजरमा — " + site_name, body, surface="overview",
              desc="नेपाली अभिलेखमा उपलब्ध लेखक, कृति, विधा र छन्दका तथ्याङ्क हेर्नुहोस्। छन्दअनुसार कृति सङ्ख्या, शब्दको आवृत्ति, पढ्ने समय र लेखकअनुसारका ग्राफबाट सङ्ग्रह चिन्नुहोस्।", css_depth=1, active="", canon="stats/"),
         encoding="utf-8")

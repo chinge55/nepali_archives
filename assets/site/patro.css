@@ -23,11 +23,11 @@ h1.pt{margin-bottom:0}
  margin-left:.3rem;vertical-align:.08rem;background:var(--line)}
 .zt .dot.v-मध्यम{background:var(--accent)}
 .zt:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)}
-.zt:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
+.zt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .zt[aria-pressed=true]{border-color:var(--accent);
  background:color-mix(in srgb,var(--accent) 10%,transparent);font-weight:600}
 .pt-detail{margin:0 0 1.4rem}
-.pt-card{border:1px solid var(--line);border-left:4px solid var(--line);
+.pt-card{border:1px solid var(--line);border-left:1px solid var(--line);
  border-radius:10px;padding:1.05rem 1.2rem;margin:.9rem 0}
 .js .pt-card{display:none}
 .pt-card.v-मध्यम{border-left-color:var(--accent)}

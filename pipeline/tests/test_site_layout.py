@@ -26,7 +26,7 @@ class LayoutTests(unittest.TestCase):
         )
         self.assertIn('href="../../../style.css?v=', rendered)
         self.assertIn('src="../../../ui.js?v=', rendered)
-        self.assertIn('href="../../../authors/" class=on', rendered)
+        self.assertIn('href="../../../authors/" class="on" aria-current="page"', rendered)
 
     def test_canonical_and_open_graph_urls_match(self):
         rendered = PAGE(

@@ -8,8 +8,12 @@
   function dev(n){ return (''+n).replace(/[0-9]/g,function(d){return '०१२३४५६७८९'.charAt(+d);}); }
   var ZOOM=[0.6,0.75,0.9,1,1.2,1.45,1.75,2.1], zi=3, BASE=760;
   var doc=null, N=0, divs=[], rendered={}, visible={}, aspect='1 / 1.4', rt=0;
-  function colW(){ return Math.min(BASE*ZOOM[zi], window.innerWidth-28); }
-  function applyW(){ host.style.maxWidth=Math.round(colW())+'px'; }
+  function colW(){ return Math.min(BASE, host.parentElement.clientWidth)*ZOOM[zi]; }
+  function applyW(){
+    host.style.maxWidth='none'; host.style.width=Math.round(colW())+'px';
+    if(plus) plus.disabled=zi===ZOOM.length-1;
+    if(minus) minus.disabled=zi===0;
+  }
   function render(pg){
     var div=divs[pg-1]; if(!div||rendered[pg]) return; rendered[pg]=true;
     doc.getPage(pg).then(function(page){

@@ -10,7 +10,6 @@ def write_ocr_page(context, page):
     body = f"""<nav class="crumb"><a href="../about.html">← बारेमा</a></nav>
 <article class="ocr-page">
 <header class="ocr-hero">
-  <p class="ocr-kicker">हाम्रो OCR विधि</p>
   <h1>स्क्यानदेखि पाठसम्म</h1>
   <p class="ocr-dek">एउटा पुरानो पुस्तक, धेरै सावधान पढाइ—र एउटै नियम: मूलप्रति इमानदार।</p>
 </header>
@@ -157,7 +156,7 @@ def write_ocr_page(context, page):
 <p class="meta ocr-version">कार्यप्रवाह संस्करण १ · पछिल्लो संशोधन: २०२६-०८-१३</p>
 </article>"""
     (out / "index.html").write_text(
-        page("स्क्यानदेखि पाठसम्म — " + SITE_NAME, body,
+        page("स्क्यानदेखि पाठसम्म — " + SITE_NAME, body, surface="overview",
              desc="स्क्यान गरिएका नेपाली पुस्तकबाट पाठ निकाल्ने, स्रोतसँग मिलाएर जाँच्ने र पढ्न मिल्ने कृति बनाउने प्रक्रिया बुझ्नुहोस्। पृष्ठ छुट्याउने, OCR र प्रुफरिडका चरण हेर्नुहोस्।",
              css_depth=1, active="about", canon="ocr/"),
         encoding="utf-8")

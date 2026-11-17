@@ -91,7 +91,7 @@
      var sub=w.d||[w.a,w.c].filter(Boolean).join(' \u00b7 ');
      var wm=(w.g&&G[w.g]?'<span class="chip g-'+w.g+'">'+G[w.g]+'</span>':'')+
             '<span class=rt>'+(w.m?'~'+dev(w.m)+' \u092e\u093f\u0928\u0947\u091f':'\u091b\u094b\u091f\u094b')+'</span>'+
-            (w.f?'<span class=scan>\ud83d\udcd6</span>':'');
+            (w.f?'<span class=scan title="PDF उपलब्ध">PDF</span>':'');
      return '<li><a class=row-link href="'+BASE+w.p+'"><span class=wmeta>'+wm+'</span>'+w.t+(w.r?' <span class=r>'+w.r+'</span>':'')+
             (sub?'<span class=snip>'+sub.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];})+'</span>':'')+'</a></li>';}).join('');
    R.innerHTML=rows;
@@ -256,6 +256,7 @@
  var ftTimer=null;
  function search(){
    var my=++ftSeq,qraw=q.value.trim(),qn=norm(qraw);
+   document.body.classList.toggle('search-active',Boolean(qn));
    if(authorSelect&&SCOPE){if(authorSelect.value)SCOPE.author=authorSelect.value;else delete SCOPE.author;}
    if(ftTimer)clearTimeout(ftTimer);
    FT.innerHTML=qn?'<p class=ftmsg>पाठभित्र खोज्दै…</p>':'';

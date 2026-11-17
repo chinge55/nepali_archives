@@ -10,7 +10,7 @@ from ..config import GENRE, PROSE_GENRES, SITE_URL
 from ..introductions import work_intro
 from ..text import devnum, esc, paginate_sections, work_html
 from .pdf_reader import write_pdf_reader
-from .pdf_choices import edition_display_label, pdf_edition_picker
+from .pdf_choices import BOOK_ICON, DOWNLOAD_ICON, edition_display_label, pdf_edition_picker
 from .prosody import passage_details, prosody_badge
 from prosody import annotation_anchors, published_metres
 from devanagari_slug import romanize
@@ -126,21 +126,21 @@ def write_work_pages(context, page, assets, catalogue):
             pdf_button = ""
             if pdf_filename:
                 direct_download = (
-                    f' <a class="pdfread" href="{format_links["pdf"]}" download>⬇ PDF डाउनलोड</a>'
+                    f' <a class="pdfread" href="{format_links["pdf"]}" download>{DOWNLOAD_ICON} PDF डाउनलोड</a>'
                     if "pdf" in format_links else ""
                 )
                 primary_label = edition_display_label(primary_edition) if primary_edition else "मूल पृष्ठ"
                 primary_href = "pdf/"
                 links = [
-                    f'<a class="pdfread" href="{primary_href}">📖 {esc(primary_label)} हेर्नुहोस्</a>'
+                    f'<a class="pdfread" href="{primary_href}">{BOOK_ICON} {esc(primary_label)} हेर्नुहोस्</a>'
                 ]
                 for edition, direct in edition_links:
                     if edition.get("file") == pdf_filename:
                         continue
                     eid = edition["id"]
                     links.append(
-                        f'<a class="pdfread" href="pdf/{esc(eid)}/">📖 {esc(edition_display_label(edition))} हेर्नुहोस्</a>'
-                        f' <a href="{direct}" download>⬇ PDF</a>'
+                        f'<a class="pdfread" href="pdf/{esc(eid)}/">{BOOK_ICON} {esc(edition_display_label(edition))} हेर्नुहोस्</a>'
+                        f' <a href="{direct}" download>{DOWNLOAD_ICON} PDF</a>'
                     )
                 pdf_button = '\n  <p class="pdfacts">' + " ".join(links) + direct_download + "</p>"
                 file_base = (f'{context.archive_base.rstrip("/")}/{relative}/'
@@ -169,7 +169,7 @@ def write_work_pages(context, page, assets, catalogue):
                         seen.add(href)
                         links.append(
                             f'<a class="pdfread" href="{href}">'
-                            f'📖 {esc(edition_display_label(edition))} · {esc(section_label)}</a>'
+                            f'{BOOK_ICON} {esc(edition_display_label(edition))} · {esc(section_label)}</a>'
                         )
                 return '<p class="pdf-section">' + " ".join(links) + '</p>' if links else ""
 
@@ -230,7 +230,9 @@ def write_work_pages(context, page, assets, catalogue):
                 '<span style="font-size:.78rem">स्रोत: '
                 f"{source_html} · {rights_label} · {text_status}</span></p>"
             )
-            sequence_nav = f'<nav class="seqnav">{"".join(sequence)}</nav>'
+            sequence_nav = (f'<p class="return-to-author"><a href="{up}authors/{author_slug}/">'
+                            f'← {esc(author_name)}का सबै कृति</a></p>'
+                            f'<nav class="seqnav" aria-label="अरू कृति">{"".join(sequence)}</nav>')
             full_title = f"{meta['title']} — {meta['author']['name']}"
             rendered_text = work_html(text, verse, drama=genre == "natak")
             # Indentation wrappers improve layout but add no literary content.
@@ -256,12 +258,14 @@ def write_work_pages(context, page, assets, catalogue):
 
             if not sections:
                 page_filters = filters + (metre_filters(metre_ids) if annotation and annotation["kind"] == "mixed" else "")
-                body = f"""<nav class="crumb"><a href="{up}authors/{author_slug}/">← {esc(author_name)}</a></nav>
+                body = f"""<nav class="crumb" aria-label="पढाइको बाटो"><a href="{up}">गृह</a><span aria-hidden="true">/</span><a href="{up}authors/{author_slug}/">{esc(author_name)}</a></nav>
 <article>
+  <header class="page-heading">
   <h1>{esc(meta['title'])}</h1>
-  <p class="byline">{esc(meta['author']['name'])}</p>
+  <p class="byline"><a href="{up}authors/{author_slug}/">{esc(meta['author']['name'])}</a></p>
   <p class="meta">{" · ".join(bit for bit in meta_bits if bit)}</p>
-  <p class="work-intro">{esc(introduction)}</p>{pdf_button}{prosody_details}
+  <p class="work-intro">{esc(introduction)}</p>
+  </header>{pdf_button}{prosody_details}
   <div class="work {'verse' if verse else 'prose'}" data-pagefind-body>{page_filters}
 {rendered_text}
   </div>
@@ -289,12 +293,14 @@ def write_work_pages(context, page, assets, catalogue):
                     f'<li><a href="{section.number}/">{esc(section.label)}</a></li>'
                     for section in sections
                 )
-                contents_body = f"""<nav class="crumb"><a href="{up}authors/{author_slug}/">← {esc(author_name)}</a></nav>
+                contents_body = f"""<nav class="crumb" aria-label="पढाइको बाटो"><a href="{up}">गृह</a><span aria-hidden="true">/</span><a href="{up}authors/{author_slug}/">{esc(author_name)}</a></nav>
 <article>
+  <header class="page-heading">
   <h1>{esc(meta['title'])}</h1>
-  <p class="byline">{esc(meta['author']['name'])}</p>
+  <p class="byline"><a href="{up}authors/{author_slug}/">{esc(meta['author']['name'])}</a></p>
   <p class="meta">{" · ".join(bit for bit in meta_bits if bit)}</p>
-  <p class="work-intro">{esc(introduction)}</p>{pdf_button}{prosody_details}
+  <p class="work-intro">{esc(introduction)}</p>
+  </header>{pdf_button}{prosody_details}
   <p class="tochint">{devnum(section_count)} खण्डमा विभाजित — कुनै पनि खण्ड छानेर पढ्नुहोस् :</p>
   <ol class="toc">{contents}</ol>
   {downloads}
@@ -347,11 +353,13 @@ def write_work_pages(context, page, assets, catalogue):
                             '<span class="lbl">अर्को</span>'
                             f"{esc(sections[section_index + 1].label)} →</a>"
                         )
-                    section_body = f"""<nav class="crumb"><a href="{section_up}authors/{author_slug}/">← {esc(author_name)}</a> · <a href="../">{esc(meta['title'])} (सूची)</a></nav>
+                    section_body = f"""<nav class="crumb" aria-label="पढाइको बाटो"><a href="{section_up}authors/{author_slug}/">{esc(author_name)}</a><span aria-hidden="true">/</span><a href="../">{esc(meta['title'])} (सूची)</a></nav>
 <article>
+  <header class="page-heading">
   <h1>{esc(label)}</h1>
   <p class="byline"><a href="../">{esc(meta['title'])}</a> · {esc(meta['author']['name'])} · {devnum(section_index + 1)}/{devnum(section_count)}</p>
   {local_badge}
+  </header>
   {section_pdf_link(label)}
   <div class="work {'verse' if verse else 'prose'}" data-pagefind-body>{local_filters}
 {work_html(content, verse, drama=genre == "natak", line_anchors=annotation_anchors(annotation, content))}

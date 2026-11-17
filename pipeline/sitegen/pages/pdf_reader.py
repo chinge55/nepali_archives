@@ -62,7 +62,7 @@ def write_pdf_reader(
   <div class="pdfbar"><a class="pdfback" href="{back}">← पाठ पढ्नुहोस्</a><span id="pdfstatus" class="pdfstat"></span><span class="pdfzoom"><button id="pdfminus" type="button" aria-label="सानो">−</button><button id="pdfplus" type="button" aria-label="ठूलो">+</button></span></div>
 </div>
 {picker}
-{section_toc}<div id="pdfpages" class="pdfpages" data-url="{pdf_url}"></div>
+{section_toc}<div class="pdfviewport" tabindex="0" role="region" aria-label="मूल पृष्ठ — ठूलो बनाएपछि दायाँबायाँ सार्नुहोस्"><div id="pdfpages" class="pdfpages" data-url="{pdf_url}"></div></div>
 <noscript><p class="pdferr">PDF रिडरलाई JavaScript चाहिन्छ। <a href="{pdf_url}">सिधै PDF हेर्नुहोस्</a>।</p></noscript>
 <script>{js}</script>"""
     pdir = out_dir / "pdf" if edition_id is None else out_dir / "pdf" / edition_id
@@ -70,5 +70,5 @@ def write_pdf_reader(
     (pdir / "index.html").write_text(
         page(title_full, body, desc=title_full, css_depth=reader_depth,
              active="works", canon=rel.as_posix() + f"/{subdir}/", extra_head=head,
-             noindex=True),
+             noindex=True, surface="scan"),
         encoding="utf-8")

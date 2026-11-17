@@ -16,7 +16,7 @@ main{max-width:52rem}header.site,footer.site{max-width:52rem}
 .ch-input-wrap::before{content:'';position:absolute;top:0;bottom:0;left:var(--copy-edge);border-left:1px solid var(--copy-margin);pointer-events:none}
 #poem{display:block;width:100%;border:0;border-radius:0;resize:vertical;background-color:transparent;background-image:linear-gradient(to bottom,var(--copy-rule) 1px,transparent 1px);background-size:100% var(--copy-leading);background-position:0 calc(var(--copy-top) + var(--copy-baseline));background-origin:border-box;background-attachment:local;min-height:43vh;height:22rem;max-height:65vh;padding:var(--copy-top) 1.4rem 1.4rem calc(var(--copy-edge) + .85rem);caret-color:var(--fg)}
 #chhanda-tool #poem{font-size:var(--copy-font);line-height:var(--copy-leading)}
-#poem::placeholder{color:var(--mut);opacity:.6}#poem:focus-visible{outline:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 28%,transparent)}
+#poem::placeholder{color:var(--mut);opacity:1}#poem:focus-visible{outline:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 28%,transparent)}
 #poem,#poem-measure{white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;tab-size:8}
 #poem-measure{position:absolute;top:0;left:0;visibility:hidden;pointer-events:none;user-select:none;box-sizing:border-box;border:0}
 #poem-underlines{position:absolute;inset:0;overflow:hidden;pointer-events:none;user-select:none;z-index:1}

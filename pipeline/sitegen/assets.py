@@ -19,6 +19,8 @@ def asset_version(content: str) -> str:
 @dataclass(frozen=True)
 class AssetBundle:
     css: str
+    archive_css: str
+    catalogue_css: str
     search_js: str
     ui_js: str
     type_css: str
@@ -43,6 +45,8 @@ class AssetBundle:
         )
         return cls(
             css=read("style.css"),
+            archive_css=read("archive.css"),
+            catalogue_css=read("catalogue.css"),
             search_js=search_js,
             ui_js=read("ui.js"),
             type_css=read("type.css"),
@@ -55,6 +59,14 @@ class AssetBundle:
     @property
     def css_version(self) -> str:
         return asset_version(self.css)
+
+    @property
+    def archive_version(self) -> str:
+        return asset_version(self.archive_css)
+
+    @property
+    def catalogue_version(self) -> str:
+        return asset_version(self.catalogue_css)
 
     @property
     def search_version(self) -> str:
@@ -79,6 +91,8 @@ def install_common_assets(context: BuildContext, assets: AssetBundle) -> None:
         else assets.css
     )
     (site / "style.css").write_text(css, encoding="utf-8")
+    (site / "archive.css").write_text(assets.archive_css, encoding="utf-8")
+    (site / "catalogue.css").write_text(assets.catalogue_css, encoding="utf-8")
     (site / "search.js").write_text(assets.search_js, encoding="utf-8")
     (site / "ui.js").write_text(assets.ui_js, encoding="utf-8")
 

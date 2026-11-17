@@ -22,8 +22,23 @@ class PageRenderer:
         active="",
         canon="",
         noindex=False,
+        surface="",
     ):
         up = "../" * css_depth
+        catalogue = surface in {"catalogue", "home"}
+        surface_css = (
+            f'<link rel="stylesheet" href="{up}catalogue.css?v={self.assets.catalogue_version}">\n'
+            if catalogue else ""
+        )
+        page_kind = surface or active or "information"
+        classes = ["archive-page", f"page-{page_kind}"]
+        if catalogue:
+            classes.append("catalogue-page")
+        if surface == "home":
+            classes.append("catalogue-home")
+        body_attrs = f' class="{esc(" ".join(classes))}"'
+        skip_link = '<a class="skip-link" href="#main-content">मुख्य सामग्रीमा जानुहोस्</a>\n'
+        main_attrs = ' id="main-content" tabindex="-1"'
         canon_url = SITE_URL + canon
         desc = (
             f"{desc} · {SITE_TAGLINE_EN}"
@@ -51,9 +66,10 @@ class PageRenderer:
             f'<meta property="og:url" content="{esc(canon_url)}">\n'
             f'<meta property="og:site_name" content="{SITE_NAME}">\n'
         )
+        active_attrs = ' class="on" aria-current="page"'
         nav = "".join(
             f'<a href="{(up + href) or "./"}"'
-            f'{" class=on" if active == key else ""}>{label}</a>'
+            f'{active_attrs if active == key else ""}>{label}</a>'
             for key, href, label in [
                 ("home", "", "गृह"),
                 ("works", "authors/", "लेखकहरू"),
@@ -75,15 +91,17 @@ class PageRenderer:
 <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="{up}fonts/nsd-devanagari-400.woff2" crossorigin>
 <link rel="stylesheet" href="{up}style.css?v={self.assets.css_version}">
-{og}{extra_head}<script src="{up}ui.js?v={self.assets.ui_version}" defer></script>
+<link rel="stylesheet" href="{up}archive.css?v={self.assets.archive_version}">
+{surface_css}{og}{extra_head}<script src="{up}ui.js?v={self.assets.ui_version}" defer></script>
 </head>
-<body>
-<div id="prog" class="prog"></div>
+<body{body_attrs}>
+{skip_link}<div id="prog" class="prog"></div>
 <header class="site">
   <a class="brand" href="{up or './'}"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">{SITE_NAME}</span></a>
-  <nav>{nav}<button id="themed" class="themebtn" type="button" aria-label="उज्यालो/अँध्यारो"></button></nav>
+  <nav aria-label="मुख्य नेभिगेसन">{nav}</nav>
+  <button id="themed" class="themebtn" type="button" aria-label="उज्यालो/अँध्यारो"></button>
 </header>
-<main>
+<main{main_attrs}>
 {body}
 </main>
 <footer class="site">

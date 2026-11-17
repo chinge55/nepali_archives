@@ -73,7 +73,7 @@ class Catalogue:
             )
             + f'<span class="rt">{reading_time}</span>'
             + (
-                '<span class="scan" title="PDF उपलब्ध">📖</span>'
+                '<span class="scan" title="PDF उपलब्ध">PDF</span>'
                 if extra["pdf"]
                 else ""
             )

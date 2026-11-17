@@ -3,7 +3,14 @@
  function eff(){return root.getAttribute('data-theme')||(mq.matches?'dark':'light');}
  var b=document.getElementById('themed');
  if(b){
-   var sync=function(){b.textContent=eff()==='dark'?'☀':'☾';};   // sun in dark, moon in light
+   var sync=function(){
+     var dark=eff()==='dark';
+     var drawing=dark
+       ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>'
+       : '<path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/>';
+     b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+drawing+'</svg>';
+     b.setAttribute('aria-label',dark?'उज्यालो बनाउनुहोस्':'अँध्यारो बनाउनुहोस्');
+   };
    sync();
    b.addEventListener('click',function(){
      var n=eff()==='dark'?'light':'dark';
