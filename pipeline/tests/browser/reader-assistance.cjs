@@ -43,6 +43,21 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     }
     const shot = name => process.env.READER_SCREENSHOTS &&
       page.screenshot({path: path.join(process.env.READER_SCREENSHOTS, name + '.png')});
+    const spinner = () => page.$eval('.ra-answer', e => getComputedStyle(e, '::before').animationName);
+    async function checkSticky() {
+      await page.evaluate(() => document.fonts.ready);
+      const positions = await page.$$eval('.ra-margin', els =>
+        els.slice(0, 2).map(e => e.getBoundingClientRect().top + scrollY));
+      const rectsAt = async y => page.evaluate(async top => {
+        scrollTo({top, behavior:'instant'});
+        await new Promise(requestAnimationFrame);
+        return [...document.querySelectorAll('.ra-passage')].slice(0, 2).map(b => b.getBoundingClientRect().top);
+      }, y);
+      assert.ok(Math.abs((await rectsAt(positions[0] + 8))[0] - 6) < 2, 'first button sticks');
+      const [old, next] = await rectsAt(positions[1] - 25);
+      assert.ok(old < 6 && Math.abs(old + 44 - next) < 2, 'next button pushes the first away');
+      assert.ok(Math.abs((await rectsAt(positions[1] + 10))[1] - 6) < 2, 'second button sticks');
+    }
 
     await page.setViewport({width: 1280, height: 800});
     await visit('yatri');
@@ -53,7 +68,20 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.ok(wholeControl.height >= 44);
     assert.equal(await page.$('.ra-panel:not([hidden])'), null);
     assert.equal(await page.$$eval('.ra-passage', a => a.length), 7);
+    const geometry = await page.$eval('.ra-passage', b => {
+      const icon = b.querySelector('svg');
+      return [b.getBoundingClientRect().right <= b.closest('.stanza').getBoundingClientRect().left,
+        icon.clientWidth, icon.clientHeight, icon.getAttribute('stroke-width')];
+    });
+    assert.deepEqual(geometry, [true, 32, 32, '2']);
+    await checkSticky();
+    await page.hover('.ra-passage');
+    await delay(200);
+    assert.equal(await page.$eval('.ra-passage', b => getComputedStyle(b.closest('.stanza')).backgroundColor ===
+      getComputedStyle(document.querySelectorAll('.ra-passage')[1].closest('.stanza')).backgroundColor), false);
+    await page.mouse.move(0, 0);
     await select('देवपुरीमा');
+    assert.equal(await page.$eval('.ra-selection', b => b.textContent), 'अर्थ हेर्नुहोस्');
     await page.keyboard.down('Control');
     await page.keyboard.press('c');
     await page.keyboard.up('Control');
@@ -62,7 +90,9 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     const pos = await page.evaluate(() => scrollY);
     await page.click('.ra-selection');
     await waitState('loading');
+    assert.equal(await spinner(), 'ra-spin');
     await waitState('success');
+    assert.equal(await spinner(), 'none');
     assert.match(await read(), /देवताहरूको नगर/);
     assert.ok(await page.evaluate(() => CSS.highlights.get('reader-selection').size === 1));
     assert.ok(await fit());
@@ -83,24 +113,30 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     await page.click('[data-type="interpretation"]');
     await waitState('success');
     assert.match(await read(), /श्रम/);
-    await page.click('[data-type="vocabulary"]');
-    await waitState('success');
-    assert.match(await read(), /देवपुरी/);
+    assert.deepEqual(await page.$$eval('.ra-type', buttons => buttons.map(b => b.textContent)), ['सरल अर्थ', 'भावार्थ']);
     await page.click('.byline');
     assert.equal(await page.$('.ra-panel:not([hidden])'), null);
 
     for (const width of [768, 390, 320]) {
       await page.setViewport({width, height: 740, isMobile: true, hasTouch: true});
       await visit('kala_r_jiban');
+      await checkSticky();
+      const startHistory = await page.evaluate(() => history.length);
       const first = await page.$('.ra-passage');
       await first.tap();
+      const sheetPosition = await page.evaluate(() => scrollY);
       await waitState('success');
       assert.match(await read(), /कल्पना/);
       assert.ok(await fit());
+      assert.ok(await page.$eval('.ra-panel', e => Math.abs(e.getBoundingClientRect().bottom - innerHeight) < 2));
       await page.tap('[data-type="interpretation"]');
       await waitState('success');
       if (width === 390) await shot('phone-prose');
-      await page.tap('.ra-panel header button');
+      assert.equal(await page.evaluate(() => history.length), startHistory + 1);
+      await page.goBack();
+      await page.waitForSelector('.ra-panel', {hidden:true});
+      assert.match(page.url(), /kala_r_jiban\/$/);
+      assert.equal(await page.evaluate(() => scrollY), sheetPosition);
       // Headless Linux has no Android/iOS selection handles. Exercise the
       // native Selection API and activate the resulting action with a touch.
       await select('इन्द्रियगोचर');
@@ -124,11 +160,19 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
       await visit('yatri', '?readerMock=' + failure);
       await tap('.ra-whole');
       await waitState(failure);
+      assert.equal(await spinner(), 'none');
       await tap('.ra-retry');
       await waitState('loading');
       await waitState(failure);
       await page.keyboard.press('Escape');
     }
+    await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+    await visit('yatri');
+    await tap('.ra-whole');
+    await waitState('loading');
+    assert.equal(await spinner(), 'none');
+    await page.keyboard.press('Escape');
+    await page.emulateMediaFeatures([]);
 
     // Use a deliberately slow provider that ignores aborts to check stale responses.
     await page.setRequestInterception(true);

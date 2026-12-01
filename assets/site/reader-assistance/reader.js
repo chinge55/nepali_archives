@@ -2,7 +2,8 @@ const meta = document.querySelector('script[data-reader-work]').dataset;
 const work = document.querySelector('article .work');
 const passages = [...(work?.querySelectorAll(':scope > .stanza:not(.snum)') || [])]
   .filter(p => /\p{L}/u.test(p.textContent));
-const types = {simple: 'सरल अर्थ', vocabulary: 'शब्दार्थ', interpretation: 'भावार्थ'};
+const types = {simple: 'सरल अर्थ', interpretation: 'भावार्थ'};
+const sheet = matchMedia('(max-width: 48rem), (pointer: coarse) and (max-height: 32rem)');
 const poem = ['kavita', 'balkavita', 'khandakavya', 'mahakavya'].includes(meta.genre);
 const wholeLabel = poem ? 'पूरै कविताको व्याख्या' : 'पूरै कृतिको व्याख्या';
 
@@ -17,7 +18,7 @@ function button(className, text, label = text) {
 
 const whole = button('ra-whole', wholeLabel);
 document.querySelector('article .page-heading').append(whole);
-const action = button('ra-selection', 'अर्थ', 'छानिएको पाठको अर्थ');
+const action = button('ra-selection', 'अर्थ हेर्नुहोस्', 'छानिएको पाठको अर्थ हेर्नुहोस्');
 const panel = document.createElement('section');
 panel.className = 'ra-panel';
 panel.id = 'reader-note';
@@ -38,6 +39,17 @@ const answer = panel.querySelector('.ra-answer');
 const retry = panel.querySelector('.ra-retry');
 const passageButtons = [];
 let selectionRange, current, pending, frame;
+// Identify this document's sheet entry without changing a literary URL or fragment.
+const sheetId = Math.random().toString(36).slice(2);
+let returning = false;
+let previousRestoration;
+
+function enterSheet() {
+  if (!sheet.matches || returning || previousRestoration !== undefined) return;
+  previousRestoration = history.scrollRestoration;
+  history.scrollRestoration = 'manual';
+  if (history.state?.readerSheet !== sheetId) history.pushState({...history.state, readerSheet: sheetId}, '');
+}
 const marks = document.createElement('div'); // Fallback for browsers without CSS Custom Highlight.
 marks.className = 'ra-marks';
 marks.setAttribute('aria-hidden', 'true');
@@ -56,10 +68,20 @@ function anchorRect(range, trigger, view) {
 }
 
 function position(el, rect, v) {
+  if (el === panel && sheet.matches) {
+    el.style.visibility = '';
+    el.style.maxWidth = (v.right - v.left) + 'px';
+    el.style.maxHeight = Math.max(1, (v.bottom - v.top) * .77) + 'px';
+    el.style.left = v.left + 'px';
+    el.style.top = 'auto';
+    el.style.bottom = Math.max(0, innerHeight - v.bottom) + 'px';
+    return;
+  }
+  el.style.bottom = '';
   const visible = rect && rect.bottom >= v.top && rect.top <= v.bottom;
   el.style.visibility = visible ? '' : 'hidden';
   if (!visible) return;
-  const gap = el === action && matchMedia('(pointer: coarse)').matches ? 22 : 8;
+  const gap = el === action ? (matchMedia('(pointer: coarse)').matches ? 26 : 12) : 8;
   el.style.maxWidth = Math.max(1, v.right - v.left - 16) + 'px';
   const below = v.bottom - rect.bottom - gap - 8;
   const above = rect.top - v.top - gap - 8;
@@ -102,7 +124,7 @@ window.visualViewport?.addEventListener('resize', schedule);
 window.visualViewport?.addEventListener('scroll', schedule);
 if (window.ResizeObserver) new ResizeObserver(schedule).observe(panel);
 
-function dismiss(restoreFocus) {
+function clearNote(restoreFocus) {
   pending?.abort();
   pending = null;
   if (current) {
@@ -114,6 +136,29 @@ function dismiss(restoreFocus) {
   window.CSS?.highlights?.delete('reader-selection');
   marks.replaceChildren();
 }
+
+function dismiss(restoreFocus) {
+  clearNote(restoreFocus);
+  if (!returning && history.state?.readerSheet === sheetId) {
+    returning = true;
+    history.back();
+  }
+}
+
+window.addEventListener('popstate', () => {
+  if (history.state?.readerSheet === sheetId) return;
+  if (previousRestoration === undefined) return;
+  history.scrollRestoration = previousRestoration;
+  previousRestoration = undefined;
+  if (returning) {
+    // Preserve a new selection or passage made while the explicit close was navigating back.
+    returning = false;
+    if (current) enterSheet();
+  } else {
+    clearNote(true);
+  }
+});
+sheet.addEventListener('change', () => { if (current) enterSheet(); schedule(); });
 
 function readSelection() {
   const selection = window.getSelection();
@@ -166,7 +211,8 @@ async function showAnswer(type, force = false) {
   retry.hidden = true;
   panel.dataset.state = 'loading';
   const wholeWork = current.request.operation === 'work_analysis';
-  answer.textContent = wholeWork ? 'पूरै कृतिको व्याख्या तयार हुँदै छ…' : 'व्याख्या तयार हुँदै छ…';
+  const loadingText = wholeWork ? 'पूरै कृतिको व्याख्या तयार हुँदै छ…' : 'अर्थ खुल्दै छ…';
+  answer.textContent = loadingText;
   answer.scrollTop = panel.scrollTop = 0;
   schedule();
   try {
@@ -174,7 +220,14 @@ async function showAnswer(type, force = false) {
       throw Object.assign(new Error('Explanation provider unavailable'), {code: 'unavailable'});
     });
     if (controller !== pending) return;
-    const result = await explain({...current.request, type}, {signal: controller.signal, status: answer});
+    const result = await explain({...current.request, type}, {
+      signal: controller.signal, status: answer,
+      verifying(active) {
+        if (controller !== pending) return;
+        panel.dataset.state = active ? 'verification' : 'loading';
+        if (!active) answer.textContent = loadingText;
+      },
+    });
     if (controller !== pending) return;
     if (typeof result?.text !== 'string' || !result.text.trim()) throw new Error('Empty explanation');
     answer.textContent = result.text;
@@ -205,9 +258,10 @@ async function showAnswer(type, force = false) {
 
 function open(trigger, index, range) {
   if (current?.trigger === trigger && !range) return;
-  dismiss(false);
+  clearNote(false);
   const request = contextFor(index, range);
   current = {trigger, index, range, request};
+  enterSheet();
   const wholeWork = request.operation === 'work_analysis';
   heading.textContent = range ? 'छानिएको पाठको अर्थ' : wholeWork ? wholeLabel :
     work.classList.contains('prose') ? 'अनुच्छेदको व्याख्या' : 'पद्यांशको व्याख्या';
@@ -234,12 +288,34 @@ passages.forEach((p, index) => {
   const label = kind + ' ' + (index + 1).toLocaleString('ne-NP') + ' बुझ्नुहोस्';
   const icon = button('ra-passage', '', label);
   icon.title = label;
+  icon.addEventListener('pointerenter', event => p.classList.toggle('ra-hover', event.pointerType !== 'touch'));
+  icon.addEventListener('pointerleave', () => p.classList.remove('ra-hover'));
   // Empty of text so copying across passages preserves the original wording.
-  icon.innerHTML = '<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 3.5v13M7 5h9M7 9h7M7 13h5"/></svg>';
-  p.append(icon);
+  icon.innerHTML = '<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3.5 3.5v13M7 5h9M7 9h7M7 13h5"/></svg>';
+  const margin = document.createElement('span');
+  margin.className = 'ra-margin';
+  margin.append(icon);
+  p.append(margin);
   passageButtons.push(icon);
   register(icon, () => open(icon, index));
 });
+// Each sticky button travels only as far as the next one, including the gap
+// and any printed headings between passages. Read all positions before writing.
+function sizeMargins() {
+  if (!passageButtons.length) return;
+  const starts = passageButtons.map(b => b.parentElement.getBoundingClientRect().top);
+  const end = work.getBoundingClientRect().bottom;
+  passageButtons.forEach((b, i) => {
+    b.parentElement.style.height = Math.max(0, (starts[i + 1] ?? end) - starts[i]) + 'px';
+  });
+}
+if (passageButtons.length) {
+  work.classList.add('ra-enabled');
+  sizeMargins();
+  if (window.ResizeObserver) new ResizeObserver(sizeMargins).observe(work);
+  window.addEventListener('resize', sizeMargins);
+  document.fonts.ready.then(sizeMargins);
+}
 action.addEventListener('mousedown', event => event.preventDefault()); // Keep native selection on the action's mouse click.
 register(action, () => {
   if (!selectionRange) return;
@@ -257,7 +333,7 @@ for (const [type, label] of Object.entries(types)) {
 closeButton.addEventListener('click', () => dismiss(true));
 retry.addEventListener('click', () => showAnswer(current.type, true));
 document.addEventListener('pointerdown', event => {
-  if (current && !panel.contains(event.target) && !current.trigger.contains(event.target)) dismiss(false);
+  if (current && !panel.contains(event.target) && !event.target.closest('.ra-passage, .ra-selection, .ra-whole')) dismiss(false);
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && (current || !action.hidden)) { dismiss(true); return; }

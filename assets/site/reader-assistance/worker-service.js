@@ -1,5 +1,5 @@
 // Send source references; the Worker resolves the text from its versioned archive.
-export async function explain(request, {signal, status}) {
+export async function explain(request, {signal, status, verifying}) {
   const {endpoint, revision} = document.querySelector('script[data-reader-work]').dataset;
   const {operation, type, workId, title, author, sectionId, passageId, selectedText} = request;
   const body = JSON.stringify({operation, type, workId, title, author, sectionId, passageId, selectedText, sourceRevision: revision});
@@ -14,10 +14,12 @@ export async function explain(request, {signal, status}) {
     if (response.status === 403) {
       const challenge = await response.json().catch(() => null);
       if (challenge?.error?.code === 'verification_required' && typeof challenge.siteKey === 'string') {
+        verifying?.(true);
         const {verification} = await import('./verification.js');
         signal.throwIfAborted();
         const token = await verification(challenge.siteKey, status, signal);
         signal.throwIfAborted();
+        verifying?.(false);
         response = await send(token);
       }
     }

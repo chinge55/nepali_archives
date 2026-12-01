@@ -8,34 +8,63 @@
 }
 .ra-whole:is(:hover, :focus-visible, [aria-expanded=true]) { border-color: var(--accent); }
 .work .stanza:not(.snum) { position: relative; }
-.ra-passage { position: absolute; inset-inline-start: 100%; top: 0; width: 38px; height: 44px; padding: 9px; color: var(--mut); opacity: .65; }
-.ra-passage svg { display: block; width: 17px; height: 17px; margin: auto; }
-.ra-passage:hover, .ra-passage:focus-visible, .ra-passage[aria-expanded=true], .ra-whole:hover,
-.stanza:hover > .ra-passage { opacity: 1; color: var(--accent); }
-@media (max-width: 54rem) {
-  /* Use the existing gap above the block when there is no outer margin. */
-  .ra-passage { inset-inline-start: auto; inset-inline-end: 0; top: auto; bottom: 100%; width: 44px; height: 26px; padding: 3px 6px; }
+.ra-margin { position: absolute; inset-inline-end: calc(100% + .25rem); top: 0; width: 44px; pointer-events: none; z-index: 2; }
+.ra-passage {
+  display: grid; place-items: center; position: sticky; top: 6px;
+  width: 44px; height: 44px; padding: 0; border-radius: 3px;
+  pointer-events: auto; background: var(--bg); color: var(--link);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.ra-passage svg { display: block; width: 32px; height: 32px; transition: transform 150ms ease; }
+.ra-enabled .stanza { transition: background-color 150ms ease; }
+.ra-enabled .ra-hover, .ra-enabled .stanza:has(.ra-passage:focus-visible, .ra-passage[aria-expanded=true]) { background-color: var(--wash); }
+.ra-hover .ra-passage, .ra-passage:focus-visible, .ra-passage[aria-expanded=true] { color: var(--accent); background-color: var(--wash); }
+.ra-hover .ra-passage svg { transform: translateY(-1px); }
+@media (min-width: 68rem) {
+  .work:has(.snum) .ra-margin { inset-inline-end: calc(100% + 3.2rem); }
+}
+@media (max-width: 60rem) {
+  .ra-margin { inset-inline-end: 0; top: -44px; }
+  .ra-enabled .stanza:has(.ra-margin) { margin-bottom: max(1.7rem, 44px); }
+}
+@media (min-width: 60rem) and (max-width: 68rem) {
+  .ra-enabled .stanza.snum .ln { left: -2.05rem; width: 1.9rem; }
+  .work:has(.snum) .ra-margin { inset-inline-end: calc(100% + 2.1rem); }
 }
 .ra-panel, .ra-selection {
   position: fixed; box-sizing: border-box; z-index: 30; color: var(--fg); background: var(--bg);
   border: 1px solid var(--line); border-radius: 3px; box-shadow: 0 2px 8px rgb(0 0 0 / .09);
 }
-.ra-selection { padding: .15rem .65rem; min-height: 32px; color: var(--link); line-height: 1.5; }
+.ra-selection { padding: .3rem .8rem; min-height: 44px; color: var(--link); border-color: var(--accent); font-weight: 600; line-height: 1.5; box-shadow: 0 2px 6px rgb(0 0 0 / .14); }
 .ra-panel { display: flex; flex-direction: column; width: 21rem; overflow: auto; overscroll-behavior: contain; padding: .65rem .9rem .7rem; font-size: .9rem; line-height: 1.65; overflow-wrap: anywhere; }
 .ra-panel > :not(.ra-answer) { flex-shrink: 0; }
-.ra-panel header { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
-.ra-panel header strong { font-weight: 600; }
-.ra-panel header button { font-size: 1.35rem; line-height: 1; width: 34px; height: 32px; }
+.ra-panel header { display: flex; justify-content: space-between; align-items: center; gap: .5rem; border-bottom: 1px solid var(--line); margin-bottom: .35rem; }
+.ra-panel header strong { font-weight: 500; font-size: .85rem; color: var(--mut); }
+.ra-panel header button { font-size: 1.35rem; line-height: 1; width: 44px; height: 44px; }
 .ra-panel blockquote { margin: .25rem 0 .45rem; border-inline-start: 2px solid var(--line); padding-inline-start: .55rem; color: var(--mut); font-size: .84em; }
 .ra-types { display: flex; flex-wrap: wrap; gap: .15rem .55rem; border-bottom: 1px solid var(--line); }
 .ra-types button { padding: .2rem 0; border-bottom: 2px solid transparent; }
 .ra-types button[aria-pressed=true] { color: var(--link); border-color: var(--accent); }
-.ra-panel .ra-answer { margin: .65rem 0; white-space: pre-line; overflow: auto; min-height: 1.65em; overscroll-behavior: contain; }
+.ra-panel .ra-answer { margin: .8rem 0; white-space: pre-line; overflow: auto; min-height: 1.65em; overscroll-behavior: contain; font-size: 1rem; line-height: 1.75; color: var(--fg); }
 .ra-answer:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.ra-panel[data-state=loading] .ra-answer, .ra-panel footer { color: var(--mut); }
+.ra-panel:is([data-state=loading], [data-state=verification]) .ra-answer, .ra-panel footer { color: var(--mut); }
+.ra-panel[data-state=loading] .ra-answer::before { content: ''; display: inline-block; width: .75em; height: .75em; margin-inline-end: .55em; border-radius: 50%; border: 2px solid var(--line); border-inline-start-color: var(--accent); animation: ra-spin .85s linear infinite; }
+@keyframes ra-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) {
+  .ra-panel[data-state=loading] .ra-answer::before { display: none; animation: none; }
+  .ra-passage, .ra-passage svg, .ra-enabled .stanza { transition: none; }
+  .ra-hover .ra-passage svg { transform: none; }
+}
+@media (max-width: 48rem), (pointer: coarse) and (max-height: 32rem) {
+  .ra-panel { width: 100%; border-radius: 8px 8px 0 0; border-bottom: 0; box-shadow: 0 -3px 14px rgb(0 0 0 / .1); padding-bottom: max(.7rem, env(safe-area-inset-bottom)); }
+  .ra-types button { min-height: 44px; }
+}
 .ra-panel footer { border-top: 1px solid var(--line); padding-top: .35rem; font-size: .72rem; }
 .ra-panel .ra-retry { padding: .2rem 0 .45rem; color: var(--link); text-decoration: underline; }
 .ra-panel [hidden], .ra-panel[hidden], .ra-selection[hidden] { display: none; }
 ::highlight(reader-selection) { background-color: color-mix(in srgb, var(--accent) 32%, transparent); }
 .ra-marks i { position: fixed; pointer-events: none; background: color-mix(in srgb, var(--accent) 25%, transparent); }
-@media print { .ra-panel, .ra-passage, .ra-selection, .ra-whole, .ra-marks { display: none !important; } }
+@media print {
+  .ra-panel, .ra-margin, .ra-selection, .ra-whole, .ra-marks { display: none !important; }
+  .ra-enabled .stanza:has(.ra-margin) { margin-bottom: 1.7rem; background: none; }
+}
