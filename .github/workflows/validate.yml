@@ -34,10 +34,10 @@ jobs:
       - run: node --test chhanda_writer/tests/*.mjs
       # 5) dry-run the real build and audit generated links (nothing is deployed)
       - run: python3 pipeline/build_index.py
-      - run: python3 pipeline/build_site.py
+      - run: python3 pipeline/build_site.py --reader-assistance
       # Font subsets are ignored build output: generate them as deploy.yml does.
       - run: python3 pipeline/subset_fonts.py
-      - run: python3 pipeline/build_site.py
+      - run: python3 pipeline/build_site.py --reader-assistance
       - run: python3 pipeline/check_site_links.py site
       - run: python3 pipeline/check_site_seo.py site
       - run: python3 pipeline/check_reader_content.py site --sources archives
@@ -50,6 +50,7 @@ jobs:
           search_server_pid=$!
           trap 'kill "$search_server_pid"' EXIT
           NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node pipeline/tests/browser/search.cjs
+          NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node pipeline/tests/browser/reader-assistance.cjs
           CHHANDA_TEST_URL=http://localhost:8262/kavita-lekhan/ NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node chhanda_writer/tests/browser.cjs
           CHHANDA_TEST_URL=http://localhost:8262/kavita-lekhan/ NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node chhanda_writer/tests/coverage.cjs
           NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node pipeline/tests/browser/patro.cjs

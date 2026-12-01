@@ -34,6 +34,8 @@ def build(
     *,
     output_dir: Path | None = None,
     build_date: date | None = None,
+    reader_assistance: bool = False,
+    reader_endpoint: str = "",
 ) -> BuildStats:
     """Build the site and preserve the historical command's status output."""
     context = BuildContext.for_root(
@@ -41,6 +43,8 @@ def build(
         output_dir=output_dir,
         archive_base=archive_base,
         build_date=build_date,
+        reader_assistance=reader_assistance,
+        reader_endpoint=reader_endpoint,
     )
     result = build_site(
         context,
@@ -91,11 +95,16 @@ def main() -> None:
         type=parse_date,
         help="Build date in Nepal time for deterministic previews/tests.",
     )
+    parser.add_argument("--reader-assistance", action="store_true",
+                        help="Enable the local literary explanation prototype (mock provider).")
+    parser.add_argument("--reader-endpoint", default="", help="Enable the HTTP reader provider at this /api/explain URL.")
     arguments = parser.parse_args()
     build(
         arguments.archive_base,
         output_dir=arguments.output,
         build_date=arguments.date,
+        reader_assistance=arguments.reader_assistance,
+        reader_endpoint=arguments.reader_endpoint,
     )
 
 

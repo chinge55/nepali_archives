@@ -180,12 +180,14 @@ class FullBuildTests(unittest.TestCase):
     def normalize_key(_word):
         return "parikshan"
 
-    def run_build(self, name, archive_base="", build_date=date(2026, 8, 13)):
+    def run_build(self, name, archive_base="", build_date=date(2026, 8, 13), *, reader_assistance=False, reader_endpoint=""):
         context = BuildContext.for_root(
             self.root,
             output_dir=self.root / name,
             archive_base=archive_base,
             build_date=build_date,
+            reader_assistance=reader_assistance,
+            reader_endpoint=reader_endpoint,
         )
         result = build(
             context,
@@ -193,6 +195,34 @@ class FullBuildTests(unittest.TestCase):
             translit_word_keys=self.word_keys,
         )
         return context, result
+
+    def test_assisted_reader_is_opt_in_and_preserves_literary_markup(self):
+        plain, _ = self.run_build("plain")
+        preview, _ = self.run_build("preview", reader_assistance=True)
+        self.assertFalse((plain.site / "reader-assistance").exists())
+        for route in ("verse_work", "prose_work", "long_work", "long_work/1"):
+            path = Path("authors/test_author") / route / "index.html"
+            original = (plain.site / path).read_text()
+            enhanced = (preview.site / path).read_text()
+            self.assertNotIn("reader-assistance", original)
+            self.assertIn("reader-assistance/reader.js", enhanced)
+            self.assertEqual(original.split("<body", 1)[1], enhanced.split("<body", 1)[1])
+        for path in ("index.html", "authors/test_author/verse_work/pdf/index.html"):
+            self.assertNotIn("reader-assistance", (preview.site / path).read_text())
+
+    def test_worker_reader_uses_local_endpoint_and_complete_source_revision_on_chapters(self):
+        endpoint = "http://127.0.0.1:8787/api/explain"
+        ctx, _ = self.run_build("worker-preview", reader_endpoint=endpoint)
+        source = (ctx.archives / "authors/test_author/long_work/text.txt").read_text()
+        for path in ("index.html", "1/index.html"):
+            page = (ctx.site / "authors/test_author/long_work" / path).read_text()
+            self.assertIn(f'data-endpoint="{endpoint}"', page)
+            self.assertIn(f'data-revision="{text_digest(source)}"', page)
+        self.assertTrue((ctx.site / "reader-assistance/worker-service.js").is_file())
+        for url in ("http://reader.example/api/explain", "https://reader.example/other",
+                    "https://reader.example/api/explain?key=abc"):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                BuildContext.for_root(self.root, reader_endpoint=url)
 
     def add_prosody(self, identifier, kind, metres, passages=None, status="reviewed"):
         work = self.root / "archives/authors/test_author" / identifier

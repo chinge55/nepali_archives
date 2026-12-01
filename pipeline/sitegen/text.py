@@ -226,6 +226,12 @@ def paginate_sections(text: str, balance: bool = False) -> list[ReaderSection] |
     return result
 
 
+def reader_sections(text: str, rendered: str) -> list[ReaderSection] | None:
+    """Use the same chapter boundaries in the reader and its optional source bundle."""
+    indent_size = rendered.count('<span class="indent">') * len('<span class="indent"></span>')
+    return paginate_sections(text, balance=len(rendered) - indent_size > 150000)
+
+
 def paginate_work(text: str, balance: bool = False) -> list[tuple[str, str]] | None:
     """Compatibility view for callers that only need labels and literary text."""
     pages = paginate_sections(text, balance)

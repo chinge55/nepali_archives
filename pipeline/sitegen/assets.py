@@ -95,6 +95,8 @@ def install_common_assets(context: BuildContext, assets: AssetBundle) -> None:
     (site / "catalogue.css").write_text(assets.catalogue_css, encoding="utf-8")
     (site / "search.js").write_text(assets.search_js, encoding="utf-8")
     (site / "ui.js").write_text(assets.ui_js, encoding="utf-8")
+    if context.reader_assistance:
+        shutil.copytree(root / "assets" / "site" / "reader-assistance", site / "reader-assistance")
 
     verification = root / "assets" / "BingSiteAuth.xml"
     if verification.exists():

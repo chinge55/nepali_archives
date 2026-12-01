@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 import hashlib
 import json
+from urllib.parse import urlsplit
 from pathlib import Path
 
 
@@ -23,6 +24,8 @@ class BuildContext:
     site: Path
     archive_base: str = ""
     build_date: date = date.min
+    reader_assistance: bool = False
+    reader_endpoint: str = ""
 
     @classmethod
     def for_root(
@@ -32,15 +35,26 @@ class BuildContext:
         output_dir: Path | None = None,
         archive_base: str = "",
         build_date: date | None = None,
+        reader_assistance: bool = False,
+        reader_endpoint: str = "",
     ) -> "BuildContext":
         root = Path(root).resolve()
         site = Path(output_dir).resolve() if output_dir else root / "site"
+        if reader_endpoint:
+            url = urlsplit(reader_endpoint)
+            local = url.hostname in {"localhost", "127.0.0.1", "::1"}
+            if (not url.hostname or not (url.scheme == "https" or (local and url.scheme == "http"))
+                    or url.username is not None or url.password is not None or url.query or url.fragment
+                    or url.path != "/api/explain"):
+                raise ValueError("Use an HTTPS /api/explain URL, or HTTP on localhost.")
         return cls(
             root=root,
             archives=root / "archives",
             site=site,
             archive_base=archive_base,
             build_date=build_date or npt_today(),
+            reader_assistance=reader_assistance or bool(reader_endpoint),
+            reader_endpoint=reader_endpoint,
         )
 
 

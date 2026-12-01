@@ -8,11 +8,11 @@ import shutil
 
 from ..config import GENRE, PROSE_GENRES, SITE_URL
 from ..introductions import work_intro
-from ..text import devnum, esc, paginate_sections, work_html
+from ..text import devnum, esc, reader_sections, work_html
 from .pdf_reader import write_pdf_reader
 from .pdf_choices import BOOK_ICON, DOWNLOAD_ICON, edition_display_label, pdf_edition_picker
 from .prosody import passage_details, prosody_badge
-from prosody import annotation_anchors, published_metres
+from prosody import annotation_anchors, published_metres, text_digest
 from devanagari_slug import romanize
 
 
@@ -234,14 +234,22 @@ def write_work_pages(context, page, assets, catalogue):
                             f'← {esc(author_name)}का सबै कृति</a></p>'
                             f'<nav class="seqnav" aria-label="अरू कृति">{"".join(sequence)}</nav>')
             full_title = f"{meta['title']} — {meta['author']['name']}"
+
+            revision = text_digest(text) if context.reader_endpoint else ""
+
+            def reader_assets(prefix, section=""):
+                if not context.reader_assistance:
+                    return ""
+                base = prefix + "reader-assistance/"
+                return (f'<link rel="stylesheet" href="{base}reader.css">\n'
+                        f'<script type="module" src="{base}reader.js" '
+                        f'data-reader-work="{esc(author_slug)}/{esc(work["id"])}" '
+                        f'data-endpoint="{esc(context.reader_endpoint)}" data-revision="{revision}" '
+                        f'data-section="{section}" data-genre="{esc(genre)}" '
+                        f'data-title="{esc(meta["title"])}" data-author="{esc(meta["author"]["name"])}"></script>\n')
+
             rendered_text = work_html(text, verse, drama=genre == "natak")
-            # Indentation wrappers improve layout but add no literary content.
-            # They must not push a previously single-page work over the size limit.
-            indent_markup_size = (rendered_text.count('<span class="indent">')
-                                  * len('<span class="indent"></span>'))
-            sections = paginate_sections(
-                text, balance=len(rendered_text) - indent_markup_size > 150000
-            )
+            sections = reader_sections(text, rendered_text)
             targets = []
             for passage in (annotation or {}).get("passages", []):
                 path = str(relative) + "/"
@@ -282,7 +290,7 @@ def write_work_pages(context, page, assets, catalogue):
                         canon=str(relative) + "/",
                         extra_head=(
                             '<script type="application/ld+json">'
-                            f"{linked_data}</script>\n"
+                            f"{linked_data}</script>\n" + reader_assets(up)
                         ),
                     ),
                     encoding="utf-8",
@@ -316,7 +324,7 @@ def write_work_pages(context, page, assets, catalogue):
                         canon=str(relative) + "/",
                         extra_head=(
                             '<script type="application/ld+json">'
-                            f"{linked_data}</script>\n"
+                            f"{linked_data}</script>\n" + reader_assets(up)
                         ),
                     ),
                     encoding="utf-8",
@@ -373,6 +381,7 @@ def write_work_pages(context, page, assets, catalogue):
                             desc=f"{full_title}को ‘{label}’ खण्ड। {introduction}",
                             css_depth=section_depth,
                             active="works",
+                            extra_head=reader_assets(section_up, section.number),
                             canon=(
                                 str(relative)
                                 + f"/{section.number}/"

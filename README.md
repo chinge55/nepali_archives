@@ -75,6 +75,16 @@ Every PR runs [`pipeline/validate.py`](./pipeline/validate.py) (schema, slug/id 
 sanity, rights gate), the site-generator test suite, a dry-run build, and an internal-link
 audit. See **[`CONTRIBUTING.md`](./CONTRIBUTING.md)** for the full guide and rights policy.
 
+## Optional literary explanations
+
+Readers can select text for its contextual meaning, open a stanza or paragraph note, or request an explanation of the whole work. The original text remains available offline in the generated HTML. Explanations are requested only when the reader opens a note.
+
+The Pages workflow reads the public HTTPS `/api/explain` URL from the repository Actions variable `READER_ENDPOINT`. Clearing the variable disables assistance on the next build. The service verifies source revisions and resolves passages against its own archive. Its credentials belong on the server.
+
+After building the archive index, use `python3 pipeline/build_site.py --reader-assistance` for a local preview with handwritten samples, or pass `--reader-endpoint http://127.0.0.1:8787/api/explain` for a local service. Serve `site/` over HTTP. In the sample preview, append `?readerMock=error`, `?readerMock=unavailable`, or `?readerMock=limit` to a work URL to exercise failure states.
+
+With the existing Puppeteer test dependency installed, run `node pipeline/tests/browser/reader-assistance.cjs` against the preview on port 8262, or set `ARCHIVE_TEST_URL` to its local base URL.
+
 ## Metadata
 
 Every work has a `metadata.json` conforming to [`metadata.schema.json`](./metadata.schema.json).
