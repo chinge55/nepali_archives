@@ -38,6 +38,7 @@ const modes = panel.querySelector('.ra-types');
 const answer = panel.querySelector('.ra-answer');
 const retry = panel.querySelector('.ra-retry');
 const passageButtons = [];
+const visibleMargins = new Set();
 let selectionRange, current, pending, frame;
 // Identify this document's sheet entry without changing a literary URL or fragment.
 const sheetId = Math.random().toString(36).slice(2);
@@ -98,6 +99,7 @@ function position(el, rect, v) {
 function layout() {
   frame = 0;
   const v = viewport();
+  releasePassageButtons(v);
   if (current) {
     position(panel, anchorRect(current.range, current.trigger, v), v);
     answer.tabIndex = answer.scrollHeight > answer.clientHeight ? 0 : -1;
@@ -116,7 +118,7 @@ function layout() {
 }
 
 function schedule() {
-  if ((current || !action.hidden) && !frame) frame = requestAnimationFrame(layout);
+  if ((visibleMargins.size || current || !action.hidden) && !frame) frame = requestAnimationFrame(layout);
 }
 window.addEventListener('resize', schedule);
 window.addEventListener('scroll', schedule, {passive: true});
@@ -299,8 +301,7 @@ passages.forEach((p, index) => {
   passageButtons.push(icon);
   register(icon, () => open(icon, index));
 });
-// Each sticky button travels only as far as the next one, including the gap
-// and any printed headings between passages. Read all positions before writing.
+// Each margin ends exactly where the following passage's button starts.
 function sizeMargins() {
   if (!passageButtons.length) return;
   const starts = passageButtons.map(b => b.parentElement.getBoundingClientRect().top);
@@ -308,6 +309,26 @@ function sizeMargins() {
   passageButtons.forEach((b, i) => {
     b.parentElement.style.height = Math.max(0, (starts[i + 1] ?? end) - starts[i]) + 'px';
   });
+  schedule();
+}
+
+function releasePassageButtons(v) {
+  const boundary = v.top + (v.bottom - v.top) / 3;
+  const changes = [];
+  for (const margin of visibleMargins) {
+    const rect = margin.getBoundingClientRect();
+    const b = margin.firstElementChild;
+    const height = b.offsetHeight;
+    // Slide the outgoing button off over the last button-height of approach.
+    // offsetTop includes native stickiness and excludes our visual transform.
+    const remaining = rect.bottom - boundary;
+    const fraction = Math.max(0, Math.min(1, 1 - remaining / height));
+    const distance = Math.max(0, rect.top + b.offsetTop + height - v.top);
+    const lift = Math.ceil(fraction * distance);
+    const transform = lift ? 'translateY(-' + lift + 'px)' : '';
+    if (b.style.transform !== transform) changes.push([b, transform]);
+  }
+  for (const [b, transform] of changes) b.style.transform = transform;
 }
 if (passageButtons.length) {
   work.classList.add('ra-enabled');
@@ -315,6 +336,24 @@ if (passageButtons.length) {
   if (window.ResizeObserver) new ResizeObserver(sizeMargins).observe(work);
   window.addEventListener('resize', sizeMargins);
   document.fonts.ready.then(sizeMargins);
+  // The last button has no successor; its native sticky margin ends with the work.
+  const margins = passageButtons.slice(0, -1).map(b => b.parentElement);
+  if (window.IntersectionObserver) {
+    const observer = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (isIntersecting) visibleMargins.add(target);
+        else {
+          visibleMargins.delete(target);
+          target.firstElementChild.style.transform = '';
+        }
+      }
+      schedule();
+    });
+    for (const margin of margins) observer.observe(margin);
+  } else {
+    for (const margin of margins) visibleMargins.add(margin);
+    schedule();
+  }
 }
 action.addEventListener('mousedown', event => event.preventDefault()); // Keep native selection on the action's mouse click.
 register(action, () => {

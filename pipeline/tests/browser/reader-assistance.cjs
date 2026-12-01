@@ -46,17 +46,25 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     const spinner = () => page.$eval('.ra-answer', e => getComputedStyle(e, '::before').animationName);
     async function checkSticky() {
       await page.evaluate(() => document.fonts.ready);
-      const positions = await page.$$eval('.ra-margin', els =>
+      const [first, second] = await page.$$eval('.ra-margin', els =>
         els.slice(0, 2).map(e => e.getBoundingClientRect().top + scrollY));
+      const boundary = await page.evaluate(() => visualViewport.height / 3);
       const rectsAt = async y => page.evaluate(async top => {
         scrollTo({top, behavior:'instant'});
         await new Promise(requestAnimationFrame);
+        await new Promise(requestAnimationFrame);
         return [...document.querySelectorAll('.ra-passage')].slice(0, 2).map(b => b.getBoundingClientRect().top);
       }, y);
-      assert.ok(Math.abs((await rectsAt(positions[0] + 8))[0] - 6) < 2, 'first button sticks');
-      const [old, next] = await rectsAt(positions[1] - 25);
-      assert.ok(old < 6 && Math.abs(old + 44 - next) < 2, 'next button pushes the first away');
-      assert.ok(Math.abs((await rectsAt(positions[1] + 10))[1] - 6) < 2, 'second button sticks');
+      const before = Math.floor(second - boundary - 50);
+      const originalTop = Math.max(6, first - before);
+      assert.ok(Math.abs((await rectsAt(before))[0] - originalTop) < 2, 'button remains available before handoff');
+      const [moving] = await rectsAt(second - boundary - 22);
+      assert.ok(moving < originalTop && moving > -44, 'previous button slides upward');
+      const [old, next] = await rectsAt(Math.ceil(second - boundary));
+      assert.ok(old + 44 <= 1, 'previous button is entirely offscreen at the upper third');
+      assert.ok(Math.abs(next - boundary) < 2, 'next button remains beside its passage');
+      assert.ok(Math.abs((await rectsAt(before))[0] - originalTop) < 2, 'scrolling back restores the earlier button');
+      await page.$eval('.ra-margin', e => e.scrollIntoView({block:'center', behavior:'instant'}));
     }
 
     await page.setViewport({width: 1280, height: 800});
