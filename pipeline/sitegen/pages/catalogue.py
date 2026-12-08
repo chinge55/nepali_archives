@@ -187,6 +187,10 @@ def write_catalogue_pages(context, page, assets, catalogue):
         encoding="utf-8",
     )
 
+    devkota_titles = {
+        work["id"]: meta["title"]
+        for work, meta, _ in catalogue.by_author.get("devkota", [])
+    }
     for author in catalogue.author_order:
         author_records = catalogue.by_author[author]
         author_name, author_roman, author_dates = catalogue.author_info(
@@ -250,6 +254,17 @@ def write_catalogue_pages(context, page, assets, catalogue):
                     for _, meta, _ in author_records)
             else ""
         )
+        page_title = f"{author_name} — कृतिहरू"
+        selected_works = ""
+        if author == "devkota":
+            page_title = f"{author_name}का कृतिहरू"
+            links = " ".join(
+                f'<a href="{slug}/">{esc(devkota_titles[slug])}</a>'
+                for slug in ("munamadan", "pagal", "shakuntala")
+                if slug in devkota_titles
+            )
+            if links:
+                selected_works = f'<nav class="hint" aria-label="चयनित कृति">चयनित कृति: {links}</nav>'
         body = f"""<nav class="crumb" aria-label="पढाइको बाटो"><a href="../../">गृह</a><span aria-hidden="true">/</span><a href="../">लेखकहरू</a></nav>
 <header class="page-heading">
 <h1>{esc(author_name)}</h1>
@@ -260,6 +275,7 @@ def write_catalogue_pages(context, page, assets, catalogue):
 <div class="catalogue-search"><label for="q">{esc(author_name)}का कृतिभित्र खोज्नुहोस्</label><input id="q" type="search" placeholder="शीर्षक वा पाठ (रोमनमा पनि)" autocomplete="off" aria-describedby="hint"></div>
 <p class="hint" id="hint"></p>
 <div id="ft" data-base="../../" data-scope-author="{esc(author_name)}"></div>
+{selected_works}
 <nav class="section-index" aria-label="लेखकका विधा">{toc}</nav>
 {f'<details class="collection-index"><summary>सङ्ग्रहअनुसार हेर्नुहोस्</summary><p>{collection_links}</p></details>' if collection_links else ''}
 {''.join(groups)}
@@ -268,7 +284,7 @@ def write_catalogue_pages(context, page, assets, catalogue):
         output.mkdir(parents=True, exist_ok=True)
         (output / "index.html").write_text(
             page(
-                f"{author_name} — कृतिहरू",
+                page_title,
                 body,
                 css_depth=2,
                 active="works",
@@ -322,12 +338,17 @@ def write_catalogue_pages(context, page, assets, catalogue):
         encoding="utf-8",
     )
 
+    muna_reader = (
+        '<a href="authors/devkota/munamadan/">मुना मदन पढ्नुहोस्</a>'
+        if "munamadan" in devkota_titles else ""
+    )
     home_body = f"""<section class="home-hero" aria-labelledby="home-title">
 <h1 class="home-title" id="home-title">नेपाली साहित्य,<span>सबैका लागि।</span></h1>
 <p class="home-intro">नेपाली साहित्यका संरक्षित कृतिहरू यहाँ नि:शुल्क पढ्नुहोस्, खोज्नुहोस् र डाउनलोड गर्नुहोस्।</p>
 <div class="home-discovery">
-<div class="home-search"><label for="q">पढ्न चाहनुभएको कृति खोज्नुहोस्</label><input id="q" type="search" placeholder="शीर्षक, लेखक वा सम्झनुभएको पङ्क्ति" autocomplete="off" aria-describedby="hint"></div>
-<p class="hint" id="hint">रोमनमा पनि: <a href="?q=muna madan">muna madan</a><a href="?q=pagal">pagal</a></p>
+<div class="home-search"><label for="q">पढ्न चाहनुभएको कृति खोज्नुहोस्</label><input id="q" type="search" placeholder="शीर्षक, लेखक वा सम्झनुभएको पङ्क्ति" autocomplete="off" aria-describedby="examples hint"></div>
+<p class="hint"><span id="examples">रोमनमा पनि: <a href="?q=muna madan">muna madan</a><a href="?q=pagal">pagal</a></span> {muna_reader}</p>
+<p class="hint" id="hint"></p>
 <ul class="works" id="results" data-base=""></ul>
 <div id="ft"></div>
 </div>
