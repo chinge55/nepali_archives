@@ -117,7 +117,7 @@ function restore(state) {
   if (Array.isArray(state.words)) history.push(...state.words.slice(-100).filter(w =>
     w && typeof w.roman === 'string' && typeof w.text === 'string'));
   setHighlight(null);
-  if (Array.isArray(state.highlight) && state.highlight.length === 2 &&
+  if (Array.isArray(state.highlight) && [2, 3].includes(state.highlight.length) &&
       state.highlight.every(Number.isInteger)) setHighlight(...state.highlight);
   engine?.setEnglishFirst(state.mode);
   syncEditable(); render(); historyButtons();
@@ -148,6 +148,10 @@ for (const field of [$('inp'), $('out')]) {
       e.preventDefault();
       if (e.inputType === 'historyUndo') travel(undoStack, redoStack);
       else travel(redoStack, undoStack);
+    } else if (field.id === 'inp' && e.inputType === 'deleteContentBackward' &&
+        e.cancelable && !e.isComposing && !composing && !field.value && engine) {
+      // Virtual keyboards may send beforeinput without a usable keydown.
+      if (backspaceAtOutput()) e.preventDefault();
     } else {
       const kind = e.inputType || 'edit';
       remember(kind === 'insertFromPaste' || (e.data?.length > 1 && !e.isComposing) ? 'action' : `${field.id}:${kind}`);
@@ -180,11 +184,14 @@ $('out').addEventListener('click', () => { if ($('out').readOnly) $('inp').focus
 // highlight of the word being re-edited (backspace-reopen): a backdrop layer
 // mirrors the textarea text and marks the range in the accent colour
 const escHtml = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-let hlRange = null;   // [start, end] of the word being re-edited
-function setHighlight(start, end) {
+let hlRange = null;   // Word bounds and the original caret after any trailing space.
+function setHighlight(start, end, deleteEnd) {
   const out = $('out'), bg = $('outbg');
   if (start == null || start >= end) { bg.innerHTML = ''; hlRange = null; return; }
-  hlRange = [start, end];
+  // Older drafts recorded just the word bounds. At most one following space
+  // belongs to a reopened word, regardless of the saved caret position.
+  const includesSpace = out.value[end] === ' ' && (deleteEnd === undefined || deleteEnd === end + 1);
+  hlRange = [start, end, includesSpace ? end + 1 : end];
   const v = out.value;
   bg.innerHTML = escHtml(v.slice(0, start)) + '<mark>' + escHtml(v.slice(start, end)) + '</mark>' + escHtml(v.slice(end));
   bg.scrollTop = out.scrollTop;
@@ -306,8 +313,16 @@ function insertBreak(separator = '\n') {
   history.length = 0; setHighlight(null); syncEditable(); changed(); render();
 }
 function processInput() {
-  if (!engine) { changed(); return; } // Preserve early input until ready.
   const v = $('inp').value.replace(/\r\n?/g, '\n');
+  if (!v && hlRange) {
+    const [start, end, deleteEnd] = hlRange;
+    const out = $('out');
+    if (out.selectionStart === start && out.selectionEnd === end) {
+      out.setRangeText('', start, deleteEnd, 'start');
+    }
+    setHighlight(null);
+  }
+  if (!engine) { changed(); return; } // Preserve early input until ready.
   if (/\s/.test(v)) {
     const parts = v.split(/(\s+)/);
     for (let i = 0; i < parts.length - 1; i += 2) {
@@ -323,7 +338,9 @@ $('paragraph').addEventListener('click', () => {
   if (composing || (!engine && $('inp').value)) return;
   remember(); commitBuffer(); insertBreak('\n\n'); $('inp').focus();
 });
-$('inp').addEventListener('input', e => { if (!e.isComposing) processInput(); });
+$('inp').addEventListener('input', e => {
+  if (!composing && !e.isComposing) processInput();
+});
 $('inp').addEventListener('compositionstart', () => { composing = true; render(); });
 $('inp').addEventListener('compositionend', () => { composing = false; processInput(); });
 
@@ -341,30 +358,43 @@ $('inp').addEventListener('keydown', e => {
   } else if (e.altKey && !e.ctrlKey && !e.metaKey && /^[1-5]$/.test(e.key) && cands[+e.key - 1]) {
     e.preventDefault();
     remember(); commit(cands[+e.key - 1].d);
-  } else if (e.key === 'Backspace' && !buf) {
-    const out = $('out');
-    if (!out.value.trim()) return;
-    e.preventDefault(); remember();
-    // Reopen the selected word, or the word before the output cursor.
-    const selected = out.selectionStart !== out.selectionEnd;
-    const endAt = out.selectionEnd;
-    const m = out.value.slice(0, endAt).match(/(\S+)(\s*)$/);
-    if (!selected && !m) return;
-    const start = selected ? out.selectionStart : m.index;
-    const end = selected ? out.selectionEnd : start + m[1].length;
-    const last = history[history.length - 1];
-    const exact = !selected && endAt === out.value.length && last && out.value.endsWith(last.text);
-    const word = out.value.slice(start, end);
-    const roman = exact ? last.roman : /[a-zA-Z]/.test(word) ? word
-      : word.replace(/[\u0900-\u097f\u200c\u200d]+/g, romanize);
-    if (exact) history.pop(); else history.length = 0;
-    out.setSelectionRange(start, end);
-    out.scrollTop = out.scrollHeight;
-    setHighlight(start, end);
-    $('inp').value = roman || '';
-    changed(); render();
+  } else if (e.key === 'Backspace' && !buf && backspaceAtOutput()) {
+    e.preventDefault();
   }
 });
+
+function backspaceAtOutput() {
+  const out = $('out');
+  const caret = out.selectionEnd;
+  if (!caret) return false;
+  const selected = out.selectionStart !== caret;
+  // A commit appends one space. Other separators, including newlines, are
+  // independently editable and should take exactly one Backspace each.
+  let start = out.selectionStart, end = caret;
+  if (!selected) {
+    if (out.value[caret - 1] === ' ') end--;
+    start = end;
+    while (start > 0 && !/\s/.test(out.value[start - 1])) start--;
+    if (start === end) { start = caret - 1; end = caret; }
+  }
+  const word = out.value.slice(start, end);
+  const last = history[history.length - 1];
+  const exact = !selected && caret === out.value.length && last && out.value.endsWith(last.text);
+  const roman = exact ? last.roman : /[a-zA-Z]/.test(word) ? word
+    : word.replace(/[\u0900-\u097f\u200c\u200d]+/g, romanize);
+  remember();
+  if (exact) history.pop(); else history.length = 0;
+  if (!roman || /\s/.test(word)) {
+    out.setRangeText('', start, caret, 'start');
+    setHighlight(null);
+  } else {
+    out.setSelectionRange(start, end);
+    setHighlight(start, end, caret);
+    $('inp').value = roman;
+  }
+  changed(); render();
+  return true;
+}
 
 $('copy').addEventListener('click', async () => {
   if (composing || (!engine && $('inp').value.trim())) return;

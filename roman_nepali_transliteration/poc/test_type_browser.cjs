@@ -226,6 +226,75 @@ const copy = async p => { await p.click('#copy'); await p.waitForFunction(() => 
     await p.keyboard.down('Control'); await p.keyboard.press('a'); await p.keyboard.up('Control');
     await input(p,'timro '); assert.equal(await output(p),'तिम्रो नाम ');
   });
+  await test('held Backspace erases pending input and continues through committed words', async p => {
+    await input(p, 'mero naam ho');
+    const pending = () => p.$eval('#inp', el => el.value);
+    // Repeated keydowns without keyup exercise the browser's auto-repeat path.
+    const back = () => p.keyboard.down('Backspace');
+    await back(); await back();
+    assert.equal(await pending(), '');
+    assert.equal(await output(p), 'मेरो नाम ');
+    await back();
+    assert.equal(await pending(), 'naam');
+    for (let i = 0; i < 4; i++) await back();
+    assert.equal(await pending(), '');
+    assert.equal(await output(p), 'मेरो ');
+    await back();
+    assert.equal(await pending(), 'mero');
+    for (let i = 0; i < 5; i++) await back();
+    await p.keyboard.up('Backspace');
+    assert.equal(await output(p), '');
+    assert.equal(await pending(), '');
+    assert.equal(await p.$('.tcand'), null);
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'inp');
+    await input(p, 'ghar '); assert.equal(await output(p), 'घर ');
+  });
+  await test('input-only Backspace reopens a word and can erase it at the caret', async p => {
+    await p.setViewport({width: 390, height: 844, isMobile: true, hasTouch: true});
+    await input(p, 'mero naam ho ');
+    await p.$eval('#out', el => el.setSelectionRange(9, 9));
+    const handled = await p.$eval('#inp', el => !el.dispatchEvent(new InputEvent('beforeinput', {
+      inputType: 'deleteContentBackward', bubbles: true, cancelable: true
+    })));
+    assert.equal(handled, true);
+    const reopened = await p.$eval('#inp', el => el.value);
+    assert.match(reopened, /^na+m$/);
+    await p.$eval('#inp', el => {
+      el.dispatchEvent(new CompositionEvent('compositionstart', {bubbles: true}));
+      const deletion = {inputType: 'deleteContentBackward', isComposing: true, bubbles: true};
+      el.dispatchEvent(new InputEvent('beforeinput', deletion));
+      el.value = '';
+      el.dispatchEvent(new InputEvent('input', deletion));
+    });
+    assert.equal(await output(p), 'मेरो नाम हो ');
+    await p.$eval('#inp', el => el.dispatchEvent(new CompositionEvent('compositionend', {bubbles: true})));
+    assert.equal(await output(p), 'मेरो हो ');
+    assert.deepEqual(await p.$eval('#out', el => [el.selectionStart, el.selectionEnd]), [5, 5]);
+    await p.click('#undo');
+    assert.equal(await output(p), 'मेरो नाम हो ');
+    assert.equal(await p.$eval('#inp', el => el.value), reopened);
+    await p.click('#redo');
+    assert.equal(await output(p), 'मेरो हो ');
+  });
+  await test('Backspace removes paragraph breaks one at a time before reopening a word', async p => {
+    await input(p, 'mero'); await p.click('#paragraph');
+    await p.keyboard.press('Backspace'); assert.equal(await output(p), 'मेरो\n');
+    await p.keyboard.press('Backspace'); assert.equal(await output(p), 'मेरो');
+    assert.equal(await p.$eval('#inp', el => el.value), '');
+    await p.keyboard.press('Backspace');
+    assert.equal(await p.$eval('#inp', el => el.value), 'mero');
+  });
+  await test('repeated taps after picking a suggestion can finish erasing a restored draft', async p => {
+    await input(p, 'mero naam'); await p.click('.tcand.first');
+    await p.keyboard.press('Backspace'); await p.keyboard.press('Backspace');
+    await p.reload({waitUntil:'networkidle0'});
+    assert.equal(await p.$eval('#inp', el => el.value), 'naa');
+    await p.focus('#inp');
+    for (let i = 0; i < 3; i++) await p.keyboard.press('Backspace');
+    assert.equal(await output(p), 'मेरो ');
+    await p.keyboard.press('Backspace');
+    assert.equal(await p.$eval('#inp', el => el.value), 'mero');
+  });
   await test('suggestions are reachable and selectable using only the keyboard', async p => {
     await input(p,'naam'); await p.keyboard.press('Tab');
     assert.equal(await p.evaluate(() => document.activeElement.classList.contains('tcand')),true);
