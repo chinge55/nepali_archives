@@ -93,6 +93,23 @@ def _schwa_variants(roman):
     return variants
 
 
+def edit_le(a, b, k):
+    """True iff levenshtein(a,b) <= k (banded DP with early exit)."""
+    if abs(len(a) - len(b)) > k:
+        return False
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i] + [0] * len(b)
+        lo = len(b) + 1
+        for j, cb in enumerate(b, 1):
+            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb))
+            lo = min(lo, cur[j])
+        if lo > k:
+            return False
+        prev = cur
+    return prev[-1] <= k
+
+
 def word_keys(deva, english=None):
     """All lookup keys a Devanagari word is filed under (the build contract):
     primary key + medial-schwa alias keys + the attested romanization's key."""
@@ -101,7 +118,8 @@ def word_keys(deva, english=None):
     for v in _schwa_variants(canon):
         keys.add(normalize(v))
     if english:
-        keys.add(normalize(english))
+        variants = [english] if isinstance(english, str) else english
+        keys.update(normalize(variant) for variant in variants)
     # क्ष normalizes to 'kC' but chat typists write bare 'x' (लक्ष्मी -> laxmi -> 'laCmi')
     for k in [k for k in keys if 'kC' in k]:
         keys.add(k.replace('kC', 'C'))

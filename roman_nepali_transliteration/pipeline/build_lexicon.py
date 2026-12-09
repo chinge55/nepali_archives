@@ -36,7 +36,9 @@ import gzip
 from collections import Counter
 from pathlib import Path
 
-from translit_keys import key_romanize, normalize, word_keys
+from aksharantar import parse_row
+from translit_keys import edit_le, key_romanize, normalize, word_keys
+from build_supplement import write_supplement
 
 HERE = Path(__file__).resolve().parent
 PROJ = HERE.parent
@@ -52,31 +54,14 @@ LATIN_RE = re.compile(r'^[a-z]+$')
 DEVA_TOKEN = re.compile(r'[\u0900-\u0963\u0971-\u097f]+')
 
 
-def edit_le(a, b, k):
-    """True iff levenshtein(a,b) <= k (banded DP with early exit)."""
-    if abs(len(a) - len(b)) > k:
-        return False
-    prev = list(range(len(b) + 1))
-    for i, ca in enumerate(a, 1):
-        cur = [i] + [0] * len(b)
-        lo = len(b) + 1
-        for j, cb in enumerate(b, 1):
-            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb))
-            lo = min(lo, cur[j])
-        if lo > k:
-            return False
-        prev = cur
-    return prev[-1] <= k
-
-
 def load_pairs():
-    """Aksharantar train+valid -> {devanagari: attested_roman}, with filter stats."""
+    """Aksharantar train+valid -> {devanagari: set of attested spellings}, with filter stats."""
     stats = Counter()
     pairs = {}
     for name in ('nep_train.json', 'nep_valid.json'):
         with open(DATA / name, encoding='utf-8') as f:
             for line in f:
-                row = json.loads(line)
+                row = parse_row(line)
                 deva = row['native word'].strip()
                 eng = row['english word'].strip().lower()
                 stats['rows'] += 1
@@ -94,7 +79,7 @@ def load_pairs():
                 else:
                     stats['drop_disagree'] += 1   # glued tokens, loanword back-spellings
                     continue
-                pairs[deva] = eng
+                pairs.setdefault(deva, set()).add(eng)
     return pairs, stats
 
 
@@ -167,7 +152,7 @@ def main():
         words, keys = [], {}
         for idx, w in enumerate(sel):
             words.append([w, key_romanize(w), round(score(w), 2)])
-            for k in word_keys(w, pairs.get(w)):
+            for k in sorted(word_keys(w, pairs.get(w))):
                 keys.setdefault(k, []).append(idx)
         # per-key ranking is score order == index order already (ordered list)
         obj = {'version': 1, 'words': words, 'keys': keys}
@@ -226,6 +211,7 @@ def main():
         adir = PROJ.parent / 'assets' / 'type'
         for fn in ('lexicon-core.json', 'lexicon-full.json', 'english.json'):
             shutil.copy(BUILD / fn, adir / fn)
+        write_supplement(DATA, adir)
         print(f'installed lexicons -> {adir}')
 
 
