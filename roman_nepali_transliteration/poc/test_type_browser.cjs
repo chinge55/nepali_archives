@@ -36,6 +36,32 @@ const copy = async p => { await p.click('#copy'); await p.waitForFunction(() => 
   await test('ordinary sentence', async p => {
     await input(p, 'mero naam ho '); assert.equal(await output(p), 'मेरो नाम हो ');
   });
+  await test('aliases, suffixes and English survive Space and paste', async p => {
+    await input(p, 'vayo '); await p.keyboard.sendCharacter('vidyalayaharulai file ');
+    assert.equal(await output(p), 'भयो विद्यालयहरूलाई file ');
+  });
+  await test('context follows the output cursor and resets at a new line', async p => {
+    await input(p, 'ma office ma chhu');
+    await p.keyboard.press('Enter');
+    await input(p, 'ma ');
+    assert.equal(await output(p), 'म office मा छु\nम ');
+  });
+  await test('dictionary-backed context chooses water on a phone-sized screen', async p => {
+    await p.setViewport({width: 390, height: 844, isMobile: true, hasTouch: true});
+    await p.focus('#inp'); await p.keyboard.sendCharacter('पिउने ');
+    await input(p, 'pani');
+    await p.waitForFunction(() => document.querySelector('.tcand.first')?.dataset.value === 'पानी');
+    await p.click('.tcand.first');
+    assert.equal(await output(p), 'पिउने पानी ');
+  });
+  await test('missing optional supplement leaves exact aliases and suffixes usable', async p => {
+    await p.waitForFunction(() => document.querySelector('#status').textContent === '');
+    await input(p, 'vayo kitabharulai ');
+    assert.equal(await output(p), 'भयो किताबहरूलाई ');
+  }, async p => {
+    await p.setRequestInterception(true);
+    p.on('request', r => r.url().includes('lexicon-extra.json') ? r.abort() : r.continue());
+  });
   for (const [raw, expected] of [['2081','२०८१ '],['.','। '],['naam.','नाम। ']]) {
     await test(`candidate click preserves ${raw}`, async p => {
       await input(p,raw); await p.click('.tcand.first'); assert.equal(await output(p),expected);

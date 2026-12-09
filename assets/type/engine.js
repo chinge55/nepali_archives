@@ -168,46 +168,157 @@ function prune(arr, n) {
   arr.length = w;
 }
 
-// ---- engine ----------------------------------------------------------------
+// Longer endings take precedence over shorter endings such as -le and -ma.
+const ENDINGS = Object.entries({
+  harusanga: 'हरूसँग', harubata: 'हरूबाट', harulai: 'हरूलाई', haruko: 'हरूको',
+  harule: 'हरूले', haruma: 'हरूमा', haru: 'हरू', shastra: 'शास्त्र',
+  shaastra: 'शास्त्र', dekhi: 'देखि', sangai: 'सँगै', sanga: 'सँग',
+  samma: 'सम्म', bata: 'बाट', lai: 'लाई', ko: 'को', ki: 'की',
+  ka: 'का', le: 'ले', ma: 'मा',
+}).sort(([a], [b]) => b.length - a.length);
+
+// Return the preceding word at the insertion point. An empty string marks the
+// beginning of a sentence. Null (the engine API default) means no context.
+export function previousWord(text, caret) {
+  const prefix = text.slice(Math.max(0, caret - 128), caret).replace(/[ \t]+$/, '');
+  const match = prefix.match(/([\p{L}\p{M}]+)$/u);
+  return match ? match[1] : '';
+}
+
+// Combine the rule order with the average character surprisal of each form.
+// Back off from a trigram to a bigram or unigram when the longer history is rare.
+function spellingScore(word, costs) {
+  const padded = '^^' + word + '$';
+  let sum = 0;
+  for (let i = 2; i < padded.length; i++) {
+    const trigram = costs[padded.slice(i - 2, i + 1)];
+    const bigram = costs[padded.slice(i - 1, i + 1)];
+    sum += trigram ?? (18 + (bigram ?? (28 + (costs[padded[i]] ?? 120))));
+  }
+  return sum / (word.length + 1);
+}
+
+function rerankFallback(forms, costs) {
+  const scored = forms.map((d, index) => ({
+    d, score: spellingScore(d, costs) + 2 * Math.log1p(index),
+  }));
+  const original = scored[0];
+  if (!original) return forms;
+  scored.sort((a, b) => a.score - b.score);
+  // Preserve the first rule choice unless the spelling evidence clears the
+  // margin selected on validation. Retain it as an alternative in either case.
+  const best = scored[0];
+  const first = original.score - best.score >= 6 ? best : original;
+  return [...new Set([first.d, best.d, original.d, ...scored.map(item => item.d)])];
+}
+
 export function createEngine(rules, autocorrect = {}, english = null) {
-  let lexicon = null; // {words: [[deva, canon, score]...], keys: {key: [idx...]}}
+  let lexicon = null, supplement = null;
   const ac = autocorrect.map || {};
+  const surfaces = new Map(Object.entries(autocorrect.surfaces || {}));
+  const englishSurfaces = new Set(autocorrect.englishSurfaces || []);
+  const acronyms = new Set(autocorrect.acronyms || []);
   let engSet = english instanceof Set ? english : new Set(english?.words || []);
-  let englishFirst = true; // default: english stays english (user decision 2026-07-20)
+  let englishFirst = true;
 
   function setLexicon(lx) {
     if (!lexicon || lx.words.length >= lexicon.words.length) lexicon = lx;
   }
 
-  /** top candidates for a roman buffer: [{d, src}] best-first */
-  function candidates(buffer, topN = 5) {
-    // Structured tokens (addresses, identifiers, punctuation) must never lose
-    // characters. The controller handles ordinary word-boundary punctuation.
+  function entriesFor(raw, key = normalize(raw)) {
+    const indices = lexicon?.keys[key];
+    if (!Array.isArray(indices)) return [];
+    return indices.map(i => lexicon.words[i])
+      .sort((a, b) => Number(b[1] === raw) - Number(a[1] === raw));
+  }
+
+  function stems(raw) {
+    const aliases = surfaces.get(raw);
+    return aliases || entriesFor(raw).map(entry => entry[0]);
+  }
+
+  function suffixed(raw) {
+    for (const [ending, devanagari] of ENDINGS) {
+      if (!raw.endsWith(ending)) continue;
+      const stem = raw.slice(0, -ending.length);
+      if (stem.length < (ending.length <= 2 ? 5 : 3)) continue;
+      const forms = stems(stem).slice(0, 2);
+      if (forms.length) return forms.map(form => form + devanagari);
+    }
+    return [];
+  }
+
+  function compound(raw) {
+    if (raw.length < 9 || raw.length > 30) return null;
+    for (let split = 3; split <= raw.length - 4; split++) {
+      const left = stems(raw.slice(0, split))[0];
+      if (!left) continue;
+      const right = stems(raw.slice(split))[0];
+      if (right) return left + right;
+    }
+    return null;
+  }
+
+  function candidates(buffer, topN = 5, previous = null) {
     const cased = buffer.trim();
     if (cased && !/^[a-zA-Z]+$/.test(cased)) return [{ d: cased, src: 'lit' }];
     const raw = cased.toLowerCase();
     if (!raw) return [];
     const out = [], seen = new Set();
     const push = (d, src) => {
-      if (d && !seen.has(d)) { seen.add(d); out.push({ d, src }); }
+      if (typeof d === 'string' && d && !seen.has(d)) {
+        seen.add(d);
+        out.push({ d, src });
+      }
     };
     const key = normalize(raw);
-    if (englishFirst && engSet.has(raw)) push(cased, 'eng'); // english stays english
-    if (ac[key]) push(ac[key], 'ac');
-    if (lexicon) {
-      const idxs = lexicon.keys[key] || [];
-      const entries = idxs.map(i => lexicon.words[i]);
-      // exact-surface bonus: the user's raw string matching the canonical
-      // romanization outranks pure frequency order
-      entries.sort((a, b) => (a[1] === raw ? -1 : 0) - (b[1] === raw ? -1 : 0));
-      for (const [deva] of entries) push(deva, 'lex');
+    if (englishFirst && (engSet.has(raw) || englishSurfaces.has(raw) || acronyms.has(cased))) {
+      push(cased, 'eng');
     }
-    for (const d of ruleCandidates(cased, rules)) push(d, 'rule');
+    // Context applies to the original spelling only: paani always means पानी.
+    if (previous !== null && Object.hasOwn(supplement?.context || {}, raw)) {
+      push(supplement.context[raw][previous], 'context');
+    }
+    if (englishFirst && ['a', 'an', 'the'].includes(previous?.toLowerCase())
+        && ['man', 'sun', 'ban', 'ram', 'bus', 'run'].includes(raw)) push(cased, 'eng');
+    if (raw === 'ma' && previous === '') push('म', 'context');
+    for (const form of surfaces.get(raw) || []) push(form, 'alias');
+    push(ac[key], 'ac');
+    const entries = entriesFor(raw, key);
+    // Preserve exact canonical hits, then prefer observed spellings to folded
+    // aliases that merely share a pronunciation key.
+    for (const [form, canonical] of entries) {
+      if (canonical === raw) push(form, 'lex');
+    }
+    const attested = supplement?.surfaces?.[raw];
+    if (Array.isArray(attested)) {
+      for (const form of attested) push(form, 'attested');
+    }
+    for (const [form] of entries) push(form, 'lex');
+    const background = supplement?.words[key];
+    if (Array.isArray(background)) {
+      for (const form of background.slice(0, 2)) push(form, 'supplement');
+    }
+
+    const fallback = out.length === 0;
+    if (fallback) {
+      for (const form of suffixed(raw)) push(form, 'suffix');
+    }
+    if (out.length >= topN) return out.slice(0, topN);
+    // Bound the wider search to ordinary words with no direct dictionary hit.
+    const scoreSpelling = fallback && supplement?.spelling && cased.length >= 3 && cased.length <= 32;
+    const phonetic = scoreSpelling
+      ? rerankFallback(ruleCandidates(cased, rules, 30, 32), supplement.spelling)
+      : ruleCandidates(cased, rules);
+    push(phonetic[0], 'rule');
+    if (fallback) push(compound(raw), 'compound');
+    for (const form of phonetic.slice(1)) push(form, 'rule');
     return out.slice(0, topN);
   }
 
+  const setSupplement = data => { supplement = data; };
   const setEnglish = lst => { engSet = lst instanceof Set ? lst : new Set(lst?.words || []); };
-  const setEnglishFirst = v => { englishFirst = !!v; };
-  return { candidates, setLexicon, setEnglish, setEnglishFirst, normalize,
-           get lexiconSize() { return lexicon ? lexicon.words.length : 0; } };
+  const setEnglishFirst = value => { englishFirst = !!value; };
+  return { candidates, setLexicon, setSupplement, setEnglish, setEnglishFirst, normalize,
+    get lexiconSize() { return lexicon ? lexicon.words.length : 0; } };
 }

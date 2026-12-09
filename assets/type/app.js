@@ -3,7 +3,7 @@
  * Mobile note: commits are driven by BOTH keydown (desktop) and the input event
  * (Android IMEs often skip/mangle keydown — keyCode 229 — but space still lands
  * in the field, so the input handler catches it). */
-let createEngine, romanize;
+let createEngine, romanize, previousWord;
 
 const $ = id => document.getElementById(id);
 const V = document.currentScript?.dataset?.v || document.querySelector('script[data-v]')?.dataset?.v || '';
@@ -28,7 +28,7 @@ async function load() {
   try {
     if (!createEngine) {
       const moduleURL = `${bust('./engine.js')}${V ? '&' : '?'}attempt=${loadAttempt++}`;
-      ({ createEngine, romanize } = await import(moduleURL));
+      ({ createEngine, romanize, previousWord } = await import(moduleURL));
     }
     rules = await json('rules');
     let autocorrect = {};
@@ -44,6 +44,7 @@ async function load() {
       engine.setLexicon(lx); notice('dictionary', ''); render();
     }).catch(() => { if (!engine.lexiconSize) notice('dictionary', 'शब्दकोश लोड भएन — नियममा मात्र चल्दैछ। Dictionary unavailable; basic typing works.'); });
     json('lexicon-full').then(lx => { engine.setLexicon(lx); notice('dictionary', ''); render(); }).catch(() => {});
+    json('lexicon-extra').then(data => { engine.setSupplement(data); render(); }).catch(() => {});
     json('english').then(words => { engine.setEnglish(words); render(); }).catch(() => {
       notice('english', 'English शब्दकोश लोड भएन — जस्ताको तस्तै राख्ने विकल्प प्रयोग गर्नुहोस्। Use “Keep as typed” for English.');
     });
@@ -201,7 +202,12 @@ function choices(raw) {
     return [{ d: raw.replace(/[0-9]/g, c => rules.literals[c] || c), src: 'lit' }];
   }
   const word = raw.match(/^([("'“‘]*)([a-zA-Z]+)([)"'”’.,!?;:|…]*)$/);
-  if (word) return engine.candidates(word[2]).map(c => ({ ...c, d: word[1] + c.d + literal(word[3]) }));
+  if (word) {
+    const out = $('out');
+    const previous = previousWord(out.value, out.selectionStart);
+    return engine.candidates(word[2], 5, previous)
+      .map(c => ({ ...c, d: word[1] + c.d + literal(word[3]) }));
+  }
   return [{ d: /[a-zA-Z]/.test(raw) ? raw : literal(raw), src: 'lit' }];
 }
 function render() {
@@ -247,6 +253,9 @@ function render() {
   }, 400);
 }
 let announceTimer;
+$('out').addEventListener('select', () => {
+  if ($('inp').value.trim()) render();
+});
 $('cands').addEventListener('keydown', e => {
   if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
   const buttons = [...$('cands').querySelectorAll('button')];
@@ -285,7 +294,8 @@ function commit(d, romanOverride, opts = {}) {
 function commitBuffer() {
   if (!engine || composing) return;
   if (/\s/.test($('inp').value.trim())) processInput();
-  commit(cands[0]?.d ?? $('inp').value.trim());
+  const pending = $('inp').value.trim();
+  if (pending) commit(choices(pending)[0]?.d ?? pending);
 }
 function insertBreak(separator = '\n') {
   const out = $('out');

@@ -33,6 +33,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - run: python3 roman_nepali_transliteration/pipeline/test_supplement.py
+      - run: node roman_nepali_transliteration/poc/test_engine.mjs
+      - run: node roman_nepali_transliteration/eval/regression.mjs
       - run: node --test chhanda_writer/tests/*.mjs
       - run: python3 pipeline/check_patro_coverage.py
       - uses: r-lib/actions/setup-pandoc@v2      # for reader.epub

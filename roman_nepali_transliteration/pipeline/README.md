@@ -41,3 +41,11 @@ Files:
   the two lexicon shards + bigram table + spot-check report.
 - `../poc/rules.json` — hand-authored token table (tracked); costs encode the
   corpus priors from reviews/05.
+
+The install step also builds `assets/type/lexicon-extra.json` from the full lexicon, the two Aksharantar development inputs and the Leipzig news files. To rebuild this optional asset independently, run the following from the repository root. The directory argument must contain `nep_train.json`, `nep_valid.json`, `nep_news_2010_300K-words.txt` and `nep_news_2010_300K-sentences.txt`.
+
+```sh
+python3 roman_nepali_transliteration/pipeline/build_supplement.py roman_nepali_transliteration/data
+```
+
+Word-form and bigram frequencies are derived from [Leipzig Corpora Collection, Nepali news 2010, 300K](https://downloads.wortschatz-leipzig.de/corpora/nep_news_2010_300K.tar.gz). Attested spellings come from [AI4Bharat Aksharantar](https://indicnlp.ai4bharat.org/aksharantar/). The [evaluation guide](../eval/README.md) lists pinned inputs, scoring conventions and regression results.
