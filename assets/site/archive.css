@@ -98,6 +98,23 @@
 .archive-page .page-heading .byline a:hover { color: var(--link); text-decoration: underline; }
 .archive-page .page-heading .work-intro { max-width: 65ch; margin: .8rem 0 0; }
 .archive-page .page-heading .lead { margin-bottom: 0; }
+@media screen {
+  .archive-page .related-works { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  .archive-page .related-works h2 { flex-basis: 100%; font-size: 1rem; margin: 0; }
+  .archive-page .related-works a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    color: var(--link);
+    font-size: .95rem;
+    text-decoration: underline;
+  }
+  .archive-page .related-works + .return-to-author { margin-top: .5rem; }
+}
+@media print {
+  .related-works { display: none; }
+}
 .archive-page .return-to-author { margin: 2rem 0 0; font-size: .9rem; }
 .archive-page .return-to-author a { display: inline-block; min-height: 44px; padding-block: .4rem; }
 .archive-page .return-to-author + .seqnav { margin-top: .75rem; }

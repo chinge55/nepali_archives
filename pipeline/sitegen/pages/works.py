@@ -19,6 +19,40 @@ from devanagari_slug import romanize
 DEVANAGARI_WORD = re.compile(r"[ऀ-ॣ०-ॿ]+")
 
 
+# Each group links in both directions. Keep selections small enough for a phone.
+RELATED_GROUPS = {
+    "devkota": (
+        ("kala_r_jiban", "kalpana", "akar_r_abhipray", "lekhne_bani"),
+        ("juba", "paisa", "pap_ko_gunaso"),
+        ("guru_gyaanasinh", "sadhuko_mahatmya", "gadha_buddhiman_ki_guru"),
+        ("shishili_aphno_bihe_aphai_garchhin", "champa", "naranari"),
+    ),
+}
+
+
+def related_navigation(author_slug, author_records):
+    titles = {work["id"]: meta["title"] for work, meta, _ in author_records}
+    positions = {slug: index for index, slug in enumerate(titles)}
+    navigation = {}
+    for group in RELATED_GROUPS.get(author_slug, ()):
+        available = [slug for slug in group if slug in titles]
+        for current in available:
+            links = "".join(
+                f'<a href="../{esc(slug)}/">{esc(titles[slug])}</a>'
+                for slug in available
+                # Neighbours already have previous/next links.
+                if abs(positions[slug] - positions[current]) > 1
+            )
+            if not links:
+                continue
+            navigation[current] = (
+                '<nav class="related-works" aria-labelledby="related-heading">'
+                '<h2 id="related-heading">सम्बन्धित कृतिहरू</h2>'
+                f'{links}</nav>'
+            )
+    return navigation
+
+
 def write_work_pages(context, page, assets, catalogue):
     search_rows = []
     word_counts = Counter()
@@ -26,6 +60,7 @@ def write_work_pages(context, page, assets, catalogue):
         author_name = catalogue.author_info(
             author_slug, author_records[0][1]
         )[0]
+        related = related_navigation(author_slug, author_records)
         for index, (work, meta, text) in enumerate(author_records):
             word_counts.update(DEVANAGARI_WORD.findall(text))
             relative = Path(work["path"]).relative_to("archives")
@@ -230,7 +265,8 @@ def write_work_pages(context, page, assets, catalogue):
                 '<span style="font-size:.78rem">स्रोत: '
                 f"{source_html} · {rights_label} · {text_status}</span></p>"
             )
-            sequence_nav = (f'<p class="return-to-author"><a href="{up}authors/{author_slug}/">'
+            sequence_nav = (related.get(work["id"], "") +
+                            f'<p class="return-to-author"><a href="{up}authors/{author_slug}/">'
                             f'← {esc(author_name)}का सबै कृति</a></p>'
                             f'<nav class="seqnav" aria-label="अरू कृति">{"".join(sequence)}</nav>')
             full_title = f"{meta['title']} — {meta['author']['name']}"
