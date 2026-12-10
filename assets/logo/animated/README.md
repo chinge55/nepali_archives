@@ -6,8 +6,9 @@ sequences, plus the small hover sequence used by the site header.
 The header uses `../hover-mark.svg` and `../hover-book.svg`: two transparent,
 cropped SVG frame strips derived from `Logo - Hover_Mini.gif`. Each strip contains
 16 frames, 70 × 88 source pixels per frame. CSS colors the letter and pages for
-light and dark themes. The playback controller uses the original 70 ms frame
-duration, plays once on mouse hover or keyboard focus, and restores frame zero.
+light and dark themes. On mouse hover, the controller plays each frame for 70 ms,
+rests on frame zero for 900 ms, then repeats while the pointer stays over the logo.
+Moving the pointer away restores frame zero immediately. Keyboard focus plays one cycle.
 Reduced-motion preferences and JavaScript-free reading use the still first frame.
 
 To regenerate the masks after changing the source, run

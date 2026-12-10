@@ -19,33 +19,51 @@
      sync();});
    if(mq.addEventListener) mq.addEventListener('change',function(){if(!root.getAttribute('data-theme'))sync();});
  }
- // Play the supplied 16 x 70 ms hover frames once, then restore the still mark.
- // Explicit frame selection avoids GIF looping and works without network reloads.
+ // Play the 16 original frames. Rest on the still mark between hover replays.
  var brand=document.querySelector('.brand'),motion=matchMedia('(prefers-reduced-motion:reduce)');
  if(brand && window.CSS && (CSS.supports('mask-image','url("")') || CSS.supports('-webkit-mask-image','url("")'))){
-   var mark=brand.querySelector('.brand-mark'),logoTick=0;
+   var mark=brand.querySelector('.brand-mark'),logoTick=0,replayTimer=0,mouseOver=false;
+   var replayPauseMs=900;
    var stopLogo=function(){
      cancelAnimationFrame(logoTick);logoTick=0;
+     clearTimeout(replayTimer);replayTimer=0;
      if(mark)mark.style.removeProperty('--logo-position');
    };
    var playLogo=function(){
-     if(!mark || motion.matches || logoTick || document.hidden)return;
+     if(!mark || motion.matches || logoTick || replayTimer || document.hidden)return;
      var started=null,last=-1;
      var frame=function(now){
        if(started===null)started=now;
        var n=Math.floor((now-started)/70);
-       if(n>=16){stopLogo();return;}
+       if(n>=16){
+         stopLogo();
+         if(mouseOver)replayTimer=setTimeout(function(){
+           replayTimer=0;
+           playLogo();
+         },replayPauseMs);
+         return;
+       }
        if(n!==last){mark.style.setProperty('--logo-position',(n*100/15)+'%');last=n;}
        logoTick=requestAnimationFrame(frame);
      };
      logoTick=requestAnimationFrame(frame);
    };
-   brand.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')playLogo();});
-   brand.addEventListener('pointerleave',stopLogo);
+   brand.addEventListener('pointerenter',function(e){
+     if(e.pointerType==='mouse'){mouseOver=true;playLogo();}
+   });
+   var endHover=function(e){
+     if(e.pointerType==='mouse'){mouseOver=false;stopLogo();}
+   };
+   brand.addEventListener('pointerleave',endHover);
+   brand.addEventListener('pointercancel',endHover);
    brand.addEventListener('focus',function(){if(brand.matches(':focus-visible'))playLogo();});
-   brand.addEventListener('blur',stopLogo);
-   if(motion.addEventListener)motion.addEventListener('change',stopLogo);
-   document.addEventListener('visibilitychange',function(){if(document.hidden)stopLogo();});
+   brand.addEventListener('blur',function(){if(!mouseOver)stopLogo();});
+   var syncLogo=function(){
+     if(motion.matches || document.hidden)stopLogo();
+     else if(mouseOver && brand.matches(':hover'))playLogo();
+   };
+   if(motion.addEventListener)motion.addEventListener('change',syncLogo);
+   document.addEventListener('visibilitychange',syncLogo);
    addEventListener('pagehide',stopLogo);
  }
  // Keep reading and download links on the chosen edition; navigation is explicit.
