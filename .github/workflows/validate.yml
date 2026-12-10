@@ -43,8 +43,16 @@ jobs:
       - run: python3 pipeline/check_reader_content.py site --sources archives
       # 6) exercise the actual search index, including Romanized passages
       - run: npx -y pagefind@1.5.2 --site site
-      - run: npm install --prefix "$RUNNER_TEMP/search-test" --no-save puppeteer@21.11.0
-      - name: Search browser regressions
+      - name: Install browser test dependencies
+        timeout-minutes: 5
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "true"
+        run: |
+          chrome_path="$(command -v google-chrome)"
+          "$chrome_path" --version
+          echo "PUPPETEER_EXECUTABLE_PATH=$chrome_path" >> "$GITHUB_ENV"
+          npm install --prefix "$RUNNER_TEMP/search-test" --no-save --no-audit --no-fund puppeteer@21.11.0
+      - name: Browser regressions
         run: |
           python3 -m http.server 8262 --bind 127.0.0.1 --directory site > "$RUNNER_TEMP/search-server.log" 2>&1 &
           search_server_pid=$!
@@ -56,3 +64,4 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node pipeline/tests/browser/patro.cjs
           NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node pipeline/tests/browser/prosody.cjs
           NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node pipeline/tests/browser/prosody-guides.cjs
+          TYPE_TEST_URL=http://127.0.0.1:8262/type/ NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node roman_nepali_transliteration/poc/test_type_browser.cjs
