@@ -19,37 +19,72 @@ from devanagari_slug import romanize
 DEVANAGARI_WORD = re.compile(r"[ऀ-ॣ०-ॿ]+")
 
 
-# Each group links in both directions. Keep selections small enough for a phone.
+# Each group links in both directions. Excerpts retain the spelling in the archive.
 RELATED_GROUPS = {
     "devkota": (
-        ("kala_r_jiban", "kalpana", "akar_r_abhipray", "lekhne_bani"),
-        ("juba", "paisa", "pap_ko_gunaso"),
-        ("guru_gyaanasinh", "sadhuko_mahatmya", "gadha_buddhiman_ki_guru"),
-        ("shishili_aphno_bihe_aphai_garchhin", "champa", "naranari"),
+        {
+            "kala_r_jiban": "कला भनेको सिर्जनात्मक कल्पनाद्वारा सत्यको सुन्दर प्रकाशन हो ।",
+            "kalpana": "म त्यही भित्री आँखालाई कल्पना भन्दछु ।",
+            "akar_r_abhipray": "विश्वमा आकारमा अन्धोपन देखिंदैन ।",
+            "lekhne_bani": "तर मानव-आत्माको धुन अनौठो छ ।",
+        },
+        {
+            "juba": "खेलको मुख्य आत्मा नै सजीव उत्साह हो ।",
+            "paisa": "पैसा छ क्या चमकदार र मोलवाला",
+            "pap_ko_gunaso": "‘पाप’ हो है नाम मेरो !",
+        },
+        {
+            "guru_gyaanasinh": "गुरुमुताविकको चेलो यौटा न यौटा जरूर हुन्छ ।",
+            "sadhuko_mahatmya": "जटाभन्दा हामीलाई टोप सुहाउँछ र लट्टामा शोभा छैन ।",
+            "gadha_buddhiman_ki_guru": "बुद्धिमत्तामा दावा राख्न चाहनेहरू वास्तवमा बुद्धिमान् छन् त ?",
+        },
+        {
+            "shishili_aphno_bihe_aphai_garchhin": "उसलाई घर नै रंगमंचजस्तै लाग्यो ।",
+            "champa": "कोठा थियो पैसावाल मध्यवर्गीय ।",
+            "naranari": "‘नर-नारी’ यी दुई शब्दमा एक विश्व छ ।",
+        },
     ),
 }
 
 
+def related_work_link(slug, meta, text, excerpt):
+    """Use the destination's genre and quote only text still present in the work."""
+    key = esc(slug)
+    label = f"related-title-{key}"
+    genre_html = ""
+    if meta["genre"]:
+        genre = meta["genre"][0]
+        label += f" related-genre-{key}"
+        genre_html = (f'<span class="reading-genre" id="related-genre-{key}">'
+                      f'{esc(GENRE.get(genre, (genre, ""))[0])}</span>')
+    description = quote = ""
+    if excerpt in text:
+        description = f' aria-describedby="related-excerpt-{key}"'
+        quote = f'<q class="reading-excerpt" id="related-excerpt-{key}">{esc(excerpt)}</q>'
+    return (
+        f'<a class="reading-entry" href="../{key}/" aria-labelledby="{label}"{description}>'
+        f'{genre_html}<span class="reading-title" id="related-title-{key}">{esc(meta["title"])}</span>'
+        f'{quote}</a>'
+    )
+
+
 def related_navigation(author_slug, author_records):
-    titles = {work["id"]: meta["title"] for work, meta, _ in author_records}
-    positions = {slug: index for index, slug in enumerate(titles)}
+    records = {work["id"]: (meta, text) for work, meta, text in author_records}
+    positions = {slug: index for index, slug in enumerate(records)}
     navigation = {}
     for group in RELATED_GROUPS.get(author_slug, ()):
-        available = [slug for slug in group if slug in titles]
-        for current in available:
-            links = "".join(
-                f'<a href="../{esc(slug)}/">{esc(titles[slug])}</a>'
-                for slug in available
-                # Neighbours already have previous/next links.
-                if abs(positions[slug] - positions[current]) > 1
-            )
-            if not links:
-                continue
-            navigation[current] = (
-                '<nav class="related-works" aria-labelledby="related-heading">'
-                '<h2 id="related-heading">सम्बन्धित कृतिहरू</h2>'
-                f'{links}</nav>'
-            )
+        cards = {slug: related_work_link(slug, *records[slug], excerpt)
+                 for slug, excerpt in group.items() if slug in records}
+        for current in cards:
+            # Neighbours already have previous/next links.
+            links = "".join(card for slug, card in cards.items()
+                            if abs(positions[slug] - positions[current]) > 1)
+            if links:
+                navigation[current] = (
+                    '<nav class="related-works" aria-labelledby="related-heading">'
+                    '<h2 id="related-heading">सम्बन्धित कृतिहरू</h2>'
+                    f'<div class="reading-list">{links}</div></nav>'
+                )
     return navigation
 
 
@@ -265,8 +300,8 @@ def write_work_pages(context, page, assets, catalogue):
                 '<span style="font-size:.78rem">स्रोत: '
                 f"{source_html} · {rights_label} · {text_status}</span></p>"
             )
-            sequence_nav = (related.get(work["id"], "") +
-                            f'<p class="return-to-author"><a href="{up}authors/{author_slug}/">'
+            related_works = related.get(work["id"], "")
+            sequence_nav = (f'<p class="return-to-author"><a href="{up}authors/{author_slug}/">'
                             f'← {esc(author_name)}का सबै कृति</a></p>'
                             f'<nav class="seqnav" aria-label="अरू कृति">{"".join(sequence)}</nav>')
             full_title = f"{meta['title']} — {meta['author']['name']}"
@@ -313,6 +348,7 @@ def write_work_pages(context, page, assets, catalogue):
   <div class="work {'verse' if verse else 'prose'}" data-pagefind-body>{page_filters}
 {rendered_text}
   </div>
+  {related_works}
   {downloads}
 </article>
 {sequence_nav}"""
@@ -347,6 +383,7 @@ def write_work_pages(context, page, assets, catalogue):
   </header>{pdf_button}{prosody_details}
   <p class="tochint">{devnum(section_count)} खण्डमा विभाजित — कुनै पनि खण्ड छानेर पढ्नुहोस् :</p>
   <ol class="toc">{contents}</ol>
+  {related_works}
   {downloads}
 </article>
 {sequence_nav}"""
