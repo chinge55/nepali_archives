@@ -47,7 +47,8 @@ def write_type_page(context, page, assets):
 <details class="thelp"><summary>सच्याउने तरिका र सर्टकट · Help &amp; shortcuts</summary>
 <p>विकल्प रोज्न थिच्नुहोस्; थप विकल्पका लागि तेर्सो सार्नुहोस्। Tap a suggestion; scroll the row for more.</p>
 <p>नेपाली शब्द सच्याउन त्यसलाई select गरेर माथि रोमनमा फेरि लेख्नुहोस्।
-खाली रोमन इनपुटमा Backspace थिच्दा नेपाली कर्सरअघिको शब्द फर्किन्छ।</p>
+खाली रोमन इनपुटमा Backspace थिच्दा नेपाली कर्सरअघिको शब्द फर्किन्छ।
+थिचिराख्दा शब्दहरू पछाडिबाट क्रमैसँग मेटिन्छन्।</p>
 <ul>
 <li><kbd>Space</kbd> पहिलो विकल्प · <kbd>Alt+1</kbd>–<kbd>Alt+5</kbd> अरू विकल्प</li>
 <li><kbd>Enter</kbd> नयाँ हरफ · <kbd>Shift+Enter</kbd> नयाँ अनुच्छेद</li>
