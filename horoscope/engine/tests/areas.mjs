@@ -65,6 +65,19 @@ test("the Moon as helper counts only from the lagna, never from itself", () => {
   assert.equal(neechaBhanga(chart, "Mars"), "Moon");
 });
 
+test("a planet never cancels its own debilitation (बुध in मीन)", () => {
+  const planet = (sign, house, dignity = "neutral") => ({ sign, house, dignity });
+  // बुध नीच in मीन in the 1st (a केन्द्र); बृहस्पति, lord of मीन, in the 3rd,
+  // the 11th from the Moon in मिथुन.
+  const chart = {
+    lagna: { sign: 11 },
+    planets: { Mercury: planet(11, 1, "debilitated"), Jupiter: planet(1, 3), Moon: planet(2, 4) },
+  };
+  assert.equal(neechaBhanga(chart, "Mercury"), null);
+  chart.planets.Jupiter = planet(2, 4); // बृहस्पति in the 4th: a केन्द्र, so it does cancel
+  assert.equal(neechaBhanga(chart, "Mercury"), "Jupiter");
+});
+
 test("योग found in the reference charts", () => {
   assert.deepEqual(yogas(a).map((y) => y.name), ["हर्ष (विपरीत राज) योग", "विमल (विपरीत राज) योग"]);
   assert.deepEqual(yogas(b).map((y) => y.name), [

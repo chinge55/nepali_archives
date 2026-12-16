@@ -367,7 +367,9 @@ function restore() {
     for (const inp of $$("input", fs)) if (inp.name in s) inp[inp.type === "checkbox" ? "checked" : "value"] = s[inp.name];
     press($(".k-cal", fs), $(`[data-cal=${s.cal}]`, fs));
     press($(".k-ampm", fs), $(`[data-ampm=${s.ampm}]`, fs));
-    fs.dataset.calTouched = "1";
+    // A saved date was read in its saved calendar; an empty form still guesses from the year.
+    if (s.date?.trim()) fs.dataset.calTouched = "1";
+    else delete fs.dataset.calTouched;
     $$(".k-time", fs).forEach((el) => { el.hidden = s.notime; });
     $(".k-custom", fs).hidden = !s.custom;
     $(".k-placepick", fs).hidden = Boolean(s.custom);
@@ -560,6 +562,9 @@ function milanHtml(people, groom) {
   const res = gunMilan(g.k, b.k);
   const range = gunMilanRange(g.k, b.k);
   const nm = (p, fallback) => esc(p.name || fallback);
+  // Without a name, call each person what their result tab calls them, so a
+  // swap visibly moves the people between the roles.
+  const who = (p) => nm(p, p === people[0] ? "तपाईं" : "जोडी");
   // An unknown birth time leaves the Moon's नक्षत्र open when it moved that day.
   const untimed = [g, b].filter((p) => !p.k.timeKnown).map((p) => nm(p, p === g ? "वर" : "कन्या"));
   const rangeNote = range.min === range.max ? ""
@@ -571,10 +576,10 @@ function milanHtml(people, groom) {
   });
   const dosha = people.map((p) => p.k.manglik.fromLagna ?? p.k.manglik.positions.some((m) => m.label === "चन्द्र" && m.dosha));
   const doshaText = dosha[0] && dosha[1] ? "दुवैको कुण्डलीमा मङ्गल दोष भएकाले परम्परामा यसलाई मिलेको मानिन्छ।"
-    : dosha[0] || dosha[1] ? `मङ्गल दोष ${nm(people[dosha[0] ? 0 : 1], dosha[0] ? "पहिलो व्यक्ति" : "जोडी")}को कुण्डलीमा मात्र छ।`
+    : dosha[0] || dosha[1] ? `मङ्गल दोष ${who(people[dosha[0] ? 0 : 1])}को कुण्डलीमा मात्र छ।`
     : "कसैको कुण्डलीमा मङ्गल दोष देखिँदैन।";
   return `<h2>गुण मिलन</h2>
-<p class="k-roles">वर: <b>${nm(g, "पहिलो")}</b> · कन्या: <b>${nm(b, "दोस्रो")}</b> <button type="button" class="k-swap">साट्नुहोस्</button></p>
+<p class="k-roles">वर: <b>${who(g)}</b> · कन्या: <b>${who(b)}</b> <button type="button" class="k-swap">साट्नुहोस्</button></p>
 <p class="k-big">छत्तीस गुणमध्ये ${B(dv(res.total))} मिल्छन्।</p>${rangeNote}
 <ul class="k-koota">${rows.join("")}</ul>
 <p>परम्परामा अठार वा बढी गुण मिले विवाह हुन सक्ने मानिन्छ। ${doshaText}</p>

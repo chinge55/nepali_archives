@@ -87,7 +87,10 @@ Each factor adds a signed point and is shown to the reader as a reason:
 | each कारक (if not the lord) | उच्च/स्व/मूलत्रिकोण +1 | नीच −1; in a दुःस्थान −1 (unless the area's house is one) |
 
 A नीच planet whose sign lord or exaltation-sign lord is in a केन्द्र from the
-lagna or the Moon has नीचभङ्ग: it scores 0 and the reason says so. Band:
+lagna or the Moon has नीचभङ्ग: it scores 0 and the reason says so. When the
+helper is the Moon, only its place from the lagna counts (from itself it is
+always in the first house), and a planet never helps itself: बुध, नीच in मीन,
+is the lord of its own exaltation sign कन्या, so only बृहस्पति can cancel it. Band:
 total ≥3 बलियो, ≤−2 ध्यान दिनुपर्ने, else मिश्रित. Without a birth time,
 houses count from the Moon's sign and ashtakavarga is left out; the page says so.
 

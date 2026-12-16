@@ -71,7 +71,8 @@ function placeWord(h) {
 export function neechaBhanga(chart, g) {
   const P = chart.planets;
   if (P[g].dignity !== "debilitated") return null;
-  const helpers = [SIGN_LORD[P[g].sign], SIGN_LORD[(P[g].sign + 6) % 12]];
+  // बुध is नीच in मीन and उच्च in कन्या, its own sign: it cannot cancel itself.
+  const helpers = [SIGN_LORD[P[g].sign], SIGN_LORD[(P[g].sign + 6) % 12]].filter((x) => x !== g);
   // Counted from the Moon, the Moon itself is always in the first house, so
   // when the Moon is the helper only its place from the lagna counts.
   const fromMoon = (x) => x !== "Moon" && KENDRA.includes(houseFrom(P[x].sign, P.Moon.sign));
