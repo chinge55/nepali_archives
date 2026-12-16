@@ -52,3 +52,4 @@ h1.pt{margin-bottom:0}
 .zt .dot.v-शुभ{background:var(--v-good)}
 .zt .dot.v-सावधान{background:var(--v-bad)}
 .pt-card .flag{color:var(--v-bad)}
+.pt-china{margin:1.4rem 0 .2rem;font-size:1rem}.pt-china span{display:block;color:var(--mut);font-size:.82rem}

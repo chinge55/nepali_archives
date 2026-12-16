@@ -1,0 +1,614 @@
+{
+"about": "Approximate town-centre coordinates (within about 0.05°, which moves the lagna by well under a minute of time). Nepal's clock history is applied to all of these.",
+"places": [
+{
+"ne": "काठमाडौं",
+"en": "Kathmandu",
+"district": "काठमाडौं",
+"lat": 27.717,
+"lon": 85.324
+},
+{
+"ne": "ललितपुर (पाटन)",
+"en": "Lalitpur Patan",
+"district": "ललितपुर",
+"lat": 27.667,
+"lon": 85.32
+},
+{
+"ne": "भक्तपुर",
+"en": "Bhaktapur",
+"district": "भक्तपुर",
+"lat": 27.672,
+"lon": 85.428
+},
+{
+"ne": "कीर्तिपुर",
+"en": "Kirtipur",
+"district": "काठमाडौं",
+"lat": 27.678,
+"lon": 85.278
+},
+{
+"ne": "पोखरा",
+"en": "Pokhara",
+"district": "कास्की",
+"lat": 28.21,
+"lon": 83.986
+},
+{
+"ne": "विराटनगर",
+"en": "Biratnagar",
+"district": "मोरङ",
+"lat": 26.455,
+"lon": 87.27
+},
+{
+"ne": "वीरगञ्ज",
+"en": "Birgunj",
+"district": "पर्सा",
+"lat": 27.012,
+"lon": 84.877
+},
+{
+"ne": "भरतपुर",
+"en": "Bharatpur Chitwan",
+"district": "चितवन",
+"lat": 27.677,
+"lon": 84.435
+},
+{
+"ne": "बुटवल",
+"en": "Butwal",
+"district": "रूपन्देही",
+"lat": 27.7,
+"lon": 83.448
+},
+{
+"ne": "भैरहवा (सिद्धार्थनगर)",
+"en": "Bhairahawa Siddharthanagar",
+"district": "रूपन्देही",
+"lat": 27.505,
+"lon": 83.452
+},
+{
+"ne": "लुम्बिनी",
+"en": "Lumbini",
+"district": "रूपन्देही",
+"lat": 27.484,
+"lon": 83.276
+},
+{
+"ne": "धरान",
+"en": "Dharan",
+"district": "सुनसरी",
+"lat": 26.813,
+"lon": 87.284
+},
+{
+"ne": "इटहरी",
+"en": "Itahari",
+"district": "सुनसरी",
+"lat": 26.663,
+"lon": 87.274
+},
+{
+"ne": "इनरुवा",
+"en": "Inaruwa",
+"district": "सुनसरी",
+"lat": 26.608,
+"lon": 87.148
+},
+{
+"ne": "हेटौंडा",
+"en": "Hetauda",
+"district": "मकवानपुर",
+"lat": 27.428,
+"lon": 85.032
+},
+{
+"ne": "जनकपुर",
+"en": "Janakpur",
+"district": "धनुषा",
+"lat": 26.728,
+"lon": 85.925
+},
+{
+"ne": "नेपालगञ्ज",
+"en": "Nepalgunj",
+"district": "बाँके",
+"lat": 28.05,
+"lon": 81.617
+},
+{
+"ne": "धनगढी",
+"en": "Dhangadhi",
+"district": "कैलाली",
+"lat": 28.683,
+"lon": 80.6
+},
+{
+"ne": "महेन्द्रनगर (भीमदत्त)",
+"en": "Mahendranagar Bhimdatta",
+"district": "कञ्चनपुर",
+"lat": 28.963,
+"lon": 80.178
+},
+{
+"ne": "वीरेन्द्रनगर",
+"en": "Birendranagar Surkhet",
+"district": "सुर्खेत",
+"lat": 28.601,
+"lon": 81.633
+},
+{
+"ne": "तानसेन",
+"en": "Tansen",
+"district": "पाल्पा",
+"lat": 27.867,
+"lon": 83.547
+},
+{
+"ne": "गोरखा",
+"en": "Gorkha",
+"district": "गोरखा",
+"lat": 28.0,
+"lon": 84.628
+},
+{
+"ne": "दमक",
+"en": "Damak",
+"district": "झापा",
+"lat": 26.658,
+"lon": 87.703
+},
+{
+"ne": "भद्रपुर",
+"en": "Bhadrapur",
+"district": "झापा",
+"lat": 26.544,
+"lon": 88.094
+},
+{
+"ne": "बिर्तामोड",
+"en": "Birtamod",
+"district": "झापा",
+"lat": 26.643,
+"lon": 87.99
+},
+{
+"ne": "इलाम",
+"en": "Ilam",
+"district": "इलाम",
+"lat": 26.91,
+"lon": 87.926
+},
+{
+"ne": "धनकुटा",
+"en": "Dhankuta",
+"district": "धनकुटा",
+"lat": 26.983,
+"lon": 87.343
+},
+{
+"ne": "राजविराज",
+"en": "Rajbiraj",
+"district": "सप्तरी",
+"lat": 26.54,
+"lon": 86.748
+},
+{
+"ne": "लहान",
+"en": "Lahan",
+"district": "सिराहा",
+"lat": 26.72,
+"lon": 86.483
+},
+{
+"ne": "सिराहा",
+"en": "Siraha",
+"district": "सिराहा",
+"lat": 26.654,
+"lon": 86.209
+},
+{
+"ne": "मलङ्गवा",
+"en": "Malangwa",
+"district": "सर्लाही",
+"lat": 26.857,
+"lon": 85.558
+},
+{
+"ne": "जलेश्वर",
+"en": "Jaleshwar",
+"district": "महोत्तरी",
+"lat": 26.649,
+"lon": 85.8
+},
+{
+"ne": "गौर",
+"en": "Gaur",
+"district": "रौतहट",
+"lat": 26.766,
+"lon": 85.278
+},
+{
+"ne": "कलैया",
+"en": "Kalaiya",
+"district": "बारा",
+"lat": 27.033,
+"lon": 85.0
+},
+{
+"ne": "सिन्धुलीमाढी",
+"en": "Sindhuli Madi",
+"district": "सिन्धुली",
+"lat": 27.207,
+"lon": 85.912
+},
+{
+"ne": "धुलिखेल",
+"en": "Dhulikhel",
+"district": "काभ्रेपलाञ्चोक",
+"lat": 27.62,
+"lon": 85.546
+},
+{
+"ne": "बनेपा",
+"en": "Banepa",
+"district": "काभ्रेपलाञ्चोक",
+"lat": 27.63,
+"lon": 85.522
+},
+{
+"ne": "विदुर",
+"en": "Bidur Nuwakot",
+"district": "नुवाकोट",
+"lat": 27.92,
+"lon": 85.15
+},
+{
+"ne": "धादिङबेसी",
+"en": "Dhading Besi",
+"district": "धादिङ",
+"lat": 27.91,
+"lon": 84.9
+},
+{
+"ne": "धुन्चे",
+"en": "Dhunche",
+"district": "रसुवा",
+"lat": 28.11,
+"lon": 85.297
+},
+{
+"ne": "चौतारा",
+"en": "Chautara",
+"district": "सिन्धुपाल्चोक",
+"lat": 27.778,
+"lon": 85.715
+},
+{
+"ne": "चरिकोट",
+"en": "Charikot",
+"district": "दोलखा",
+"lat": 27.667,
+"lon": 86.05
+},
+{
+"ne": "मन्थली",
+"en": "Manthali",
+"district": "रामेछाप",
+"lat": 27.394,
+"lon": 86.06
+},
+{
+"ne": "ओखलढुङ्गा",
+"en": "Okhaldhunga",
+"district": "ओखलढुङ्गा",
+"lat": 27.317,
+"lon": 86.5
+},
+{
+"ne": "सल्लेरी",
+"en": "Salleri",
+"district": "सोलुखुम्बु",
+"lat": 27.503,
+"lon": 86.585
+},
+{
+"ne": "दिक्तेल",
+"en": "Diktel",
+"district": "खोटाङ",
+"lat": 27.213,
+"lon": 86.793
+},
+{
+"ne": "भोजपुर",
+"en": "Bhojpur",
+"district": "भोजपुर",
+"lat": 27.172,
+"lon": 87.048
+},
+{
+"ne": "गाईघाट",
+"en": "Gaighat Udayapur",
+"district": "उदयपुर",
+"lat": 26.789,
+"lon": 86.7
+},
+{
+"ne": "म्याङलुङ",
+"en": "Myanglung",
+"district": "तेह्रथुम",
+"lat": 27.13,
+"lon": 87.66
+},
+{
+"ne": "फिदिम",
+"en": "Phidim",
+"district": "पाँचथर",
+"lat": 27.15,
+"lon": 87.76
+},
+{
+"ne": "ताप्लेजुङ",
+"en": "Taplejung",
+"district": "ताप्लेजुङ",
+"lat": 27.352,
+"lon": 87.67
+},
+{
+"ne": "खाँदबारी",
+"en": "Khandbari",
+"district": "सङ्खुवासभा",
+"lat": 27.374,
+"lon": 87.208
+},
+{
+"ne": "दमौली",
+"en": "Damauli",
+"district": "तनहुँ",
+"lat": 27.97,
+"lon": 84.272
+},
+{
+"ne": "बेंसीशहर",
+"en": "Besisahar",
+"district": "लमजुङ",
+"lat": 28.23,
+"lon": 84.38
+},
+{
+"ne": "पुतलीबजार",
+"en": "Putalibazar Syangja",
+"district": "स्याङ्जा",
+"lat": 28.1,
+"lon": 83.87
+},
+{
+"ne": "बागलुङ",
+"en": "Baglung",
+"district": "बागलुङ",
+"lat": 28.272,
+"lon": 83.59
+},
+{
+"ne": "कुश्मा",
+"en": "Kusma",
+"district": "पर्वत",
+"lat": 28.222,
+"lon": 83.683
+},
+{
+"ne": "बेनी",
+"en": "Beni",
+"district": "म्याग्दी",
+"lat": 28.35,
+"lon": 83.567
+},
+{
+"ne": "जोमसोम",
+"en": "Jomsom",
+"district": "मुस्ताङ",
+"lat": 28.78,
+"lon": 83.73
+},
+{
+"ne": "चामे",
+"en": "Chame",
+"district": "मनाङ",
+"lat": 28.552,
+"lon": 84.24
+},
+{
+"ne": "तम्घास",
+"en": "Tamghas Gulmi",
+"district": "गुल्मी",
+"lat": 28.07,
+"lon": 83.25
+},
+{
+"ne": "सन्धिखर्क",
+"en": "Sandhikharka",
+"district": "अर्घाखाँची",
+"lat": 27.983,
+"lon": 83.133
+},
+{
+"ne": "तौलिहवा",
+"en": "Taulihawa",
+"district": "कपिलवस्तु",
+"lat": 27.54,
+"lon": 83.055
+},
+{
+"ne": "परासी",
+"en": "Parasi",
+"district": "नवलपरासी (पश्चिम)",
+"lat": 27.533,
+"lon": 83.667
+},
+{
+"ne": "कावासोती",
+"en": "Kawasoti",
+"district": "नवलपुर",
+"lat": 27.637,
+"lon": 84.122
+},
+{
+"ne": "घोराही",
+"en": "Ghorahi Dang",
+"district": "दाङ",
+"lat": 28.04,
+"lon": 82.488
+},
+{
+"ne": "तुलसीपुर",
+"en": "Tulsipur",
+"district": "दाङ",
+"lat": 28.131,
+"lon": 82.297
+},
+{
+"ne": "प्यूठान",
+"en": "Pyuthan Khalanga",
+"district": "प्यूठान",
+"lat": 28.1,
+"lon": 82.86
+},
+{
+"ne": "लिबाङ",
+"en": "Liwang Rolpa",
+"district": "रोल्पा",
+"lat": 28.3,
+"lon": 82.65
+},
+{
+"ne": "मुसीकोट",
+"en": "Musikot Rukum",
+"district": "रुकुम (पश्चिम)",
+"lat": 28.63,
+"lon": 82.48
+},
+{
+"ne": "रुकुमकोट",
+"en": "Rukumkot",
+"district": "रुकुम (पूर्व)",
+"lat": 28.6,
+"lon": 82.63
+},
+{
+"ne": "सल्यान",
+"en": "Salyan Khalanga",
+"district": "सल्यान",
+"lat": 28.37,
+"lon": 82.17
+},
+{
+"ne": "गुलरिया",
+"en": "Gulariya",
+"district": "बर्दिया",
+"lat": 28.233,
+"lon": 81.333
+},
+{
+"ne": "जाजरकोट",
+"en": "Jajarkot Khalanga",
+"district": "जाजरकोट",
+"lat": 28.7,
+"lon": 82.19
+},
+{
+"ne": "दैलेख",
+"en": "Dailekh",
+"district": "दैलेख",
+"lat": 28.84,
+"lon": 81.71
+},
+{
+"ne": "मान्म",
+"en": "Manma Kalikot",
+"district": "कालिकोट",
+"lat": 29.15,
+"lon": 81.6
+},
+{
+"ne": "जुम्ला",
+"en": "Jumla Khalanga",
+"district": "जुम्ला",
+"lat": 29.274,
+"lon": 82.183
+},
+{
+"ne": "गमगढी",
+"en": "Gamgadhi Mugu",
+"district": "मुगु",
+"lat": 29.55,
+"lon": 82.15
+},
+{
+"ne": "दुनै",
+"en": "Dunai Dolpa",
+"district": "डोल्पा",
+"lat": 28.93,
+"lon": 82.9
+},
+{
+"ne": "सिमकोट",
+"en": "Simikot",
+"district": "हुम्ला",
+"lat": 29.97,
+"lon": 81.83
+},
+{
+"ne": "मार्तडी",
+"en": "Martadi Bajura",
+"district": "बाजुरा",
+"lat": 29.45,
+"lon": 81.47
+},
+{
+"ne": "चैनपुर (बझाङ)",
+"en": "Chainpur Bajhang",
+"district": "बझाङ",
+"lat": 29.55,
+"lon": 81.2
+},
+{
+"ne": "मङ्गलसेन",
+"en": "Mangalsen Achham",
+"district": "अछाम",
+"lat": 29.15,
+"lon": 81.29
+},
+{
+"ne": "दिपायल",
+"en": "Dipayal Doti",
+"district": "डोटी",
+"lat": 29.26,
+"lon": 80.94
+},
+{
+"ne": "अमरगढी",
+"en": "Amargadhi Dadeldhura",
+"district": "डडेलधुरा",
+"lat": 29.3,
+"lon": 80.58
+},
+{
+"ne": "बैतडी",
+"en": "Baitadi Dasharathchand",
+"district": "बैतडी",
+"lat": 29.53,
+"lon": 80.42
+},
+{
+"ne": "दार्चुला",
+"en": "Darchula Khalanga",
+"district": "दार्चुला",
+"lat": 29.85,
+"lon": 80.54
+}
+]
+}

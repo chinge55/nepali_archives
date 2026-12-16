@@ -13,6 +13,7 @@ from .pages.about import write_about_page
 from .pages.catalogue import write_catalogue_pages
 from .pages.chhanda_tool import write_chhanda_page
 from .pages.ocr import write_ocr_page
+from .pages.kundali import write_kundali_page
 from .pages.patro import write_patro_page
 from .pages.prosody import write_prosody_pages
 from .pages.type_tool import write_type_page
@@ -60,6 +61,7 @@ def build(
     write_type_page(context, page, assets)
     write_chhanda_page(context, page, catalogue)
     write_patro_page(context, page, assets)
+    write_kundali_page(context, page)
     stats.build_stats_page(
         catalogue.records,
         catalogue.collections,

@@ -44,3 +44,7 @@ __pycache__/
 /economic_analysis/
 .env
 **/.env
+
+# Calendar days past the committed data — computed at build time by
+# horoscope/engine/compute.mjs, never committed.
+/horoscope/content/computed/
