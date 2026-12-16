@@ -32,6 +32,21 @@ const [table, namakshar, placeData] = await Promise.all(
 const cal = bsCalendar(table);
 const places = placeData.places;
 const todayIso = new Date(Date.now() + 345 * 60000).toISOString().slice(0, 10);
+const AD_NOW = Number(todayIso.slice(0, 4));
+/** A year that is a valid birth year in both calendars: before this AD year, and in the BS table. */
+const bothCalendars = (y) => y >= cal.range.firstYear && y <= AD_NOW;
+/**
+ * The calendar a typed year most likely belongs to, or null to leave it as is.
+ * A year after this AD year can only be BS. An earlier year is taken as AD
+ * when, read as BS, the person would be 85 or older (BS = AD + 57). The hint
+ * still offers to switch whenever the year is valid in both.
+ */
+function guessCalendar(y) {
+  if (!(y >= 1900)) return null;
+  if (y > AD_NOW) return "bs";
+  if (y <= AD_NOW - 28) return "ad";
+  return null;
+}
 
 // ------------------------------------------------------------------ form
 
@@ -118,7 +133,7 @@ function readPerson(fs) {
     place = { name: v("placename").trim() || null, latitude: lat, longitude: lon, offsetMinutes: Math.round(off * 60) };
   } else {
     const p = findPlace(v("place"));
-    if (!p) return { error: "सूचीबाट जन्मस्थान छान्नुहोस्। सूचीमा नभए ‘अर्को ठाउँ’ थिच्नुहोस्।", field: "place" };
+    if (!p) return { error: "सूचीबाट जन्मस्थान छान्नुहोस्। सूचीमा नभए ‘सूचीमा नभएको ठाउँ’ मा चिनो लगाउनुहोस्।", field: "place" };
     place = { name: p.ne, latitude: p.lat, longitude: p.lon };
   }
   return { value: { name: v("name").trim(), date: when.date, time, place } };
@@ -138,7 +153,7 @@ function dateHint(fs) {
   out.textContent = r.isBs
     ? `${cal.monthNames[bs.month - 1]} ${dv(bs.day)}, ${vara} · ई.सं. ${r.date}`
     : `${AD_MONTHS[am - 1]} ${dv(ad)}, ${vara} · वि.सं. ${dv(bs.year)} ${cal.monthNames[bs.month - 1]} ${dv(bs.day)}`;
-  if (r.y >= 1997 && r.y <= 2026) out.textContent += ` · ${r.isBs ? "ई.सं." : "वि.सं."} हो भने माथि बदल्नुहोस्।`;
+  if (bothCalendars(r.y)) out.textContent += ` · ${r.isBs ? "ई.सं." : "वि.सं."} हो भने माथि बदल्नुहोस्।`;
 }
 
 function timeHint(fs) {
@@ -258,11 +273,9 @@ for (const fs of forms) {
   fs.addEventListener("input", (e) => {
     const name = e.target.name;
     if (name === "date" && !fs.dataset.calTouched) {
-      // Unambiguous years choose the calendar: no living person was born in
-      // BS 1996 or earlier, and AD 2027 has not happened yet.
       const y = dateParts(e.target.value)?.y ?? Number((latin(e.target.value).match(/^\d{4}/) || [])[0]);
-      if (y >= 1900 && y <= 1996) press($(".k-cal", fs), $("[data-cal=ad]", fs));
-      if (y >= 2027) press($(".k-cal", fs), $("[data-cal=bs]", fs));
+      const guess = guessCalendar(y);
+      if (guess) press($(".k-cal", fs), $(`[data-cal=${guess}]`, fs));
     }
     if (name === "date") dateHint(fs);
     if (name === "tm") timeHint(fs);
@@ -285,10 +298,26 @@ tabs.forEach((t, i) => t.addEventListener("click", () => {
   showPerson(i);
   if (i === 1) $("[name=name]", forms[1]).focus();
 }));
+/** Put one person's fields back as the page first shows them. (A fieldset has no reset().) */
+function clearPerson(fs) {
+  for (const inp of $$("input", fs)) {
+    if (inp.type === "checkbox") inp.checked = inp.defaultChecked;
+    else inp.value = inp.defaultValue;
+  }
+  press($(".k-cal", fs), $("[data-cal=bs]", fs));
+  press($(".k-ampm", fs), $("[data-ampm=am]", fs));
+  $(".k-time", fs).hidden = false;
+  $(".k-custom", fs).hidden = true;
+  $(".k-placepick", fs).hidden = false;
+  $$(".k-datehint,.k-timehint,.k-placehint", fs).forEach((h) => { h.textContent = ""; h.classList.remove("bad"); });
+  $(".k-err", fs).textContent = "";
+  delete fs.dataset.calTouched;
+}
 $(".k-unpair", root).addEventListener("click", () => {
   delete root.dataset.pair;
-  forms[1].reset();
+  clearPerson(forms[1]);
   showPerson(0);
+  save();
 });
 
 // ------------------------------------------------------------------ storage (this browser only)
@@ -327,7 +356,7 @@ function restore() {
 }
 $(".k-forget", root).addEventListener("click", () => {
   try { localStorage.removeItem(STORE_KEY); } catch { /* ignore */ }
-  forms.forEach((f) => { f.reset(); $$(".k-datehint,.k-timehint,.k-placehint", f).forEach((h) => { h.textContent = ""; }); delete f.dataset.calTouched; });
+  forms.forEach(clearPerson);
   delete root.dataset.pair;
   showPerson(0);
   $("#k-result").hidden = true;

@@ -72,7 +72,10 @@ export function neechaBhanga(chart, g) {
   const P = chart.planets;
   if (P[g].dignity !== "debilitated") return null;
   const helpers = [SIGN_LORD[P[g].sign], SIGN_LORD[(P[g].sign + 6) % 12]];
-  const inKendra = (x) => KENDRA.includes(houseFrom(P[x].sign, P.Moon.sign)) || Boolean(chart.lagna && KENDRA.includes(P[x].house));
+  // Counted from the Moon, the Moon itself is always in the first house, so
+  // when the Moon is the helper only its place from the lagna counts.
+  const fromMoon = (x) => x !== "Moon" && KENDRA.includes(houseFrom(P[x].sign, P.Moon.sign));
+  const inKendra = (x) => fromMoon(x) || Boolean(chart.lagna && KENDRA.includes(P[x].house));
   return helpers.find(inKendra) ?? null;
 }
 

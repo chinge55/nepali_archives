@@ -6,8 +6,13 @@ const puppeteer = require('puppeteer');
 const url = process.env.PATRO_TEST_URL || 'http://localhost:8262/patro/';
 const root = path.resolve(__dirname, '../../..');
 const content = path.join(root, 'horoscope/content');
-const days = Object.assign({}, ...fs.readdirSync(content).filter(name => /^panchanga-.*\.json$/.test(name))
-  .map(name => JSON.parse(fs.readFileSync(path.join(content, name))).days));
+// The site holds the committed months plus the days compute.mjs adds at build
+// time (content/computed/); committed days win where the two overlap.
+const monthFiles = folder => fs.existsSync(folder)
+  ? fs.readdirSync(folder).filter(name => /^panchanga-.*\.json$/.test(name))
+    .map(name => JSON.parse(fs.readFileSync(path.join(folder, name))).days)
+  : [];
+const days = Object.assign({}, ...monthFiles(path.join(content, 'computed')), ...monthFiles(content));
 const today = new Date(Date.now() + 20700000).toISOString().slice(0, 10);
 const nextDay = new Date(Date.parse(today) + 86400000).toISOString().slice(0, 10);
 const expired = new Date(Date.parse(Object.keys(days).sort().at(-1)) + 86400000).toISOString().slice(0, 10);
@@ -27,7 +32,7 @@ const expired = new Date(Date.parse(Object.keys(days).sort().at(-1)) + 86400000)
     } finally { await context.close(); }
   }
   try {
-    assert.ok(days[today], 'the committed calendar must cover today');
+    assert.ok(days[today], 'the calendar must cover today');
     await test('today displays the correct Nepali date and calculated panchanga', null, async page => {
       assert.ok((await page.$eval('.pt-date', n => n.textContent)).includes(today));
       assert.ok((await page.$eval('.pt-bs', n => n.textContent)).includes(days[today].bs_str));

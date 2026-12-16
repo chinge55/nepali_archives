@@ -41,14 +41,28 @@ test("the house lord's placement drives the reading", () => {
 });
 
 test("a cancelled debilitation is named and scores nothing", () => {
-  // चन्द्र नीच in वृश्चिक and मङ्गल नीच in कर्कट: each sits in the other's sign,
-  // and each lord is in a केन्द्र, so both debilitations are cancelled.
+  // चन्द्र नीच in वृश्चिक: its lord मङ्गल is in the 7th, a केन्द्र.
   assert.equal(neechaBhanga(b, "Moon"), "Mars");
-  assert.equal(neechaBhanga(b, "Mars"), "Moon");
+  // मङ्गल नीच in कर्कट: its lord चन्द्र is in the 11th, so that does not count;
+  // शनि, lord of मकर where मङ्गल is exalted, is in the lagna.
+  assert.equal(neechaBhanga(b, "Mars"), "Saturn");
   assert.equal(neechaBhanga(a, "Moon"), null);
   const home = lifeAreas(b).find((x) => x.id === "home");
   const line = home.reasons.find((r) => r.text.includes("नीचभङ्ग"));
   assert.equal(line.effect, 0);
+});
+
+test("the Moon as helper counts only from the lagna, never from itself", () => {
+  // मङ्गल नीच in कर्कट, its lord चन्द्र in the 11th, शनि (lord of मकर) in the 3rd,
+  // the 5th from the Moon.
+  const planet = (sign, house, dignity = "neutral") => ({ sign, house, dignity });
+  const chart = {
+    lagna: { sign: 0 },
+    planets: { Mars: planet(3, 4, "debilitated"), Moon: planet(10, 11), Saturn: planet(2, 3) },
+  };
+  assert.equal(neechaBhanga(chart, "Mars"), null);
+  chart.planets.Moon = planet(9, 10); // चन्द्र in the 10th from the lagna: a केन्द्र
+  assert.equal(neechaBhanga(chart, "Mars"), "Moon");
 });
 
 test("योग found in the reference charts", () => {
