@@ -4,7 +4,7 @@ import test from "node:test";
 import { adDate, bsDate } from "../bs.mjs";
 import {
   birthInstant, dayMoonRange, dignity, gunMilan, gunMilanRange, kundali, manglikStatus, nepalOffsetMinutes, runningDasha, shakaYear,
-  untimedDasha,
+  dayCharts, dayReadings, untimedDasha,
 } from "../kundali.mjs";
 
 const ref = JSON.parse(readFileSync(new URL("./fixtures/kundali-reference.json", import.meta.url), "utf8"));
@@ -183,4 +183,25 @@ test("without a birth time मङ्गल दोष is open when the day change
   const quiet = kundali({ date: "1991-06-25", time: null, place: ktm });
   assert.deepEqual(manglikStatus(quiet).from.map((m) => [m.label, m.houses, m.dosha]),
     quiet.manglik.positions.map((m) => [m.label, [m.house], m.dosha]));
+});
+
+test("dayReadings finds each change of an untimed day to the minute", () => {
+  const ktm = { latitude: 27.7172, longitude: 85.324 };
+  const moonSign = (c) => c.planets.Moon.sign;
+  // 1990-04-03: the Moon leaves मिथुन (2) for कर्कट (3) at 12:14 Kathmandu time.
+  const k = kundali({ date: "1990-04-03", time: null, place: ktm });
+  assert.deepEqual(dayReadings(k, moonSign), [{ from: null, until: "12:14", value: 2 }, { from: "12:14", until: null, value: 3 }]);
+  const before = kundali({ date: "1990-04-03", time: "12:13", place: ktm }), after = kundali({ date: "1990-04-03", time: "12:14", place: ktm });
+  assert.deepEqual([before.planets.Moon.sign, after.planets.Moon.sign], [2, 3]);
+  // Hourly only: the change is placed at the first hour that shows it.
+  assert.deepEqual(dayReadings(k, moonSign, { toMinute: false }).map((s) => s.from), [null, "13:00"]);
+  // A quiet day is one segment; a known time is its own only reading.
+  assert.equal(dayReadings(kundali({ date: "1991-06-25", time: null, place: ktm }), moonSign).length, 1);
+  const timed = kundali({ date: "1988-09-12", time: "10:20", place: ktm });
+  assert.deepEqual(dayReadings(timed, moonSign), [{ from: null, until: null, value: timed.planets.Moon.sign }]);
+  assert.deepEqual(dayCharts(timed), [{ time: "10:20", chart: timed }]);
+  const day = dayCharts(k);
+  assert.equal(day.length, 25);
+  assert.deepEqual([day[0].time, day[12].time, day[24].time], ["00:00", "12:00", "23:59"]);
+  assert.ok(day.every(({ chart }) => !chart.timeKnown && chart.lagna === null));
 });

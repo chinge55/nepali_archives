@@ -4,9 +4,10 @@
 
 import { bsCalendar, devanagari as dv } from "./engine/bs-core.mjs";
 import {
-  dayMoonRange, DASHA_YEARS, GRAHA_NAME, GRAHA_SHORT, GRAHAS, gunMilan, gunMilanRange, kundali, manglikStatus, untimedDasha, NAKSHATRA, RASHI, runningDasha,
+  dayCharts, dayMoonRange, DASHA_YEARS, GRAHA_NAME, GRAHA_SHORT, GRAHAS, gunMilan, gunMilanRange, kundali, manglikStatus, NAKSHATRA, RASHI,
+  runningDasha, shakaYear, untimedDasha,
 } from "./engine/kundali.mjs";
-import { BAND_NAME, lifeAreas, yogas } from "./engine/areas.mjs";
+import { BAND_NAME, lifeAreasOfDay, yogasOfDay } from "./engine/areas.mjs";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -42,6 +43,9 @@ const todayIso = new Date(Date.now() + 345 * 60000).toISOString().slice(0, 10);
 const AD_NOW = Number(todayIso.slice(0, 4));
 /** A year that is a valid birth year in both calendars: before this AD year, and in the BS table. */
 const bothCalendars = (y) => y >= cal.range.firstYear && y <= AD_NOW;
+// The AD dates the BS table covers.
+const AD_FIRST = cal.adDate(cal.range.firstYear, 1, 1);
+const AD_LAST = cal.adDate(cal.range.lastYear, 12, cal.monthLength(cal.range.lastYear, 12));
 /**
  * The calendar a typed year most likely belongs to, or null to leave it as is.
  * A year after this AD year can only be BS. An earlier year is taken as AD
@@ -85,11 +89,17 @@ const ambiguousPlace = (text) => {
 
 /**
  * The three numbers of a typed date, in any common form: २०५५/४/१५,
- * 2055-04-15, 1998 7 31, 31/7/1998. Year first unless only the last part has
- * four digits.
+ * 2055-04-15, 2055.4.15, 1998 7 31, 31/7/1998, and without separators
+ * 20550415 or 31071998 (a phone's number pad may have none). Year first
+ * unless only the last part has four digits.
  */
 function dateParts(text) {
-  const parts = latin(text).match(/\d+/g);
+  let parts = latin(text).match(/\d+/g);
+  if (parts?.length === 1 && parts[0].length === 8) {
+    const d = parts[0];
+    const year = (y) => Number(y) >= 1900 && Number(y) <= 2199;
+    parts = year(d.slice(0, 4)) ? [d.slice(0, 4), d.slice(4, 6), d.slice(6)] : year(d.slice(4)) ? [d.slice(0, 2), d.slice(2, 4), d.slice(4)] : null;
+  }
   if (!parts || parts.length !== 3) return null;
   const [a, b, c] = parts;
   const [y, m, d] = c.length === 4 && a.length <= 2 ? [c, b, a] : [a, b, c];
@@ -101,7 +111,7 @@ function readDate(fs) {
   const raw = $("[name=date]", fs).value;
   if (!raw.trim()) return { error: "जन्म मिति लेख्नुहोस्।", field: "date" };
   const p = dateParts(raw);
-  if (!p) return { error: "साल/महिना/गते क्रममा लेख्नुहोस्, जस्तै २०५५/४/१५।", field: "date" };
+  if (!p) return { error: "साल/महिना/गते क्रममा लेख्नुहोस्, जस्तै २०५५/४/१५ वा २०५५.४.१५।", field: "date" };
   const { y, m, d } = p;
   const isBs = isBsOn(fs);
   if (isBs) {
@@ -114,11 +124,10 @@ function readDate(fs) {
   const t = new Date(Date.UTC(y, m - 1, d));
   if (t.getUTCMonth() !== m - 1 || t.getUTCDate() !== d) return { error: "यो ई.सं. मिति मिलेन।", field: "date" };
   const date = t.toISOString().slice(0, 10);
-  try { cal.bsDate(date); } catch { return { error: "ई.सं. १९१८ देखि २०४३ सम्मको मिति लेख्नुहोस्।", field: "date" }; }
+  if (date < AD_FIRST || date > AD_LAST) return { error: `ई.सं. ${AD_FIRST} देखि ${AD_LAST} सम्मको मिति लेख्नुहोस्।`, field: "date" };
   return { date, isBs, y };
 }
 
-/** "HH:MM" (24-hour) from a typed time: ७:३०, 7.30, 730, 19:30. { time } or { error }. */
 // Words that say which part of the day an hour from 1 to 12 is in, and the
 // 24-hour hour each gives. दिउँसो ११ is late morning; राति ९ is evening, राति
 // १२ midnight and राति २ the small hours.
@@ -176,6 +185,7 @@ function hour24(fs, t) {
   return $("[data-ampm=pm]", fs).getAttribute("aria-pressed") === "true" ? toPm(t.h) : toAm(t.h);
 }
 
+/** "HH:MM" (24-hour) from the time box: ७:३०, 7.30, 730, 19:30, बेलुका ७:३०. { time, h24, mi } or { error }. */
 function readTime(fs) {
   const t = parseTime($("[name=tm]", fs).value);
   if (t.error) return t;
@@ -234,8 +244,20 @@ function timeHint(fs) {
   if (!t || t.error) { out.textContent = ""; return; }
   // The choice always shows how the time is read.
   press($(".k-ampm", fs), $(`[data-ampm=${t.h24 >= 12 ? "pm" : "am"}]`, fs));
-  const part = t.h24 < 4 ? "राति" : t.h24 < 12 ? "बिहान" : t.h24 < 16 ? "दिउँसो" : t.h24 < 20 ? "बेलुका" : "राति";
-  out.textContent = `${part} ${dv((t.h24 % 12) || 12)}:${dv(pad2(t.mi))}`;
+  out.textContent = clockWords(t.h24, t.mi);
+}
+
+/** A 24-hour time as people say it: बिहान ८:४०, राति १२:१५. */
+function clockWords(h24, mi) {
+  const part = h24 < 4 ? "राति" : h24 < 12 ? "बिहान" : h24 < 16 ? "दिउँसो" : h24 < 20 ? "बेलुका" : "राति";
+  return `${part} ${dv((h24 % 12) || 12)}:${dv(pad2(mi))}`;
+}
+const clockOf = (hm) => clockWords(...hm.split(":").map(Number));
+/** The part of a birth day a reading holds for: "बिहान ८:४० अघि", "… पछि", "… देखि … सम्म". */
+function whenText({ from, until }) {
+  if (from === null) return `${clockOf(until)} अघि`;
+  if (until === null) return `${clockOf(from)} पछि`;
+  return `${clockOf(from)} देखि ${clockOf(until)} सम्म`;
 }
 
 function placeHint(fs) {
@@ -260,7 +282,7 @@ function openPicker(fs) {
   const isBs = isBsOn(fs);
   const typed = dateParts($("[name=date]", fs).value);
   const nowBs = cal.bsDate(todayIso);
-  const range = isBs ? [cal.range.firstYear, Math.min(cal.range.lastYear, nowBs.year)] : [1918, Number(todayIso.slice(0, 4))];
+  const range = isBs ? [cal.range.firstYear, Math.min(cal.range.lastYear, nowBs.year)] : [Number(AD_FIRST.slice(0, 4)), Number(todayIso.slice(0, 4))];
   let y = typed && typed.y >= range[0] && typed.y <= range[1] ? typed.y : range[1] - 25;
   let m = typed && typed.m >= 1 && typed.m <= 12 ? typed.m : 1;
   const pop = document.createElement("div");
@@ -298,11 +320,11 @@ function openPicker(fs) {
   pop.addEventListener("click", (e) => {
     const nav = e.target.closest(".k-pop-nav");
     if (nav) {
-      m += Number(nav.dataset.step);
-      if (m < 1) { m = 12; y -= 1; }
-      if (m > 12) { m = 1; y += 1; }
-      y = Math.min(range[1], Math.max(range[0], y));
-      draw();
+      let ny = y, nm = m + Number(nav.dataset.step);
+      if (nm < 1) { nm = 12; ny -= 1; }
+      if (nm > 12) { nm = 1; ny += 1; }
+      // At either end of the years on offer, stay put instead of wrapping within the year.
+      if (ny >= range[0] && ny <= range[1]) { y = ny; m = nm; draw(); }
       return;
     }
     const day = e.target.closest(".k-pop-d");
@@ -499,7 +521,10 @@ const yearsOld = (fromIso, toIso) => (Date.parse(toIso) - Date.parse(fromIso)) /
 function chinaText(k, name) {
   const p = k.panchanga;
   const bs = k.bs;
-  const head = `विक्रम संवत् ${B(dv(bs.year))}, शाके ${B(dv(k.shaka))} साल ${B(`${cal.monthNames[bs.month - 1]} ${dv(bs.day)}`)} गते`;
+  // The शाके year turns at a new moon: without a time, that day can hold both.
+  const shakas = k.timeKnown ? [k.shaka]
+    : [...new Set(dayCharts(k).map(({ chart: c }) => shakaYear(bs, c.planets.Sun.lon, c.planets.Moon.lon)))];
+  const head = `विक्रम संवत् ${B(dv(bs.year))}, शाके ${shakas.map((y) => B(dv(y))).join(" वा ")} साल ${B(`${cal.monthNames[bs.month - 1]} ${dv(bs.day)}`)} गते`;
   const who = name ? `${B(placeName(k))}मा ${possessive(name)} जन्म भयो।` : `${B(placeName(k))}मा जन्म भयो।`;
   if (!p) {
     const [y, m, d] = k.input.date.split("-").map(Number);
@@ -508,7 +533,7 @@ function chinaText(k, name) {
     const rashi = range.rashi.map(B).join(" वा ");
     return `<p>${head} ${B(VARA[new Date(Date.UTC(y, m - 1, d)).getUTCDay()])}का दिन ${who}
  त्यस दिन चन्द्रमा ${nak} नक्षत्र${range.nakshatra.length > 1 ? "मध्ये एकमा" : "मा"} र ${rashi} राशिमा थिए।</p>
-<p class="k-note">जन्म समय नभएकाले लग्न, घडी-पला र भाव निकालिएका छैनन्।${range.rashi.length > 1 ? " त्यस दिन चन्द्रमाले राशि बदलेकाले चन्द्र राशि र नामाक्षर निश्चित भन्न सकिँदैन।" : ""}</p>`;
+<p class="k-note">जन्म समय नभएकाले लग्न र घडी-पला निकालिएका छैनन्; भाव चन्द्र राशिबाट गनिएका छन्।${range.rashi.length > 1 ? " त्यस दिन चन्द्रमाले राशि बदलेकाले चन्द्र राशि र नामाक्षर निश्चित भन्न सकिँदैन।" : ""}</p>`;
   }
   const charan = ORDINAL[k.planets.Moon.pada - 1];
   const tithi = `${B(p.paksha + " पक्ष")}को ${B(p.tithi)} तिथि`;
@@ -569,6 +594,7 @@ function bhavaHtml(k) {
 }
 
 function tableHtml(k) {
+  if (!k.timeKnown) return dayTableHtml(k);
   const rows = GRAHAS.map((g) => {
     const p = k.planets[g];
     const state = [p.dignity && DIGNITY[p.dignity], p.retrograde && "वक्री", p.combust && "अस्त"].filter(Boolean).join(", ");
@@ -580,7 +606,24 @@ function tableHtml(k) {
   return `<details class="k-table"><summary>ग्रहको पूरा तालिका</summary><div class="k-scroll"><table>
 <thead><tr><th>ग्रह</th><th>राशि, अंश</th><th>नक्षत्र, चरण</th><th>भाव</th><th>नवांश</th><th>अवस्था</th></tr></thead>
 <tbody>${lag}${rows.join("")}</tbody></table></div>
-<p class="k-note">भाव ${k.lagna ? "लग्नबाट" : "चन्द्र राशिबाट"} गनिएको। अयनांश: चित्रपक्ष (${dv(k.ayanamsa.toFixed(2))}°)।</p></details>`;
+<p class="k-note">भाव लग्नबाट गनिएको। अयनांश: चित्रपक्ष (${dv(k.ayanamsa.toFixed(2))}°)।</p></details>`;
+}
+
+/**
+ * Without a birth time the table shows everything each planet was in during
+ * the day, not the noon position: no degree, चरण or नवांश, which the Moon
+ * alone changes several times a day.
+ */
+function dayTableHtml(k) {
+  const charts = dayCharts(k).map((s) => s.chart);
+  const all = (f) => [...new Set(charts.map(f))].join(" / ");
+  const state = (p) => [p.dignity && DIGNITY[p.dignity], p.retrograde && "वक्री", p.combust && "अस्त"].filter(Boolean).join(", ") || "—";
+  const rows = GRAHAS.map((g) => `<tr><th scope="row">${GRAHA_NAME[g]}</th><td>${all((c) => RASHI[c.planets[g].sign])}</td>
+<td>${all((c) => NAKSHATRA[c.planets[g].nakshatra])}</td><td>${all((c) => dv(c.planets[g].house))}</td><td>${all((c) => state(c.planets[g]))}</td></tr>`);
+  return `<details class="k-table"><summary>ग्रहको पूरा तालिका</summary><div class="k-scroll"><table>
+<thead><tr><th>ग्रह</th><th>राशि</th><th>नक्षत्र</th><th>भाव</th><th>अवस्था</th></tr></thead>
+<tbody>${rows.join("")}</tbody></table></div>
+<p class="k-note">जन्म समय नभएकाले त्यस दिनभरि ग्रह जहाँ जहाँ पुगे, ती सबै / ले छुट्याएर देखाइएका छन्; अंश, चरण र नवांश दिइएका छैनन्। भाव चन्द्र राशिबाट गनिएको। अयनांश: चित्रपक्ष (${dv(k.ayanamsa.toFixed(2))}°)।</p></details>`;
 }
 
 function manglikHtml(k, name) {
@@ -601,19 +644,28 @@ function manglikHtml(k, name) {
   return `<p>${who} कुण्डलीमा मङ्गल ${where} भावमा छ${st.verdict ? "; त्यसैले मङ्गल दोष मानिन्छ" : `; ${light}`}।${unsureText}</p>${noLagna}`;
 }
 
+function reasonsHtml(reasons) {
+  return `<ul class="k-why">${reasons.map((r) => `<li class="${r.effect > 0 ? "plus" : r.effect < 0 ? "minus" : "zero"}"><span aria-hidden="true">${r.effect > 0 ? "▲" : r.effect < 0 ? "▼" : "•"}</span> ${esc(r.text)}</li>`).join("")}</ul>`;
+}
+
 function areasHtml(k) {
-  const cards = lifeAreas(k).map((a) => {
-    const reasons = a.reasons.map((r) => `<li class="${r.effect > 0 ? "plus" : r.effect < 0 ? "minus" : "zero"}"><span aria-hidden="true">${r.effect > 0 ? "▲" : r.effect < 0 ? "▼" : "•"}</span> ${esc(r.text)}</li>`).join("");
-    return `<details class="k-area ${a.band}"><summary><span class="k-an">${esc(a.name)}</span><span class="k-band">${BAND_NAME[a.band]}</span>
-<span class="k-about">${esc(a.about)}</span></summary><ul class="k-why">${reasons}</ul>
+  // Without a time an area can read differently in different parts of the
+  // day: then each part is shown, and the band only when they all agree.
+  const areas = lifeAreasOfDay(k);
+  const cards = areas.map((a) => {
+    const body = a.readings.length === 1 ? reasonsHtml(a.readings[0].reasons)
+      : a.readings.map((r) => `<p class="k-when">जन्म ${whenText(r)} भए: <b>${BAND_NAME[r.band]}</b></p>${reasonsHtml(r.reasons)}`).join("");
+    return `<details class="k-area ${a.band ?? "unsure"}"><summary><span class="k-an">${esc(a.name)}</span><span class="k-band">${a.band ? BAND_NAME[a.band] : "जन्म समयअनुसार फरक"}</span>
+<span class="k-about">${esc(a.about)}</span></summary>${body}
 ${explainButton("area", "यो पक्ष बुझाइदिनुहोस्", a.id)}</details>`;
   }).join("");
+  const split = areas.some((a) => a.readings.length > 1);
   const note = k.lagna
     ? "हरेक पक्ष त्यसको भाव, भावको स्वामी, त्यहाँ बसेका र दृष्टि दिने ग्रह, अष्टकवर्ग र कारक ग्रहबाट हेरिएको हो। कारण हेर्न पक्षमा थिच्नुहोस्।"
-    : "जन्म समय नभएकाले भाव चन्द्र राशिबाट गनिएको छ र अष्टकवर्ग समावेश छैन; त्यसैले यो अनुमान कमजोर हुन्छ। कारण हेर्न पक्षमा थिच्नुहोस्।";
-  const ys = yogas(k);
+    : `जन्म समय नभएकाले भाव चन्द्र राशिबाट गनिएको छ र अष्टकवर्ग समावेश छैन; त्यसैले यो अनुमान कमजोर हुन्छ।${split ? " त्यस दिन ग्रहको स्थिति फेरिएकाले केही पक्ष जन्म समयअनुसार फरक पर्छन्; तिनमा दिनको कुन भागमा जन्म भए के देखिन्छ, छुट्टाछुट्टै दिइएको छ।" : ""} कारण हेर्न पक्षमा थिच्नुहोस्।`;
+  const ys = yogasOfDay(k);
   const yogaHtml = ys.length
-    ? `<h3 class="k-h3">विशेष योग</h3><ul class="k-yogas">${ys.map((y) => `<li><b>${esc(y.name)}</b> — ${esc(y.text)}</li>`).join("")}</ul>`
+    ? `<h3 class="k-h3">विशेष योग</h3><ul class="k-yogas">${ys.map((y) => `<li><b>${esc(y.name)}</b> — ${esc(y.text)}${y.when ? ` <span class="k-onlyif">(जन्म ${y.when.map(whenText).join(" वा ")} भए मात्र)</span>` : ""}</li>`).join("")}</ul>`
     : "";
   return `<p class="k-lead">${note}</p><div class="k-areas">${cards}</div>${yogaHtml}`;
 }
@@ -630,7 +682,7 @@ function personHtml(k, name) {
     ? `<div class="k-pair"><figure>${chartSvg(k.lagna.sign, (g) => k.planets[g].sign, { label: "लग्न कुण्डली" })}<figcaption>लग्न कुण्डली</figcaption></figure>
 <figure class="k-small">${chartSvg(k.lagna.navamsha, (g) => k.planets[g].navamsha, { label: "नवांश कुण्डली", small: true })}<figcaption>नवांश</figcaption>
 <p class="k-note">ल लग्न, सू सूर्य, चं चन्द्र, मं मङ्गल, बु बुध, गु बृहस्पति, शु शुक्र, श शनि, रा राहु, के केतु। सानो अङ्क राशि हो।</p></figure></div>`
-    : `<div class="k-pair"><figure>${chartSvg(k.planets.Moon.sign, (g) => k.planets[g].sign, { label: "चन्द्र कुण्डली", lagnaMark: false })}<figcaption>चन्द्र कुण्डली (जन्म समय नभएकाले चन्द्र राशिलाई पहिलो घर मानिएको)</figcaption></figure>
+    : `<div class="k-pair"><figure>${chartSvg(k.planets.Moon.sign, (g) => k.planets[g].sign, { label: "चन्द्र कुण्डली", lagnaMark: false })}<figcaption>चन्द्र कुण्डली (जन्म समय नभएकाले चन्द्र राशिलाई पहिलो घर मानिएको${dayMoonRange(k.input.date, k.input.place).rashi.length > 1 ? "; त्यस दिन चन्द्रमाले राशि बदलेकाले यो दिउँसो १२ बजेको हो, जन्म समयअनुसार घर एक कोठा सर्छन्" : ""})</figcaption></figure>
 <p class="k-note">सू सूर्य, चं चन्द्र, मं मङ्गल, बु बुध, गु बृहस्पति, शु शुक्र, श शनि, रा राहु, के केतु। सानो अङ्क राशि हो।</p></div>`;
   return `<div class="k-scroll-text"><p class="k-om">॥ स्वस्ति श्री ॥</p>${chinaText(k, name)}<p class="k-om">॥ शुभम् ॥</p></div>
 ${explainButton("overview", "यो चिना सरल भाषामा बुझाइदिनुहोस्")}
@@ -652,7 +704,7 @@ function milanHtml(people, groom) {
   // swap visibly moves the people between the roles.
   const who = (p) => nm(p, p === people[0] ? "तपाईं" : "जोडी");
   // An unknown birth time leaves the Moon's नक्षत्र open when it moved that day.
-  const untimed = [g, b].filter((p) => !p.k.timeKnown).map((p) => nm(p, p === g ? "वर" : "कन्या"));
+  const untimed = [g, b].filter((p) => !p.k.timeKnown).map(who);
   const rangeNote = range.min === range.max ? ""
     : `<p class="k-note">${untimed.join(" र ")}को जन्म समय थाहा नभएकाले चन्द्रमालाई दिउँसो १२ बजेको स्थानमा राखेर गणना गरिएको छ। त्यस दिन चन्द्रमाले नक्षत्र वा राशि बदलेकाले जन्म समय अनुसार गुण ${dv(range.min)} देखि ${dv(range.max)} सम्म हुन सक्छ।</p>`;
   const rows = res.kootas.map((k, i) => {
@@ -715,10 +767,20 @@ $("#k-form").addEventListener("submit", (e) => {
     }
     people.push({ ...r.value, k });
   }
+  const previous = current;
   current = { people, groom: current?.groom ?? 0 };
+  try {
+    render();
+  } catch {
+    // Never leave an earlier chart on screen as if it were this one.
+    current = previous;
+    $("#k-result").hidden = true;
+    showPerson(0);
+    $(".k-err", forms[0]).textContent = "यो चिना देखाउन सकिएन। मिति, समय र ठाउँ जाँचेर फेरि प्रयास गर्नुहोस्।";
+    return;
+  }
   save();
   $(".k-forget", root).hidden = false;
-  render();
   $("#k-result").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 

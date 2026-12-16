@@ -176,6 +176,11 @@ h1.k-h{margin:.2rem 0 1rem}
 .k-why li.plus span{color:var(--accent)}.k-why li.minus span{color:#a2452f}.k-why li.zero span{color:var(--mut)}
 :root[data-theme=dark] .k-why li.minus span{color:#e2937f}
 .k-area .k-ai{margin:0 .9rem .8rem}
+/* Without a birth time some areas read differently through the day. */
+.k-area.unsure{border-left-style:dashed}
+.k-when{margin:.4rem .9rem 0;font-size:.82rem;color:var(--mut)}
+.k-when b{color:var(--fg)}
+.k-onlyif{color:var(--mut);font-size:.9em}
 .k-h3{font-size:1rem;margin:1.2rem 0 .4rem}
 .k-yogas{margin:.2rem 0 1rem;padding-left:1.1rem;line-height:1.8}
 .k-yogas li{margin:.2rem 0}

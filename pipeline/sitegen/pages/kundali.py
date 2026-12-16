@@ -23,6 +23,8 @@ def kundali_endpoint(reader_endpoint: str) -> str:
 
 
 def person_fields(index: int) -> str:
+    # Date and time use inputmode="decimal": a phone's numeric pad has no
+    # separator at all, the decimal pad has one (२०५५.४.१५, ७.३०).
     who = "तपाईं" if index == 0 else "जोडी"
     unpair = ('<button type="button" class="k-unpair">जोडी हटाउनुहोस्</button>' if index else "")
     i = index
@@ -32,7 +34,7 @@ def person_fields(index: int) -> str:
 <input type="text" id="k{i}-name" name="name" autocomplete="off" placeholder="{'जस्तै: आशा' if i == 0 else 'जस्तै: रोहन'}"> {unpair}</div>
 <div class="k-field"><label for="k{i}-date">जन्म मिति</label>
 <div class="k-datebox"><div class="k-with">
-<input type="text" id="k{i}-date" name="date" inputmode="numeric" autocomplete="off" placeholder="जस्तै: २०५५/४/१५" aria-describedby="k{i}-dh">
+<input type="text" id="k{i}-date" name="date" inputmode="decimal" autocomplete="off" placeholder="जस्तै: २०५५/४/१५" aria-describedby="k{i}-dh">
 <button type="button" class="k-pick" aria-label="पात्रोबाट छान्नुहोस्" aria-expanded="false" title="पात्रोबाट छान्नुहोस्"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2"/><path d="M2.5 8h15M6.5 2v4M13.5 2v4"/></svg></button>
 <span class="k-seg k-cal" role="group" aria-label="संवत्"><button type="button" data-cal="bs" aria-pressed="true">वि.सं.</button><button type="button" data-cal="ad" aria-pressed="false">ई.सं.</button></span>
 </div></div>

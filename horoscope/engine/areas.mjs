@@ -13,7 +13,7 @@
 // No area for आयु (8th house) or health: the page is cultural information.
 
 import { devanagari as dv } from "./bs-core.mjs";
-import { GRAHA_NAME, RASHI, SIGN_LORD } from "./kundali.mjs";
+import { dayReadings, GRAHA_NAME, RASHI, SIGN_LORD } from "./kundali.mjs";
 
 export const AREAS = [
   { id: "self", name: "स्वभाव र व्यक्तित्व", house: 1, karaka: ["Sun"], about: "आफ्नो स्वभाव, आत्मविश्वास र जीवनप्रतिको दृष्टि" },
@@ -152,6 +152,48 @@ export function lifeAreas(chart) {
 }
 
 export const BAND_NAME = { strong: "बलियो", mixed: "मिश्रित", attention: "ध्यान दिनुपर्ने" };
+
+/**
+ * The life areas as the whole day of an untimed birth allows. Without a time
+ * the houses count from the Moon's sign, which can change during the day, so
+ * each area lists its readings in order: [{ from, until, band, reasons }]
+ * (see dayReadings for from/until and `options`). `band` is the area's band
+ * when every reading agrees, else null. With a known time each area has one
+ * reading.
+ */
+export function lifeAreasOfDay(chart, options) {
+  const segments = dayReadings(chart, lifeAreas, options);
+  return AREAS.map((area, i) => {
+    const readings = [];
+    for (const { from, until, value } of segments) {
+      const { band, reasons } = value[i];
+      const last = readings.at(-1);
+      if (last && last.band === band && JSON.stringify(last.reasons) === JSON.stringify(reasons)) last.until = until;
+      else readings.push({ from, until, band, reasons });
+    }
+    const bands = [...new Set(readings.map((r) => r.band))];
+    return { id: area.id, name: area.name, about: area.about, house: area.house, band: bands.length === 1 ? bands[0] : null, readings };
+  });
+}
+
+/**
+ * The योग of a chart across the day of an untimed birth: [{ name, planets,
+ * text, when }], where `when` is null for a योग present all day, else the
+ * parts of the day it is present in: [{ from, until }].
+ */
+export function yogasOfDay(chart) {
+  const segments = dayReadings(chart, yogas);
+  const found = new Map();
+  for (const { from, until, value } of segments) {
+    for (const y of value) {
+      if (!found.has(y.name)) found.set(y.name, { ...y, when: [] });
+      const when = found.get(y.name).when;
+      if (when.length && when.at(-1).until === from) when.at(-1).until = until;
+      else when.push({ from, until });
+    }
+  }
+  return [...found.values()].map((y) => (y.when.length === 1 && y.when[0].from === null && y.when[0].until === null ? { ...y, when: null } : y));
+}
 
 /** Notable योग present in the chart: [{ name, planets, text }]. */
 export function yogas(chart) {

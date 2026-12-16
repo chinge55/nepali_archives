@@ -257,10 +257,12 @@ export function shakaYear(bs, sunLon, moonLon) {
  *   place  { name, latitude, longitude, offsetMinutes? } — offset defaults to Nepal's history
  *   options.bsDate  a converter from bs-core.mjs, for the BS date
  *   options.namakshar  the table from rashifal_templates.json
+ *   options.readAt  for an unknown time, the "HH:MM" the planets are read at
+ *          (default 12:00); dayCharts() uses it to read the rest of the day
  */
-export function kundali({ date, time, place }, { bsDate, namakshar } = {}) {
+export function kundali({ date, time, place }, { bsDate, namakshar, readAt = "12:00" } = {}) {
   const timeKnown = Boolean(time);
-  const at = birthInstant(date, timeKnown ? time : "12:00", place);
+  const at = birthInstant(date, timeKnown ? time : readAt, place);
   const ay = ayanamsa(at);
   const sidereal = (lon) => mod360(lon - ay);
 
@@ -302,6 +304,7 @@ export function kundali({ date, time, place }, { bsDate, namakshar } = {}) {
 
   return {
     input: { date, time: timeKnown ? time : null, place },
+    readAt: timeKnown ? time : readAt,
     utc: at.toISOString(),
     ayanamsa: ay,
     timeKnown,
@@ -385,6 +388,71 @@ export function manglikStatus(chart) {
   };
   const from = [reading("चन्द्र", "Moon"), reading("शुक्र", "Venus")];
   return { verdict: from[0].dosha, from };
+}
+
+// ---------------------------------------------------------------- the day, without a time
+
+const hhmm = (minute) => `${String(Math.floor(minute / 60)).padStart(2, "0")}:${String(minute % 60).padStart(2, "0")}`;
+const SAMPLE_MINUTES = [...Array.from({ length: 24 }, (_, h) => h * 60), 1439];
+const dayCache = new WeakMap();
+
+/** An untimed chart read at a minute of its day (0..1439), cached per chart. */
+function chartAtMinute(chart, minute) {
+  if (!dayCache.has(chart)) dayCache.set(chart, new Map());
+  const charts = dayCache.get(chart);
+  if (!charts.has(minute)) charts.set(minute, kundali({ ...chart.input, time: null }, { readAt: hhmm(minute) }));
+  return charts.get(minute);
+}
+
+/**
+ * The chart at every hour of its day and at 23:59, for reading what a birth
+ * time would change: [{ time: "HH:MM", chart }]. A chart with a known time is
+ * its own only reading. The fastest body, the Moon, needs about 20 hours to
+ * cross a नक्षत्र and two days to cross a राशि, so the hours see every sign,
+ * नक्षत्र and house a planet had that day.
+ */
+export function dayCharts(chart) {
+  if (chart.timeKnown) return [{ time: chart.input.time, chart }];
+  return SAMPLE_MINUTES.map((m) => ({ time: hhmm(m), chart: chartAtMinute(chart, m) }));
+}
+
+/**
+ * What `read(chart)` gives across the day of an untimed chart, as segments:
+ * [{ from, until, value }], where from/until are "HH:MM" (until exclusive) and
+ * null at the start and end of the day. Each change is found to the minute,
+ * or with `toMinute: false` placed at the first hour that shows it, which
+ * reads far fewer charts for a caller that does not show the times. Values
+ * are compared as JSON. A chart with a known time gives one segment with from
+ * and until null. A change that comes and goes within one hour can be
+ * missed; the readings that use this depend on signs and houses, which do not.
+ */
+export function dayReadings(chart, read, { toMinute = true } = {}) {
+  if (chart.timeKnown) return [{ from: null, until: null, value: read(chart) }];
+  const values = new Map();
+  const valueAt = (m) => {
+    if (!values.has(m)) {
+      const value = read(chartAtMinute(chart, m));
+      values.set(m, { value, key: JSON.stringify(value) });
+    }
+    return values.get(m);
+  };
+  const segments = [{ from: null, until: null, value: valueAt(0).value }];
+  let cur = 0;
+  for (const next of SAMPLE_MINUTES.slice(1)) {
+    while (valueAt(cur).key !== valueAt(next).key) {
+      // The first minute after `cur` that reads differently.
+      let lo = cur, hi = next;
+      while (toMinute && hi - lo > 1) {
+        const mid = Math.floor((lo + hi) / 2);
+        if (valueAt(mid).key === valueAt(lo).key) lo = mid; else hi = mid;
+      }
+      segments.at(-1).until = hhmm(hi);
+      segments.push({ from: hhmm(hi), until: null, value: valueAt(hi).value });
+      cur = hi;
+    }
+    cur = next;
+  }
+  return segments;
 }
 
 /**

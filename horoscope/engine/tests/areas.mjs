@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { AREAS, lifeAreas, neechaBhanga, yogas } from "../areas.mjs";
+import { AREAS, lifeAreas, lifeAreasOfDay, neechaBhanga, yogas, yogasOfDay } from "../areas.mjs";
 import { kundali } from "../kundali.mjs";
 
 const ref = JSON.parse(readFileSync(new URL("./fixtures/kundali-reference.json", import.meta.url), "utf8"));
@@ -83,4 +83,31 @@ test("योग found in the reference charts", () => {
   assert.deepEqual(yogas(b).map((y) => y.name), [
     "हंस योग", "शश योग", "हर्ष (विपरीत राज) योग", "सरल (विपरीत राज) योग", "चन्द्रको नीचभङ्ग", "मङ्गलको नीचभङ्ग",
   ]);
+});
+
+test("without a birth time, areas and योग follow the Moon through the day", () => {
+  const ktm = { latitude: 27.7172, longitude: 85.324 };
+  // 1990-04-03: the Moon moves from मिथुन to कर्कट at 12:14.
+  const k = kundali({ date: "1990-04-03", time: null, place: ktm });
+  const areas = lifeAreasOfDay(k);
+  assert.deepEqual(areas.map((x) => x.id), AREAS.map((x) => x.id));
+  for (const area of areas) {
+    // Every house moves by one at 12:14, so each area has two readings, split there.
+    assert.deepEqual(area.readings.map((r) => [r.from, r.until]), [[null, "12:14"], ["12:14", null]], area.id);
+    const bands = new Set(area.readings.map((r) => r.band));
+    assert.equal(area.band, bands.size === 1 ? area.readings[0].band : null, area.id);
+  }
+  // The band is withheld where the two halves disagree, e.g. स्वभाव (strong, then mixed).
+  assert.equal(areas[0].band, null);
+  assert.deepEqual(areas[0].readings.map((r) => r.band), ["strong", "mixed"]);
+  // The morning reading is the chart of a morning untimed reading, not of the noon Moon.
+  const morning = lifeAreas(kundali({ date: "1990-04-03", time: null, place: ktm }, { readAt: "06:00" }));
+  assert.deepEqual(areas.map((x) => x.readings[0].reasons), morning.map((x) => x.reasons));
+  // गजकेसरी (बृहस्पति in a केन्द्र from the Moon) holds only while the Moon is in मिथुन.
+  const gaja = yogasOfDay(k).find((y) => y.name === "गजकेसरी योग");
+  assert.deepEqual(gaja.when, [{ from: null, until: "12:14" }]);
+  // A known time: one reading per area, the chart's own, and योग without a when.
+  const timed = kundali({ date: "1990-04-03", time: "10:00", place: ktm });
+  assert.deepEqual(lifeAreasOfDay(timed).map((x) => [x.band, x.readings.length]), lifeAreas(timed).map((x) => [x.band, 1]));
+  assert.deepEqual(yogasOfDay(timed), yogas(timed).map((y) => ({ ...y, when: null })));
 });

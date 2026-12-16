@@ -21,7 +21,9 @@ them against an independent reference (`tests/fixtures/kundali-reference.json`).
 
 - Whole-sign houses from the lagna. Without a birth time there is no lagna:
   houses count from the Moon's sign (चन्द्र कुण्डली) and the navamsha,
-  ashtakavarga and घडी/पला are omitted.
+  ashtakavarga and घडी/पला are omitted. The planet table then lists every
+  sign, नक्षत्र, house and condition each planet had during the day, without
+  degrees or चरण.
 - Navamsha: the sign of `floor(longitude / 3°20′) mod 12`.
 - Dignity: exaltation/debilitation, moolatrikona, own sign, then the compound
   relationship below. Exaltation covers the whole sign except where it shares
@@ -46,7 +48,14 @@ them against an independent reference (`tests/fixtures/kundali-reference.json`).
   running महादशा or अन्तर्दशा is named only when every hour agrees, and no
   dates or years left are given. मङ्गल दोष from the Moon or Venus is "cannot
   be told" when the hours disagree; a sign change that keeps both houses in
-  the दोष list stays a firm answer.
+  the दोष list stays a firm answer. Life areas and योग are read across the
+  day too (`dayReadings`, `lifeAreasOfDay`, `yogasOfDay`): each change, such
+  as the Moon entering a new sign, is found to the minute, an area shows each
+  part of the day ("जन्म बिहान ८:४० अघि भए …") with its band only when all
+  parts agree, and a योग present for part of the day says when. The शाके
+  year, which can turn at a new moon, is given as both years on that day.
+  The explanation facts carry the same alternatives but never the clock
+  times, which with the planets' signs would pin down the birth date.
 
 ## The चिना sentence
 
