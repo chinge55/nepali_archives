@@ -29,6 +29,10 @@ export { NAKSHATRA, RASHI };
 /** Lord of each sign, Aries first. */
 export const SIGN_LORD = ["Mars", "Venus", "Mercury", "Moon", "Sun", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Saturn", "Jupiter"];
 const EXALTATION = { Sun: 0, Moon: 1, Mars: 9, Mercury: 5, Jupiter: 3, Venus: 11, Saturn: 6 };
+// Where the exaltation sign is also the मूलत्रिकोण or own sign, exaltation ends
+// at this degree (बृहत्पराशर होराशास्त्र): चन्द्र 0–3° वृष, then मूलत्रिकोण;
+// बुध 0–15° कन्या, then मूलत्रिकोण to 20°, then its own sign.
+const EXALTATION_UNTIL = { Moon: 3, Mercury: 15 };
 const OWN = { Sun: [4], Moon: [3], Mars: [0, 7], Mercury: [2, 5], Jupiter: [8, 11], Venus: [1, 6], Saturn: [9, 10] };
 // Moolatrikona: sign and the degree range within it.
 const MOOLATRIKONA = { Sun: [4, 0, 20], Moon: [1, 3, 30], Mars: [0, 0, 12], Mercury: [5, 15, 20], Jupiter: [8, 0, 10], Venus: [6, 0, 15], Saturn: [10, 0, 20] };
@@ -115,9 +119,9 @@ export function placeOf(lon) {
 
 const houseFrom = (sign, fromSign) => ((sign - fromSign + 12) % 12) + 1;
 
-function dignity(graha, sign, deg, signs) {
+export function dignity(graha, sign, deg, signs) {
   if (graha === "Rahu" || graha === "Ketu") return null;
-  if (EXALTATION[graha] === sign) return "exalted";
+  if (EXALTATION[graha] === sign && deg < (EXALTATION_UNTIL[graha] ?? 30)) return "exalted";
   if ((EXALTATION[graha] + 6) % 12 === sign) return "debilitated";
   const [mtSign, from, to] = MOOLATRIKONA[graha];
   if (mtSign === sign && deg >= from && deg < to) return "moolatrikona";
@@ -316,15 +320,23 @@ export function kundali({ date, time, place }, { bsDate, namakshar } = {}) {
   };
 }
 
+/** The Moon's place every hour of a civil day at a birthplace, and at 23:59. */
+function dayMoonSamples(date, place) {
+  const times = [...Array.from({ length: 24 }, (_, h) => `${String(h).padStart(2, "0")}:00`), "23:59"];
+  return times.map((hm) => birthInstant(date, hm, place)).map((t) => placeOf(mod360(tropical("Moon", t) - ayanamsa(t))));
+}
+
 /**
- * When the birth time is unknown: does the Moon change नक्षत्र or राशि during
- * that civil day? Returns the names seen at local 00:00 and 23:59.
+ * When the birth time is unknown: which नक्षत्र and राशि did the Moon pass
+ * through during that civil day? A नक्षत्र lasts at least about 20 hours, so
+ * hourly samples (and 23:59) see every one, including one that begins and
+ * ends inside the day (नक्षत्र क्षय). Names are in the order they occur.
  */
 export function dayMoonRange(date, place) {
-  const ends = [birthInstant(date, "00:00", place), birthInstant(date, "23:59", place)].map((t) => placeOf(mod360(tropical("Moon", t) - ayanamsa(t))));
+  const seen = dayMoonSamples(date, place);
   return {
-    nakshatra: [...new Set(ends.map((e) => NAKSHATRA[e.nakshatra]))],
-    rashi: [...new Set(ends.map((e) => RASHI[e.sign]))],
+    nakshatra: [...new Set(seen.map((e) => NAKSHATRA[e.nakshatra]))],
+    rashi: [...new Set(seen.map((e) => RASHI[e.sign]))],
   };
 }
 
@@ -406,4 +418,22 @@ export function gunMilan(groom, bride) {
     { koota: "नाडी", max: 8, score: nadiOf(g.nakshatra) === nadiOf(b.nakshatra) ? 0 : 8, groom: NADI_NAME[nadiOf(g.nakshatra)], bride: NADI_NAME[nadiOf(b.nakshatra)] },
   ];
   return { kootas, total: kootas.reduce((sum, k) => sum + k.score, 0), max: 36 };
+}
+
+/**
+ * The lowest and highest गुण a pair can have when a birth time is unknown.
+ * The scores depend only on each Moon's नक्षत्र, राशि and वश्य group, so every
+ * distinct Moon of an untimed person's day is tried against the other's.
+ * With both times known, min equals max.
+ */
+export function gunMilanRange(groom, bride) {
+  const moons = (chart) => {
+    if (chart.timeKnown) return [chart.planets.Moon];
+    const distinct = new Map();
+    for (const m of dayMoonSamples(chart.input.date, chart.input.place)) distinct.set(`${m.nakshatra}/${m.sign}/${vashyaGroup(m.lon)}`, m);
+    return [...distinct.values()];
+  };
+  const totals = [];
+  for (const g of moons(groom)) for (const b of moons(bride)) totals.push(gunMilan({ planets: { Moon: g } }, { planets: { Moon: b } }).total);
+  return { min: Math.min(...totals), max: Math.max(...totals) };
 }

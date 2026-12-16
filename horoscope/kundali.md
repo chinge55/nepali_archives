@@ -24,6 +24,10 @@ them against an independent reference (`tests/fixtures/kundali-reference.json`).
   ashtakavarga and घडी/पला are omitted.
 - Navamsha: the sign of `floor(longitude / 3°20′) mod 12`.
 - Dignity: exaltation/debilitation, moolatrikona, own sign, then the compound
+  relationship below. Exaltation covers the whole sign except where it shares
+  the sign with moolatrikona or own sign: चन्द्र is उच्च only at 0–3° वृष
+  (मूलत्रिकोण after), बुध only at 0–15° कन्या (मूलत्रिकोण to 20°, then
+  स्वराशि). Debilitation always covers the whole sign. The compound
   (पञ्चधा) relationship with the sign lord: natural (BPHS) plus temporal
   (2, 3, 4, 10, 11, 12 from the planet are friends).
 - Combust within 12° (Moon), 17° (Mars), 14°/12° retrograde (Mercury),

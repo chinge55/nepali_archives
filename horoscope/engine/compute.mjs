@@ -12,8 +12,8 @@
 //   node horoscope/engine/compute.mjs --from 2028-01-01 --through 2028-03-31
 //   node horoscope/engine/compute.mjs --print 2026-12-14   # one day to stdout, writes nothing
 
-import { mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { exportDay } from "./rashifal.mjs";
 import { addDays, nptToday } from "./sky.mjs";
@@ -40,9 +40,24 @@ export function planRange({ committedLast, today, ahead = 60, from, through }) {
   return start > end ? null : { start, end };
 }
 
+/**
+ * Remove earlier computed month files from `out`, and nothing else. The
+ * committed content folder is refused outright: its month files are reviewed
+ * source, and this tool must never replace or delete them.
+ */
+export function clearComputed(out, content = CONTENT) {
+  if (resolve(out) === resolve(content)) {
+    throw new Error(`--out must not be the committed content folder (${content}); computed days go in their own folder`);
+  }
+  if (!existsSync(out)) return;
+  for (const name of readdirSync(out)) {
+    if (MONTH_FILE.test(name) || /^panchanga-\d{4}-\d{2}\.json\.tmp$/.test(name)) rmSync(join(out, name), { force: true });
+  }
+}
+
 /** Compute a range and write one file per AD month. Returns the number of days written. */
-export function writeRange({ start, end }, out) {
-  rmSync(out, { recursive: true, force: true });
+export function writeRange({ start, end }, out, content = CONTENT) {
+  clearComputed(out, content);
   mkdirSync(out, { recursive: true });
   const months = new Map();
   for (let iso = start; iso <= end; iso = addDays(iso, 1)) {
@@ -90,8 +105,9 @@ function main() {
     through: options.through,
   });
   if (!range) {
-    rmSync(out, { recursive: true, force: true });
-    console.log("calendar: committed data already covers the horizon; nothing to compute");
+    clearComputed(out);
+    if (options.from || options.through) console.log("calendar: nothing to compute; --from is after the end of the range");
+    else console.log("calendar: committed data already covers the horizon; nothing to compute");
     return;
   }
   const started = Date.now();

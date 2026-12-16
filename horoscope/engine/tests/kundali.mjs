@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { adDate, bsDate } from "../bs.mjs";
-import { birthInstant, dayMoonRange, gunMilan, kundali, nepalOffsetMinutes, runningDasha, shakaYear } from "../kundali.mjs";
+import { birthInstant, dayMoonRange, dignity, gunMilan, gunMilanRange, kundali, nepalOffsetMinutes, runningDasha, shakaYear } from "../kundali.mjs";
 
 const ref = JSON.parse(readFileSync(new URL("./fixtures/kundali-reference.json", import.meta.url), "utf8"));
 const { namakshar } = JSON.parse(readFileSync(new URL("../../rashifal_templates.json", import.meta.url), "utf8"));
@@ -65,6 +65,30 @@ test("गुण मिलन reproduces all eight koota scores", () => {
   assert.equal(result.total, ref.gunMilan.total);
 });
 
+test("an unknown birth time turns the गुण into a range when the Moon moved that day", () => {
+  const timed = gunMilanRange(charts.b, charts.a);
+  const exact = gunMilan(charts.b, charts.a).total;
+  assert.deepEqual(timed, { min: exact, max: exact });
+  // The Moon went from मिथुन into कर्कट on 1990-04-03.
+  const untimed = kundali({ date: "1990-04-03", time: null, place: { latitude: 27.7172, longitude: 85.324 } });
+  const range = gunMilanRange(charts.b, untimed);
+  const noon = gunMilan(charts.b, untimed).total;
+  assert.ok(range.min < range.max, JSON.stringify(range));
+  assert.ok(range.min <= noon && noon <= range.max);
+});
+
+test("exaltation ends where मूलत्रिकोण and own sign begin for the Moon and Mercury", () => {
+  const signs = { Sun: 0, Moon: 1, Mars: 2, Mercury: 5, Jupiter: 4, Venus: 6, Saturn: 7 };
+  assert.equal(dignity("Moon", 1, 2.9, signs), "exalted");
+  assert.equal(dignity("Moon", 1, 20, signs), "moolatrikona");
+  assert.equal(dignity("Mercury", 5, 10, signs), "exalted");
+  assert.equal(dignity("Mercury", 5, 17, signs), "moolatrikona");
+  assert.equal(dignity("Mercury", 5, 25, signs), "own");
+  // Debilitation still covers the whole sign, and other planets are unchanged.
+  assert.equal(dignity("Moon", 7, 25, signs), "debilitated");
+  assert.equal(dignity("Sun", 0, 29, signs), "exalted");
+});
+
 test("नामाक्षर comes from the Moon's pada within its sign", () => {
   assert.equal(charts.a.namakshar, "पी"); // उत्तराफाल्गुनी, fourth pada, in कन्या
   assert.equal(charts.b.namakshar, "यी"); // ज्येष्ठा, third pada, in वृश्चिक
@@ -92,6 +116,11 @@ test("without a birth time there is no lagna and houses count from the Moon", ()
   assert.equal(chart.planets.Moon.house, 1);
   // The Moon was in मिथुन that morning and entered कर्कट later in the day.
   assert.deepEqual(dayMoonRange("1990-04-03", { latitude: 27.7172, longitude: 85.324 }).rashi, ["मिथुन", "कर्कट"]);
+});
+
+test("a नक्षत्र that begins and ends inside the day is not missed (नक्षत्र क्षय)", () => {
+  // आर्द्रा ran from the small hours to late evening; 00:00 and 23:59 alone show only the other two.
+  assert.deepEqual(dayMoonRange("1990-01-10", { latitude: 27.7172, longitude: 85.324 }).nakshatra, ["मृगशिरा", "आर्द्रा", "पुनर्वसु"]);
 });
 
 test("BS → AD conversion inverts AD → BS", () => {

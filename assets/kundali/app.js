@@ -4,7 +4,7 @@
 
 import { bsCalendar, devanagari as dv } from "./engine/bs-core.mjs";
 import {
-  dayMoonRange, DASHA_YEARS, GRAHA_NAME, GRAHA_SHORT, GRAHAS, gunMilan, kundali, NAKSHATRA, RASHI, runningDasha,
+  dayMoonRange, DASHA_YEARS, GRAHA_NAME, GRAHA_SHORT, GRAHAS, gunMilan, gunMilanRange, kundali, NAKSHATRA, RASHI, runningDasha,
 } from "./engine/kundali.mjs";
 import { BAND_NAME, lifeAreas, yogas } from "./engine/areas.mjs";
 
@@ -293,8 +293,12 @@ function showPerson(i) {
   tabs.forEach((t, j) => t.setAttribute("aria-selected", String(i === j)));
   forms.forEach((f, j) => { f.hidden = i !== j; });
 }
+/** Has the reader typed anything for this person? (Defaults like the time offset don't count.) */
+const filled = (fs) => $$("input", fs).some((i) => (i.type === "checkbox" ? i.checked !== i.defaultChecked : i.value.trim() !== i.defaultValue));
 tabs.forEach((t, i) => t.addEventListener("click", () => {
   if (i === 1) root.dataset.pair = "1";
+  // Only looking at the pair form does not make a pair.
+  else if (!filled(forms[1])) delete root.dataset.pair;
   showPerson(i);
   if (i === 1) $("[name=name]", forms[1]).focus();
 }));
@@ -536,7 +540,12 @@ ${tableHtml(k)}`;
 function milanHtml(people, groom) {
   const [g, b] = groom === 0 ? people : [people[1], people[0]];
   const res = gunMilan(g.k, b.k);
+  const range = gunMilanRange(g.k, b.k);
   const nm = (p, fallback) => esc(p.name || fallback);
+  // An unknown birth time leaves the Moon's नक्षत्र open when it moved that day.
+  const untimed = [g, b].filter((p) => !p.k.timeKnown).map((p) => nm(p, p === g ? "वर" : "कन्या"));
+  const rangeNote = range.min === range.max ? ""
+    : `<p class="k-note">${untimed.join(" र ")}को जन्म समय थाहा नभएकाले चन्द्रमालाई दिउँसो १२ बजेको स्थानमा राखेर गणना गरिएको छ। त्यस दिन चन्द्रमाले नक्षत्र वा राशि बदलेकाले जन्म समय अनुसार गुण ${dv(range.min)} देखि ${dv(range.max)} सम्म हुन सक्छ।</p>`;
   const rows = res.kootas.map((k, i) => {
     const dots = Array.from({ length: k.max }, (_, j) => `<i class="${k.score >= j + 1 ? "on" : k.score > j ? "half" : ""}"></i>`).join("");
     return `<li><span class="k-kn">${k.koota} <small>${KOOTA_GLOSS[i]}</small></span><span class="k-dots" aria-hidden="true">${dots}</span>
@@ -548,7 +557,7 @@ function milanHtml(people, groom) {
     : "कसैको कुण्डलीमा मङ्गल दोष देखिँदैन।";
   return `<h2>गुण मिलन</h2>
 <p class="k-roles">वर: <b>${nm(g, "पहिलो")}</b> · कन्या: <b>${nm(b, "दोस्रो")}</b> <button type="button" class="k-swap">साट्नुहोस्</button></p>
-<p class="k-big">छत्तीस गुणमध्ये ${B(dv(res.total))} मिल्छन्।</p>
+<p class="k-big">छत्तीस गुणमध्ये ${B(dv(res.total))} मिल्छन्।</p>${rangeNote}
 <ul class="k-koota">${rows.join("")}</ul>
 <p>परम्परामा अठार वा बढी गुण मिले विवाह हुन सक्ने मानिन्छ। ${doshaText}</p>
 ${explainButton("match", "यो मिलन सरल भाषामा बुझाइदिनुहोस्")}`;
@@ -571,6 +580,7 @@ ${pair ? `<section class="k-person" data-i="m" hidden>${milanHtml(people, groom)
 
 $("#k-form").addEventListener("submit", (e) => {
   e.preventDefault();
+  if (root.dataset.pair && !filled(forms[1])) delete root.dataset.pair;
   const active = root.dataset.pair ? forms : forms.slice(0, 1);
   const people = [];
   for (const [i, fs] of active.entries()) {
@@ -581,7 +591,18 @@ $("#k-form").addEventListener("submit", (e) => {
       $(`[name=${r.field}]`, fs)?.focus();
       return;
     }
-    people.push({ ...r.value, k: kundali(r.value, { bsDate: cal.bsDate, namakshar }) });
+    let k;
+    try {
+      k = kundali(r.value, { bsDate: cal.bsDate, namakshar });
+    } catch {
+      // Dates at the very edge of the calendar table, or a place where the
+      // sun does not rise that day, cannot be worked out.
+      showPerson(i);
+      $(".k-err", fs).textContent = "यो मिति, समय र ठाउँको चिना गणना गर्न सकिएन। मिति र ठाउँ जाँच्नुहोस्।";
+      $("[name=date]", fs).focus();
+      return;
+    }
+    people.push({ ...r.value, k });
   }
   current = { people, groom: current?.groom ?? 0 };
   save();
