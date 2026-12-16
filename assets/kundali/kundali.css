@@ -5,6 +5,8 @@ main{max-width:48rem}
 h1.k-h{margin:.2rem 0 1rem}
 .k-nojs{color:var(--mut)}
 #kundali:not(.ready) form{opacity:.55;pointer-events:none}
+.k-all{border:0;padding:0;margin:0;min-width:0}
+.k-fail{color:#b3261e;font-weight:600}
 
 /* person tabs */
 .k-tabs{display:flex;gap:1.4rem;border-bottom:1px solid var(--line);margin:0 0 .2rem}
@@ -49,8 +51,8 @@ h1.k-h{margin:.2rem 0 1rem}
 .k-check input{width:1.05rem;height:1.05rem;accent-color:var(--accent)}
 .k-time[hidden]{display:none}
 .k-err{color:#b3261e;font-weight:600;margin:.8rem 0 0;min-height:1.2em}
-:root[data-theme=dark] .k-err{color:#f2a49b}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .k-err{color:#f2a49b}}
+:root[data-theme=dark] :is(.k-err,.k-fail){color:#f2a49b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.k-err,.k-fail){color:#f2a49b}}
 .k-unpair{font:inherit;font-size:.85rem;background:none;border:0;color:var(--link);cursor:pointer;text-decoration:underline;padding:.4rem 0}
 
 /* calendar popover */
@@ -177,3 +179,6 @@ h1.k-h{margin:.2rem 0 1rem}
 .k-h3{font-size:1rem;margin:1.2rem 0 .4rem}
 .k-yogas{margin:.2rem 0 1rem;padding-left:1.1rem;line-height:1.8}
 .k-yogas li{margin:.2rem 0}
+
+/* Without a birth time the दशा bar is an estimate. */
+.k-dasha.approx .k-dseg{opacity:.55;background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(127,127,127,.18) 6px 12px)}

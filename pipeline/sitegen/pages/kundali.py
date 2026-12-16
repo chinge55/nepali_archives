@@ -95,11 +95,17 @@ def write_kundali_page(context, page):
 ग्रहस्थितिको सार मात्र दिन्छ; जन्म विवरण सुरक्षित राखिँदैन, तर उस्तै ग्रहस्थितिका लागि लेखिएको
 व्याख्या पुनः प्रयोगका लागि राखिन्छ।</p>""" if endpoint else "")
 
+    # The form's fields stay disabled until app.js is ready. Disabled fields can
+    # be neither focused nor submitted, so a form pressed before then, with
+    # scripts off, or after a failed load can never be sent natively and put
+    # birth details in a URL. A failed load says so instead of waiting forever.
     body = f"""<p class="k-crumb"><a href="../patro/">← आजको पात्रो</a></p>
 <h1 class="k-h">चिना</h1>
 <div id="kundali"{endpoint_attr}>
 <noscript><p class="k-nojs">चिना लेख्न यो पृष्ठमा JavaScript चाहिन्छ।</p></noscript>
+<p class="k-fail" id="k-fail" role="alert" hidden>चिना लेख्ने पृष्ठ पूरा खुल्न सकेन। इन्टरनेट जडान जाँचेर पृष्ठ फेरि खोल्नुहोस्।</p>
 <form id="k-form" novalidate>
+<fieldset class="k-all" disabled>
 <div class="k-tabs" role="tablist" aria-label="कसको विवरण">
 <button type="button" role="tab" class="k-ptab" aria-selected="true">तपाईं</button>
 <button type="button" role="tab" class="k-ptab pair" aria-selected="false">जोडी <small>(गुण मिलन)</small></button>
@@ -109,6 +115,7 @@ def write_kundali_page(context, page):
 <datalist id="k-places"></datalist>
 <div class="k-go"><button type="submit" class="k-submit">चिना लेख्नुहोस्</button>
 <small>गणना तपाईंकै उपकरणमा हुन्छ। विवरण यही ब्राउजरमा मात्र सुरक्षित रहन्छ। <button type="button" class="k-forget" hidden>विवरण मेटाउनुहोस्</button></small></div>
+</fieldset>
 </form>
 <div id="k-result" hidden></div>
 <div class="k-foot k-note">
@@ -117,7 +124,7 @@ def write_kundali_page(context, page):
 स्वास्थ्य, आर्थिक, वैवाहिक वा कानुनी निर्णयका लागि प्रयोग नगर्नुहोस्।</p>
 {ai_note}</div>
 </div>
-<script type="module" src="v-{version}/app.js"></script>"""
+<script type="module" src="v-{version}/app.js" onerror="document.getElementById('k-fail').hidden=false"></script>"""
     html = page(
         "चिना — जन्मकुण्डली र गुण मिलन · " + SITE_NAME,
         body,

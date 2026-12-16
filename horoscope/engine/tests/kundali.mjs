@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { adDate, bsDate } from "../bs.mjs";
-import { birthInstant, dayMoonRange, dignity, gunMilan, gunMilanRange, kundali, nepalOffsetMinutes, runningDasha, shakaYear } from "../kundali.mjs";
+import {
+  birthInstant, dayMoonRange, dignity, gunMilan, gunMilanRange, kundali, manglikStatus, nepalOffsetMinutes, runningDasha, shakaYear,
+  untimedDasha,
+} from "../kundali.mjs";
 
 const ref = JSON.parse(readFileSync(new URL("./fixtures/kundali-reference.json", import.meta.url), "utf8"));
 const { namakshar } = JSON.parse(readFileSync(new URL("../../rashifal_templates.json", import.meta.url), "utf8"));
@@ -143,4 +146,41 @@ test("शाके year turns at the चैत्र new moon, not at वैश�
   const bs = { year: 2060, month: 12, day: 20 };
   assert.equal(shakaYear(bs, 357, 357 + 30), 1926); // Sun in मीन at the new moon three days ago
   assert.equal(shakaYear(bs, 345, 345 + 300), 1925); // 24 days ago, with the Sun near 321° in कुम्भ
+});
+
+test("without a birth time the दशा says which periods and dates the day allows", () => {
+  const ktm = { latitude: 27.7172, longitude: 85.324 };
+  const timed = kundali({ date: "1988-09-12", time: "10:20", place: ktm });
+  const run = runningDasha(timed.dasha, "2026-12-16");
+  assert.deepEqual(untimedDasha(timed, "2026-12-16"),
+    { atBirth: [timed.dasha.mahadashas[0].lord], maha: [run.maha.lord], antar: [run.antar.lord], shiftYears: 0 });
+  // The Moon left उत्तराफाल्गुनी (सूर्य) for हस्त (चन्द्र) that day: either दशा could start the life.
+  const moved = untimedDasha(kundali({ date: "1988-09-12", time: null, place: ktm }), "2026-12-16");
+  assert.deepEqual(moved.atBirth, ["Sun", "Moon"]);
+  // One नक्षत्र all day: the same lord, with dates up to half a day's Moon apart
+  // (about 0.46 of सूर्य's 6 years), which here straddles the change from राहु to बृहस्पति.
+  const still = untimedDasha(kundali({ date: "1990-01-16", time: null, place: ktm }), "2026-12-16");
+  assert.deepEqual(still.atBirth, ["Sun"]);
+  assert.ok(still.shiftYears > 2.5 && still.shiftYears < 3, still.shiftYears);
+  assert.deepEqual(still.maha, ["Rahu", "Jupiter"]);
+});
+
+test("without a birth time मङ्गल दोष is open when the day changes it", () => {
+  const ktm = { latitude: 27.7172, longitude: 85.324 };
+  const timed = kundali({ date: "1988-09-12", time: "10:20", place: ktm });
+  const st = manglikStatus(timed);
+  assert.equal(st.verdict, timed.manglik.fromLagna);
+  assert.deepEqual(st.from.map((m) => m.label), ["लग्न", "चन्द्र", "शुक्र"]);
+  // मङ्गल went from 9th to 8th from the Moon that day: from no दोष to दोष.
+  const open = manglikStatus(kundali({ date: "1990-01-05", time: null, place: ktm }));
+  assert.equal(open.verdict, null);
+  assert.deepEqual(open.from[0].houses, [9, 8]);
+  // The Moon changed sign, but the 8th and the 7th both give दोष: still a firm answer.
+  const firm = manglikStatus(kundali({ date: "1990-04-03", time: null, place: ktm }));
+  assert.equal(firm.verdict, true);
+  assert.deepEqual(firm.from[0].houses, [8, 7]);
+  // A quiet day agrees with the noon chart.
+  const quiet = kundali({ date: "1991-06-25", time: null, place: ktm });
+  assert.deepEqual(manglikStatus(quiet).from.map((m) => [m.label, m.houses, m.dosha]),
+    quiet.manglik.positions.map((m) => [m.label, [m.house], m.dosha]));
 });

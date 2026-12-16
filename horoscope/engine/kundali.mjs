@@ -294,7 +294,7 @@ export function kundali({ date, time, place }, { bsDate, namakshar } = {}) {
     ...(lagna ? [manglikFrom("लग्न", lagna.sign)] : []),
     manglikFrom("चन्द्र", moon.sign),
     manglikFrom("शुक्र", planets.Venus.sign),
-  ].map((m) => ({ ...m, dosha: [1, 2, 4, 7, 8, 12].includes(m.house) }));
+  ].map((m) => ({ ...m, dosha: MANGLIK_HOUSES.includes(m.house) }));
 
   const panchanga = timeKnown ? birthPanchanga(date, at, place, bsDate) : null;
   // With no birth time the civil date stands for the day.
@@ -320,10 +320,71 @@ export function kundali({ date, time, place }, { bsDate, namakshar } = {}) {
   };
 }
 
-/** The Moon's place every hour of a civil day at a birthplace, and at 23:59. */
+// Houses from the lagna, Moon or Venus in which मङ्गल gives मङ्गल दोष.
+const MANGLIK_HOUSES = [1, 2, 4, 7, 8, 12];
+const unique = (xs) => [...new Set(xs)];
+
+// Every hour of a civil day, and 23:59. The fastest of these bodies, the Moon,
+// needs about 20 hours to cross a नक्षत्र, so nothing is skipped.
+const DAY_TIMES = [...Array.from({ length: 24 }, (_, h) => `${String(h).padStart(2, "0")}:00`), "23:59"];
+
+/** For each sample time of a civil day at a birthplace: the instant and the bodies' sidereal places. */
+function daySamples(date, place, bodies) {
+  return DAY_TIMES.map((hm) => {
+    const t = birthInstant(date, hm, place);
+    return { t, ...Object.fromEntries(bodies.map((b) => [b, placeOf(mod360(tropical(b, t) - ayanamsa(t)))])) };
+  });
+}
+
+/** The Moon's place, with its instant, every hour of a civil day at a birthplace, and at 23:59. */
 function dayMoonSamples(date, place) {
-  const times = [...Array.from({ length: 24 }, (_, h) => `${String(h).padStart(2, "0")}:00`), "23:59"];
-  return times.map((hm) => birthInstant(date, hm, place)).map((t) => placeOf(mod360(tropical("Moon", t) - ayanamsa(t))));
+  return daySamples(date, place, ["Moon"]).map((s) => ({ t: s.t, ...s.Moon }));
+}
+
+/**
+ * The दशा of a chart, and how far it can be trusted. With a known birth time it
+ * is the chart's own. Without one the chart counts the दशा from the Moon at
+ * 12:00, so this tries every hour of the day: which दशा could have been
+ * running at birth and on `iso`, and how many years the noon dates can move
+ * while the Moon stays in the same नक्षत्र.
+ *   { atBirth: [lord…], maha: [lord…], antar: [lord…], shiftYears }
+ */
+export function untimedDasha(chart, iso) {
+  const noon = chart.dasha;
+  const runs = chart.timeKnown ? [noon]
+    : dayMoonSamples(chart.input.date, chart.input.place).map((m) => vimshottari(m.lon, m.t));
+  const now = runs.map((d) => runningDasha(d, iso));
+  const first = noon.mahadashas[0];
+  const shifts = runs.filter((d) => d.mahadashas[0].lord === first.lord)
+    .map((d) => Math.abs(Date.parse(d.mahadashas[0].end) - Date.parse(first.end)));
+  return {
+    atBirth: unique(runs.map((d) => d.mahadashas[0].lord)),
+    maha: unique(now.map((r) => r?.maha.lord).filter(Boolean)),
+    antar: unique(now.map((r) => r?.antar?.lord).filter(Boolean)),
+    shiftYears: Math.max(0, ...shifts) / (365.25 * DAY_MS),
+  };
+}
+
+/**
+ * मङ्गल दोष as the page reads it: from the lagna when the birth time is known,
+ * otherwise from the Moon. Without a time, मङ्गल, the Moon and शुक्र are
+ * checked every hour of the day. `from` lists each reference point with every
+ * house मङ्गल could be in from it, and dosha: true, false, or null when the
+ * houses disagree. The verdict is null when it cannot be told.
+ *   { verdict, from: [{ label, houses: [n…], dosha }] }
+ */
+export function manglikStatus(chart) {
+  if (chart.timeKnown) {
+    return { verdict: chart.manglik.fromLagna, from: chart.manglik.positions.map(({ label, house, dosha }) => ({ label, houses: [house], dosha })) };
+  }
+  const samples = daySamples(chart.input.date, chart.input.place, ["Mars", "Moon", "Venus"]);
+  const reading = (label, ref) => {
+    const houses = unique(samples.map((s) => houseFrom(s.Mars.sign, s[ref].sign)));
+    const doshas = unique(houses.map((h) => MANGLIK_HOUSES.includes(h)));
+    return { label, houses, dosha: doshas.length === 1 ? doshas[0] : null };
+  };
+  const from = [reading("चन्द्र", "Moon"), reading("शुक्र", "Venus")];
+  return { verdict: from[0].dosha, from };
 }
 
 /**

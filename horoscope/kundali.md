@@ -37,6 +37,16 @@ them against an independent reference (`tests/fixtures/kundali-reference.json`).
 - मङ्गल दोष: Mars in houses 1, 2, 4, 7, 8 or 12 counted from the lagna, the
   Moon and Venus. Only the count from the lagna (from the Moon when the time is
   unknown) is called a दोष; the others are shown as milder.
+- Without a birth time the chart uses the Moon at 12:00, so the page and the
+  explanation facts check every hour of the day (and 23:59) before calling
+  anything certain (`untimedDasha`, `manglikStatus`). The dasha is marked as an
+  estimate: when the Moon changed nakshatra that day, the possible first
+  dashas are named; otherwise the page says how many years the dates can move
+  (half a day of the Moon: up to about 9 years for शुक्र's 20). The
+  running महादशा or अन्तर्दशा is named only when every hour agrees, and no
+  dates or years left are given. मङ्गल दोष from the Moon or Venus is "cannot
+  be told" when the hours disagree; a sign change that keeps both houses in
+  the दोष list stays a firm answer.
 
 ## The चिना sentence
 

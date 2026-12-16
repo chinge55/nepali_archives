@@ -4,7 +4,7 @@
 
 import { bsCalendar, devanagari as dv } from "./engine/bs-core.mjs";
 import {
-  dayMoonRange, DASHA_YEARS, GRAHA_NAME, GRAHA_SHORT, GRAHAS, gunMilan, gunMilanRange, kundali, NAKSHATRA, RASHI, runningDasha,
+  dayMoonRange, DASHA_YEARS, GRAHA_NAME, GRAHA_SHORT, GRAHAS, gunMilan, gunMilanRange, kundali, manglikStatus, untimedDasha, NAKSHATRA, RASHI, runningDasha,
 } from "./engine/kundali.mjs";
 import { BAND_NAME, lifeAreas, yogas } from "./engine/areas.mjs";
 
@@ -26,9 +26,16 @@ const DIGNITY = {
 
 const root = $("#kundali");
 const base = new URL(".", import.meta.url);
+// Without these the page cannot work: say so and leave the form disabled.
 const [table, namakshar, placeData] = await Promise.all(
-  ["engine/data/bs-months.json", "namakshar.json", "places.json"].map((p) => fetch(new URL(p, base)).then((r) => r.json())),
-);
+  ["engine/data/bs-months.json", "namakshar.json", "places.json"].map((p) => fetch(new URL(p, base)).then((r) => {
+    if (!r.ok) throw new Error(`${p}: HTTP ${r.status}`);
+    return r.json();
+  })),
+).catch((err) => {
+  $("#k-fail").hidden = false;
+  throw err;
+});
 const cal = bsCalendar(table);
 const places = placeData.places;
 const todayIso = new Date(Date.now() + 345 * 60000).toISOString().slice(0, 10);
@@ -472,13 +479,29 @@ function dashaHtml(k) {
   const marker = age >= 0 && age < span ? `<div class="k-dnow" style="left:${age}%"><span>अहिले, ${dv(Math.floor(age))} वर्ष</span></div>` : "";
   const run = runningDasha(k.dasha, todayIso);
   const bsOf = (iso) => { try { const b = cal.bsDate(iso); return `वि.सं. ${dv(b.year)} ${cal.monthNames[b.month - 1]}`; } catch { return `ई.सं. ${iso.slice(0, 4)}`; } };
-  const nowText = run
-    ? `<p>अहिले ${B(GRAHA_NAME[run.maha.lord])}को महादशा (${bsOf(run.maha.start)} – ${bsOf(run.maha.end)}) चलिरहेको छ। यसभित्र ${B(GRAHA_NAME[run.antar.lord])}को अन्तर्दशा ${bsOf(run.antar.end)} सम्म रहन्छ।</p>`
-    : "";
+  const names = (lords) => lords.map((g) => B(GRAHA_NAME[g])).join(" वा ");
   const bal = k.dasha.balance;
+  let nowText = "", caveat = "";
+  if (k.timeKnown) {
+    nowText = run
+      ? `<p>अहिले ${B(GRAHA_NAME[run.maha.lord])}को महादशा (${bsOf(run.maha.start)} – ${bsOf(run.maha.end)}) चलिरहेको छ। यसभित्र ${B(GRAHA_NAME[run.antar.lord])}को अन्तर्दशा ${bsOf(run.antar.end)} सम्म रहन्छ।</p>`
+      : "";
+  } else {
+    // The noon Moon stands in for the unknown time: say how much that matters.
+    const u = untimedDasha(k, todayIso);
+    caveat = u.atBirth.length > 1
+      ? `<p class="k-note">जन्म समय थाहा नभएकाले माथिको दशा दिउँसो १२ बजेको चन्द्रमाबाट गनिएको अनुमान हो। त्यस दिन चन्द्रमाले नक्षत्र बदलेकाले जन्मबेलाको दशा ${names(u.atBirth)}को हुन सक्छ, त्यसैले सबै मिति धेरै फरक पर्न सक्छन्।</p>`
+      : `<p class="k-note">जन्म समय थाहा नभएकाले माथिको दशा दिउँसो १२ बजेको चन्द्रमाबाट गनिएको अनुमान हो। जन्म समयअनुसार दशाका मिति लगभग ${dv(u.shiftYears.toFixed(1))} वर्षसम्म अगाडि वा पछाडि हुन सक्छन्।</p>`;
+    nowText = u.maha.length > 1
+      ? `<p>जन्म समयअनुसार अहिले ${names(u.maha)}को महादशा चलिरहेको हुन सक्छ।</p>`
+      : u.maha.length === 1
+        ? `<p>अहिले ${names(u.maha)}को महादशा चलिरहेको छ। ${u.antar.length === 1 ? `यसभित्र ${names(u.antar)}को अन्तर्दशा चलिरहेको छ।`
+          : u.antar.length <= 3 ? `यसभित्र ${names(u.antar)}को अन्तर्दशा चलिरहेको हुन सक्छ।` : "यसभित्रको अन्तर्दशा जन्म समयअनुसार फरक पर्छ।"}</p>`
+        : "";
+  }
   return `<p class="k-lead">विंशोत्तरी दशा: जन्मदेखि कुन ग्रहको पालो कहिले। तलका अङ्क उमेर हुन्।</p>
-<div class="k-dasha" aria-hidden="true"><div class="k-dbar">${bars.join("")}${marker}</div><div class="k-dticks"><span style="left:0">जन्म</span>${ticks.join("")}</div></div>
-${nowText}<p class="k-note">जन्मबेला ${GRAHA_NAME[bal.lord]}को दशा बाँकी: ${dv(bal.years.toFixed(1))} वर्ष (पूरा ${dv(DASHA_YEARS[bal.lord])} वर्षमध्ये)।</p>`;
+<div class="k-dasha${k.timeKnown ? "" : " approx"}" aria-hidden="true"><div class="k-dbar">${bars.join("")}${marker}</div><div class="k-dticks"><span style="left:0">जन्म</span>${ticks.join("")}</div></div>
+${caveat}${nowText}<p class="k-note">जन्मबेला ${GRAHA_NAME[bal.lord]}को दशा बाँकी: ${dv(bal.years.toFixed(1))} वर्ष (पूरा ${dv(DASHA_YEARS[bal.lord])} वर्षमध्ये)${k.timeKnown ? "" : "; दिउँसो १२ बजेको अनुमान"}।</p>`;
 }
 
 function bhavaHtml(k) {
@@ -507,12 +530,21 @@ function tableHtml(k) {
 }
 
 function manglikHtml(k, name) {
-  const hits = k.manglik.positions.filter((m) => m.dosha);
+  const st = manglikStatus(k);
   const who = name ? `${esc(name)}को` : "यस";
-  if (!hits.length) return `<p>${who} कुण्डलीमा मङ्गल दोष देखिँदैन।</p>`;
-  const where = hits.map((m) => `${m.label}बाट ${dv(m.house)} औँ`).join(", ");
-  const main = k.manglik.fromLagna ?? hits.some((m) => m.label === "चन्द्र");
-  return `<p>${who} कुण्डलीमा मङ्गल ${where} भावमा छ${main ? "; त्यसैले मङ्गल दोष मानिन्छ" : "; लग्नबाट नभएकाले यसलाई हल्का मानिन्छ"}।</p>`;
+  // Without a birth time there is no lagna, and the Moon may have changed sign that day.
+  const noLagna = k.timeKnown ? "" : `<p class="k-note">जन्म समय नभएकाले लग्नबाट हेर्न सकिएन; चन्द्र र शुक्रबाट मात्र हेरिएको छ।</p>`;
+  const houses = (m) => `${m.label}बाट ${m.houses.map(dv).join(" वा ")} औँ`;
+  if (st.verdict === null) {
+    return `<p>जन्म समय थाहा नभएकाले ${who} कुण्डलीमा मङ्गल दोष छ वा छैन भन्न सकिँदैन: त्यस दिन ग्रहले राशि बदलेकाले मङ्गल ${houses(st.from[0])} भावमा हुन सक्छ।</p>${noLagna}`;
+  }
+  const hits = st.from.filter((m) => m.dosha);
+  const unsure = st.from.filter((m) => m.dosha === null);
+  const unsureText = unsure.length ? ` ${unsure.map((m) => m.label).join(" र ")}बाट हेर्दा त्यस दिन ग्रहले राशि बदलेकाले निश्चित भन्न सकिँदैन।` : "";
+  if (!hits.length) return `<p>${who} कुण्डलीमा मङ्गल दोष देखिँदैन।${unsureText}</p>${noLagna}`;
+  const where = hits.map(houses).join(", ");
+  const light = k.timeKnown ? "लग्नबाट नभएकाले यसलाई हल्का मानिन्छ" : "चन्द्रबाट नभएकाले यसलाई हल्का मानिन्छ";
+  return `<p>${who} कुण्डलीमा मङ्गल ${where} भावमा छ${st.verdict ? "; त्यसैले मङ्गल दोष मानिन्छ" : `; ${light}`}।${unsureText}</p>${noLagna}`;
 }
 
 function areasHtml(k) {
@@ -574,8 +606,10 @@ function milanHtml(people, groom) {
     return `<li><span class="k-kn">${k.koota} <small>${KOOTA_GLOSS[i]}</small></span><span class="k-dots" aria-hidden="true">${dots}</span>
 <span class="k-ks">${dv(k.max)} मा ${dv(k.score)}</span><span class="k-kw">${esc(k.groom)} · ${esc(k.bride)}</span></li>`;
   });
-  const dosha = people.map((p) => p.k.manglik.fromLagna ?? p.k.manglik.positions.some((m) => m.label === "चन्द्र" && m.dosha));
-  const doshaText = dosha[0] && dosha[1] ? "दुवैको कुण्डलीमा मङ्गल दोष भएकाले परम्परामा यसलाई मिलेको मानिन्छ।"
+  const dosha = people.map((p) => manglikStatus(p.k).verdict);
+  const doshaText = dosha.includes(null)
+    ? `${people.map((p, i) => `${who(p)}को कुण्डलीमा मङ्गल दोष ${dosha[i] === null ? "जन्म समय नभएकाले निश्चित भन्न सकिँदैन" : dosha[i] ? "छ" : "देखिँदैन"}`).join("; ")}।`
+    : dosha[0] && dosha[1] ? "दुवैको कुण्डलीमा मङ्गल दोष भएकाले परम्परामा यसलाई मिलेको मानिन्छ।"
     : dosha[0] || dosha[1] ? `मङ्गल दोष ${who(people[dosha[0] ? 0 : 1])}को कुण्डलीमा मात्र छ।`
     : "कसैको कुण्डलीमा मङ्गल दोष देखिँदैन।";
   return `<h2>गुण मिलन</h2>
@@ -661,4 +695,7 @@ if (restore()) {
   $(".k-forget", root).hidden = false;
   showPerson(0);
 }
+// The page ships the form disabled; only now can it be used, and the submit
+// handler above keeps it from ever being sent.
+$(".k-all", root).disabled = false;
 root.classList.add("ready");
