@@ -140,8 +140,8 @@ def write_patro_page(context, page, assets):
         d = out / iso
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(render(iso, dated=True), encoding="utf-8")
-    # /patro/ as it should read on each coming day. The patro-today Worker
-    # (workers/patro-today) serves the file for the current Nepal date at
+    # /patro/ as it should read on each coming day. A Worker in front of the
+    # site, deployed separately, serves the file for the current Nepal date at
     # /patro/, so the page turns over at midnight without a rebuild. Not
     # .html: these are not pages of their own, and stay out of the sitemap,
     # the search index and the link check.

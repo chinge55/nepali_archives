@@ -119,19 +119,68 @@ function readDate(fs) {
 }
 
 /** "HH:MM" (24-hour) from a typed time: ७:३०, 7.30, 730, 19:30. { time } or { error }. */
-function readTime(fs) {
-  const parts = latin($("[name=tm]", fs).value).match(/\d+/g);
-  const bad = { error: "समय घण्टा:मिनेटमा लेख्नुहोस्, जस्तै ७:३०। थाहा नभए ‘समय थाहा छैन’ छान्नुहोस्।", field: "tm" };
+// Words that say which part of the day an hour from 1 to 12 is in, and the
+// 24-hour hour each gives. दिउँसो ११ is late morning; राति ९ is evening, राति
+// १२ midnight and राति २ the small hours.
+const toAm = (h) => h % 12, toPm = (h) => (h % 12) + 12;
+const toDay = (h) => (h === 10 || h === 11 ? h : toPm(h));
+const toNight = (h) => (h >= 6 && h <= 11 ? h + 12 : toAm(h));
+const DAY_PART = {
+  am: toAm, pm: toPm, पूर्वाह्न: toAm, अपराह्न: toPm, बिहान: toAm, बिहानै: toAm, सबेरै: toAm,
+  दिउँसो: toDay, दिउसो: toDay, मध्याह्न: toDay, मध्यान्ह: toDay,
+  बेलुका: toPm, बेलुकी: toPm, साँझ: toPm, सांझ: toPm,
+  राति: toNight, राती: toNight, रात: toNight, मध्यरात: toNight, मध्यरात्रि: toNight,
+};
+// Words that only say "o'clock" or "minutes".
+const TIME_FILLER = new Set(["बजे", "बजेर", "बजेतिर", "मिनेट", "मिनट", "hrs", "hr", "h"]);
+const TIME_BAD = "समय घण्टा:मिनेटमा लेख्नुहोस्, जस्तै ७:३० वा बेलुका ७:३०। थाहा नभए ‘समय थाहा छैन’ छान्नुहोस्।";
+
+/**
+ * Read the time box: { h, mi, h24 } with h24 null when only the पूर्वाह्न/अपराह्न
+ * choice can tell (an hour from 1 to 12 and no word for the part of the day),
+ * or { error }. A word the reader typed, like pm or बेलुका, is never ignored:
+ * an unknown word is an error, not something to skip.
+ */
+function parseTime(text) {
+  const bad = { error: TIME_BAD, field: "tm" };
+  const s = latin(text).toLowerCase();
+  const parts = s.match(/\d+/g);
   if (!parts) return bad;
   let [h, mi = "0"] = parts.length === 1 && parts[0].length >= 3 ? [parts[0].slice(0, -2), parts[0].slice(-2)] : parts;
   h = Number(h); mi = Number(mi);
   if (parts.length > 2 || !(h >= 0 && h <= 23) || !(mi >= 0 && mi <= 59)) return bad;
-  let h24 = h;
-  if (h >= 1 && h <= 12) {
-    const pm = $("[data-ampm=pm]", fs).getAttribute("aria-pressed") === "true";
-    h24 = (h % 12) + (pm ? 12 : 0);
+  const words = s.replace(/(?<![a-z])([ap])\.?\s*m\b\.?/g, " $1m ")
+    .split(/[^\p{L}\p{M}]+/u).filter(Boolean)
+    .map((w) => (w.length > 3 ? w.replace(/(को|मा)$/, "") : w))
+    .filter((w) => !TIME_FILLER.has(w));
+  if (words.some((w) => !DAY_PART[w])) return bad;
+  const reads = new Set(words.map((w) => DAY_PART[w]));
+  if (reads.size > 1) return { error: "समयसँग लेखिएका शब्द आपसमा मिलेनन्। जस्तै बेलुका ७:३० वा १९:३० लेख्नुहोस्।", field: "tm" };
+  const [read] = reads;
+  if (h === 0 || h > 12) {
+    // A 24-hour time decides by itself; a word with it must agree.
+    if (read && read((h % 12) || 12) !== h) return { error: "लेखिएको समय र दिनको भाग मिलेनन्। जस्तै बेलुका ७:३० वा १९:३० लेख्नुहोस्।", field: "tm" };
+    return { h, mi, h24: h };
   }
-  return { time: `${pad2(h24)}:${pad2(mi)}`, h24, mi, clock24: h === 0 || h > 12 };
+  return { h, mi, h24: read ? read(h) : null };
+}
+
+/**
+ * The 24-hour hour of a parsed time. When the text does not decide, the
+ * पूर्वाह्न/अपराह्न choice does once the reader has made it; before that a
+ * bare 12 is noon, as most people mean it, and 1 to 11 are morning.
+ */
+function hour24(fs, t) {
+  if (t.h24 !== null) return t.h24;
+  if (!fs.dataset.ampmTouched) return t.h === 12 ? 12 : t.h;
+  return $("[data-ampm=pm]", fs).getAttribute("aria-pressed") === "true" ? toPm(t.h) : toAm(t.h);
+}
+
+function readTime(fs) {
+  const t = parseTime($("[name=tm]", fs).value);
+  if (t.error) return t;
+  const h24 = hour24(fs, t);
+  return { time: `${pad2(h24)}:${pad2(t.mi)}`, h24, mi: t.mi };
 }
 
 /** Read one person's fieldset. Returns { value } or { error, field }. */
@@ -183,7 +232,8 @@ function timeHint(fs) {
   const out = $(".k-timehint", fs);
   const t = $("[name=tm]", fs).value.trim() ? readTime(fs) : null;
   if (!t || t.error) { out.textContent = ""; return; }
-  if (t.clock24) press($(".k-ampm", fs), $(`[data-ampm=${t.h24 >= 12 ? "pm" : "am"}]`, fs));
+  // The choice always shows how the time is read.
+  press($(".k-ampm", fs), $(`[data-ampm=${t.h24 >= 12 ? "pm" : "am"}]`, fs));
   const part = t.h24 < 4 ? "राति" : t.h24 < 12 ? "बिहान" : t.h24 < 16 ? "दिउँसो" : t.h24 < 20 ? "बेलुका" : "राति";
   out.textContent = `${part} ${dv((t.h24 % 12) || 12)}:${dv(pad2(t.mi))}`;
 }
@@ -293,7 +343,7 @@ for (const fs of forms) {
     if (!b) return;
     press(b.parentElement, b);
     if (b.dataset.cal) { fs.dataset.calTouched = "1"; dateHint(fs); if ($(".k-pop", fs)) openPicker(fs); }
-    else timeHint(fs);
+    else { fs.dataset.ampmTouched = "1"; timeHint(fs); }
   });
   fs.addEventListener("input", (e) => {
     const name = e.target.name;
@@ -341,6 +391,7 @@ function clearPerson(fs) {
   $$(".k-datehint,.k-timehint,.k-placehint", fs).forEach((h) => { h.textContent = ""; h.classList.remove("bad"); });
   $(".k-err", fs).textContent = "";
   delete fs.dataset.calTouched;
+  delete fs.dataset.ampmTouched;
 }
 $(".k-unpair", root).addEventListener("click", () => {
   delete root.dataset.pair;
@@ -377,6 +428,9 @@ function restore() {
     // A saved date was read in its saved calendar; an empty form still guesses from the year.
     if (s.date?.trim()) fs.dataset.calTouched = "1";
     else delete fs.dataset.calTouched;
+    // Likewise the saved पूर्वाह्न/अपराह्न is how the saved time was read.
+    if (s.tm?.trim()) fs.dataset.ampmTouched = "1";
+    else delete fs.dataset.ampmTouched;
     $$(".k-time", fs).forEach((el) => { el.hidden = s.notime; });
     $(".k-custom", fs).hidden = !s.custom;
     $(".k-placepick", fs).hidden = Boolean(s.custom);
