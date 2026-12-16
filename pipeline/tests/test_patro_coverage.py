@@ -30,3 +30,16 @@ class CalendarCoverageTests(unittest.TestCase):
             }}))
             with self.assertRaisesRegex(ValueError, "date mismatch"):
                 coverage(content, date(2026, 10, 30))
+
+    def test_build_time_days_extend_the_committed_months(self):
+        with tempfile.TemporaryDirectory() as directory:
+            content = Path(directory)
+            (content / "panchanga-2027-12.json").write_text(json.dumps({"days": {
+                "2027-12-31": {"ad": "2027-12-31"},
+            }}))
+            self.assertIsNone(coverage(content, date(2028, 1, 1)))
+            (content / "computed").mkdir()
+            (content / "computed" / "panchanga-2028-01.json").write_text(json.dumps({"days": {
+                "2028-01-01": {"ad": "2028-01-01"}, "2028-01-02": {"ad": "2028-01-02"},
+            }}))
+            self.assertEqual(coverage(content, date(2027, 12, 31)), date(2028, 1, 2))

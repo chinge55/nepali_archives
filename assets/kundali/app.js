@@ -1,0 +1,591 @@
+// /kundali/ — चिना लेख्ने साधन. Everything is computed in the browser by
+// horoscope/engine/kundali.mjs; nothing leaves the device unless the reader
+// presses an explanation button (explain.js), which says what it sends.
+
+import { bsCalendar, devanagari as dv } from "./engine/bs-core.mjs";
+import {
+  dayMoonRange, DASHA_YEARS, GRAHA_NAME, GRAHA_SHORT, GRAHAS, gunMilan, kundali, NAKSHATRA, RASHI, runningDasha,
+} from "./engine/kundali.mjs";
+import { BAND_NAME, lifeAreas, yogas } from "./engine/areas.mjs";
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const latin = (s) => String(s).replace(/[०-९]/g, (d) => "०१२३४५६७८९".indexOf(d)).trim();
+const STORE = "kundali-form-v1";
+const ORDINAL = ["पहिलो", "दोस्रो", "तेस्रो", "चौथो"];
+const AD_MONTHS = ["जनवरी", "फेब्रुअरी", "मार्च", "अप्रिल", "मे", "जुन", "जुलाई", "अगस्ट", "सेप्टेम्बर", "अक्टोबर", "नोभेम्बर", "डिसेम्बर"];
+const VARA = ["आइतबार", "सोमबार", "मङ्गलबार", "बुधबार", "बिहीबार", "शुक्रबार", "शनिबार"];
+const BHAVA = ["तनु", "धन", "सहज", "सुख", "सुत", "रिपु", "जाया", "आयु", "भाग्य", "कर्म", "लाभ", "व्यय"];
+const BHAVA_GLOSS = ["शरीर", "सम्पत्ति", "पराक्रम", "घर", "सन्तान", "रोग-शत्रु", "जीवनसाथी", "आयु", "धर्म", "पेसा", "आम्दानी", "खर्च"];
+const KOOTA_GLOSS = ["स्वभाव", "आकर्षण", "भाग्य", "शारीरिक मेल", "मनको मेल", "प्रकृति", "घर-परिवार", "स्वास्थ्य र सन्तान"];
+const DIGNITY = {
+  exalted: "उच्च", debilitated: "नीच", moolatrikona: "मूलत्रिकोण", own: "स्वराशि", "great friend": "अधिमित्र",
+  friend: "मित्र", neutral: "सम", enemy: "शत्रु", "great enemy": "अधिशत्रु",
+};
+
+const root = $("#kundali");
+const base = new URL(".", import.meta.url);
+const [table, namakshar, placeData] = await Promise.all(
+  ["engine/data/bs-months.json", "namakshar.json", "places.json"].map((p) => fetch(new URL(p, base)).then((r) => r.json())),
+);
+const cal = bsCalendar(table);
+const places = placeData.places;
+const todayIso = new Date(Date.now() + 345 * 60000).toISOString().slice(0, 10);
+
+// ------------------------------------------------------------------ form
+
+const forms = $$(".kp", root);
+const datalist = $("#k-places");
+datalist.innerHTML = places.map((p) => `<option value="${esc(p.ne)}">${esc(p.district)} · ${esc(p.en)}</option>`).join("");
+const WEEK = ["आ", "सो", "मं", "बु", "बि", "शु", "श"];
+const pad2 = (n) => String(n).padStart(2, "0");
+const isBsOn = (fs) => $("[data-cal=bs]", fs).getAttribute("aria-pressed") === "true";
+const press = (group, on) => $$("button", group).forEach((b) => b.setAttribute("aria-pressed", String(b === on)));
+
+function findPlace(text) {
+  const t = text.trim().toLowerCase();
+  if (!t) return null;
+  return places.find((p) => p.ne === text.trim() || p.en.toLowerCase().split(" ").includes(t) || p.en.toLowerCase() === t) || null;
+}
+
+/**
+ * The three numbers of a typed date, in any common form: २०५५/४/१५,
+ * 2055-04-15, 1998 7 31, 31/7/1998. Year first unless only the last part has
+ * four digits.
+ */
+function dateParts(text) {
+  const parts = latin(text).match(/\d+/g);
+  if (!parts || parts.length !== 3) return null;
+  const [a, b, c] = parts;
+  const [y, m, d] = c.length === 4 && a.length <= 2 ? [c, b, a] : [a, b, c];
+  return y.length === 4 ? { y: Number(y), m: Number(m), d: Number(d) } : null;
+}
+
+/** The AD civil date of a fieldset's date: { date, isBs, y } or { error }. */
+function readDate(fs) {
+  const raw = $("[name=date]", fs).value;
+  if (!raw.trim()) return { error: "जन्म मिति लेख्नुहोस्।", field: "date" };
+  const p = dateParts(raw);
+  if (!p) return { error: "साल/महिना/गते क्रममा लेख्नुहोस्, जस्तै २०५५/४/१५।", field: "date" };
+  const { y, m, d } = p;
+  const isBs = isBsOn(fs);
+  if (isBs) {
+    const date = cal.adDate(y, m, d);
+    if (date) return { date, isBs, y };
+    const len = m >= 1 && m <= 12 ? cal.monthLength(y, m) : 0;
+    if (m < 1 || m > 12) return { error: "महिना १ देखि १२ सम्म हुन्छ।", field: "date" };
+    return { error: len ? `वि.सं. ${dv(y)} को ${cal.monthNames[m - 1]}मा ${dv(len)} दिन मात्र छन्।` : `वि.सं. ${dv(cal.range.firstYear)} देखि ${dv(cal.range.lastYear)} सम्मको मिति लेख्नुहोस्।`, field: "date" };
+  }
+  const t = new Date(Date.UTC(y, m - 1, d));
+  if (t.getUTCMonth() !== m - 1 || t.getUTCDate() !== d) return { error: "यो ई.सं. मिति मिलेन।", field: "date" };
+  const date = t.toISOString().slice(0, 10);
+  try { cal.bsDate(date); } catch { return { error: "ई.सं. १९१८ देखि २०४३ सम्मको मिति लेख्नुहोस्।", field: "date" }; }
+  return { date, isBs, y };
+}
+
+/** "HH:MM" (24-hour) from a typed time: ७:३०, 7.30, 730, 19:30. { time } or { error }. */
+function readTime(fs) {
+  const parts = latin($("[name=tm]", fs).value).match(/\d+/g);
+  const bad = { error: "समय घण्टा:मिनेटमा लेख्नुहोस्, जस्तै ७:३०। थाहा नभए ‘समय थाहा छैन’ छान्नुहोस्।", field: "tm" };
+  if (!parts) return bad;
+  let [h, mi = "0"] = parts.length === 1 && parts[0].length >= 3 ? [parts[0].slice(0, -2), parts[0].slice(-2)] : parts;
+  h = Number(h); mi = Number(mi);
+  if (parts.length > 2 || !(h >= 0 && h <= 23) || !(mi >= 0 && mi <= 59)) return bad;
+  let h24 = h;
+  if (h >= 1 && h <= 12) {
+    const pm = $("[data-ampm=pm]", fs).getAttribute("aria-pressed") === "true";
+    h24 = (h % 12) + (pm ? 12 : 0);
+  }
+  return { time: `${pad2(h24)}:${pad2(mi)}`, h24, mi, clock24: h === 0 || h > 12 };
+}
+
+/** Read one person's fieldset. Returns { value } or { error, field }. */
+function readPerson(fs) {
+  const v = (name) => $(`[name=${name}]`, fs).value;
+  const when = readDate(fs);
+  if (when.error) return when;
+  let time = null;
+  if (!$("[name=notime]", fs).checked) {
+    const t = readTime(fs);
+    if (t.error) return t;
+    time = t.time;
+  }
+  let place;
+  if ($("[name=custom]", fs).checked) {
+    const lat = Number(latin(v("lat"))), lon = Number(latin(v("lon"))), off = Number(latin(v("off")));
+    if (!v("lat").trim() || !v("lon").trim() || !(Math.abs(lat) <= 66) || !(Math.abs(lon) <= 180) || !(Math.abs(off) <= 14)) return { error: "अक्षांश, देशान्तर र समय-अन्तर अङ्कमा लेख्नुहोस्।", field: "lat" };
+    place = { name: v("placename").trim() || null, latitude: lat, longitude: lon, offsetMinutes: Math.round(off * 60) };
+  } else {
+    const p = findPlace(v("place"));
+    if (!p) return { error: "सूचीबाट जन्मस्थान छान्नुहोस्। सूचीमा नभए ‘अर्को ठाउँ’ थिच्नुहोस्।", field: "place" };
+    place = { name: p.ne, latitude: p.lat, longitude: p.lon };
+  }
+  return { value: { name: v("name").trim(), date: when.date, time, place } };
+}
+
+function dateHint(fs) {
+  const out = $(".k-datehint", fs);
+  out.textContent = "";
+  out.classList.remove("bad");
+  const raw = $("[name=date]", fs).value;
+  if (!dateParts(raw)) return; // still typing
+  const r = readDate(fs);
+  if (r.error) { out.textContent = r.error; out.classList.add("bad"); return; }
+  const bs = cal.bsDate(r.date);
+  const [ay, am, ad] = r.date.split("-").map(Number);
+  const vara = VARA[new Date(Date.UTC(ay, am - 1, ad)).getUTCDay()];
+  out.textContent = r.isBs
+    ? `${cal.monthNames[bs.month - 1]} ${dv(bs.day)}, ${vara} · ई.सं. ${r.date}`
+    : `${AD_MONTHS[am - 1]} ${dv(ad)}, ${vara} · वि.सं. ${dv(bs.year)} ${cal.monthNames[bs.month - 1]} ${dv(bs.day)}`;
+  if (r.y >= 1997 && r.y <= 2026) out.textContent += ` · ${r.isBs ? "ई.सं." : "वि.सं."} हो भने माथि बदल्नुहोस्।`;
+}
+
+function timeHint(fs) {
+  const out = $(".k-timehint", fs);
+  const t = $("[name=tm]", fs).value.trim() ? readTime(fs) : null;
+  if (!t || t.error) { out.textContent = ""; return; }
+  if (t.clock24) press($(".k-ampm", fs), $(`[data-ampm=${t.h24 >= 12 ? "pm" : "am"}]`, fs));
+  const part = t.h24 < 4 ? "राति" : t.h24 < 12 ? "बिहान" : t.h24 < 16 ? "दिउँसो" : t.h24 < 20 ? "बेलुका" : "राति";
+  out.textContent = `${part} ${dv((t.h24 % 12) || 12)}:${dv(pad2(t.mi))}`;
+}
+
+function placeHint(fs) {
+  const out = $(".k-placehint", fs);
+  const p = findPlace($("[name=place]", fs).value);
+  out.textContent = p ? `${p.district}, ${dv(p.lat.toFixed(2))}° उ., ${dv(p.lon.toFixed(2))}° पू.` : "";
+}
+
+// ---- calendar picker: one month at a time, in the chosen calendar.
+
+function monthGrid(isBs, y, m) {
+  const first = isBs ? cal.adDate(y, m, 1) : `${y}-${pad2(m)}-01`;
+  if (!first) return null;
+  const [fy, fm, fd] = first.split("-").map(Number);
+  const startDay = new Date(Date.UTC(fy, fm - 1, fd)).getUTCDay();
+  const days = isBs ? cal.monthLength(y, m) : new Date(Date.UTC(y, m, 0)).getUTCDate();
+  return { startDay, days };
+}
+
+function openPicker(fs) {
+  closePickers();
+  const isBs = isBsOn(fs);
+  const typed = dateParts($("[name=date]", fs).value);
+  const nowBs = cal.bsDate(todayIso);
+  const range = isBs ? [cal.range.firstYear, Math.min(cal.range.lastYear, nowBs.year)] : [1918, Number(todayIso.slice(0, 4))];
+  let y = typed && typed.y >= range[0] && typed.y <= range[1] ? typed.y : range[1] - 25;
+  let m = typed && typed.m >= 1 && typed.m <= 12 ? typed.m : 1;
+  const pop = document.createElement("div");
+  pop.className = "k-pop";
+  pop.setAttribute("role", "dialog");
+  pop.setAttribute("aria-label", "जन्म मिति छान्नुहोस्");
+  const monthNames = isBs ? cal.monthNames : AD_MONTHS;
+  const years = [];
+  for (let yr = range[1]; yr >= range[0]; yr--) years.push(`<option value="${yr}">${isBs ? dv(yr) : yr}</option>`);
+  pop.innerHTML = `<div class="k-pop-head">
+<button type="button" class="k-pop-nav" data-step="-1" aria-label="अघिल्लो महिना">‹</button>
+<select class="k-pop-m" aria-label="महिना">${monthNames.map((n, i) => `<option value="${i + 1}">${n}</option>`).join("")}</select>
+<select class="k-pop-y" aria-label="साल">${years.join("")}</select>
+<button type="button" class="k-pop-nav" data-step="1" aria-label="अर्को महिना">›</button></div>
+<div class="k-pop-grid" role="grid"></div>
+<p class="k-pop-cal">${isBs ? "वि.सं." : "ई.सं."} पात्रो</p>`;
+  const grid = $(".k-pop-grid", pop);
+  const draw = () => {
+    $(".k-pop-m", pop).value = m;
+    $(".k-pop-y", pop).value = y;
+    const g = monthGrid(isBs, y, m);
+    const cells = WEEK.map((w) => `<span class="k-pop-w">${w}</span>`);
+    for (let i = 0; i < (g?.startDay ?? 0); i++) cells.push("<span></span>");
+    for (let d = 1; d <= (g?.days ?? 0); d++) {
+      const on = typed && typed.y === y && typed.m === m && typed.d === d;
+      cells.push(`<button type="button" class="k-pop-d${on ? " on" : ""}" data-d="${d}">${isBs ? dv(d) : d}</button>`);
+    }
+    grid.innerHTML = cells.join("");
+  };
+  pop.addEventListener("change", (e) => {
+    if (e.target.matches(".k-pop-m")) m = Number(e.target.value);
+    if (e.target.matches(".k-pop-y")) y = Number(e.target.value);
+    draw();
+  });
+  pop.addEventListener("click", (e) => {
+    const nav = e.target.closest(".k-pop-nav");
+    if (nav) {
+      m += Number(nav.dataset.step);
+      if (m < 1) { m = 12; y -= 1; }
+      if (m > 12) { m = 1; y += 1; }
+      y = Math.min(range[1], Math.max(range[0], y));
+      draw();
+      return;
+    }
+    const day = e.target.closest(".k-pop-d");
+    if (!day) return;
+    const d = Number(day.dataset.d);
+    const input = $("[name=date]", fs);
+    input.value = isBs ? `${dv(y)}/${dv(pad2(m))}/${dv(pad2(d))}` : `${y}/${pad2(m)}/${pad2(d)}`;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    closePickers();
+    $("[name=tm]", fs).focus();
+  });
+  pop.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { closePickers(); $(".k-pick", fs).focus(); }
+  });
+  $(".k-datebox", fs).append(pop);
+  $(".k-pick", fs).setAttribute("aria-expanded", "true");
+  draw();
+  $(".k-pop-y", pop).focus();
+}
+
+function closePickers() {
+  $$(".k-pop", root).forEach((p) => p.remove());
+  $$(".k-pick", root).forEach((b) => b.setAttribute("aria-expanded", "false"));
+}
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".k-datebox")) closePickers();
+});
+
+for (const fs of forms) {
+  fs.addEventListener("click", (e) => {
+    if (e.target.closest(".k-pick")) {
+      if ($(".k-pop", fs)) closePickers(); else openPicker(fs);
+      return;
+    }
+    const b = e.target.closest("button[data-cal], button[data-ampm]");
+    if (!b) return;
+    press(b.parentElement, b);
+    if (b.dataset.cal) { fs.dataset.calTouched = "1"; dateHint(fs); if ($(".k-pop", fs)) openPicker(fs); }
+    else timeHint(fs);
+  });
+  fs.addEventListener("input", (e) => {
+    const name = e.target.name;
+    if (name === "date" && !fs.dataset.calTouched) {
+      // Unambiguous years choose the calendar: no living person was born in
+      // BS 1996 or earlier, and AD 2027 has not happened yet.
+      const y = dateParts(e.target.value)?.y ?? Number((latin(e.target.value).match(/^\d{4}/) || [])[0]);
+      if (y >= 1900 && y <= 1996) press($(".k-cal", fs), $("[data-cal=ad]", fs));
+      if (y >= 2027) press($(".k-cal", fs), $("[data-cal=bs]", fs));
+    }
+    if (name === "date") dateHint(fs);
+    if (name === "tm") timeHint(fs);
+    if (name === "place") placeHint(fs);
+    if (name === "notime") $(".k-time", fs).hidden = e.target.checked;
+    if (name === "custom") { $(".k-custom", fs).hidden = !e.target.checked; $(".k-placepick", fs).hidden = e.target.checked; }
+    $(".k-err", fs).textContent = "";
+  });
+}
+
+// Person tabs: तपाईं | जोडी.
+const tabs = $$(".k-ptab", root);
+function showPerson(i) {
+  closePickers();
+  tabs.forEach((t, j) => t.setAttribute("aria-selected", String(i === j)));
+  forms.forEach((f, j) => { f.hidden = i !== j; });
+}
+tabs.forEach((t, i) => t.addEventListener("click", () => {
+  if (i === 1) root.dataset.pair = "1";
+  showPerson(i);
+  if (i === 1) $("[name=name]", forms[1]).focus();
+}));
+$(".k-unpair", root).addEventListener("click", () => {
+  delete root.dataset.pair;
+  forms[1].reset();
+  showPerson(0);
+});
+
+// ------------------------------------------------------------------ storage (this browser only)
+
+const STORE_KEY = "kundali-form-v2";
+function save() {
+  try {
+    const state = forms.map((fs) => Object.fromEntries([
+      ...$$("input", fs).map((i) => [i.name, i.type === "checkbox" ? i.checked : i.value]),
+      ["cal", isBsOn(fs) ? "bs" : "ad"],
+      ["ampm", $("[data-ampm=pm]", fs).getAttribute("aria-pressed") === "true" ? "pm" : "am"],
+    ]));
+    localStorage.setItem(STORE_KEY, JSON.stringify({ pair: Boolean(root.dataset.pair), state }));
+  } catch { /* storage may be blocked */ }
+}
+function restore() {
+  let saved;
+  try {
+    localStorage.removeItem(STORE); // the earlier form's shape
+    saved = JSON.parse(localStorage.getItem(STORE_KEY));
+  } catch { return false; }
+  if (!saved?.state) return false;
+  saved.state.forEach((s, i) => {
+    const fs = forms[i];
+    for (const inp of $$("input", fs)) if (inp.name in s) inp[inp.type === "checkbox" ? "checked" : "value"] = s[inp.name];
+    press($(".k-cal", fs), $(`[data-cal=${s.cal}]`, fs));
+    press($(".k-ampm", fs), $(`[data-ampm=${s.ampm}]`, fs));
+    fs.dataset.calTouched = "1";
+    $(".k-time", fs).hidden = s.notime;
+    $(".k-custom", fs).hidden = !s.custom;
+    $(".k-placepick", fs).hidden = Boolean(s.custom);
+    dateHint(fs); timeHint(fs); placeHint(fs);
+  });
+  if (saved.pair) root.dataset.pair = "1";
+  return true;
+}
+$(".k-forget", root).addEventListener("click", () => {
+  try { localStorage.removeItem(STORE_KEY); } catch { /* ignore */ }
+  forms.forEach((f) => { f.reset(); $$(".k-datehint,.k-timehint,.k-placehint", f).forEach((h) => { h.textContent = ""; }); delete f.dataset.calTouched; });
+  delete root.dataset.pair;
+  showPerson(0);
+  $("#k-result").hidden = true;
+  $(".k-forget", root).hidden = true;
+});
+
+// ------------------------------------------------------------------ drawing
+
+const S = 320, q = S / 4, h2 = S / 2, t3 = 3 * S / 4;
+const POS = { 1: [.5, .25], 2: [.25, .105], 3: [.105, .25], 4: [.25, .5], 5: [.105, .75], 6: [.25, .895], 7: [.5, .75], 8: [.75, .895], 9: [.895, .75], 10: [.75, .5], 11: [.895, .25], 12: [.75, .105] };
+const HOUSE = {
+  1: [[h2, 0], [t3, q], [h2, h2], [q, q]], 2: [[0, 0], [h2, 0], [q, q]], 3: [[0, 0], [q, q], [0, h2]], 4: [[0, h2], [q, q], [h2, h2], [q, t3]],
+  5: [[0, h2], [q, t3], [0, S]], 6: [[0, S], [q, t3], [h2, S]], 7: [[h2, S], [q, t3], [h2, h2], [t3, t3]], 8: [[h2, S], [t3, t3], [S, S]],
+  9: [[S, S], [t3, t3], [S, h2]], 10: [[S, h2], [t3, t3], [h2, h2], [t3, q]], 11: [[S, h2], [t3, q], [S, 0]], 12: [[S, 0], [t3, q], [h2, 0]],
+};
+const FRAME = `<rect class="o" x="1.5" y="1.5" width="${S - 3}" height="${S - 3}"/><rect x="6" y="6" width="${S - 12}" height="${S - 12}"/>`
+  + `<path d="M6 6L${S - 6} ${S - 6}M${S - 6} 6L6 ${S - 6}M${h2} 6L${S - 6} ${h2}L${h2} ${S - 6}L6 ${h2}Z"/>`;
+
+/** North Indian (Nepali) chart: houses fixed, sign numbers rotate. */
+function chartSvg(firstSign, signOf, { label, lagnaMark = true, small = false }) {
+  const o = [`<svg class="k-chart${small ? " sm" : ""}" viewBox="0 0 ${S} ${S}" role="img" aria-label="${esc(label)}">${FRAME}`];
+  for (const [h, [fx, fy]] of Object.entries(POS)) {
+    const sign = (firstSign + Number(h) - 1) % 12;
+    const x = fx * S, y = fy * S;
+    const names = GRAHAS.filter((g) => signOf(g) === sign).map((g) => GRAHA_SHORT[g]);
+    if (h === "1" && lagnaMark) names.unshift("ल");
+    o.push(`<text class="n" x="${x}" y="${y - 14}">${dv(sign + 1)}</text>`);
+    for (let i = 0; i < names.length; i += 3) o.push(`<text x="${x}" y="${y + 6 + (i / 3) * 19}">${names.slice(i, i + 3).join(" ")}</text>`);
+  }
+  return o.join("") + "</svg>";
+}
+
+function bhavaSvg(sav, firstSign) {
+  const vals = BHAVA.map((_, i) => sav[(firstSign + i) % 12]);
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  const o = [`<svg class="k-chart k-bhava" viewBox="0 0 ${S} ${S}" role="img" aria-label="बाह्र भावका अष्टकवर्ग बिन्दु">`];
+  for (const [h, poly] of Object.entries(HOUSE)) {
+    const pts = poly.map(([x, y]) => `${6 + x * (S - 12) / S},${6 + y * (S - 12) / S}`).join(" ");
+    o.push(`<polygon points="${pts}" style="fill-opacity:${(0.05 + 0.5 * (vals[h - 1] - lo) / Math.max(1, hi - lo)).toFixed(2)}"/>`);
+  }
+  o.push(FRAME);
+  for (const [h, [fx, fy]] of Object.entries(POS)) {
+    o.push(`<text class="n" x="${fx * S}" y="${fy * S - 12}">${dv(vals[h - 1])}</text><text x="${fx * S}" y="${fy * S + 8}">${BHAVA[h - 1]}</text>`);
+  }
+  return o.join("") + "</svg>";
+}
+
+// ------------------------------------------------------------------ text
+
+const B = (s) => `<b>${esc(s)}</b>`;
+const placeName = (k) => k.input.place.name || "दिइएको ठाउँ";
+const possessive = (name) => (name ? `${B(name)}को` : "");
+const yearsOld = (fromIso, toIso) => (Date.parse(toIso) - Date.parse(fromIso)) / (365.25 * 86400000);
+
+function chinaText(k, name) {
+  const p = k.panchanga;
+  const bs = k.bs;
+  const head = `विक्रम संवत् ${B(dv(bs.year))}, शाके ${B(dv(k.shaka))} साल ${B(`${cal.monthNames[bs.month - 1]} ${dv(bs.day)}`)} गते`;
+  const who = name ? `${B(placeName(k))}मा ${possessive(name)} जन्म भयो।` : `${B(placeName(k))}मा जन्म भयो।`;
+  if (!p) {
+    const [y, m, d] = k.input.date.split("-").map(Number);
+    const range = dayMoonRange(k.input.date, k.input.place);
+    const nak = range.nakshatra.map(B).join(" वा ");
+    const rashi = range.rashi.map(B).join(" वा ");
+    return `<p>${head} ${B(VARA[new Date(Date.UTC(y, m - 1, d)).getUTCDay()])}का दिन ${who}
+ त्यस दिन चन्द्रमा ${nak} नक्षत्र${range.nakshatra.length > 1 ? "मध्ये एकमा" : "मा"} र ${rashi} राशिमा थिए।</p>
+<p class="k-note">जन्म समय नभएकाले लग्न, घडी-पला र भाव निकालिएका छैनन्।${range.rashi.length > 1 ? " त्यस दिन चन्द्रमाले राशि बदलेकाले चन्द्र राशि र नामाक्षर निश्चित भन्न सकिँदैन।" : ""}</p>`;
+  }
+  const charan = ORDINAL[k.planets.Moon.pada - 1];
+  const tithi = `${B(p.paksha + " पक्ष")}को ${B(p.tithi)} तिथि`;
+  return `<p>${head} ${B(p.vara)}, ${tithi}, ${B(p.nakshatra)} नक्षत्रको ${B(charan)} चरण, ${B(p.yoga)} योग र ${B(p.karana)} करणमा,
+ सूर्योदयपछि ${B(dv(p.ghati))} घडी ${B(dv(p.pala))} पला बितेपछि ${B(RASHI[k.lagna.sign])} लग्नमा ${who}
+ चन्द्र राशि ${B(k.moonRashi)}; नामको पहिलो अक्षर ${B(`‘${k.namakshar}’`)}।</p>${p.beforeSunrise
+    ? '<p class="k-note">सूर्योदयअघिको जन्म भएकाले परम्पराअनुसार अघिल्लो दिनको बार र गते लेखिएको छ।</p>' : ""}`;
+}
+
+function dashaHtml(k) {
+  const birth = k.input.date;
+  const span = 100;
+  const age = yearsOld(birth, todayIso);
+  const bars = [], ticks = [];
+  for (const m of k.dasha.mahadashas) {
+    const a = Math.max(0, yearsOld(birth, m.start)), b = Math.min(span, yearsOld(birth, m.end));
+    if (b <= 0 || a >= span) continue;
+    const now = age >= a && age < b;
+    bars.push(`<div class="k-dseg${now ? " now" : ""}" style="left:${a}%;width:${b - a}%"><span>${GRAHA_NAME[m.lord]}</span></div>`);
+    if (b < span) ticks.push(`<span style="left:${b}%">${dv(Math.round(b))}</span>`);
+  }
+  const marker = age >= 0 && age < span ? `<div class="k-dnow" style="left:${age}%"><span>अहिले, ${dv(Math.floor(age))} वर्ष</span></div>` : "";
+  const run = runningDasha(k.dasha, todayIso);
+  const bsOf = (iso) => { try { const b = cal.bsDate(iso); return `वि.सं. ${dv(b.year)} ${cal.monthNames[b.month - 1]}`; } catch { return `ई.सं. ${iso.slice(0, 4)}`; } };
+  const nowText = run
+    ? `<p>अहिले ${B(GRAHA_NAME[run.maha.lord])}को महादशा (${bsOf(run.maha.start)} – ${bsOf(run.maha.end)}) चलिरहेको छ। यसभित्र ${B(GRAHA_NAME[run.antar.lord])}को अन्तर्दशा ${bsOf(run.antar.end)} सम्म रहन्छ।</p>`
+    : "";
+  const bal = k.dasha.balance;
+  return `<p class="k-lead">विंशोत्तरी दशा: जन्मदेखि कुन ग्रहको पालो कहिले। तलका अङ्क उमेर हुन्।</p>
+<div class="k-dasha" aria-hidden="true"><div class="k-dbar">${bars.join("")}${marker}</div><div class="k-dticks"><span style="left:0">जन्म</span>${ticks.join("")}</div></div>
+${nowText}<p class="k-note">जन्मबेला ${GRAHA_NAME[bal.lord]}को दशा बाँकी: ${dv(bal.years.toFixed(1))} वर्ष (पूरा ${dv(DASHA_YEARS[bal.lord])} वर्षमध्ये)।</p>`;
+}
+
+function bhavaHtml(k) {
+  const sav = k.ashtakavarga.sav;
+  const houses = BHAVA.map((name, i) => ({ i, name, gloss: BHAVA_GLOSS[i], pts: sav[(k.lagna.sign + i) % 12] }));
+  const sorted = [...houses].sort((a, b) => b.pts - a.pts);
+  const list = (hs) => hs.map((h) => `${esc(h.name)} (${esc(h.gloss)}, ${dv(h.pts)})`).join(", ");
+  return `<div class="k-pair">${bhavaSvg(sav, k.lagna.sign)}<div>
+<p>गाढा रङ भएको भाव यस कुण्डलीमा बलियो छ, फिक्का भएको कमजोर। अङ्क सर्वाष्टकवर्गका बिन्दु हुन्; २८ भन्दा बढी भए राम्रो मानिन्छ।</p>
+<p><b>बलियो:</b> ${list(sorted.slice(0, 3))}</p><p><b>कमजोर:</b> ${list(sorted.slice(-3).reverse())}</p></div></div>`;
+}
+
+function tableHtml(k) {
+  const rows = GRAHAS.map((g) => {
+    const p = k.planets[g];
+    const state = [p.dignity && DIGNITY[p.dignity], p.retrograde && "वक्री", p.combust && "अस्त"].filter(Boolean).join(", ");
+    const deg = Math.floor(p.deg), min = Math.floor((p.deg - deg) * 60);
+    return `<tr><th scope="row">${GRAHA_NAME[g]}</th><td>${RASHI[p.sign]} ${dv(deg)}°${dv(String(min).padStart(2, "0"))}′</td>
+<td>${NAKSHATRA[p.nakshatra]} ${dv(p.pada)}</td><td>${dv(p.house)}</td><td>${RASHI[p.navamsha]}</td><td>${state || "—"}</td></tr>`;
+  });
+  const lag = k.lagna ? `<tr><th scope="row">लग्न</th><td>${RASHI[k.lagna.sign]} ${dv(Math.floor(k.lagna.deg))}°</td><td>${NAKSHATRA[k.lagna.nakshatra]} ${dv(k.lagna.pada)}</td><td>१</td><td>${RASHI[k.lagna.navamsha]}</td><td>—</td></tr>` : "";
+  return `<details class="k-table"><summary>ग्रहको पूरा तालिका</summary><div class="k-scroll"><table>
+<thead><tr><th>ग्रह</th><th>राशि, अंश</th><th>नक्षत्र, चरण</th><th>भाव</th><th>नवांश</th><th>अवस्था</th></tr></thead>
+<tbody>${lag}${rows.join("")}</tbody></table></div>
+<p class="k-note">भाव ${k.lagna ? "लग्नबाट" : "चन्द्र राशिबाट"} गनिएको। अयनांश: चित्रपक्ष (${dv(k.ayanamsa.toFixed(2))}°)।</p></details>`;
+}
+
+function manglikHtml(k, name) {
+  const hits = k.manglik.positions.filter((m) => m.dosha);
+  const who = name ? `${esc(name)}को` : "यस";
+  if (!hits.length) return `<p>${who} कुण्डलीमा मङ्गल दोष देखिँदैन।</p>`;
+  const where = hits.map((m) => `${m.label}बाट ${dv(m.house)} औँ`).join(", ");
+  const main = k.manglik.fromLagna ?? hits.some((m) => m.label === "चन्द्र");
+  return `<p>${who} कुण्डलीमा मङ्गल ${where} भावमा छ${main ? "; त्यसैले मङ्गल दोष मानिन्छ" : "; लग्नबाट नभएकाले यसलाई हल्का मानिन्छ"}।</p>`;
+}
+
+function areasHtml(k) {
+  const cards = lifeAreas(k).map((a) => {
+    const reasons = a.reasons.map((r) => `<li class="${r.effect > 0 ? "plus" : r.effect < 0 ? "minus" : "zero"}"><span aria-hidden="true">${r.effect > 0 ? "▲" : r.effect < 0 ? "▼" : "•"}</span> ${esc(r.text)}</li>`).join("");
+    return `<details class="k-area ${a.band}"><summary><span class="k-an">${esc(a.name)}</span><span class="k-band">${BAND_NAME[a.band]}</span>
+<span class="k-about">${esc(a.about)}</span></summary><ul class="k-why">${reasons}</ul>
+${explainButton("area", "यो पक्ष बुझाइदिनुहोस्", a.id)}</details>`;
+  }).join("");
+  const note = k.lagna
+    ? "हरेक पक्ष त्यसको भाव, भावको स्वामी, त्यहाँ बसेका र दृष्टि दिने ग्रह, अष्टकवर्ग र कारक ग्रहबाट हेरिएको हो। कारण हेर्न पक्षमा थिच्नुहोस्।"
+    : "जन्म समय नभएकाले भाव चन्द्र राशिबाट गनिएको छ र अष्टकवर्ग समावेश छैन; त्यसैले यो अनुमान कमजोर हुन्छ। कारण हेर्न पक्षमा थिच्नुहोस्।";
+  const ys = yogas(k);
+  const yogaHtml = ys.length
+    ? `<h3 class="k-h3">विशेष योग</h3><ul class="k-yogas">${ys.map((y) => `<li><b>${esc(y.name)}</b> — ${esc(y.text)}</li>`).join("")}</ul>`
+    : "";
+  return `<p class="k-lead">${note}</p><div class="k-areas">${cards}</div>${yogaHtml}`;
+}
+
+function explainButton(kind, label, area = "") {
+  if (!root.dataset.endpoint) return "";
+  return `<div class="k-ai" data-kind="${kind}"${area ? ` data-area="${area}"` : ""}><button type="button" class="k-aibtn">${label}</button>
+<span class="k-aisend">थिच्दा जन्म मिति, समय र ठाउँ हाम्रो सर्भरमा पठाइन्छ; नाम पठाइँदैन।</span>
+<div class="k-aiout" role="status" aria-live="polite"></div></div>`;
+}
+
+function personHtml(k, name) {
+  const charts = k.lagna
+    ? `<div class="k-pair"><figure>${chartSvg(k.lagna.sign, (g) => k.planets[g].sign, { label: "लग्न कुण्डली" })}<figcaption>लग्न कुण्डली</figcaption></figure>
+<figure class="k-small">${chartSvg(k.lagna.navamsha, (g) => k.planets[g].navamsha, { label: "नवांश कुण्डली", small: true })}<figcaption>नवांश</figcaption>
+<p class="k-note">ल लग्न, सू सूर्य, चं चन्द्र, मं मङ्गल, बु बुध, गु बृहस्पति, शु शुक्र, श शनि, रा राहु, के केतु। सानो अङ्क राशि हो।</p></figure></div>`
+    : `<div class="k-pair"><figure>${chartSvg(k.planets.Moon.sign, (g) => k.planets[g].sign, { label: "चन्द्र कुण्डली", lagnaMark: false })}<figcaption>चन्द्र कुण्डली (जन्म समय नभएकाले चन्द्र राशिलाई पहिलो घर मानिएको)</figcaption></figure>
+<p class="k-note">सू सूर्य, चं चन्द्र, मं मङ्गल, बु बुध, गु बृहस्पति, शु शुक्र, श शनि, रा राहु, के केतु। सानो अङ्क राशि हो।</p></div>`;
+  return `<div class="k-scroll-text"><p class="k-om">॥ स्वस्ति श्री ॥</p>${chinaText(k, name)}<p class="k-om">॥ शुभम् ॥</p></div>
+${explainButton("overview", "यो चिना सरल भाषामा बुझाइदिनुहोस्")}
+${charts}
+<h2>जीवनका पक्ष</h2>${areasHtml(k)}
+<h2>जीवनको रेखा</h2>${dashaHtml(k)}
+${explainButton("period", "अहिलेको दशाबारे बुझाइदिनुहोस्")}
+${k.ashtakavarga ? `<h2>बाह्र भाव</h2>${bhavaHtml(k)}` : ""}
+<h2>मङ्गल दोष</h2>${manglikHtml(k, name)}
+${tableHtml(k)}`;
+}
+
+function milanHtml(people, groom) {
+  const [g, b] = groom === 0 ? people : [people[1], people[0]];
+  const res = gunMilan(g.k, b.k);
+  const nm = (p, fallback) => esc(p.name || fallback);
+  const rows = res.kootas.map((k, i) => {
+    const dots = Array.from({ length: k.max }, (_, j) => `<i class="${k.score >= j + 1 ? "on" : k.score > j ? "half" : ""}"></i>`).join("");
+    return `<li><span class="k-kn">${k.koota} <small>${KOOTA_GLOSS[i]}</small></span><span class="k-dots" aria-hidden="true">${dots}</span>
+<span class="k-ks">${dv(k.max)} मा ${dv(k.score)}</span><span class="k-kw">${esc(k.groom)} · ${esc(k.bride)}</span></li>`;
+  });
+  const dosha = people.map((p) => p.k.manglik.fromLagna ?? p.k.manglik.positions.some((m) => m.label === "चन्द्र" && m.dosha));
+  const doshaText = dosha[0] && dosha[1] ? "दुवैको कुण्डलीमा मङ्गल दोष भएकाले परम्परामा यसलाई मिलेको मानिन्छ।"
+    : dosha[0] || dosha[1] ? `मङ्गल दोष ${nm(people[dosha[0] ? 0 : 1], dosha[0] ? "पहिलो व्यक्ति" : "जोडी")}को कुण्डलीमा मात्र छ।`
+    : "कसैको कुण्डलीमा मङ्गल दोष देखिँदैन।";
+  return `<h2>गुण मिलन</h2>
+<p class="k-roles">वर: <b>${nm(g, "पहिलो")}</b> · कन्या: <b>${nm(b, "दोस्रो")}</b> <button type="button" class="k-swap">साट्नुहोस्</button></p>
+<p class="k-big">छत्तीस गुणमध्ये ${B(dv(res.total))} मिल्छन्।</p>
+<ul class="k-koota">${rows.join("")}</ul>
+<p>परम्परामा अठार वा बढी गुण मिले विवाह हुन सक्ने मानिन्छ। ${doshaText}</p>
+${explainButton("match", "यो मिलन सरल भाषामा बुझाइदिनुहोस्")}`;
+}
+
+// ------------------------------------------------------------------ run
+
+let current = null;
+
+function render() {
+  const { people, groom } = current;
+  const out = $("#k-result");
+  const pair = people.length === 2;
+  const label = (p, i) => (p.name ? `${esc(p.name)}को चिना` : i === 0 ? "तपाईंको चिना" : "जोडीको चिना");
+  out.innerHTML = `${pair ? `<div class="k-tabs" role="tablist">${people.map((p, i) => `<button type="button" role="tab" class="k-rtab" aria-selected="${i === 0}" data-i="${i}">${label(p, i)}</button>`).join("")}<button type="button" role="tab" class="k-rtab" aria-selected="false" data-i="m">गुण मिलन</button></div>` : ""}
+${people.map((p, i) => `<section class="k-person" data-i="${i}"${i ? " hidden" : ""}>${personHtml(p.k, p.name)}</section>`).join("")}
+${pair ? `<section class="k-person" data-i="m" hidden>${milanHtml(people, groom)}</section>` : ""}`;
+  out.hidden = false;
+}
+
+$("#k-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const active = root.dataset.pair ? forms : forms.slice(0, 1);
+  const people = [];
+  for (const [i, fs] of active.entries()) {
+    const r = readPerson(fs);
+    if (r.error) {
+      showPerson(i);
+      $(".k-err", fs).textContent = r.error;
+      $(`[name=${r.field}]`, fs)?.focus();
+      return;
+    }
+    people.push({ ...r.value, k: kundali(r.value, { bsDate: cal.bsDate, namakshar }) });
+  }
+  current = { people, groom: current?.groom ?? 0 };
+  save();
+  $(".k-forget", root).hidden = false;
+  render();
+  $("#k-result").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+$("#k-result").addEventListener("click", async (e) => {
+  const tab = e.target.closest(".k-rtab");
+  if (tab) {
+    $$(".k-rtab").forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+    $$(".k-person").forEach((s) => { s.hidden = s.dataset.i !== tab.dataset.i; });
+    return;
+  }
+  if (e.target.closest(".k-swap")) {
+    current.groom = 1 - current.groom;
+    const sec = $('.k-person[data-i="m"]');
+    sec.innerHTML = milanHtml(current.people, current.groom);
+    return;
+  }
+  const btn = e.target.closest(".k-aibtn");
+  if (btn) {
+    const box = btn.closest(".k-ai");
+    const person = box.closest(".k-person");
+    const who = person.dataset.i === "m" ? current.people : [current.people[Number(person.dataset.i)]];
+    const { explainChart } = await import("./explain.js");
+    explainChart(root.dataset.endpoint, box, box.dataset.kind, who, current.groom, box.dataset.area);
+  }
+});
+
+if (restore()) {
+  $(".k-forget", root).hidden = false;
+  showPerson(0);
+}
+root.classList.add("ready");

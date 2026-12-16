@@ -1,5 +1,18 @@
 # पात्रो/राशिफल: Project Plan
 
+**Build-time calendar (2026-12-15):** an independent audit
+(`reviews/06_independent_audit.md`) confirmed all 549 committed days and found
+that the fixed span was the main risk: when it ends, the coverage check stops
+every deploy. `horoscope/engine/` now computes any date after the committed
+span during the build, into git-ignored `content/computed/`. Committed months
+remain the reviewed source and win on overlap; the renderer is unchanged apart
+from reading both folders. The engine reproduces every committed name and
+rashifal field exactly and every clock time to the minute or its neighbour.
+Deploys treat a missing date as a warning. Still open from the audit: the
+राशिफल uses the Moon's sign at sunrise for the whole day; the rating depends on
+tithi class and yoga as well as the cited house rule; written prose stops at
+2026-09-30.
+
 **Freshness repair (2026-10-30):** the committed data ended on September 30,
 so daily site rebuilds could not display October's calendar. Extend the computed
 source through December 2027, check current-date coverage in validation and

@@ -26,6 +26,8 @@ jobs:
       - run: python3 pipeline/validate.py
       # 2) public-source hygiene: private local bindings stay private
       - run: python3 pipeline/check_public_tree.py
+      - run: node --test horoscope/engine/tests/*.mjs
+      - run: node horoscope/engine/compute.mjs
       - run: python3 pipeline/check_patro_coverage.py
       # 3) archived pages contain no executable or comment data
       - run: python3 pipeline/sanitize_extracted_html.py --check

@@ -37,7 +37,14 @@ jobs:
       - run: node roman_nepali_transliteration/poc/test_engine.mjs
       - run: node roman_nepali_transliteration/eval/regression.mjs
       - run: node --test chhanda_writer/tests/*.mjs
-      - run: python3 pipeline/check_patro_coverage.py
+      - run: node --test horoscope/engine/tests/*.mjs
+      # Days past the committed calendar are computed here, so coverage never
+      # expires. A calendar problem must not block the rest of the site: the
+      # page falls back to its newest date with a notice.
+      - name: Compute calendar days past the committed data
+        run: node horoscope/engine/compute.mjs
+        continue-on-error: true
+      - run: python3 pipeline/check_patro_coverage.py --warn-only
       - uses: r-lib/actions/setup-pandoc@v2      # for reader.epub
       - run: pip install fonttools brotli         # for the font subset
       # The repo holds ONLY sources (metadata.json, text.txt, source PDF/HTML). Every

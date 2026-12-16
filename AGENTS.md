@@ -149,11 +149,26 @@ author dir == `author.id`; `text.txt` non-empty Devanagari; `rights.status` ∈
   benchmark. The offline `chhanda_writer/pipeline/suggest.mjs --unreviewed` creates
   a candidate report without modifying metadata. Verify tags, filters and writer
   presets with `pipeline/tests/browser/prosody.cjs` after building the search index.
-- **Patro coverage**: daily builds render committed `horoscope/content/panchanga-*.json`;
-  rebuilding cannot create missing dates. Run `pipeline/check_patro_coverage.py`
-  before publishing and extend dates with `horoscope/pipeline/export_month.py`
-  using the calendar environment. Exports checkpoint each month; `--skip-existing`
-  resumes a batch. Keep stale-date notices and multi-day transition labels accurate.
+- **Patro coverage**: `horoscope/content/panchanga-*.json` is committed, reviewed source
+  and wins for the dates it holds. Later dates are computed at build time by
+  `horoscope/engine/compute.mjs` into the git-ignored `horoscope/content/computed/`,
+  so the calendar no longer expires; never commit that folder. The engine mirrors
+  `horoscope/pipeline/` and is regression-tested against the committed months
+  (`node --test horoscope/engine/tests/*.mjs`). Template text and नामाक्षर are shared
+  through `horoscope/rashifal_templates.json`; change a rule in both implementations.
+  To extend the committed months, use `horoscope/pipeline/export_month.py` with the
+  calendar environment (`--skip-existing` resumes a batch). Deploys run the coverage
+  check with `--warn-only`; pull requests run it strictly. Keep stale-date notices
+  and multi-day transition labels accurate.
+- **चिना** (`write_kundali_page`): `/kundali/`, linked from the patro. The chart is
+  computed in the browser by `horoscope/engine/kundali.mjs` (rules:
+  `horoscope/kundali.md`), which must stay free of file access: `angas.mjs` and
+  `bs-core.mjs` are the browser-safe halves of `panchanga.mjs` and `bs.mjs`. Page
+  sources live in `assets/kundali/`; the build copies them with the engine into one
+  content-hashed folder. Easy input comes first: one person by default, BS/AD chosen
+  from the year when unambiguous, places from a list. Birth details stay in the
+  browser unless the reader presses an explanation button, which says what it sends;
+  those buttons appear only when the build has `--reader-endpoint`.
 
 ## Git / deploy
 

@@ -1,0 +1,92 @@
+# चिना (kundali) — rules
+
+The `/kundali/` page computes a birth chart in the browser with
+`horoscope/engine/kundali.mjs`. These are the conventions it follows. Change a
+rule here and in the code together; `horoscope/engine/tests/kundali.mjs` checks
+them against an independent reference (`tests/fixtures/kundali-reference.json`).
+
+## Astronomy
+
+- Positions as in the patro (`sky.mjs`): apparent geocentric longitudes on the
+  true ecliptic of date, **True Chitra Paksha** ayanamsa (Spica at 180°). The
+  reference uses Lahiri; the two differ by about 0.01–0.03° for recent births.
+- Rahu is the **mean** node (Meeus 47.7); Ketu is opposite. Their motion is
+  always retrograde and is not reported as वक्री.
+- Lagna from apparent sidereal time and the true obliquity at the birthplace.
+- **Clock:** Nepal used local mean time (+5:41:16) until 1920, **+5:30 until the
+  end of 1985**, and +5:45 from 1986-01-01. Births outside Nepal give their own
+  offset.
+
+## Chart
+
+- Whole-sign houses from the lagna. Without a birth time there is no lagna:
+  houses count from the Moon's sign (चन्द्र कुण्डली) and the navamsha,
+  ashtakavarga and घडी/पला are omitted.
+- Navamsha: the sign of `floor(longitude / 3°20′) mod 12`.
+- Dignity: exaltation/debilitation, moolatrikona, own sign, then the compound
+  (पञ्चधा) relationship with the sign lord: natural (BPHS) plus temporal
+  (2, 3, 4, 10, 11, 12 from the planet are friends).
+- Combust within 12° (Moon), 17° (Mars), 14°/12° retrograde (Mercury),
+  11° (Jupiter), 10°/8° retrograde (Venus), 15° (Saturn) of the Sun.
+- Ashtakavarga: Parashari benefic places; sarvashtakavarga totals 337.
+- Vimshottari dasha from the Moon's nakshatra, years of 365.25 days.
+- मङ्गल दोष: Mars in houses 1, 2, 4, 7, 8 or 12 counted from the lagna, the
+  Moon and Venus. Only the count from the lagna (from the Moon when the time is
+  unknown) is called a दोष; the others are shown as milder.
+
+## The चिना sentence
+
+- The Hindu day runs sunrise to sunrise **at the birthplace**: a birth before
+  sunrise takes the previous day's बार and गते, and घडी/पला (24 min / 24 s)
+  count from that sunrise.
+- तिथि, नक्षत्र, योग, करण at the moment of birth. Charan is the Moon's pada.
+- शाके = BS − 135, or BS − 134 in चैत्र after the new moon that falls with the
+  Sun in मीन (चैत्र शुक्ल प्रतिपदा).
+- नामाक्षर from `rashifal_templates.json`, the patro's own table: the Moon's
+  pada within its sign.
+
+## गुण मिलन (अष्टकूट)
+
+Groom and bride are chosen by the reader (`साट्नुहोस्`). Varna, vashya, yoni,
+gana and nadi tables are the common North Indian ones; tara counts both ways
+(1½ each, remainders 3, 5, 7 inauspicious); bhakoot loses all seven for 2/12,
+5/9 and 6/8. Gana: देव–राक्षस scores 0 for a देव groom and 1 for a राक्षस
+groom. These tables differ between traditions; this one reproduces the
+reference.
+
+## Explanations (optional)
+
+With `--reader-endpoint …/api/explain`, the page also offers explanation
+buttons that call the Worker's `/api/kundali`. The browser sends birth numbers
+only (never the name). The Worker recomputes the chart with this same engine
+and gives the model discrete facts (signs, houses, dignities, dasha lords,
+koota scores), so neither the prompt nor its cache key holds a birth date,
+time or place.
+
+## जीवनका पक्ष (`areas.mjs`)
+
+Twelve areas, each a house with its कारक: स्वभाव (1, सूर्य), धन (2, बृहस्पति),
+साहस (3, मङ्गल), घर (4, चन्द्र), विद्या (5, बुध), सन्तान (5, बृहस्पति), जागिर (6, शनि),
+विवाह (7, शुक्र), भाग्य (9, बृहस्पति+सूर्य), पेसा (10, सूर्य+शनि), आम्दानी (11, बृहस्पति),
+खर्च/विदेश (12, शनि+केतु). There is deliberately no area for the 8th house (आयु) or
+for health.
+
+Each factor adds a signed point and is shown to the reader as a reason:
+
+| factor | + | − |
+|---|---|---|
+| house lord's house | own house +2; केन्द्र/त्रिकोण +2; 2nd/11th +1 | दुःस्थान (6/8/12) −2, except when the area's own house is a दुःस्थान (विपरीत) |
+| lord's sign (skipped if in own house) | उच्च/मूलत्रिकोण/स्व +2; (अधि)मित्र +1 | (अधि)शत्रु −1; नीच −2; अस्त −1 |
+| planets in the house | शुभ (बृहस्पति, शुक्र, बुध, बढ्दो चन्द्र) +1, at most two; पाप in उपचय (3/6/10/11) +1 | पाप elsewhere −1 |
+| aspect | बृहस्पति +1 | शनि −1 (not in उपचय) |
+| sarvashtakavarga of the house | ≥32 +2; 29–31 +1 | 23–25 −1; ≤22 −2 |
+| each कारक (if not the lord) | उच्च/स्व/मूलत्रिकोण +1 | नीच −1; in a दुःस्थान −1 (unless the area's house is one) |
+
+A नीच planet whose sign lord or exaltation-sign lord is in a केन्द्र from the
+lagna or the Moon has नीचभङ्ग: it scores 0 and the reason says so. Band:
+total ≥3 बलियो, ≤−2 ध्यान दिनुपर्ने, else मिश्रित. Without a birth time,
+houses count from the Moon's sign and ashtakavarga is left out; the page says so.
+
+योग listed: गजकेसरी (बृहस्पति in a केन्द्र from the Moon), चन्द्र-मङ्गल (same
+sign), the five महापुरुष (मङ्गल/बुध/बृहस्पति/शुक्र/शनि own or exalted in a केन्द्र
+from the lagna), हर्ष/सरल/विमल विपरीत राजयोग (lord of 6/8/12 in 6/8/12), नीचभङ्ग.

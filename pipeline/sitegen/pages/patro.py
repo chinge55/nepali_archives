@@ -1,10 +1,14 @@
 """Committed-data पात्रो and राशिफल pages."""
 
 import json
-from datetime import date
+from datetime import date, timedelta
 
 from ..config import SITE_NAME
 from ..text import DEVNUM, devnum, esc
+from .kundali import kundali_available
+
+# How many days of /patro/today/<date>.txt to write ahead of the build date.
+TODAY_AHEAD = 60
 
 def write_patro_page(context, page, assets):
     """Render /patro/ (today NPT) + one archived page per committed date
@@ -15,8 +19,12 @@ def write_patro_page(context, page, assets):
     Returns True if written."""
     content = context.root / "horoscope" / "content"
     days = {}
-    for f in sorted(content.glob("panchanga-*.json")):
-        days.update(json.loads(f.read_text(encoding="utf-8"))["days"])
+    # content/computed/ is build output from horoscope/engine/compute.mjs for
+    # dates past the committed data. It is read first so that committed,
+    # reviewed days win wherever the two overlap.
+    for folder in (content / "computed", content):
+        for f in sorted(folder.glob("panchanga-*.json")):
+            days.update(json.loads(f.read_text(encoding="utf-8"))["days"])
     if not days:
         print("patro: no committed panchanga data — page skipped")
         return False
@@ -24,13 +32,14 @@ def write_patro_page(context, page, assets):
     for f in sorted(content.glob("20??-??.json")):
         prose_all.update(json.loads(f.read_text(encoding="utf-8"))["days"])
     npt_today = context.build_date.isoformat()
+    china = kundali_available(context.root)
     today_iso = max((d for d in days if d <= npt_today), default=min(days))
 
-    def render(iso, *, dated):
+    def render(iso, *, dated, today=npt_today):
         p = days[iso]
         prose = prose_all.get(iso, {})
         depth = 2 if dated else 1
-        stale = not dated and iso != npt_today
+        stale = not dated and iso != today
         status = ("" if dated else
                   f'<p id="patro-stale" class="pt-stale{" is-stale" if stale else ""}" role="status" data-pagefind-ignore>'
                   f'यो पात्रो पुरानो छ। यहाँ {esc(iso)} को पात्रो देखाइएको छ; आजको विवरण उपलब्ध छैन।</p>')
@@ -66,6 +75,10 @@ def write_patro_page(context, page, assets):
             tiles.append(f"""<button class="zt" type="button" data-rashi="{esc(r['rashi'])}" aria-pressed="false">
 {esc(r['rashi'])}<span class="dot v-{r['valence']}"></span><span class="ltr">{esc(letters)}</span></button>""")
 
+        up = "../" if dated else ""
+        china_link = (f'<p class="pt-china"><a href="{up}../kundali/">आफ्नो चिना हेर्नुहोस् →</a> '
+                      '<span>जन्म मिति, समय र ठाउँबाट कुण्डली र गुण मिलन</span></p>\n\n'
+                      if china else "")
         crumb = ('<nav class="crumb"><a href="../">← आजको पात्रो</a></nav>\n'
                  if dated else "")
         body = f"""{crumb}<h1 class="pt">पात्रो</h1>
@@ -83,6 +96,7 @@ def write_patro_page(context, page, assets):
 <p class="pt-ashtam">यस मितिमा <b>{esc(p['chandrashtama_rashi'])}</b> राशिका लागि चन्द्राष्टम छ ·
 तिथि वर्ग: {esc(p['tithi_class'])}</p>
 
+{china_link}
 <h2>राशिफल</h2>
 <div class="zg" id="zg">
 {''.join(tiles)}
@@ -126,4 +140,16 @@ def write_patro_page(context, page, assets):
         d = out / iso
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(render(iso, dated=True), encoding="utf-8")
+    # /patro/ as it should read on each coming day. The patro-today Worker
+    # (workers/patro-today) serves the file for the current Nepal date at
+    # /patro/, so the page turns over at midnight without a rebuild. Not
+    # .html: these are not pages of their own, and stay out of the sitemap,
+    # the search index and the link check.
+    ahead = (context.build_date + timedelta(days=TODAY_AHEAD)).isoformat()
+    today_dir = out / "today"
+    today_dir.mkdir(exist_ok=True)
+    for iso in days:
+        # One day back as well, for a build that runs just before midnight.
+        if (context.build_date - timedelta(days=1)).isoformat() <= iso <= ahead:
+            (today_dir / f"{iso}.txt").write_text(render(iso, dated=False, today=iso), encoding="utf-8")
     return True

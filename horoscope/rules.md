@@ -13,7 +13,11 @@
 
 ## Engineering rules
 - Deterministic critical path: Skyfield (MIT) + JPL DE440 + owned anga layer
-  + nepali-datetime (Apache-2.0). Reproducible from sources on any machine.
+  + nepali-datetime (MIT). Reproducible from sources on any machine.
+- Dates past the committed months are computed at build time by
+  `horoscope/engine/` (plain JavaScript, one vendored MIT library, no
+  downloads). It follows the same conventions and is regression-tested
+  against the committed months; the Python pipeline stays the reference.
 - NO AGPL in the pipeline or requirements (swisseph/pyswisseph/drik-panchanga/
   PyJHora). A local swetest binary may serve as an OFFLINE validation oracle;
   it is never shipped, never imported, never in CI.
