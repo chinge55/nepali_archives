@@ -58,11 +58,23 @@ const pad2 = (n) => String(n).padStart(2, "0");
 const isBsOn = (fs) => $("[data-cal=bs]", fs).getAttribute("aria-pressed") === "true";
 const press = (group, on) => $$("button", group).forEach((b) => b.setAttribute("aria-pressed", String(b === on)));
 
-function findPlace(text) {
-  const t = text.trim().toLowerCase();
-  if (!t) return null;
-  return places.find((p) => p.ne === text.trim() || p.en.toLowerCase().split(" ").includes(t) || p.en.toLowerCase() === t) || null;
+/**
+ * The places a typed name can mean. A full Nepali or English name is exact;
+ * a single word of an English name ("Khalanga") may match several places,
+ * and the caller must then ask which.
+ */
+function placeMatches(text) {
+  const raw = text.trim(), t = raw.toLowerCase();
+  if (!t) return [];
+  const exact = places.filter((p) => p.ne === raw || p.en.toLowerCase() === t);
+  if (exact.length) return exact;
+  return places.filter((p) => p.en.toLowerCase().split(" ").includes(t));
 }
+const findPlace = (text) => { const m = placeMatches(text); return m.length === 1 ? m[0] : null; };
+const ambiguousPlace = (text) => {
+  const m = placeMatches(text);
+  return m.length > 1 ? `‘${text.trim()}’ नामका ${dv(m.length)} ठाउँ छन्: ${m.map((p) => p.ne).join(", ")}। पूरा नाम छान्नुहोस्।` : null;
+};
 
 /**
  * The three numbers of a typed date, in any common form: २०५५/४/१५,
@@ -128,11 +140,15 @@ function readPerson(fs) {
   }
   let place;
   if ($("[name=custom]", fs).checked) {
-    const lat = Number(latin(v("lat"))), lon = Number(latin(v("lon"))), off = Number(latin(v("off")));
-    if (!v("lat").trim() || !v("lon").trim() || !(Math.abs(lat) <= 66) || !(Math.abs(lon) <= 180) || !(Math.abs(off) <= 14)) return { error: "अक्षांश, देशान्तर र समय-अन्तर अङ्कमा लेख्नुहोस्।", field: "lat" };
-    place = { name: v("placename").trim() || null, latitude: lat, longitude: lon, offsetMinutes: Math.round(off * 60) };
+    // An empty offset means a place in Nepal: the engine then uses the clock
+    // Nepal kept on that date (local mean time, +5:30 until 1985, then +5:45).
+    const lat = Number(latin(v("lat"))), lon = Number(latin(v("lon"))), offText = v("off").trim(), off = Number(latin(offText));
+    if (!v("lat").trim() || !v("lon").trim() || !(Math.abs(lat) <= 66) || !(Math.abs(lon) <= 180) || (offText && !(Math.abs(off) <= 14))) return { error: "अक्षांश, देशान्तर र समय-अन्तर अङ्कमा लेख्नुहोस्।", field: "lat" };
+    place = { name: v("placename").trim() || null, latitude: lat, longitude: lon, ...(offText ? { offsetMinutes: Math.round(off * 60) } : {}) };
   } else {
     const p = findPlace(v("place"));
+    const many = ambiguousPlace(v("place"));
+    if (many) return { error: many, field: "place" };
     if (!p) return { error: "सूचीबाट जन्मस्थान छान्नुहोस्। सूचीमा नभए ‘सूचीमा नभएको ठाउँ’ मा चिनो लगाउनुहोस्।", field: "place" };
     place = { name: p.ne, latitude: p.lat, longitude: p.lon };
   }
@@ -168,7 +184,7 @@ function timeHint(fs) {
 function placeHint(fs) {
   const out = $(".k-placehint", fs);
   const p = findPlace($("[name=place]", fs).value);
-  out.textContent = p ? `${p.district}, ${dv(p.lat.toFixed(2))}° उ., ${dv(p.lon.toFixed(2))}° पू.` : "";
+  out.textContent = p ? `${p.district}, ${dv(p.lat.toFixed(2))}° उ., ${dv(p.lon.toFixed(2))}° पू.` : ambiguousPlace($("[name=place]", fs).value) ?? "";
 }
 
 // ---- calendar picker: one month at a time, in the chosen calendar.
@@ -237,6 +253,8 @@ function openPicker(fs) {
     const d = Number(day.dataset.d);
     const input = $("[name=date]", fs);
     input.value = isBs ? `${dv(y)}/${dv(pad2(m))}/${dv(pad2(d))}` : `${y}/${pad2(m)}/${pad2(d)}`;
+    // The date was picked in a chosen calendar: don't let the year guess switch it.
+    fs.dataset.calTouched = "1";
     input.dispatchEvent(new Event("input", { bubbles: true }));
     closePickers();
     $("[name=tm]", fs).focus();
@@ -280,7 +298,7 @@ for (const fs of forms) {
     if (name === "date") dateHint(fs);
     if (name === "tm") timeHint(fs);
     if (name === "place") placeHint(fs);
-    if (name === "notime") $(".k-time", fs).hidden = e.target.checked;
+    if (name === "notime") $$(".k-time", fs).forEach((el) => { el.hidden = e.target.checked; });
     if (name === "custom") { $(".k-custom", fs).hidden = !e.target.checked; $(".k-placepick", fs).hidden = e.target.checked; }
     $(".k-err", fs).textContent = "";
   });
@@ -310,7 +328,7 @@ function clearPerson(fs) {
   }
   press($(".k-cal", fs), $("[data-cal=bs]", fs));
   press($(".k-ampm", fs), $("[data-ampm=am]", fs));
-  $(".k-time", fs).hidden = false;
+  $$(".k-time", fs).forEach((el) => { el.hidden = false; });
   $(".k-custom", fs).hidden = true;
   $(".k-placepick", fs).hidden = false;
   $$(".k-datehint,.k-timehint,.k-placehint", fs).forEach((h) => { h.textContent = ""; h.classList.remove("bad"); });
@@ -350,7 +368,7 @@ function restore() {
     press($(".k-cal", fs), $(`[data-cal=${s.cal}]`, fs));
     press($(".k-ampm", fs), $(`[data-ampm=${s.ampm}]`, fs));
     fs.dataset.calTouched = "1";
-    $(".k-time", fs).hidden = s.notime;
+    $$(".k-time", fs).forEach((el) => { el.hidden = s.notime; });
     $(".k-custom", fs).hidden = !s.custom;
     $(".k-placepick", fs).hidden = Boolean(s.custom);
     dateHint(fs); timeHint(fs); placeHint(fs);

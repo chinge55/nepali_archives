@@ -50,8 +50,8 @@ def person_fields(index: int) -> str:
 <div class="k-with k-coords">
 <input name="lat" inputmode="decimal" aria-label="अक्षांश (उत्तर)" placeholder="अक्षांश, जस्तै २८.६">
 <input name="lon" inputmode="decimal" aria-label="देशान्तर (पूर्व)" placeholder="देशान्तर, जस्तै ७७.२">
-<input name="off" inputmode="decimal" aria-label="UTC भन्दा कति घण्टा अगाडि" value="5.75"></div>
-<p class="k-hint">अक्षांश, देशान्तर र त्यसबेलाको घडीको UTC भन्दा अगाडिको समय (घण्टामा: नेपाल ५.७५, भारत ५.५)।</p></div>
+<input name="off" inputmode="decimal" aria-label="UTC भन्दा कति घण्टा अगाडि" placeholder="नेपाल भए खाली"></div>
+<p class="k-hint">नेपालभित्रको ठाउँ भए समय-अन्तर खाली छोड्नुहोस्; जन्मेको बेलाको नेपाली घडी आफैँ लगाइन्छ। विदेशमा भए त्यसबेलाको घडी UTC भन्दा कति घण्टा अगाडि थियो लेख्नुहोस् (जस्तै भारत ५.५)।</p></div>
 <label class="k-check"><input type="checkbox" name="custom"> सूचीमा नभएको ठाउँ</label></div>
 <p class="k-err" role="alert"></p>
 </fieldset>"""
