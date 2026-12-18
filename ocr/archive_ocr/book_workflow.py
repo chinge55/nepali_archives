@@ -783,7 +783,8 @@ class BookWorkflow:
             if not self._is_ready(run, node):
                 raise InvalidTransition(f"node is not ready: {node_id}")
             now = utcnow()
-            token = secrets.token_urlsafe(24)
+            # Never start with '-': a CLI would read `--token -abc` as an option.
+            token = "t" + secrets.token_urlsafe(24)
             node.status = NodeStatus.claimed
             node.attempts += 1
             node.claimed_by = worker_id

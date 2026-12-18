@@ -28,7 +28,7 @@ python -m archive_ocr book ready <run-id> --limit <worker-slots>
 
 # Claim each coordinator node; --print-token prints only the token.
 TOKEN=$(python -m archive_ocr book claim <run-id> preflight --worker coordinator --print-token)
-python -m archive_ocr book preflight <run-id> --token "$TOKEN"
+python -m archive_ocr book preflight <run-id> --token="$TOKEN"   # "=" form: safe for any token
 python -m archive_ocr book claim <run-id> ocr --worker coordinator --lease 86400
 python -m archive_ocr book ocr <run-id> --token <claim-token>
 ```

@@ -19,14 +19,14 @@
     "ad": null
   },
   "edition": null,
-  "publisher": "कौवा प्रकाशन",
+  "publisher": "भैरव पुरस्कार गुठी",
   "description": "From the collection गलबन्दी. The essay closes with the printed note of the periodical it came from: ‘रूपरेखाबाट’. The scan of the first page (पृ. १३१) has its left margin trimmed, so the opening letters of most lines are missing. Print damaged in the source is marked […] / [?] in the text; see text.gaps.",
   "rights": {
     "status": "public-domain",
     "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
   },
   "source": {
-    "name": "गलबन्दी, भैरव अर्यालका हास्यव्यङ्ग्य (पृ. १३१–१३७) — first edition कौवा प्रकाशन, २०२६; OLE Nepal digitized copy (pustakalaya.org)",
+    "name": "गलबन्दी, भैरव अर्यालका हास्यव्यङ्ग्य (पृ. १३१–१३७) — भैरव पुरस्कार गुठी (२०६०; दोस्रो संस्करण २०६४); first edition कौवा प्रकाशन, २०२६; OLE Nepal digitized copy (pustakalaya.org)",
     "url": null,
     "pdf": "churot_kehi_jhilimili_sansmaran.pdf",
     "html": null
@@ -269,8 +269,8 @@
         "page": 13,
         "folio": "१३१",
         "cause": "trimmed",
-        "extent": "The scan of this page has its left margin trimmed; only partial strokes remain; the length is unknown.",
-        "conjecture": "Probably गरे; not confirmed by the ink."
+        "extent": "The scan of this page has its left margin trimmed; only a fragment of the last letter (र-like, with a ँ-like tick above) survives; the length is unknown.",
+        "conjecture": "Possibly गरूँ (fits the surviving tick and the sense); not confirmed by the ink."
       }
     ]
   },
