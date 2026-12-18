@@ -1,0 +1,155 @@
+{
+  "id": "tauko",
+  "title": "टाउको",
+  "title_roman": "Tauko",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "कौवा प्रकाशन",
+  "description": "From the collection गलबन्दी. The essay closes with the printed note of the periodical it came from: ‘रचनाबाट’. Print damaged in the source is marked […] / [?] in the text; see text.gaps.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "गलबन्दी, भैरव अर्यालका हास्यव्यङ्ग्य (पृ. १३८–१४३) — first edition कौवा प्रकाशन, २०२६; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "tauko.pdf",
+    "html": null
+  },
+  "pages": 6,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null,
+    "gaps": [
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-1",
+        "marker": "[…]",
+        "context": "ह[…]न, होइ[…]",
+        "page": 21,
+        "folio": "१३९",
+        "cause": "ink-loss",
+        "extent": "After ह only specks remain before न.",
+        "conjecture": "Probably हुन; not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-2",
+        "marker": "[…]",
+        "context": "ह[…]न, होइ[…] टाउका[…]",
+        "page": 21,
+        "folio": "१३९",
+        "cause": "ink-loss",
+        "extent": "A blank ink-loss span after होइ.",
+        "conjecture": "Probably होइन; not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-3",
+        "marker": "[…]",
+        "context": "होइ[…] टाउका[…] किन छैन",
+        "page": 21,
+        "folio": "१३९",
+        "cause": "ink-loss",
+        "extent": "A blank span after टाउका, then an unreadable fragment.",
+        "conjecture": null
+      },
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-4",
+        "marker": "[?]",
+        "context": "किन छैन [?] शरीरको",
+        "page": 21,
+        "folio": "१३९",
+        "cause": "ink-loss",
+        "extent": "The mark after छैन is broken (; or ?).",
+        "conjecture": "Probably ?; not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-5",
+        "marker": "[…]",
+        "context": "गुडाइदियो […]पछि तौल",
+        "page": 22,
+        "folio": "१४०",
+        "cause": "ink-loss",
+        "extent": "Faded word(s) after गुडाइदियो; प and छि are legible.",
+        "conjecture": "Probably तौलपछि; not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-6",
+        "marker": "[…]",
+        "context": "भुनभुनाइ[…]छन् गोलामा,",
+        "page": 22,
+        "folio": "१४०",
+        "cause": "ink-loss",
+        "extent": "One or more aksharas lost; only a stray े stroke and छन् remain.",
+        "conjecture": "Probably भुनभुनाइरहेछन्; not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-7",
+        "marker": "[?]",
+        "context": "चुस्न छाडे[?] बाबुको",
+        "page": 23,
+        "folio": "१४१",
+        "cause": "ink-loss",
+        "extent": "After छाड with a faint े, only a colon-like broken fragment.",
+        "conjecture": "Probably छाडेर; not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-8",
+        "marker": "[…]",
+        "context": "ब्रह्माण्ड अटाए[…]को छ मेरो",
+        "page": 23,
+        "folio": "१४१",
+        "cause": "ink-loss",
+        "extent": "A blot about one akshara wide between अटाए and को; may hide nothing.",
+        "conjecture": "Probably अटाएको; not confirmed by the ink."
+      }
+    ]
+  },
+  "formats": {
+    "pdf": "tauko.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}

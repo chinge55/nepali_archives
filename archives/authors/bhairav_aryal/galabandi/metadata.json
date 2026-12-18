@@ -1,0 +1,129 @@
+{
+  "id": "galabandi",
+  "title": "गलबन्दी",
+  "title_roman": "Galabandi",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "कौवा प्रकाशन",
+  "description": "From the collection गलबन्दी. The essay closes with the printed note of the periodical it came from: ‘रचनाबाट’. Print damaged in the source is marked […] / [?] in the text; see text.gaps.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "गलबन्दी, भैरव अर्यालका हास्यव्यङ्ग्य (पृ. १४४–१५०) — first edition कौवा प्रकाशन, २०२६; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "galabandi.pdf",
+    "html": null
+  },
+  "pages": 7,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null,
+    "gaps": [
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-1",
+        "marker": "[?]",
+        "context": "तरुनी उसक[?] साध्य",
+        "page": 30,
+        "folio": "१४८",
+        "cause": "ink-loss",
+        "extent": "An ink blot covers the vowel sign after उसक.",
+        "conjecture": "Probably उसको / उसका; not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-2",
+        "marker": "[?]",
+        "context": "त्यसैले हत[?] उसका चुट्कीको",
+        "page": 30,
+        "folio": "१४८",
+        "cause": "ink-loss",
+        "extent": "An ink blot covers the akshara after हत.",
+        "conjecture": "Probably हत्या; not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-3",
+        "marker": "[?]",
+        "context": "बाड्ले [?] । मर्दामर्दै",
+        "page": 30,
+        "folio": "१४८",
+        "cause": "ink-loss",
+        "extent": "A faded word of one akshara-cluster before ।.",
+        "conjecture": "Probably झैं; not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-4",
+        "marker": "[?]",
+        "context": "परलोकमा [?]सको गाँड",
+        "page": 30,
+        "folio": "१४८",
+        "cause": "ink-loss",
+        "extent": "The first letter is faded to specks.",
+        "conjecture": "Probably उसको; not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-5",
+        "marker": "[?]",
+        "context": "जान्छ स[?]सर । उसको",
+        "page": 30,
+        "folio": "१४८",
+        "cause": "ink-loss",
+        "extent": "The middle akshara is faded.",
+        "conjecture": "Probably सरासर; not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-6",
+        "marker": "[?]",
+        "context": "सोच्तासोच्तै [?] हर्र उड्छ",
+        "page": 30,
+        "folio": "१४८",
+        "cause": "ink-loss",
+        "extent": "A faded word before हर्र.",
+        "conjecture": "Probably ऊ; not confirmed by the ink."
+      }
+    ]
+  },
+  "formats": {
+    "pdf": "galabandi.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}

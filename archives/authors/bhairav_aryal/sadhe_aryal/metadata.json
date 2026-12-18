@@ -1,0 +1,90 @@
+{
+  "id": "sadhe_aryal",
+  "title": "साँढे",
+  "title_roman": "Sadhe",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "कौवा प्रकाशन",
+  "description": "From the collection गलबन्दी. The essay closes with the printed note of the periodical it came from: ‘अर्पणबाट परिवर्तित’. Print damaged in the source is marked […] / [?] in the text; see text.gaps.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "गलबन्दी, भैरव अर्यालका हास्यव्यङ्ग्य (पृ. १७४–१७६) — first edition कौवा प्रकाशन, २०२६; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "sadhe_aryal.pdf",
+    "html": null
+  },
+  "pages": 3,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null,
+    "gaps": [
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-1",
+        "marker": "[?]",
+        "context": "गोरु ल[?]रलाम्र[?]",
+        "page": 58,
+        "folio": "१७६",
+        "cause": "broken-type",
+        "extent": "Faded type: the word prints roughly as लंरलाम्र; the marks above ल and after म्र cannot be read.",
+        "conjecture": "Probably लरेलाम्रे; not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-2",
+        "marker": "[?]",
+        "context": "ल[?]रलाम्र[?] जनता ।",
+        "page": 58,
+        "folio": "१७६",
+        "cause": "broken-type",
+        "extent": "Faded type: the word prints roughly as लंरलाम्र; the marks above ल and after म्र cannot be read.",
+        "conjecture": "Probably लरेलाम्रे; not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-3",
+        "marker": "[?]",
+        "context": "खुबी फ[?]कार मात्र",
+        "page": 58,
+        "folio": "१७६",
+        "cause": "broken-type",
+        "extent": "A dot-like fragment right of फ suggests a damaged vowel sign.",
+        "conjecture": "Probably फुँकार (printed on p57); not confirmed by the ink."
+      }
+    ]
+  },
+  "formats": {
+    "pdf": "sadhe_aryal.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}
