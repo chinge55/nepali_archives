@@ -1,0 +1,49 @@
+{
+  "id": "nam_pherne_dhunama",
+  "title": "नाम फेर्ने धुनमा",
+  "title_roman": "Nam Pherne Dhunama",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "भैरव पुरस्कार गुठी",
+  "description": "From the collection काउकुती.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "काउकुती, भैरव अर्यालका हास्यव्यङ्ग्य (पृ. २३–२७) — भैरव पुरस्कार गुठी (२०६०; दोस्रो संस्करण २०६४); OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "nam_pherne_dhunama.pdf",
+    "html": null
+  },
+  "pages": 5,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": "nam_pherne_dhunama.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}
