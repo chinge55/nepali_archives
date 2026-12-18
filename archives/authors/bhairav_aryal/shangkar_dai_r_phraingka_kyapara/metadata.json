@@ -1,0 +1,49 @@
+{
+  "id": "shangkar_dai_r_phraingka_kyapara",
+  "title": "शङ्कर दाइ र फ्रैङ्क क्यापरा",
+  "title_roman": "Shangkar Dai R Phraingka Kyapara",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": 2033,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "कौवा प्रकाशन",
+  "description": "From the collection दस औतार. The essay closes with the printed note of where it first appeared: (‘विदेह’ शङ्करस्मृति अङ्क २०३३ बाट).",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "दस औतार, भैरव अर्यालका हास्यव्यङ्ग्य (पृ. ३०५–३०९) — first edition कौवा प्रकाशन, २०३३; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "shangkar_dai_r_phraingka_kyapara.pdf",
+    "html": null
+  },
+  "pages": 5,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": "shangkar_dai_r_phraingka_kyapara.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}

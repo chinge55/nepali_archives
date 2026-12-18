@@ -1,0 +1,90 @@
+{
+  "id": "byanggyabinodi_debakota",
+  "title": "व्यङ्ग्यविनोदी देवकोटा : केही झल्याकझुलुक",
+  "title_roman": "Byanggyabinodi Debakota Kehi Jhalyakajhuluk",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "कौवा प्रकाशन",
+  "description": "From the collection दस औतार. The essay closes with the printed note of where it first appeared: (भानु देवकोटाविशेषाङ्कबाट (closing bracket missing in print). Quoted Devkota poems keep their printed source citations; the essay is in four numbered parts. Print damaged in the source is marked […] / [?] in the text; see text.gaps.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "दस औतार, भैरव अर्यालका हास्यव्यङ्ग्य (पृ. २७०–२८२) — first edition कौवा प्रकाशन, २०३३; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "byanggyabinodi_debakota.pdf",
+    "html": null
+  },
+  "pages": 13,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null,
+    "gaps": [
+      {
+        "status": "open",
+        "cause": "ink-loss",
+        "checked_in": "dash_autar.pdf (sha256 9051e6b7…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-1",
+        "marker": "[?]",
+        "context": "(‘रच[?]’, पूर्णाङ्क ७)",
+        "page": 22,
+        "folio": "२७४",
+        "extent": "Source citation under a quoted Devkota poem: exactly one akshara after रच is broken; only specks and a short stroke survive.",
+        "conjecture": "Probably रचना (the magazine), not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "cause": "ink-loss",
+        "checked_in": "dash_autar.pdf (sha256 9051e6b7…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-2",
+        "marker": "[…]",
+        "context": "(‘द[…]भात डुकू’",
+        "page": 28,
+        "folio": "२८०",
+        "extent": "Source citation: the letters between द and भात are broken into a stem, specks and a त-like fragment.",
+        "conjecture": "Probably दालभात, the poem's title as quoted just above; not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "cause": "ink-loss",
+        "checked_in": "dash_autar.pdf (sha256 9051e6b7…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-3",
+        "marker": "[?]",
+        "context": "अङ्क ४३[?]",
+        "page": 28,
+        "folio": "२८०",
+        "extent": "One faint, unidentifiable mark after ४३ at the end of the citation.",
+        "conjecture": "Possibly a broken closing bracket."
+      }
+    ]
+  },
+  "formats": {
+    "pdf": "byanggyabinodi_debakota.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}

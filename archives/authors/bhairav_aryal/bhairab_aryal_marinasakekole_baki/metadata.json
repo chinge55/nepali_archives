@@ -1,0 +1,49 @@
+{
+  "id": "bhairab_aryal_marinasakekole_baki",
+  "title": "भैरव अर्याल",
+  "title_roman": "Bhairab Aryal",
+  "subtitle": "(मरिनसकेकोले बाँकी)",
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "कौवा प्रकाशन",
+  "description": "From the collection दस औतार. The collection's last 'avatar', the author himself: a blank entry 'left over, since he has not yet died'. The printed page has 23 rows of dot leaders, represented here by one row; the page was scanned twice in the source PDF (pp. 59–60).",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "दस औतार, भैरव अर्यालका हास्यव्यङ्ग्य (पृ. ३१०) — first edition कौवा प्रकाशन, २०३३; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "bhairab_aryal_marinasakekole_baki.pdf",
+    "html": null
+  },
+  "pages": 1,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": "bhairab_aryal_marinasakekole_baki.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}
