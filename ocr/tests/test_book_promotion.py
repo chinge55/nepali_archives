@@ -114,7 +114,8 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix="book-promotion-test-") as temp:
         repo = Path(temp) / "repo"
         (repo / "pipeline").mkdir(parents=True)
-        shutil.copy2(PROJECT / "pipeline" / "validate.py", repo / "pipeline")
+        for module in ("validate.py", "prosody.py", "gaps.py"):
+            shutil.copy2(PROJECT / "pipeline" / module, repo / "pipeline")
         shutil.copy2(PROJECT / "metadata.schema.json", repo)
         existing = (
             repo
