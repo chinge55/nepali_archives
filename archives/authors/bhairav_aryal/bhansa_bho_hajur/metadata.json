@@ -1,0 +1,64 @@
+{
+  "id": "bhansa_bho_hajur",
+  "title": "भान्सा भो हजुर ?",
+  "title_roman": "Bhansa Bho Hajur",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "कौवा प्रकाशन",
+  "description": "From the collection इतिश्री. The essay closes with the printed tag “अभिव्यक्ति”, probably the periodical where it first appeared. Print damaged in the source is marked […] / [?] in the text; see text.gaps.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "इतिश्री, भैरव अर्यालका हास्यव्यङ्ग्य (पृ. २०३–२०८) — कौवा प्रकाशन; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "bhansa_bho_hajur.pdf",
+    "html": null
+  },
+  "pages": 6,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null,
+    "gaps": [
+      {
+        "id": "gap-1",
+        "status": "open",
+        "marker": "[…]",
+        "context": "पसी आ[…]एर आत्मलीन",
+        "page": 22,
+        "folio": "२०४",
+        "cause": "ink-loss",
+        "extent": "About one word lost to ink dropout after आ; a partial letter, possibly ग, survives before एर.",
+        "conjecture": "OCR proposed 'आग्रह गएर'; the visible strokes do not support it.",
+        "checked_in": "etishree.pdf (sha256 e5ab3f69…, OLE Nepal digitized copy), 300 dpi render, 4× crop at true size; verifier and coordinator",
+        "checked_on": "2026-12-18"
+      }
+    ]
+  },
+  "formats": {
+    "pdf": "bhansa_bho_hajur.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}

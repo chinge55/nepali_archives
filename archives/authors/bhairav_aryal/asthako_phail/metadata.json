@@ -1,0 +1,77 @@
+{
+  "id": "asthako_phail",
+  "title": "आस्थाको फाइल",
+  "title_roman": "Asthako Phail",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "कौवा प्रकाशन",
+  "description": "From the collection इतिश्री. The essay closes with the printed tag “बान्की”, probably the periodical where it first appeared. Print damaged in the source is marked […] / [?] in the text; see text.gaps.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "इतिश्री, भैरव अर्यालका हास्यव्यङ्ग्य (पृ. २५०–२५१) — कौवा प्रकाशन; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "asthako_phail.pdf",
+    "html": null
+  },
+  "pages": 2,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null,
+    "gaps": [
+      {
+        "id": "gap-1",
+        "status": "open",
+        "marker": "[?]",
+        "context": "विवेक ट्वा[?]ल",
+        "page": 68,
+        "folio": "२५०",
+        "cause": "ink-loss",
+        "extent": "One broken character between ट्वा and ल.",
+        "conjecture": "Probably ट्वाल्ल (a doubled ल), the common idiom ट्वाल्ल पर्नु.",
+        "checked_in": "etishree.pdf (sha256 e5ab3f69…, OLE Nepal digitized copy), 300 dpi render, 4× crop at true size; verifier and coordinator",
+        "checked_on": "2026-12-18"
+      },
+      {
+        "id": "gap-2",
+        "status": "open",
+        "marker": "[…]",
+        "context": "। भ[…]ी संसार",
+        "page": 68,
+        "folio": "२५०",
+        "cause": "ink-loss",
+        "extent": "About one word (2–4 characters) lost to a blot after भ; a vowel sign ी survives before संसार.",
+        "conjecture": null,
+        "checked_in": "etishree.pdf (sha256 e5ab3f69…, OLE Nepal digitized copy), 300 dpi render, 4× crop at true size; verifier and coordinator",
+        "checked_on": "2026-12-18"
+      }
+    ]
+  },
+  "formats": {
+    "pdf": "asthako_phail.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}
