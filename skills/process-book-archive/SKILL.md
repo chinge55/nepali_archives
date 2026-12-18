@@ -122,6 +122,11 @@ Deterministic QA checks coverage, numbering, malformed numerals, dangling
 footnote markers, unresolved disagreements, suspicious text loss, and furniture.
 Risk creates a targeted verifier for only the affected pages. After two failed
 attempts, block for human adjudication rather than silently accepting text.
+When the print itself is missing (ink loss, tear), the outcome is a gap, not a
+guess: keep the `[…]` / `[?]` marker and write a `text.gaps` record at staging, per
+[`docs/gaps.md`](../../docs/gaps.md). Judge fine marks (ँ/ं, ङ dots, a "missing"
+letter) only on 4× word crops shown at true size — page images and wide strips are
+shrunk for viewing, and a small mark is not a gap.
 
 Claim the ready QA node, run `book qa <run-id> --round N --token <token>`, then run
 `book advance-qa <run-id> artifacts/qa-N-report.json`. This deterministically checks

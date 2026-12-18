@@ -198,6 +198,10 @@ author dir == `author.id`; `text.txt` non-empty Devanagari; `rights.status` ∈
 
 - Genuine **manuscript lacunae** exist (e.g. प्रमिथस: षष्ठ सर्ग jumps श्लोक १०→३३) —
   printed numbering gaps are faithful, not bugs. Preserve them.
+- **Damaged print** (ink loss, tears) is not a lacuna: mark it `[…]` (missing text) or
+  `[?]` (one unreadable character) in text.txt, never a guess, with a matching
+  `text.gaps` record — protocol in [`docs/gaps.md`](docs/gaps.md), enforced by
+  `validate.py`; `python3 pipeline/gaps.py` lists every open gap (the wanted list).
 - Agents mangle numbered verse in both directions: they **over-preserve garbled OCR
   numerals** (`रर`, `3१`) *and* **hallucinate numbers onto unnumbered sections**.
   Always verify numbering against the page image. (Full OCR-workflow lessons —

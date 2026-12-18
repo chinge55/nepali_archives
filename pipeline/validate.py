@@ -2,7 +2,8 @@
 """
 validate.py — pre-merge checks for contributions (run in CI on every pull request,
 see .github/workflows/validate.yml). Catches the common mistakes BEFORE a human looks:
-malformed metadata, slug/id mismatches, empty/garbled text, and out-of-policy rights.
+malformed metadata, slug/id mismatches, empty/garbled text, out-of-policy rights, and
+gap markers ([…] / [?]) that disagree with metadata text.gaps (docs/gaps.md).
 
 Build artifacts (reader.html/epub, index.json, the font subset, site/) are NOT in the
 repo — CI regenerates them — so a contribution is just metadata.json + text.txt + source.
@@ -20,6 +21,7 @@ import argparse
 from pathlib import Path
 
 from prosody import validate_prosody
+from gaps import validate_gaps
 
 try:
     import jsonschema
@@ -212,6 +214,8 @@ def validate_authors(authors: Path = AUTHORS) -> tuple[int, int, list[str]]:
             err(pdf_error)
         for prosody_error in validate_prosody(work, m):
             err(prosody_error)
+        for gap_error in validate_gaps(work, m):
+            err(gap_error)
 
     return nworks, len(seen), errors
 
