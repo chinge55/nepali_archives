@@ -51,6 +51,9 @@ AUTHORS = {
     "guruprasad_mainali": ("गुरुप्रसाद मैनाली", "Guru Prasad Mainali", "1900–1971"),
     "jagannath_upadhyay_guraganyin": ("जगन्नाथ उपाध्याय गुरागाञीं", "Jagannath Upadhyaya Guragāñī", "1900–1966"),
     "bhairav_aryal": ("भैरव अर्याल", "Bhairav Aryal", "1936–1976"),
+    "shankar_lamichhane": ("शङ्कर लामिछाने", "Shankar Lamichhane", "1928–1976"),
+    "gyandil_das": ("ज्ञानदिल दास", "Gyandil Das", "1821–1883"),
+    "tarini_prasad_koirala": ("तारिणीप्रसाद कोइराला", "Tarini Prasad Koirala", "1922–1974"),
     "shilaj_baral": ("शिलज बराल", "Shilaj Baral", ""),
 }
 
@@ -69,6 +72,10 @@ AUTHOR_GROUPS = {
     "baburam_acharya": "heritage",
     "guruprasad_mainali": "heritage",
     "jagannath_upadhyay_guraganyin": "heritage",
+    "bhairav_aryal": "heritage",
+    "shankar_lamichhane": "heritage",
+    "gyandil_das": "heritage",
+    "tarini_prasad_koirala": "heritage",
     "shilaj_baral": "contributions",
 }
 

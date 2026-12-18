@@ -1,0 +1,48 @@
+{
+  "id": "samjhanako_layama_bilin_hudai",
+  "title": "सम्झनाको लयमा विलीन हुँदै...",
+  "title_roman": "Samjhanako Layama Bilin Hudai",
+  "subtitle": null,
+  "author": {
+    "id": "shankar_lamichhane",
+    "name": "शङ्कर लामिछाने",
+    "name_roman": "Shankar Lamichhane"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "प्रथम; २०७५",
+  "publisher": "बुक हिल पब्लिकेसन (शङ्कर लामिछाने)",
+  "description": "From the collection एब्स्ट्र्याक्ट चिन्तन : प्याज. Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages. The source ebook was made from the 2075 Book Hill Publication edition.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३२); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/abstract-chintan-pyaj/samjhanako-layama-bilin-hudai/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}
