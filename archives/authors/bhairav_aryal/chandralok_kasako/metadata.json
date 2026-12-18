@@ -1,0 +1,49 @@
+{
+  "id": "chandralok_kasako",
+  "title": "चन्द्रलोक कसको ?",
+  "title_roman": "Chandralok Kasako",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "कौवा प्रकाशन",
+  "description": "From the collection जय भुँडी. The essay closes with its printed credit ‘मुकुट · माघ २०१९, ह्नैकन्तला’ — the periodical where it appeared, with date and place.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "जय भुँडी, भैरव अर्यालका हास्यव्यङ्ग्य (पृ. ७०–७३) — कौवा प्रकाशन; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "chandralok_kasako.pdf",
+    "html": null
+  },
+  "pages": 4,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": "chandralok_kasako.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}

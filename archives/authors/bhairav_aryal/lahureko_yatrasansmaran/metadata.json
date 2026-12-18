@@ -1,0 +1,103 @@
+{
+  "id": "lahureko_yatrasansmaran",
+  "title": "लाहुरेको यात्रासंस्मरण",
+  "title_roman": "Lahureko Yatrasansmaran",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "कौवा प्रकाशन",
+  "description": "From the collection जय भुँडी. The essay closes with its printed credit ‘वैशाख, २०२१ गोकर्ण · रचना’ — the periodical where it appeared, with date and place. Print damaged in the source is marked […] / [?] in the text; see text.gaps.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "जय भुँडी, भैरव अर्यालका हास्यव्यङ्ग्य (पृ. ७४–७९) — कौवा प्रकाशन; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "lahureko_yatrasansmaran.pdf",
+    "html": null
+  },
+  "pages": 6,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null,
+    "gaps": [
+      {
+        "status": "open",
+        "checked_in": "jaya_bhudi.pdf (sha256 da8e1ec4…, OLE Nepal digitized copy), 300 dpi render, 2–4× crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-1",
+        "marker": "[…]",
+        "context": "प्लेट छोले[…] नर",
+        "page": 14,
+        "folio": "७४",
+        "cause": "ink-loss",
+        "extent": "After छोले only faint partial strokes and a speck remain before नर; about one akshara or more is lost.",
+        "conjecture": null
+      },
+      {
+        "status": "open",
+        "checked_in": "jaya_bhudi.pdf (sha256 da8e1ec4…, OLE Nepal digitized copy), 300 dpi render, 2–4× crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-2",
+        "marker": "[…]",
+        "context": "नर[…] जिओस्",
+        "page": 14,
+        "folio": "७४",
+        "cause": "ink-loss",
+        "extent": "नर is faint; a blank ink-loss span about one word wide follows before जिओस्.",
+        "conjecture": null
+      },
+      {
+        "status": "open",
+        "checked_in": "jaya_bhudi.pdf (sha256 da8e1ec4…, OLE Nepal digitized copy), 300 dpi render, 2–4× crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-3",
+        "marker": "[?]",
+        "context": "बुढ्याइँम[?] काशी",
+        "page": 15,
+        "folio": "७५",
+        "cause": "ink-loss",
+        "extent": "One faint smudge follows म; a single vowel sign or akshara is lost.",
+        "conjecture": "Probably बुढ्याइँमा; not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "jaya_bhudi.pdf (sha256 da8e1ec4…, OLE Nepal digitized copy), 300 dpi render, 2–4× crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-4",
+        "marker": "[…]",
+        "context": "“भागीरथी[…] त केही",
+        "page": 16,
+        "folio": "७६",
+        "cause": "ink-loss",
+        "extent": "Broken fragments span several letters after भागीरथी; none is identifiable.",
+        "conjecture": null
+      }
+    ]
+  },
+  "formats": {
+    "pdf": "lahureko_yatrasansmaran.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}

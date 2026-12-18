@@ -1,0 +1,116 @@
+{
+  "id": "pashu_pashupati_r_manchhe",
+  "title": "पशु– पशुपति र मान्छे",
+  "title_roman": "Pashu Pashupati R Manchhe",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "कौवा प्रकाशन",
+  "description": "From the collection जय भुँडी. The essay closes with its printed credit ‘आषाढ, २०२२ · सगुन · लायकुसाल’ — the periodical where it appeared, with date and place. Print damaged in the source is marked […] / [?] in the text; see text.gaps.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "जय भुँडी, भैरव अर्यालका हास्यव्यङ्ग्य (पृ. १०६–१०९) — कौवा प्रकाशन; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "pashu_pashupati_r_manchhe.pdf",
+    "html": null
+  },
+  "pages": 4,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null,
+    "gaps": [
+      {
+        "status": "open",
+        "checked_in": "jaya_bhudi.pdf (sha256 da8e1ec4…, OLE Nepal digitized copy), 300 dpi render, 2–4× crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-1",
+        "marker": "[…]",
+        "context": "पशुको जा[…], जा",
+        "page": 46,
+        "folio": "१०६",
+        "cause": "ink-loss",
+        "extent": "जा is legible; the rest of the word before the comma is faded to specks.",
+        "conjecture": null
+      },
+      {
+        "status": "open",
+        "checked_in": "jaya_bhudi.pdf (sha256 da8e1ec4…, OLE Nepal digitized copy), 300 dpi render, 2–4× crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-2",
+        "marker": "[…]",
+        "context": ", जा[…] पनि",
+        "page": 46,
+        "folio": "१०६",
+        "cause": "ink-loss",
+        "extent": "A faint जा survives; the rest of the word is faded to specks.",
+        "conjecture": null
+      },
+      {
+        "status": "open",
+        "checked_in": "jaya_bhudi.pdf (sha256 da8e1ec4…, OLE Nepal digitized copy), 300 dpi render, 2–4× crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-3",
+        "marker": "[…]",
+        "context": "यसको जि[…] पशुलाई",
+        "page": 47,
+        "folio": "१०७",
+        "cause": "ink-loss",
+        "extent": "After जि a faint broken म-like shape and specks; not certain enough to transcribe.",
+        "conjecture": "Possibly जिम्मा; not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "jaya_bhudi.pdf (sha256 da8e1ec4…, OLE Nepal digitized copy), 300 dpi render, 2–4× crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-4",
+        "marker": "[…]",
+        "context": "बथान […] बिराला",
+        "page": 48,
+        "folio": "१०८",
+        "cause": "ink-loss",
+        "extent": "A faded word about 2–3 aksharas wide; no letter is identifiable.",
+        "conjecture": null
+      },
+      {
+        "status": "open",
+        "checked_in": "jaya_bhudi.pdf (sha256 da8e1ec4…, OLE Nepal digitized copy), 300 dpi render, 2–4× crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-5",
+        "marker": "[…]",
+        "context": "थुप्[…]ए–",
+        "page": 48,
+        "folio": "१०८",
+        "cause": "ink-loss",
+        "extent": "Between थुप् and ए the ink is broken; a ्र stroke may show but the conjunct is not certain.",
+        "conjecture": "Probably थुप्र्याए; not confirmed by the ink."
+      }
+    ]
+  },
+  "formats": {
+    "pdf": "pashu_pashupati_r_manchhe.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}
