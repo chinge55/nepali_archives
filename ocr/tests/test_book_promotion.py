@@ -260,7 +260,19 @@ def main() -> None:
                 "archives/authors/known_author/_source_books/original.pdf"
             ),
             commit_message="Add fixture scanned book",
+            target_branch=git(repo, "branch", "--show-current").strip(),
         )
+        elsewhere = workflow.write_artifact(
+            run.id, "artifacts/other-branch-manifest.json",
+            manifest.model_copy(update={"target_branch": "release/another"}),
+        )
+        try:
+            verify_stage(workflow, run.id, elsewhere, require_approval=False)
+        except PromotionError as exc:
+            assert "release/another" in str(exc)
+        else:
+            raise AssertionError("promotion ignored the approved target branch")
+        elsewhere.unlink()
         manifest_path = workflow.write_artifact(
             run.id, "artifacts/staging-manifest.json", manifest
         )

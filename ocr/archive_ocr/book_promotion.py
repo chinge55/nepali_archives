@@ -146,6 +146,13 @@ def verify_stage(
         raise PromotionError(
             f"repository moved since staging: expected {manifest.base_commit}, got {head}"
         )
+    if manifest.target_branch is not None:
+        branch = _git(workflow.repo_root, "branch", "--show-current").stdout.strip()
+        if branch != manifest.target_branch:
+            raise PromotionError(
+                f"approved for branch '{manifest.target_branch}' but '{branch or 'detached HEAD'}' "
+                "is checked out; switch back before promoting"
+            )
     if not manifest.entries:
         raise PromotionError("manifest contains no source files")
 

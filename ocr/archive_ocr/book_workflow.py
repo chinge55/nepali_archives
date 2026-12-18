@@ -260,6 +260,9 @@ class StageManifest(StrictModel):
     retained_book_scan: str | None = None
     validation_commands: list[list[str]] = Field(default_factory=list)
     commit_message: str
+    # Branch checked out when staged. Gate-2 approval covers it, and promotion
+    # refuses to commit on any other branch. None only in older manifests.
+    target_branch: str | None = None
     created_at: datetime = Field(default_factory=utcnow)
 
     @field_validator("run_id")
@@ -904,6 +907,14 @@ class BookWorkflow:
                 and result.section_id != node.task.inputs.get("section_id")
             ):
                 raise InvalidTransition("result section_id does not match assignment")
+            # Layout rules are checked only when a result is recorded, so results
+            # already in finished runs stay valid when QA re-reads them.
+            from .book_prompts import contract_problems
+            problems = contract_problems(result)
+            if problems:
+                raise InvalidTransition(
+                    "result breaks the task contract: " + "; ".join(problems)
+                )
             if node.role == TaskRole.verify:
                 expected_issues = set(node.task.inputs.get("issue_ids", []))
                 returned_issues = {issue.issue_id for issue in result.issues}
