@@ -1,0 +1,49 @@
+{
+  "id": "chandramama_char_paila_parda",
+  "title": "चन्द्रमामा चार पाइला पर्दा",
+  "title_roman": "Chandramama Char Paila Parda",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": null,
+  "description": "Re-typed web copy published by फित्कौली (fitkauli.com); the page names its source as: २०२६ साउन / मधुपर्कः प्रतिनिधि हास्यव्यङ्ग्य निबन्ध (२०६७). Dated साउन २०२६ (just after Apollo 11). Not checked against print; only evident typing and font-conversion errors are corrected.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "फित्कौली (fitkauli.com)",
+    "url": "https://www.fitkauli.com/bhairav-smiles/147806/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ajako_khyal_khyal_bholiko_pakka_pakki",
+  "title": "आजको ख्याल–ख्यालः भोलिको पक्का–पक्की",
+  "title_roman": "Ajako Khyalakhyalah Bholiko Pakkapakki",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": null,
+  "description": "Re-typed web copy published by फित्कौली (fitkauli.com); the page names its source as: रामकुमार पाँडेको ‘ख्याल–ख्याल’ कृतिबाट. Dated लुतो फ्याँक्ने सङ्क्रान्ति (माघ १) ०२३, गल्लीको डेरा, काठमाडौं — the letter's own dateline, kept in the text. Not checked against print; only evident typing and font-conversion errors are corrected. Aryal's commendation (सम्मति) printed in रामकुमार पाँडे's ख्याल–ख्याल.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "फित्कौली (fitkauli.com)",
+    "url": "https://www.fitkauli.com/post/3691/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}

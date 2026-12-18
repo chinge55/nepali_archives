@@ -1,0 +1,49 @@
+{
+  "id": "euta_sambad",
+  "title": "एउटा संवाद",
+  "title_roman": "Euta Sanbad",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": null,
+  "description": "Re-typed web copy published by फित्कौली (fitkauli.com); the page names its source as: ‘पियुष’ सहबलिङ्ग मा.वि. चमडा, डडेलधुराको प्रकाशन, २०३२ बाट. Not checked against print; only evident typing and font-conversion errors are corrected.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "फित्कौली (fitkauli.com)",
+    "url": "https://www.fitkauli.com/message/singouri/137629/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}
