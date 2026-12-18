@@ -127,6 +127,11 @@ ul.works li .row-link{display:block;padding:.35rem 0;text-decoration:none;font-s
 ul.works li .row-link:hover,ul.works li .row-link:focus-visible{background:color-mix(in srgb,var(--accent) 7%,transparent)}
 ul.works li .row-link:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
 ul.works li .r{color:var(--mut);font-size:.82rem;margin-left:.5rem}
+ul.works li .companion-row{display:block;padding:0 0 .45rem 1.4rem;text-decoration:none;font-size:.98rem}
+ul.works li .companion-row::before{content:"↳";color:var(--mut);margin-left:-1.1rem;margin-right:.35rem}
+ul.works li .companion-row:hover,ul.works li .companion-row:focus-visible{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.lang-tag{display:inline-block;font-size:.74rem;line-height:1.5;padding:0 .45rem;border:1px solid var(--line);border-radius:999px;color:var(--mut);vertical-align:.1em}
+.companion{font-size:.95rem;margin:.4rem 0 0}
 .group h2{font-size:1rem;color:var(--mut);font-weight:600;margin:2rem 0 .25rem;
  text-transform:none;border-bottom:2px solid var(--line);padding-bottom:.2rem}
 .group h2 a,.home-sec h2 a{color:inherit;text-decoration:none}

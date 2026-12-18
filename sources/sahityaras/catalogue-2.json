@@ -2027,80 +2027,90 @@
           "spine_position": 6,
           "title": "To The Reader",
           "sha256": "33470161d346430d3df22539c999eaee72a29d58b69e0526fdf2e47a9fe60715",
-          "decision": "defer",
-          "reason": "English-language work held until the site supports non-Devanagari texts (validation, page language, search and stats)."
+          "decision": "include",
+          "reason": "Reading-order literary body by the named author (his own English epic and its verse address “To The Reader”); title and body head/tail inspected.",
+          "destination": "archives/authors/devkota/shakuntala_english"
         },
         {
           "path": "src/EPUB/text/canto-one.xhtml",
           "spine_position": 7,
           "title": "CANTO ONE",
           "sha256": "dee2817f04292f7273c74d2c6c5b035c9a043cbf267921345fc1890a28a31fb1",
-          "decision": "defer",
-          "reason": "English-language work held until the site supports non-Devanagari texts (validation, page language, search and stats)."
+          "decision": "include",
+          "reason": "Reading-order literary body by the named author (his own English epic and its verse address “To The Reader”); title and body head/tail inspected.",
+          "destination": "archives/authors/devkota/shakuntala_english"
         },
         {
           "path": "src/EPUB/text/canto-two.xhtml",
           "spine_position": 8,
           "title": "CANTO TWO",
           "sha256": "c0cc2203e882f6f4bae85cc6e9c9e9b7b2e1db1ca058f060322063244280bb4f",
-          "decision": "defer",
-          "reason": "English-language work held until the site supports non-Devanagari texts (validation, page language, search and stats)."
+          "decision": "include",
+          "reason": "Reading-order literary body by the named author (his own English epic and its verse address “To The Reader”); title and body head/tail inspected.",
+          "destination": "archives/authors/devkota/shakuntala_english"
         },
         {
           "path": "src/EPUB/text/canto-three.xhtml",
           "spine_position": 9,
           "title": "CANTO THREE",
           "sha256": "a9a31c75dfc94e6696cfb6aacc6545f4dc902ba70195c1675b956a1255e00bcf",
-          "decision": "defer",
-          "reason": "English-language work held until the site supports non-Devanagari texts (validation, page language, search and stats)."
+          "decision": "include",
+          "reason": "Reading-order literary body by the named author (his own English epic and its verse address “To The Reader”); title and body head/tail inspected.",
+          "destination": "archives/authors/devkota/shakuntala_english"
         },
         {
           "path": "src/EPUB/text/canto-four.xhtml",
           "spine_position": 10,
           "title": "CANTO FOUR",
           "sha256": "6d04bf6ad01dd6aa5d3a75790ae8cd9af9bd1b2a9a5bca3873c6599475ecb3d6",
-          "decision": "defer",
-          "reason": "English-language work held until the site supports non-Devanagari texts (validation, page language, search and stats)."
+          "decision": "include",
+          "reason": "Reading-order literary body by the named author (his own English epic and its verse address “To The Reader”); title and body head/tail inspected.",
+          "destination": "archives/authors/devkota/shakuntala_english"
         },
         {
           "path": "src/EPUB/text/canto-five.xhtml",
           "spine_position": 11,
           "title": "CANTO FIVE",
           "sha256": "3d2b2b7753825c2c19aaf9c1dc8ab87237c0045c7e340b8834e931781de9b38f",
-          "decision": "defer",
-          "reason": "English-language work held until the site supports non-Devanagari texts (validation, page language, search and stats)."
+          "decision": "include",
+          "reason": "Reading-order literary body by the named author (his own English epic and its verse address “To The Reader”); title and body head/tail inspected.",
+          "destination": "archives/authors/devkota/shakuntala_english"
         },
         {
           "path": "src/EPUB/text/canto-six.xhtml",
           "spine_position": 12,
           "title": "CANTO SIX",
           "sha256": "9caf973c06b6fd61774e3b9bc86d743d73e8d79063c9e801c2eb8f219d749ffd",
-          "decision": "defer",
-          "reason": "English-language work held until the site supports non-Devanagari texts (validation, page language, search and stats)."
+          "decision": "include",
+          "reason": "Reading-order literary body by the named author (his own English epic and its verse address “To The Reader”); title and body head/tail inspected.",
+          "destination": "archives/authors/devkota/shakuntala_english"
         },
         {
           "path": "src/EPUB/text/canto-seven.xhtml",
           "spine_position": 13,
           "title": "CANTO SEVEN",
           "sha256": "7dfe0a350e8c26d907666eb9b6fbbf5a6493fdaf6142151ae5fd129faab5acd5",
-          "decision": "defer",
-          "reason": "English-language work held until the site supports non-Devanagari texts (validation, page language, search and stats)."
+          "decision": "include",
+          "reason": "Reading-order literary body by the named author (his own English epic and its verse address “To The Reader”); title and body head/tail inspected.",
+          "destination": "archives/authors/devkota/shakuntala_english"
         },
         {
           "path": "src/EPUB/text/canto-eight.xhtml",
           "spine_position": 14,
           "title": "CANTO EIGHT",
           "sha256": "525ee3cfde3fd162da0b914dccc26f4bf1ddf6823bc1638a339303b5abe1624b",
-          "decision": "defer",
-          "reason": "English-language work held until the site supports non-Devanagari texts (validation, page language, search and stats)."
+          "decision": "include",
+          "reason": "Reading-order literary body by the named author (his own English epic and its verse address “To The Reader”); title and body head/tail inspected.",
+          "destination": "archives/authors/devkota/shakuntala_english"
         },
         {
           "path": "src/EPUB/text/canto-nine.xhtml",
           "spine_position": 15,
           "title": "CANTO NINE",
           "sha256": "83832b4ac300d9150c2e6e1d43725ef2c57deb515f816484133d8b3832a27c45",
-          "decision": "defer",
-          "reason": "English-language work held until the site supports non-Devanagari texts (validation, page language, search and stats)."
+          "decision": "include",
+          "reason": "Reading-order literary body by the named author (his own English epic and its verse address “To The Reader”); title and body head/tail inspected.",
+          "destination": "archives/authors/devkota/shakuntala_english"
         },
         {
           "path": "src/EPUB/text/glossary.xhtml",
@@ -2108,7 +2118,7 @@
           "title": "Glossary of Sanskrit and Nepali Words",
           "sha256": "356c97a007011efe0f4327fb13f98c432ed44b284673ea19e9744c046e03bc03",
           "decision": "defer",
-          "reason": "Glossary of the 1991 edition; attribution unresolved (likely editorial). English-language work held until the site supports non-Devanagari texts (validation, page language, search and stats)."
+          "reason": "Glossary of the 1991 edition; attribution unresolved (likely editorial), so not asserted as the author’s text."
         },
         {
           "path": "src/EPUB/cover.xhtml",
@@ -11362,6 +11372,92 @@
       "reviewed": true,
       "outputs": {
         "metadata.json": "1818dfe11f960036a4d74eff6d766f65ef08e6432c4325fc37255ab6214fbd42"
+      }
+    },
+    {
+      "title": "Shakuntala",
+      "title_roman": "Shakuntala",
+      "author": {
+        "id": "devkota",
+        "name": "लक्ष्मीप्रसाद देवकोटा",
+        "name_roman": "Laxmi Prasad Devkota"
+      },
+      "rights": {
+        "status": "public-domain",
+        "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+      },
+      "genre": [
+        "mahakavya"
+      ],
+      "sources": [
+        {
+          "book": "shakuntala-an-epic",
+          "path": "src/EPUB/text/to-the-reader.xhtml"
+        },
+        {
+          "book": "shakuntala-an-epic",
+          "path": "src/EPUB/text/canto-one.xhtml",
+          "section_title_in_body": true
+        },
+        {
+          "book": "shakuntala-an-epic",
+          "path": "src/EPUB/text/canto-two.xhtml",
+          "section_title_in_body": true
+        },
+        {
+          "book": "shakuntala-an-epic",
+          "path": "src/EPUB/text/canto-three.xhtml",
+          "section_title_in_body": true
+        },
+        {
+          "book": "shakuntala-an-epic",
+          "path": "src/EPUB/text/canto-four.xhtml",
+          "section_title_in_body": true
+        },
+        {
+          "book": "shakuntala-an-epic",
+          "path": "src/EPUB/text/canto-five.xhtml",
+          "section_title_in_body": true
+        },
+        {
+          "book": "shakuntala-an-epic",
+          "path": "src/EPUB/text/canto-six.xhtml",
+          "section_title_in_body": true
+        },
+        {
+          "book": "shakuntala-an-epic",
+          "path": "src/EPUB/text/canto-seven.xhtml",
+          "section_title_in_body": true
+        },
+        {
+          "book": "shakuntala-an-epic",
+          "path": "src/EPUB/text/canto-eight.xhtml",
+          "section_title_in_body": true
+        },
+        {
+          "book": "shakuntala-an-epic",
+          "path": "src/EPUB/text/canto-nine.xhtml",
+          "section_title_in_body": true
+        }
+      ],
+      "collections": [],
+      "preserve_section_titles": true,
+      "description_note": "Devkota's own epic in English, first published in 1991 by the Nepal Cultural Association. The verse address “To The Reader” opens the text; the edition's glossary is not included.",
+      "decision": "include",
+      "id": "shakuntala_english",
+      "prepared_date": "2026-12-18",
+      "reviewed": true,
+      "edition": "First; 1991 A.D.",
+      "publisher": "Nepal Cultural Association",
+      "source_url": "https://sahityaras.com/book/shakuntala-an-epic/",
+      "language": "en",
+      "script": "Latin",
+      "companion_of": "shakuntala",
+      "summary": "लक्ष्मीप्रसाद देवकोटाले अङ्ग्रेजी भाषामा रचेको शकुन्तला-कथाको महाकाव्य; नौ सर्ग (Canto) र सुरुमा ‘To The Reader’ कविता। पहिलो प्रकाशन नेपाल सांस्कृतिक संघ, सन् १९९१।",
+      "outputs": {
+        "text.txt": "3096012295c64feb237e3dd3fbe4e370f6b348da6c6bebcb976ceb7d5151dcb7",
+        "metadata.json": "79f48e5ebff39d69cb5aab4303bd7ad9fc501ba798513b4e1ada74c4cfc6c071",
+        "extracted/index.html": "1c6d08c628d189e9b2e3717ad636265d173e6562e1eb018d79db5f341864a691"
       }
     }
   ]

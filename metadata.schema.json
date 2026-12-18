@@ -32,7 +32,8 @@
       }
     },
     "language": { "type": "string", "description": "BCP-47 code, e.g. 'ne' for Nepali." },
-    "script": { "type": "string", "default": "Devanagari" },
+    "script": { "type": "string", "enum": ["Devanagari", "Latin"], "default": "Devanagari",
+      "description": "Script of text.txt. A Latin-script text must also declare its language (e.g. 'en')." },
     "genre": {
       "type": "array",
       "items": { "type": "string" },
@@ -52,6 +53,10 @@
     "summary": {
       "type": ["string", "null"], "minLength": 1, "maxLength": 280,
       "description": "Optional reviewed one-line reader introduction in Nepali. Separate from original text and source/collection notes; grounded in the work."
+    },
+    "companion_of": {
+      "type": "string", "pattern": "^[a-z0-9_-]+$",
+      "description": "Id of another work by the same author that this text accompanies, e.g. the author's own version of it in another language. The site lists it beneath that work and links the two pages instead of listing it as a separate work."
     },
     "prosody": {
       "type": "object",

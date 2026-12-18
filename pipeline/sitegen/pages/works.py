@@ -47,6 +47,27 @@ RELATED_GROUPS = {
 }
 
 
+LANGUAGE_NAMES = {"en": ("अङ्ग्रेजी", "अङ्ग्रेजीमा")}
+
+
+def language_attribute(meta):
+    """Mark a non-Devanagari work's own text with its language; site chrome stays Nepali."""
+    if meta.get("script", "Devanagari") == "Devanagari":
+        return ""
+    return f' lang="{esc(meta.get("language") or "und")}"'
+
+
+def companion_note(meta, other, other_slug, genre_name):
+    """One line linking an author's work with their own version in another language."""
+    href = f'../{esc(other_slug)}/'
+    if meta.get("companion_of"):
+        return (f'<p class="companion">नेपाली {esc(genre_name)}: '
+                f'<a href="{href}">{esc(other["title"])}</a> →</p>')
+    language = LANGUAGE_NAMES.get(other.get("language"), ("अर्को भाषा", ""))[0]
+    return (f'<p class="companion">{esc(meta["author"]["name"])}को {language} {esc(genre_name)}: '
+            f'<a href="{href}"{language_attribute(other)}>{esc(other["title"])}</a> →</p>')
+
+
 def related_work_link(slug, meta, text, excerpt):
     """Use the destination's genre and quote only text still present in the work."""
     key = esc(slug)
@@ -96,6 +117,12 @@ def write_work_pages(context, page, assets, catalogue):
             author_slug, author_records[0][1]
         )[0]
         related = related_navigation(author_slug, author_records)
+        by_id = {work["id"]: meta for work, meta, _ in author_records}
+        companions = {}
+        for work, meta, _ in author_records:
+            if meta.get("companion_of") in by_id:
+                companions.setdefault(meta["companion_of"], []).append(work["id"])
+                companions.setdefault(work["id"], []).append(meta["companion_of"])
         for index, (work, meta, text) in enumerate(author_records):
             word_counts.update(DEVANAGARI_WORD.findall(text))
             relative = Path(work["path"]).relative_to("archives")
@@ -131,6 +158,12 @@ def write_work_pages(context, page, assets, catalogue):
             genre = meta["genre"][0] if meta["genre"] else ""
             verse = genre not in PROSE_GENRES
             genre_name = GENRE.get(genre, (genre, ""))[0] if genre else ""
+            latin = meta.get("script", "Devanagari") == "Latin"
+            lang_attr = language_attribute(meta)
+            companion_html = "".join(
+                companion_note(meta, by_id[other], other, genre_name)
+                for other in companions.get(work["id"], [])
+            )
             meta_bits = [
                 (
                     f'<a href="{up}authors/{author_slug}/#{genre}">'
@@ -146,6 +179,8 @@ def write_work_pages(context, page, assets, catalogue):
                     f"{esc(collection)}</a>"
                 )
             meta_bits.append(prosody_badge(annotation, catalogue.metres, up))
+            if lang_attr and meta.get("language") in LANGUAGE_NAMES:
+                meta_bits.append(f'<span class="lang-tag">{LANGUAGE_NAMES[meta["language"]][1]}</span>')
 
             formats = meta.get("formats", {})
             source_info = meta.get("source", {})
@@ -279,7 +314,7 @@ def write_work_pages(context, page, assets, catalogue):
                         "@type": "Person",
                         "name": meta["author"]["name"],
                     },
-                    "inLanguage": "ne",
+                    "inLanguage": meta.get("language") or "ne",
                     "description": introduction,
                     "isAccessibleForFree": True,
                     **({"license": "https://creativecommons.org/publicdomain/mark/1.0/"}
@@ -319,8 +354,8 @@ def write_work_pages(context, page, assets, catalogue):
                         f'data-section="{section}" data-genre="{esc(genre)}" '
                         f'data-title="{esc(meta["title"])}" data-author="{esc(meta["author"]["name"])}"></script>\n')
 
-            rendered_text = work_html(text, verse, drama=genre == "natak")
-            sections = reader_sections(text, rendered_text)
+            rendered_text = work_html(text, verse, drama=genre == "natak", latin=latin)
+            sections = reader_sections(text, rendered_text, latin=latin)
             targets = []
             for passage in (annotation or {}).get("passages", []):
                 path = str(relative) + "/"
@@ -333,19 +368,20 @@ def write_work_pages(context, page, assets, catalogue):
             catalogue.extras[work["path"]]["prosody_targets"] = targets
             prosody_details = passage_details(annotation, targets, catalogue.metres, up)
             if annotation and annotation.get("passages"):
-                rendered_text = work_html(text, verse, drama=genre == "natak", line_anchors=annotation_anchors(annotation, text))
+                rendered_text = work_html(text, verse, drama=genre == "natak", line_anchors=annotation_anchors(annotation, text), latin=latin)
 
             if not sections:
                 page_filters = filters + (metre_filters(metre_ids) if annotation and annotation["kind"] == "mixed" else "")
                 body = f"""<nav class="crumb" aria-label="पढाइको बाटो"><a href="{up}">गृह</a><span aria-hidden="true">/</span><a href="{up}authors/{author_slug}/">{esc(author_name)}</a></nav>
 <article>
   <header class="page-heading">
-  <h1>{esc(meta['title'])}</h1>
+  <h1{lang_attr}>{esc(meta['title'])}</h1>
   <p class="byline"><a href="{up}authors/{author_slug}/">{esc(meta['author']['name'])}</a></p>
   <p class="meta">{" · ".join(bit for bit in meta_bits if bit)}</p>
   <p class="work-intro">{esc(introduction)}</p>
+  {companion_html}
   </header>{pdf_button}{prosody_details}
-  <div class="work {'verse' if verse else 'prose'}" data-pagefind-body>{page_filters}
+  <div class="work {'verse' if verse else 'prose'}"{lang_attr} data-pagefind-body>{page_filters}
 {rendered_text}
   </div>
   {related_works}
@@ -370,16 +406,17 @@ def write_work_pages(context, page, assets, catalogue):
             else:
                 section_count = len(sections)
                 contents = "".join(
-                    f'<li><a href="{section.number}/">{esc(section.label)}</a></li>'
+                    f'<li><a href="{section.number}/"{lang_attr}>{esc(section.label)}</a></li>'
                     for section in sections
                 )
                 contents_body = f"""<nav class="crumb" aria-label="पढाइको बाटो"><a href="{up}">गृह</a><span aria-hidden="true">/</span><a href="{up}authors/{author_slug}/">{esc(author_name)}</a></nav>
 <article>
   <header class="page-heading">
-  <h1>{esc(meta['title'])}</h1>
+  <h1{lang_attr}>{esc(meta['title'])}</h1>
   <p class="byline"><a href="{up}authors/{author_slug}/">{esc(meta['author']['name'])}</a></p>
   <p class="meta">{" · ".join(bit for bit in meta_bits if bit)}</p>
   <p class="work-intro">{esc(introduction)}</p>
+  {companion_html}
   </header>{pdf_button}{prosody_details}
   <p class="tochint">{devnum(section_count)} खण्डमा विभाजित — कुनै पनि खण्ड छानेर पढ्नुहोस् :</p>
   <ol class="toc">{contents}</ol>
@@ -437,13 +474,13 @@ def write_work_pages(context, page, assets, catalogue):
                     section_body = f"""<nav class="crumb" aria-label="पढाइको बाटो"><a href="{section_up}authors/{author_slug}/">{esc(author_name)}</a><span aria-hidden="true">/</span><a href="../">{esc(meta['title'])} (सूची)</a></nav>
 <article>
   <header class="page-heading">
-  <h1>{esc(label)}</h1>
-  <p class="byline"><a href="../">{esc(meta['title'])}</a> · {esc(meta['author']['name'])} · {devnum(section_index + 1)}/{devnum(section_count)}</p>
+  <h1{lang_attr}>{esc(label)}</h1>
+  <p class="byline"><a href="../"{lang_attr}>{esc(meta['title'])}</a> · {esc(meta['author']['name'])} · {devnum(section_index + 1)}/{devnum(section_count)}</p>
   {local_badge}
   </header>
   {section_pdf_link(label)}
-  <div class="work {'verse' if verse else 'prose'}" data-pagefind-body>{local_filters}
-{work_html(content, verse, drama=genre == "natak", line_anchors=annotation_anchors(annotation, content))}
+  <div class="work {'verse' if verse else 'prose'}"{lang_attr} data-pagefind-body>{local_filters}
+{work_html(content, verse, drama=genre == "natak", line_anchors=annotation_anchors(annotation, content), latin=latin)}
   </div>
 </article>
 <nav class="seqnav">{''.join(section_nav)}</nav>"""

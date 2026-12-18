@@ -1,0 +1,50 @@
+{
+  "id": "shakuntala_english",
+  "title": "Shakuntala",
+  "title_roman": "Shakuntala",
+  "subtitle": null,
+  "author": {
+    "id": "devkota",
+    "name": "लक्ष्मीप्रसाद देवकोटा",
+    "name_roman": "Laxmi Prasad Devkota"
+  },
+  "language": "en",
+  "script": "Latin",
+  "genre": [
+    "mahakavya"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "First; 1991 A.D.",
+  "publisher": "Nepal Cultural Association",
+  "description": "Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages. Devkota's own epic in English, first published in 1991 by the Nepal Cultural Association. The verse address “To The Reader” opens the text; the edition's glossary is not included.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/shakuntala-an-epic/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "summary": "लक्ष्मीप्रसाद देवकोटाले अङ्ग्रेजी भाषामा रचेको शकुन्तला-कथाको महाकाव्य; नौ सर्ग (Canto) र सुरुमा ‘To The Reader’ कविता। पहिलो प्रकाशन नेपाल सांस्कृतिक संघ, सन् १९९१।",
+  "companion_of": "shakuntala"
+}
