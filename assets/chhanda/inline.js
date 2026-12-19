@@ -7,10 +7,16 @@ export function inputScript(text) {
   return null;
 }
 
-export function changedRange(before, after) {
+export function changedRange(before, after, caret) {
   let start = 0, end = after.length, oldEnd = before.length;
   while (start < oldEnd && start < end && before[start] === after[start]) start++;
   while (oldEnd > start && end > start && before[oldEnd - 1] === after[end - 1]) { oldEnd--; end--; }
+  // A replacement can repeat the selected text's final punctuation or
+  // spaces. Include those newly pasted boundaries only up to the caret.
+  if (end > start && caret > end && /^[\s.,!?;:।॥]+$/.test(after.slice(end, caret))) {
+    oldEnd += caret - end;
+    end = caret;
+  }
   return { start, end, oldEnd };
 }
 export function pendingWord(text, caret) {
@@ -26,7 +32,7 @@ export function pendingWord(text, caret) {
   return { start, end, text: text.slice(start, end) };
 }
 export function transliterateEdit(before, text, caret, convert, { force = false, range } = {}) {
-  const area = range || changedRange(before, text);
+  const area = range || changedRange(before, text, caret);
   let lower = area.start;
   if (!range && /^\s+$/.test(text.slice(area.start, area.end))) {
     // Equal adjacent spaces can make a text diff locate the other space.
@@ -41,8 +47,11 @@ export function transliterateEdit(before, text, caret, convert, { force = false,
     const token = /^([A-Za-z]+)([.,!?;:।॥]*)$/.exec(match[0]);
     // Existing whitespace after a selected word is not a newly typed boundary.
     if (!token || !force && !(end < area.end || token[2] && end <= area.end)) continue;
-    const replacement = convert(token[1]) + token[2].replace(/\./g, '।');
-    output += text.slice(copied, start) + replacement; copied = end;
+    // Context includes earlier conversions in the same paste, before the
+    // current token. Only a short suffix can influence the next candidate.
+    output += text.slice(copied, start);
+    const replacement = convert(token[1], output.slice(-512)) + token[2].replace(/\./g, '।');
+    output += replacement; copied = end;
     if (caret >= end) mappedCaret += replacement.length - match[0].length;
     else if (caret > start) mappedCaret += replacement.length - (caret - start);
   }

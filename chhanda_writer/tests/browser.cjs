@@ -144,18 +144,21 @@ const status = page => page.$eval('#analysis-status', node => node.dataset.statu
     await page.focus('#poem'); await page.keyboard.press('End'); await page.keyboard.type('mero '); await pause(200);
     assert.equal(await text(page), 'hello world mero ');
   });
-  let autoRules;
+  const isRules = request => new URL(request.url()).pathname.endsWith('/type/rules.json');
+  async function holdRules(page) {
+    await page.setRequestInterception(true);
+    page.on('request', request => { if (!isRules(request)) return request.continue(); });
+  }
   await test('automatic detection waits for word completion while typing rules load', async page => {
-    await page.type('#poem', 'mero'); await pause(150);
+    const pending = page.waitForRequest(isRules);
+    await page.type('#poem', 'mero');
+    const rules = await pending;
     assert.equal(await text(page), 'mero');
-    await autoRules.continue(); await page.waitForSelector('#chhanda-tool[data-typing-ready=true]'); await pause(100);
+    await rules.continue(); await page.waitForSelector('#chhanda-tool[data-typing-ready=true]'); await pause(100);
     assert.equal(await text(page), 'mero');
     await page.keyboard.type(' '); await pause(200);
     assert.equal(await text(page), 'मेरो ');
-  }, async page => {
-    await page.setRequestInterception(true);
-    page.on('request', request => request.url().includes('/type/rules.json') ? autoRules = request : request.continue());
-  });
+  }, holdRules);
   await test('pasted mixed scripts convert without losing the Nepali text', async page => {
     await write(page, 'mero नाम ho कविता ');
     await page.waitForFunction(() => document.querySelector('#poem').value === 'मेरो नाम हो कविता ');
@@ -303,6 +306,70 @@ const status = page => page.$eval('#analysis-status', node => node.dataset.statu
     assert.equal(await page.evaluate(() => window.copied), 'नटी');
     assert.equal(await text(page), 'मेनका');
   });
+  const typingAssets = new Set();
+  await test('only Roman writing loads the full dictionaries and spelling predictor', async page => {
+    await write(page, 'कविता');
+    assert.equal(typingAssets.size, 0);
+    await page.click('#roman-mode');
+    await page.waitForSelector('#chhanda-tool[data-typing-ready=true][data-spelling=ready]');
+    assert.deepEqual([...typingAssets].sort(), ['lexicon-extra.json', 'lexicon-full.json', 'spelling.json']);
+    await write(page, 'abhilekhalaya ');
+    assert.equal(await text(page), 'अभिलेखालय ');
+    await write(page, 'maile dherai kaam gare. kaam gare.');
+    assert.equal(await text(page), 'मैले धेरै काम गरेँ। काम गरे।');
+  }, page => {
+    page.on('request', request => {
+      const match = new URL(request.url()).pathname.match(/\/type\/(lexicon-full|lexicon-extra|spelling)\.json$/);
+      if (match) typingAssets.add(match[1] + '.json');
+    });
+  });
+  await test('both editors rank and commit the same Roman suggestions with English preservation off', async page => {
+    const input = 'maile dherai kaam gare. hami ghar janchhau';
+    const version = await page.$eval('script[data-type-v]', node => node.dataset.typeV);
+    await page.click('#roman-mode');
+    await page.waitForSelector('#chhanda-tool[data-typing-ready=true][data-spelling=ready]');
+    await write(page, input);
+    await page.waitForSelector('#roman-choices button');
+    const choices = await page.$$eval('#roman-choices button', buttons => buttons.map(b => b.textContent));
+    assert.equal(choices[0], 'जान्छौँ');
+    await page.keyboard.press('Space');
+    const committed = await text(page);
+    assert.equal(committed, 'मैले धेरै काम गरेँ। हामी घर जान्छौँ ');
+
+    await page.goto(new URL('../type/', page.url()).href, {waitUntil: 'networkidle0'});
+    await page.waitForSelector('#type-tool[data-spelling=ready]');
+    assert.equal(await page.$eval('script[data-v]', node => node.dataset.v), version);
+    if (await page.$eval('#engmode', node => node.checked)) await page.click('#engmode');
+    await page.focus('#inp');
+    await page.keyboard.sendCharacter(input);
+    assert.deepEqual(await page.$$eval('.tcand:not(.lit)', buttons => buttons.map(b => b.dataset.value)), choices);
+    await page.keyboard.press('Space');
+    assert.equal(await page.$eval('#out', node => node.value), committed);
+  });
+  await test('inline choices and Copy use the subject before a selected word', async page => {
+    await write(page, 'हामी घर आउने\nतिमी घर जाने');
+    await page.click('#roman-mode');
+    await page.waitForSelector('#chhanda-tool[data-typing-ready=true][data-spelling=ready]');
+    await page.$eval('#poem', n => {
+      n.focus(); n.setSelectionRange(n.value.indexOf('आउने'), n.value.indexOf('\n'));
+      n.dispatchEvent(new Event('select'));
+    });
+    await page.keyboard.type('janchhau');
+    await page.waitForFunction(() => document.querySelector('#roman-choices button')?.textContent === 'जान्छौँ');
+    await page.click('#copy');
+    await page.waitForFunction(() => window.copied !== undefined);
+    assert.equal(await page.evaluate(() => window.copied), 'हामी घर जान्छौँ\nतिमी घर जाने');
+    assert.equal(await text(page), 'हामी घर जान्छौँ\nतिमी घर जाने');
+  });
+  await test('missing spelling weights leave Roman poetry typing usable', async page => {
+    await page.click('#roman-mode');
+    await page.waitForSelector('#chhanda-tool[data-typing-ready=true][data-spelling=unavailable]');
+    await write(page, 'mero naam ');
+    assert.equal(await text(page), 'मेरो नाम ');
+  }, async page => {
+    await page.setRequestInterception(true);
+    page.on('request', request => request.url().includes('/type/spelling.json') ? request.abort() : request.continue());
+  });
   await test('Roman writing stays in the main editor and pending words recover', async page => {
     await page.click('#roman-mode');
     await page.waitForSelector('#chhanda-tool[data-typing-ready=true]');
@@ -333,16 +400,14 @@ const status = page => page.$eval('#analysis-status', node => node.dataset.statu
     await page.$eval('#poem', n => n.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true })));
     await pause(200); assert.equal(await text(page), 'मेरो ');
   });
-  let heldRules;
   await test('words typed while Roman rules load convert without losing boundaries', async page => {
+    const pending = page.waitForRequest(isRules);
     await page.click('#roman-mode'); await page.type('#poem', 'mero naam ');
+    const rules = await pending;
     assert.equal(await text(page), 'mero naam ');
-    await heldRules.continue();
+    await rules.continue();
     await page.waitForFunction(() => document.querySelector('#poem').value === 'मेरो नाम ');
-  }, async page => {
-    await page.setRequestInterception(true);
-    page.on('request', request => request.url().includes('/type/rules.json') ? heldRules = request : request.continue());
-  });
+  }, holdRules);
   await test('the first release draft migrates its pending word into the main writer', async page => {
     assert.equal(await text(page), 'कविता mero');
     assert.equal(await page.$eval('#metre-select', n => n.value), 'vasanta');

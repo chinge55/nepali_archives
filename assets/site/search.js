@@ -86,6 +86,7 @@
  function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
  var G=__GENRE_MAP__;
  function dev(n){return String(n).replace(/[0-9]/g,function(d){return '\u0966\u0967\u0968\u0969\u096a\u096b\u096c\u096d\u096e\u096f'[d];});}
+ var renderedRows;
  function renderWorks(list){
    var rows=list.slice(0,60).map(function(w){
      var sub=w.d||[w.a,w.c].filter(Boolean).join(' \u00b7 ');
@@ -94,19 +95,22 @@
             (w.f?'<span class=scan title="PDF उपलब्ध">PDF</span>':'');
      return '<li><a class=row-link href="'+BASE+w.p+'"><span class=wmeta>'+wm+'</span>'+w.t+(w.r?' <span class=r>'+w.r+'</span>':'')+
             (sub?'<span class=snip>'+sub.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];})+'</span>':'')+'</a></li>';}).join('');
-   R.innerHTML=rows;
+   // Late suggestions should not reset focus in the existing title list.
+   if(R.contains(document.activeElement))return;
+   if(renderedRows!==rows){R.innerHTML=rows;renderedRows=rows;}
    H.textContent=list.length+' शीर्षक';
  }
 
  // ---- scoped tier-1: live-filter the works list already on the page ----
  var LIS=null;
- function domFilter(qn,qraw){
+ function domFilter(qn,qraw,pattern){
    if(!LIS) LIS=[].map.call(document.querySelectorAll('ul.works li'),function(li){
      var group=li.closest('[data-author]');
-     return {li:li,t:li.textContent||'',n:norm(li.textContent||''),author:group&&group.getAttribute('data-author')};});
+     var title=li.querySelector('.wmeta')?.nextSibling?.textContent||'';
+     return {li:li,title:title,t:li.textContent||'',n:norm(li.textContent||''),author:group&&group.getAttribute('data-author')};});
    var shown=0;
    LIS.forEach(function(o){
-     var hit=(!qn||(qraw&&o.t.indexOf(qraw)>=0)||scoreField(qn,o.n)>0)&&(!authorSelect||!authorSelect.value||authorSelect.value===o.author);
+     var hit=(!qn||(qraw&&o.t.indexOf(qraw)>=0)||scoreField(qn,o.n)>0||(pattern&&pattern.test(o.title)))&&(!authorSelect||!authorSelect.value||authorSelect.value===o.author);
      o.li.style.display=hit?'':'none'; if(hit)shown++;
    });
    [].forEach.call(document.querySelectorAll('.group'),function(g){   // hide emptied genre groups
@@ -146,9 +150,7 @@
  }
  // roman token -> up to 6 Devanagari candidates (exact > prefix > fuzzy),
  // all matched on normalized keys
- function bridge(tok){ var key=xnorm(tok), L=key.charAt(0).toLowerCase();
-   if(!/[a-z]/.test(L)) return Promise.resolve([]);
-   return getShard(L).then(function(map){
+ function bridge(key,map){
      if(map[key]) return map[key].slice(0,6);
      var keys=Object.keys(map),i,pre=[];
      for(i=0;i<keys.length;i++) if(keys[i].lastIndexOf(key,0)===0) pre.push(keys[i]);
@@ -158,25 +160,79 @@
        for(i=0;i<keys.length;i++){ var d=lev(key,keys[i],t); if(d<best){best=d;bk=keys[i];} }
        if(bk&&best<=t) return map[bk].slice(0,6); }
      return [];
+ }
+ // Preserve the dictionary's entire search budget. Additional spellings
+ // have a separate, smaller budget and can only contribute verified phrases.
+ function combinations(groups,limit){
+   if(!groups.length||groups.some(function(g){return !g.length;}))return [];
+   var beam=[{words:[],cost:0}];
+   groups.forEach(function(candidates){
+     var next=[];
+     beam.forEach(function(b){candidates.forEach(function(c,i){next.push({words:b.words.concat(c),cost:b.cost+i});});});
+     next.sort(function(a,b){return a.cost-b.cost;});beam=next.slice(0,limit);
+   });
+   return [...new Set(beam.map(b=>b.words.join(' ')))];
+ }
+ let typingPromise,typingAttempt=0;
+ function typingAssets(){
+   if(!typingPromise){
+     const url=new URL(BASE+'type/loader.js?v=__TYPE_VERSION__&attempt='+typingAttempt++,location.href);
+     typingPromise=import(url.href).then(m=>m.loadTypingEngine())
+       .catch(()=>{typingPromise=null;return null;});
+   }
+   return typingPromise;
+ }
+ // Look up a printed form even when the Roman input omitted nasalization
+ // or used a glide in a past tense ending. Never invent an archive spelling.
+ function printedForms(forms,map,{engine,romanize}){
+   const printed=d=>map[engine.normalize(romanize(d))]?.includes(d);
+   const found=new Set();
+   for(const form of forms){
+     if(printed(form))found.add(form);
+     const base=form.replace(/ाये$/u,'ाए');
+     if(base!==form&&printed(base))found.add(base);
+     for(const m of base.matchAll(/[अ-औा-ौ]/gu)){
+       const nasal=base.slice(0,m.index+1)+'ँ'+base.slice(m.index+1);
+       if(printed(nasal))found.add(nasal);
+     }
+   }
+   return [...new Set([...found,...forms])];
+ }
+ // Use the same left context as the editors. A mixed query keeps each
+ // literal token in place and punctuation still resets the subject.
+ function expand(tokens,groups,assets){
+   let prefix='';
+   return tokens.map(({word,gap,map},i)=>{
+     prefix+=gap;
+     if(!map){prefix+=word;return groups[i];}
+     const candidates=assets.engine.candidatesAt(word,prefix,prefix.length).map(c=>c.d);
+     prefix+=candidates[0]||word;
+     const forms=printedForms(candidates,map,assets);
+     const joined=new Set();
+     for(let j=0;j<Math.max(forms.length,groups[i].length);j++){
+       if(forms[j])joined.add(forms[j]);
+       if(groups[i][j])joined.add(groups[i][j]);
+     }
+     return [...joined];
    });
  }
- // Keep ambiguity until searching the corpus. A bounded beam avoids the
- // exponential product of all spellings without discarding whole query words.
- function buildQueries(qraw){
-   var quoted=/^["“][\s\S]*["”]$/.test(qraw.trim());
-   var toks=norm(qraw).match(/[a-z]+|[0-9]+|[\u0900-\u0963\u0966-\u097f]+/g)||[];
-   if(!toks.length)return Promise.resolve({queries:[],groups:[],quoted:quoted});
-   return Promise.all(toks.map(function(t){return isDev(t)||/^[0-9]+$/.test(t)?Promise.resolve([t.normalize('NFC')]):bridge(t);})).then(function(per){
-     if(per.some(function(c){return !c.length;}))return {queries:[],groups:per,quoted:quoted};
-     var beam=[{words:[],cost:0}];
-     per.forEach(function(candidates){
-       var next=[];
-       beam.forEach(function(b){candidates.forEach(function(c,i){next.push({words:b.words.concat(c),cost:b.cost+i});});});
-       next.sort(function(a,b){return a.cost-b.cost;});beam=next.slice(0,24);
-     });
-     var seen={};
-     return {queries:beam.map(function(b){return b.words.join(' ');}).filter(function(q){if(seen[q])return false;seen[q]=true;return true;}),groups:per,quoted:quoted};
-   });
+ // Keep the original gap for the editor's context rules. Only Roman
+ // tokens need a dictionary shard, shared by both search passes.
+ function tokenize(raw){
+   const tokens=[];
+   let end=0;
+   for(const m of raw.matchAll(/[a-z]+|[0-9]+|[\u0900-\u0963\u0966-\u097f]+/g)){
+     const word=m[0].normalize('NFC');
+     const key=/^[a-z]+$/.test(word)?xnorm(word):'';
+     tokens.push({word,key,gap:raw.slice(end,m.index)});
+     end=m.index+m[0].length;
+   }
+   return tokens;
+ }
+ async function archiveGroup(t){
+   if(!t.key)return [t.word];
+   t.map=await getShard(t.key[0].toLowerCase());
+   return bridge(t.key,t.map);
  }
  function phrasePattern(groups){
    function quote(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
@@ -201,35 +257,100 @@
    return d;
  }
  var ftSeq=0;
- function fullText(qraw,my){
+ async function passages(pf,queries,groups,my){
+   if(!queries.length||my!==ftSeq)return [];
+   const opts=SCOPE?{filters:SCOPE}:undefined;
+   const results=await Promise.all(queries.map(s=>pf.search(s,opts)));
+   if(my!==ftSeq)return [];
+   const seen=new Map();
+   for(const res of results)for(const r of res?.results||[]){
+     const old=seen.get(r.id);
+     if(!old||(r.score||0)>(old.score||0))seen.set(r.id,r);
+   }
+   const merged=[...seen.values()].sort((a,b)=>(b.score||0)-(a.score||0));
+   const pattern=phrasePattern(groups);
+   return Promise.all(merged.slice(0,40).map(r=>r.data().then(d=>phraseResult(d,pattern))));
+ }
+ function titles(qn,qraw,my,pattern,prediction){
+   if(SCOPE){domFilter(qn,qraw,pattern);return;}
+   load(function(){
+     if(my!==ftSeq)return;
+     const hit=[];
+     for(const w of idx){
+       let sc=score(w,qn,qraw);
+       // An exact predicted title beats a prefix (92), but stays below
+       // a literal title (100) or author (94). Other readings beat typos.
+       if(w.t===prediction)sc=Math.max(sc,93);
+       else if(pattern&&pattern.test(w.t))sc=Math.max(sc,70);
+       if(sc>0)hit.push([sc,w]);
+     }
+     hit.sort((a,b)=>b[0]-a[0]);
+     renderWorks(hit.map(x=>x[1]));
+   }).catch(function(){if(my===ftSeq)H.textContent='शीर्षक लोड भएन — फेरि खोज्नुहोस्।';});
+ }
+ // The typing download is optional. A stalled import must not block a
+ // no-match response indefinitely, and a later search can reuse the download.
+ async function optionalAssets(typing){
+   let timer;
+   try{
+     return await Promise.race([typing,new Promise(resolve=>{
+       timer=setTimeout(()=>resolve(null),1500);
+     })]);
+   }finally{clearTimeout(timer);}
+ }
+ // A complete phrase from the archive always wins. For single words
+ // retain the printed alternatives and fill any remaining slots.
+ async function supplement({pf,typing,tokens,groups,queries,exact,qn,qraw,my}){
+   const assets=await optionalAssets(typing);
+   if(!assets||my!==ftSeq)return [];
+   const extended=expand(tokens,groups,assets);
+   titles(qn,qraw,my,phrasePattern(extended),extended.map(g=>g[0]).join(' '));
+   if(exact.length>=10||(exact.length&&tokens.length>1))return [];
+   const extra=combinations(extended,24).filter(q=>!queries.includes(q)).slice(0,12);
+   const added=await passages(pf,extra,extended,my);
+   const seen=new Set(exact.map(d=>d.url));
+   return added.filter(d=>d.phrase&&!seen.has(d.url));
+ }
+ async function fullText(qraw,my){
    if(my!==ftSeq)return;
-   if(!isDev(qraw)&&norm(qraw).length<2){FT.innerHTML='';return;}
-   Promise.all([pagefind(),buildQueries(qraw)]).then(function(a){
-     var pf=a[0],plan=a[1];if(my!==ftSeq)return;
+   const qn=norm(qraw);
+   if(!isDev(qraw)&&qn.length<2){FT.innerHTML='';return;}
+   const quoted=/^["“][\s\S]*["”]$/.test(qraw);
+   const tokens=tokenize(qn);
+   // Pasted long passages keep the original archive-only search.
+   const enhance=tokens.some(t=>t.key)&&tokens.length<=16&&tokens.every(t=>t.word.length<=32);
+   const typing=enhance?typingAssets():null;
+   FT.setAttribute('aria-busy','true');
+   try{
+     const [pf,groups]=await Promise.all([pagefind(),Promise.all(tokens.map(archiveGroup))]);
+     if(my!==ftSeq)return;
      if(!pf)throw new Error('Full-text index unavailable');
-     if(!plan.queries.length){renderFT([]);return;}
-     var opts=SCOPE?{filters:SCOPE}:undefined;
-     return Promise.all(plan.queries.map(function(s){return pf.search(s,opts);})).then(function(arr){
-       if(my!==ftSeq)return;
-       var seen=new Map();
-       arr.forEach(function(res){if(res&&res.results)res.results.forEach(function(r){
-         var old=seen.get(r.id);if(!old||(r.score||0)>(old.score||0))seen.set(r.id,r);
-       });});
-       var merged=Array.from(seen.values()).sort(function(a,b){return (b.score||0)-(a.score||0);});
-       var pattern=phrasePattern(plan.groups);
-       return Promise.all(merged.slice(0,40).map(function(r){return r.data().then(function(d){return phraseResult(d,pattern);});})).then(function(ds){
-         if(my!==ftSeq)return;
-         if(plan.quoted)ds=ds.filter(function(d){return !!d.phrase;});
-         ds.sort(function(a,b){return Number(!!b.phrase)-Number(!!a.phrase);});
-         renderFT(ds.slice(0,10));
-       });
-     });
-   }).catch(function(){if(my!==ftSeq)return;
+     const queries=combinations(groups,24);
+     const pages=await passages(pf,queries,groups,my);
+     if(my!==ftSeq)return;
+     const exact=pages.filter(d=>d.phrase);
+     const other=quoted?[]:pages.filter(d=>!d.phrase);
+     const original=exact.concat(other).slice(0,10);
+     if(original.length||!typing)renderFT(original);
+     if(!typing)return;
+
+     // The optional model or extra searches can fail independently.
+     const verified=await supplement({pf,typing,tokens,groups,queries,exact,qn,qraw,my}).catch(()=>[]);
+     if(my!==ftSeq||FT.contains(document.activeElement))return;
+     if(verified.length||!original.length){
+       const urls=new Set(verified.map(d=>d.url));
+       renderFT(exact.concat(verified,other.filter(d=>!urls.has(d.url))).slice(0,10));
+     }
+   }catch{
+     if(my!==ftSeq)return;
      pfP=null;
      FT.innerHTML='<p class=ftmsg>पाठभित्र खोजी लोड भएन। फेरि प्रयास गर्नुहोस्। <button type="button" class="search-retry">फेरि खोज्ने · Retry</button></p>';
      FT.querySelector('button').onclick=search;
-   });
+   }finally{
+     if(my===ftSeq)FT.removeAttribute('aria-busy');
+   }
  }
+
  // append ?pagefind-highlight=… using the SURFACE words Pagefind marked in the excerpt
  // (the real on-page forms — not the stemmed query), so the work page can scroll+highlight.
  function hlUrl(url,excerpt){
@@ -259,22 +380,13 @@
    document.body.classList.toggle('search-active',Boolean(qn));
    if(authorSelect&&SCOPE){if(authorSelect.value)SCOPE.author=authorSelect.value;else delete SCOPE.author;}
    if(ftTimer)clearTimeout(ftTimer);
+   FT.removeAttribute('aria-busy');
    FT.innerHTML=qn?'<p class=ftmsg>पाठभित्र खोज्दै…</p>':'';
    if(!qn){
-     if(SCOPE){domFilter('','');}else{R.innerHTML='';H.textContent=idx?(idx.length+' कृति'):'';}
+     if(SCOPE){domFilter('','');}else{renderedRows='';R.innerHTML='';H.textContent=idx?(idx.length+' कृति'):'';}
      FT.innerHTML=''; return;
    }
-   if(SCOPE){
-     domFilter(qn,qraw);                          // tier-1: narrow the visible list
-   }else{
-     load(function(){
-       if(my!==ftSeq)return;
-       var hit=[],k;
-       for(k=0;k<idx.length;k++){var sc=score(idx[k],qn,qraw); if(sc>0)hit.push([sc,idx[k]]);}
-       hit.sort(function(a,b){return b[0]-a[0];});
-       renderWorks(hit.map(function(x){return x[1];}));
-     }).catch(function(){if(my===ftSeq)H.textContent='शीर्षक लोड भएन — फेरि खोज्नुहोस्।';});
-   }
+   titles(qn,qraw,my);
    ftTimer=setTimeout(function(){fullText(qraw,my);},250);
  }
  q.addEventListener('input',search);
