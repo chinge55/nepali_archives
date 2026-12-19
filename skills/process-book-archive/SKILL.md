@@ -210,7 +210,14 @@ The file (contract `book-materialize/v1`; full field list in
 It applies fixes, then repairs, then replacements; turns any ASCII quotes curly; drops
 a first block equal to the title; writes `text.txt`, `metadata.json` (author block and
 rights basis from the author's existing works) and a `gs` page slice per work, plus the
-retained book scan. It refuses an existing work id — for a work already in the archive,
+retained book scan. **The retained scan holds only public-domain pages**: by default the
+pages of the included sections. List any further public-domain pages, such as the
+author's own preface pages that are not a work, in the plan's `retained_pages`. Covers,
+modern editorial matter (other people's introductions, notes, publisher's pages) and
+digitizer credits never enter the archive; the whole file is copied only when every
+page qualifies. Covers will be drawn separately. Promotion accepts a reduced scan only
+when it matches the `retained-scan.json` record that materialize wrote for this source.
+It refuses an existing work id — for a work already in the archive,
 add the collection sentence to its description instead (do NOT duplicate it). Its
 output lists each work's last block so you can check credits and write `notes`.
 

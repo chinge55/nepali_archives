@@ -221,7 +221,12 @@ def verify_stage(
         raise PromotionError("manifest must retain the original book scan as a PDF entry")
     retained = entry_by_target[manifest.retained_book_scan]
     if retained.sha256 != run.source_sha256:
-        raise ArtifactMismatch("retained original scan does not match source PDF checksum")
+        # A scan reduced to its public-domain pages is accepted only when it is
+        # the one materialize recorded for this source.
+        record_path = run_root / "retained-scan.json"
+        record = json.loads(record_path.read_text(encoding="utf-8")) if record_path.is_file() else {}
+        if record.get("source_sha256") != run.source_sha256 or record.get("sha256") != retained.sha256:
+            raise ArtifactMismatch("retained scan matches neither the source PDF nor its recorded page extract")
 
     for target_name, entry in entry_by_target.items():
         target = Path(target_name)

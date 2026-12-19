@@ -55,7 +55,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from .book_workflow import BookWorkflow, WorkflowError
+from .book_workflow import BookWorkflow, WorkflowError, sha256_file
 
 CONTRACT = "book-materialize/v1"
 _DIGITS = str.maketrans("0123456789", "०१२३४५६७८९")
@@ -76,6 +76,49 @@ def curly(text: str) -> str:
         else:
             out.append(ch)
     return "".join(out)
+
+
+RETAINED_RECORD = "retained-scan.json"
+
+
+def _page_count(pdf: Path) -> int:
+    out = subprocess.run(["pdfinfo", str(pdf)], check=True, capture_output=True, text=True).stdout
+    match = re.search(r"^Pages:\s+(\d+)", out, re.M)
+    if not match:
+        raise WorkflowError(f"cannot read page count of {pdf.name}")
+    return int(match.group(1))
+
+
+def write_retained_scan(source_pdf: Path, target: Path, pages: list[int], run_dir: Path,
+                        source_sha256: str) -> None:
+    """Write the retained book scan: only the listed (public-domain) pages.
+
+    When every page is kept the original file is copied byte for byte.  Otherwise
+    the kept pages are extracted and ``retained-scan.json`` in the run records the
+    pages and the resulting checksum, which promotion checks in place of the
+    original's checksum.
+    """
+    total = _page_count(source_pdf)
+    if not pages or pages[-1] > total:
+        raise WorkflowError(f"retained pages must lie within 1..{total}")
+    record = run_dir / RETAINED_RECORD
+    if pages == list(range(1, total + 1)):
+        shutil.copy2(source_pdf, target)
+        record.unlink(missing_ok=True)
+        return
+    ranges, start = [], pages[0]
+    for prev, page in zip(pages, pages[1:] + [None]):
+        if page != prev + 1:
+            ranges.append(f"{start}-{prev}" if start != prev else str(start))
+            start = page
+    subprocess.run(["gs", "-q", "-dNOPAUSE", "-dBATCH", "-sDEVICE=pdfwrite",
+                    f"-sPageList={','.join(ranges)}", f"-sOutputFile={target}", str(source_pdf)],
+                   check=True, stderr=subprocess.DEVNULL)
+    if _page_count(target) != len(pages):
+        raise WorkflowError("retained scan page count does not match the plan")
+    record.write_text(json.dumps({"source_sha256": source_sha256, "source_pages": total,
+                                  "pages": pages, "sha256": sha256_file(target)}, indent=1) + "\n",
+                      encoding="utf-8")
 
 
 def _replace_once(text: str, old: str, new: str, where: str) -> str:
@@ -219,7 +262,7 @@ def materialize(workflow: BookWorkflow, run_id: str, decisions_path: str | Path)
     source_pdf = Path(run.source_path)
     retained = stage_root / plan.retained_book_target
     retained.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(source_pdf, retained)
+    write_retained_scan(source_pdf, retained, plan.retained_page_list(), run_dir, run.source_sha256)
 
     import sys
     sys.path.insert(0, str(workflow.repo_root / "pipeline"))
