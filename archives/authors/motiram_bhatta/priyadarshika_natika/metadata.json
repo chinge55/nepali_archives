@@ -1,0 +1,49 @@
+{
+  "id": "priyadarshika_natika",
+  "title": "प्रियदर्शिका नाटिका",
+  "title_roman": "Priyadarshika Natika",
+  "subtitle": null,
+  "author": {
+    "id": "motiram_bhatta",
+    "name": "मोतीराम भट्ट",
+    "name_roman": "Motiram Bhatta"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "natak",
+    "drama"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "जगदम्बा प्रकाशन",
+  "description": "मोतीराम भट्ट's Nepali rendering (उल्था) of श्रीहर्ष's Sanskrit play प्रियदर्शिका, with his own four-line dedication. The text is printed from a copy of the manuscript made after his death (first edition वि.सं. २०१६). The editor कमल दीक्षित says he standardised the spelling everywhere except in विदूषक's lines and put sentences he supplied in round brackets, which are also the play's stage directions; the two cannot be told apart, so the text is transcribed exactly as printed. The square-bracketed [पहिलो अङ्क] is printed so. Blank spaces and dotted runs on printed page ४९ are in the print, not damage. The editor's भूमिका, notes and परिशिष्ट and the cast list are not included.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1896; long in the public domain (Nepal's Copyright Act 2059: life + 50 years)."
+  },
+  "source": {
+    "name": "प्रियदर्शिका नाटिका, सम्पादन र भूमिका कमल दीक्षित (पृ. १–५६) — जगदम्बा प्रकाशन, ललितपुर, तेस्रो संस्करण वि.सं. २०६३; E-Pustakalaya digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "priyadarshika_natika.pdf",
+    "html": null
+  },
+  "pages": 57,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": "priyadarshika_natika.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}
