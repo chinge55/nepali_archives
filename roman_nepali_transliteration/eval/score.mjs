@@ -27,12 +27,13 @@ function distance(a, b) {
   }
   return costs[b.length];
 }
-let first = 0, inFive = 0, reciprocal = 0, errors = 0, chars = 0;
+let first = 0, inThree = 0, inFive = 0, reciprocal = 0, errors = 0, chars = 0;
 const rows = [];
 for (const [roman, reference] of words) {
   const candidates = engine.candidates(roman).map(c => nfc(c.d));
   const rank = candidates.indexOf(nfc(reference)) + 1;
   if (rank === 1) first++;
+  if (rank && rank <= 3) inThree++;
   if (rank) { inFive++; reciprocal += 1/rank; }
   errors += distance([...candidates[0] || ''], [...nfc(reference)]);
   chars += [...nfc(reference)].length;
@@ -62,7 +63,8 @@ for (const [roman] of words.filter((_, i) => i % 25 === 0)) {
   }
 }
 timings.sort((a,b) => a-b);
-const counts = {rows: words.length, top1: percent(first, words.length), top5: percent(inFive, words.length),
+const counts = {rows: words.length, top1: percent(first, words.length),
+  top3: percent(inThree, words.length), top5: percent(inFive, words.length),
   MRR: +(reciprocal / words.length).toFixed(4), CER: percent(errors, chars)};
 console.log(JSON.stringify({words: counts, sentences: {rows: sentences.length, referenceTokens: totalWords,
   WER: percent(editWords, totalWords), CER: percent(editChars, totalChars)},

@@ -40,6 +40,13 @@ const copy = async p => { await p.click('#copy'); await p.waitForFunction(() => 
     await input(p, 'vayo '); await p.keyboard.sendCharacter('vidyalayaharulai file ');
     assert.equal(await output(p), 'भयो विद्यालयहरूलाई file ');
   });
+  await test('spoken spellings and verbs commit the displayed first choice', async p => {
+    await input(p, 'aaja ma gharma ');
+    await input(p, 'aauchhu');
+    await p.waitForFunction(() => document.querySelector('.tcand.first')?.dataset.value === 'आउँछु');
+    await p.keyboard.press('Space');
+    assert.equal(await output(p), 'आज म घरमा आउँछु ');
+  });
   await test('context follows the output cursor and resets at a new line', async p => {
     await input(p, 'ma office ma chhu');
     await p.keyboard.press('Enter');
