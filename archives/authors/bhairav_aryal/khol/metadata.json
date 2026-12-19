@@ -1,0 +1,77 @@
+{
+  "id": "khol",
+  "title": "खोल",
+  "title_roman": "Khol",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita",
+    "poem"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "कौवा प्रकाशन",
+  "description": "From the collection भैरव भन्छन्. Recited by Aryal in a recorded conversation (माघ २५, २०३२); he says it was printed in रूपरेखा. Print damaged in the source is marked […] / [?] in the text; see text.gaps.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "भैरव भन्छन् (१), सं. होम सुवेदी (पृ. ९२–९३) — कौवा प्रकाशन, वि.सं. २०३४; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "khol.pdf",
+    "html": null
+  },
+  "pages": 2,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null,
+    "gaps": [
+      {
+        "status": "open",
+        "checked_in": "भैरव भन्छन्.pdf (sha256 179b8111…, OLE Nepal digitized copy), 300 dpi render, 3–4× crops; coordinator and independent verifier",
+        "checked_on": "2026-12-19",
+        "id": "gap-1",
+        "marker": "[?]",
+        "context": "टाल्दैतु[?]दै",
+        "page": 94,
+        "folio": "९२",
+        "cause": "ink-loss",
+        "extent": "One akshara between तु and दै is lost; only a speck remains.",
+        "conjecture": "Probably तुन्दै; not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "भैरव भन्छन्.pdf (sha256 179b8111…, OLE Nepal digitized copy), 300 dpi render, 3–4× crops; coordinator and independent verifier",
+        "checked_on": "2026-12-19",
+        "id": "gap-2",
+        "marker": "[?]",
+        "context": "खु[?]दछ",
+        "page": 94,
+        "folio": "९२",
+        "cause": "ink-loss",
+        "extent": "One akshara between खु and दछ is lost; only a short stroke remains.",
+        "conjecture": "Probably खुल्दछ; not confirmed by the ink."
+      }
+    ]
+  },
+  "formats": {
+    "pdf": "khol.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}
