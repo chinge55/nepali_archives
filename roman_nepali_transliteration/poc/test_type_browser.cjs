@@ -154,23 +154,28 @@ const copy = async p => { await p.click('#copy'); await p.waitForFunction(() => 
     await p.setRequestInterception(true);
     p.on('request',r => r.url().includes('/rules.json') ? r.abort() : r.continue());
   });
-  let held;
+  let pendingRules;
   await test('typing during initial loading preserves word boundaries', async p => {
-    await input(p,'mero naam '); await held.continue();
+    await input(p,'mero naam '); await (await pendingRules).continue();
     await p.waitForFunction(() => document.querySelector('#out').value.includes(' '));
     assert.equal((await output(p)).trim().split(/\s+/).length,2);
   }, async p => {
     await p.setRequestInterception(true);
-    p.on('request',r => r.url().includes('/rules.json') ? held=r : r.continue());
+    const isRules = r => r.url().includes('/rules.json');
+    pendingRules = p.waitForRequest(isRules);
+    p.on('request',r => { if (!isRules(r)) return r.continue(); });
   });
+  let pendingEnglish;
   await test('late English dictionary refreshes displayed and committed candidate', async p => {
     await p.waitForFunction(() => document.querySelector('#status').textContent === '');
-    await input(p,'hello'); await held.continue();
+    await input(p,'hello'); await (await pendingEnglish).continue();
     await p.waitForFunction(() => document.querySelector('.tcand.first')?.textContent.includes('hello'));
     await p.keyboard.sendCharacter(' '); assert.equal(await output(p),'hello ');
   }, async p => {
     await p.setRequestInterception(true);
-    p.on('request',r => r.url().includes('/english.json') ? held=r : r.continue());
+    const isEnglish = r => r.url().includes('/english.json');
+    pendingEnglish = p.waitForRequest(isEnglish);
+    p.on('request',r => { if (!isEnglish(r)) return r.continue(); });
   });
   await test('refresh restores output, pending input, mode, and selection', async p => {
     await input(p, 'mero naam'); await p.click('#engmode');

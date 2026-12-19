@@ -144,18 +144,21 @@ const status = page => page.$eval('#analysis-status', node => node.dataset.statu
     await page.focus('#poem'); await page.keyboard.press('End'); await page.keyboard.type('mero '); await pause(200);
     assert.equal(await text(page), 'hello world mero ');
   });
-  let autoRules;
+  const isRules = request => new URL(request.url()).pathname.endsWith('/type/rules.json');
+  async function holdRules(page) {
+    await page.setRequestInterception(true);
+    page.on('request', request => { if (!isRules(request)) return request.continue(); });
+  }
   await test('automatic detection waits for word completion while typing rules load', async page => {
-    await page.type('#poem', 'mero'); await pause(150);
+    const pending = page.waitForRequest(isRules);
+    await page.type('#poem', 'mero');
+    const rules = await pending;
     assert.equal(await text(page), 'mero');
-    await autoRules.continue(); await page.waitForSelector('#chhanda-tool[data-typing-ready=true]'); await pause(100);
+    await rules.continue(); await page.waitForSelector('#chhanda-tool[data-typing-ready=true]'); await pause(100);
     assert.equal(await text(page), 'mero');
     await page.keyboard.type(' '); await pause(200);
     assert.equal(await text(page), 'मेरो ');
-  }, async page => {
-    await page.setRequestInterception(true);
-    page.on('request', request => request.url().includes('/type/rules.json') ? autoRules = request : request.continue());
-  });
+  }, holdRules);
   await test('pasted mixed scripts convert without losing the Nepali text', async page => {
     await write(page, 'mero नाम ho कविता ');
     await page.waitForFunction(() => document.querySelector('#poem').value === 'मेरो नाम हो कविता ');
@@ -397,16 +400,14 @@ const status = page => page.$eval('#analysis-status', node => node.dataset.statu
     await page.$eval('#poem', n => n.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true })));
     await pause(200); assert.equal(await text(page), 'मेरो ');
   });
-  let heldRules;
   await test('words typed while Roman rules load convert without losing boundaries', async page => {
+    const pending = page.waitForRequest(isRules);
     await page.click('#roman-mode'); await page.type('#poem', 'mero naam ');
+    const rules = await pending;
     assert.equal(await text(page), 'mero naam ');
-    await heldRules.continue();
+    await rules.continue();
     await page.waitForFunction(() => document.querySelector('#poem').value === 'मेरो नाम ');
-  }, async page => {
-    await page.setRequestInterception(true);
-    page.on('request', request => request.url().includes('/type/rules.json') ? heldRules = request : request.continue());
-  });
+  }, holdRules);
   await test('the first release draft migrates its pending word into the main writer', async page => {
     assert.equal(await text(page), 'कविता mero');
     assert.equal(await page.$eval('#metre-select', n => n.value), 'vasanta');
