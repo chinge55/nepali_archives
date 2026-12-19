@@ -19,27 +19,27 @@
     "ad": null
   },
   "edition": null,
-  "publisher": null,
-  "description": "From the collection कारिन्दाको दिनचर्या. Re-typed web copy published by फित्कौली (fitkauli.com); the page names its source as: ‘कारिन्दाको दिनचर्या’ सङ्ग्रहबाट. Not checked against print; only evident typing and font-conversion errors are corrected.",
+  "publisher": "कौवा प्रकाशन",
+  "description": "From the collection कारिन्दाको दिनचर्या. Transcribed from भैरव भन्छन् (सं. होम सुवेदी, २०३४, पृ. ९८), where Aryal recites it in a recorded conversation and calls it कारिन्दाको दिनचर्या; the printed page gives no formal title. A re-typed web copy from the later collection कारिन्दाको दिनचर्या (२०६८), published by फित्कौली, lays the words out in three stanzas with different punctuation and lacks थप्.",
   "rights": {
     "status": "public-domain",
     "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
   },
   "source": {
-    "name": "फित्कौली (fitkauli.com)",
-    "url": "https://www.fitkauli.com/post/5899/",
-    "pdf": null,
-    "html": "extracted/index.html"
+    "name": "भैरव भन्छन् (१), सं. होम सुवेदी — कौवा प्रकाशन, वि.सं. २०३४ (पृ. ९८); OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "karindako_dinacharya.pdf",
+    "html": null
   },
-  "pages": null,
+  "pages": 1,
   "text": {
-    "extraction_method": "html",
-    "ocr_status": "born-digital",
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
     "proofread": false,
     "quality": null
   },
   "formats": {
-    "pdf": null,
+    "pdf": "karindako_dinacharya.pdf",
     "txt": "text.txt",
     "html": "reader.html",
     "epub": "reader.epub"
