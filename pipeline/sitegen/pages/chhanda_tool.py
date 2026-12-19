@@ -3,6 +3,7 @@
 import json
 import shutil
 
+from .type_tool import typing_version
 from ..assets import asset_version
 from ..config import SITE_NAME
 from ..prosody_guides import guide_example, load_guides
@@ -13,11 +14,8 @@ def write_chhanda_page(context, page, catalogue):
     target = context.site / "kavita-lekhan"
     target.mkdir(exist_ok=True)
     files = sorted(p for p in source.iterdir() if p.is_file() and p.name != "package.json")
-    typing_dependencies = sorted(
-        p for p in (context.root / "assets" / "type").iterdir()
-        if p.suffix in {".js", ".json"} and p.name != "package.json"
-    )
-    version = asset_version("".join(p.read_text(encoding="utf-8") for p in files + typing_dependencies))
+    type_version = typing_version(context)
+    version = asset_version("".join(p.read_text(encoding="utf-8") for p in files) + type_version)
     for path in files:
         shutil.copy(path, target / path.name)
     guides = load_guides(context.root, catalogue.metres)
@@ -98,7 +96,7 @@ def write_chhanda_page(context, page, catalogue):
 <p class="ch-caption">यसले लेखिरहेको पाठ फेर्छ। फर्काउने बटनबाट पुरानो पाठ फर्कन्छ।</p></dialog>
 </section><noscript><p>छन्द जाँच्न JavaScript चाहिन्छ। माथिको बाकसमा पाठ लेख्न र कपी गर्न सकिन्छ।</p></noscript>
 """
-    body += f'<script type="module" src="app.js?v={version}"></script>'
+    body += f'<script type="module" src="app.js?v={version}" data-type-v="{type_version}"></script>'
     (target / "index.html").write_text(
         page(
             "छन्दमा कविता लेखन — " + SITE_NAME,

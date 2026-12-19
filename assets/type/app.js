@@ -3,7 +3,7 @@
  * Mobile note: commits are driven by BOTH keydown (desktop) and the input event
  * (Android IMEs often skip/mangle keydown — keyCode 229 — but space still lands
  * in the field, so the input handler catches it). */
-let createEngine, romanize, previousWord;
+let romanize;
 
 const $ = id => document.getElementById(id);
 const V = document.currentScript?.dataset?.v || document.querySelector('script[data-v]')?.dataset?.v || '';
@@ -15,45 +15,35 @@ let loading = false, composing = false, loadAttempt = 0;
 const notices = {};
 function notice(key, text) { notices[key] = text; status(Object.values(notices).filter(Boolean).join(" ")); }
 const status = t => { $('status').textContent = t; };
-async function json(name) {
-  const response = await fetch(bust(`./${name}.json`));
-  if (!response.ok) throw new Error(`Could not load ${name}`);
-  return response.json();
-}
 async function load() {
   if (loading) return;
   loading = true;
   $('retry').hidden = true;
   status('तयार हुँदैछ… Loading; you can start typing.');
   try {
-    if (!createEngine) {
-      const moduleURL = `${bust('./engine.js')}${V ? '&' : '?'}attempt=${loadAttempt++}`;
-      ({ createEngine, romanize, previousWord } = await import(moduleURL));
-    }
-    rules = await json('rules');
-    let autocorrect = {};
-    try { autocorrect = await json('autocorrect'); } catch { /* Rules still work. */ }
-    engine = createEngine(rules, autocorrect);
+    const url = `${bust('./loader.js')}${V ? '&' : '?'}attempt=${loadAttempt++}`;
+    const {loadTypingEngine} = await import(url);
+    const loaded = await loadTypingEngine({english: true});
+    ({engine, rules, romanize} = loaded);
     engine.setEnglishFirst($('engmode').checked);
     notice('dictionary', 'शब्दकोश लोड हुँदैछ… Loading dictionary.');
     $('type-tool').dataset.ready = 'true';
     if (!composing && /\s/.test($('inp').value)) { remember(); processInput(); }
     render();
-    // Input handlers already work while the larger dictionaries load.
-    json('lexicon-core').then(lx => {
-      engine.setLexicon(lx); notice('dictionary', ''); render();
-    }).catch(() => { if (!engine.lexiconSize) notice('dictionary', 'शब्दकोश लोड भएन — नियममा मात्र चल्दैछ। Dictionary unavailable; basic typing works.'); });
-    json('lexicon-full').then(lx => { engine.setLexicon(lx); notice('dictionary', ''); render(); }).catch(() => {});
-    json('lexicon-extra').then(data => { engine.setSupplement(data); render(); }).catch(() => {});
-    // Optional and independent of the dictionaries. Only the static files
-    // are fetched. Predictions use the current input in this browser.
-    Promise.all([import(bust('./spelling.js')), json('spelling')]).then(([module, data]) => {
-      engine.setSpeller(module.createSpeller(data));
-      $('type-tool').dataset.spelling = 'ready';
+    const {core, full, supplement, spelling, english} = loaded.assets;
+    for (const dictionary of [core, full]) dictionary.then(ok => {
+      if (ok) notice('dictionary', '');
+      else if (!engine.lexiconSize) notice('dictionary', 'शब्दकोश लोड भएन — नियममा मात्र चल्दैछ। Dictionary unavailable; basic typing works.');
       render();
-    }).catch(() => { $('type-tool').dataset.spelling = 'unavailable'; });
-    json('english').then(words => { engine.setEnglish(words); render(); }).catch(() => {
-      notice('english', 'English शब्दकोश लोड भएन — जस्ताको तस्तै राख्ने विकल्प प्रयोग गर्नुहोस्। Use “Keep as typed” for English.');
+    });
+    supplement.then(render);
+    spelling.then(ok => {
+      $('type-tool').dataset.spelling = ok ? 'ready' : 'unavailable';
+      render();
+    });
+    english.then(ok => {
+      if (!ok) notice('english', 'English शब्दकोश लोड भएन — जस्ताको तस्तै राख्ने विकल्प प्रयोग गर्नुहोस्। Use “Keep as typed” for English.');
+      render();
     });
   } catch {
     status('टाइप गर्ने नियम लोड भएन। लेखेको पाठ सुरक्षित छ — फेरि प्रयास गर्नुहोस्। Could not load typing tool.');
@@ -218,8 +208,7 @@ function choices(raw) {
   const word = raw.match(/^([("'“‘]*)([a-zA-Z]+)([)"'”’.,!?;:|…]*)$/);
   if (word) {
     const out = $('out');
-    const previous = previousWord(out.value, out.selectionStart);
-    return engine.candidates(word[2], 5, previous)
+    return engine.candidatesAt(word[2], out.value, out.selectionStart)
       .map(c => ({ ...c, d: word[1] + c.d + literal(word[3]) }));
   }
   return [{ d: /[a-zA-Z]/.test(raw) ? raw : literal(raw), src: 'lit' }];

@@ -56,6 +56,22 @@ const copy = async p => { await p.click('#copy'); await p.waitForFunction(() => 
     await input(p, 'bhumandalikaran ');
     assert.equal(await output(p), 'अभिलेखालय भूमण्डलीकरण ');
   });
+  await test('subject agreement survives paste and resets after punctuation', async p => {
+    await p.waitForSelector('#type-tool[data-spelling="ready"]');
+    await p.focus('#inp');
+    await p.keyboard.sendCharacter('maile dherai kaam gare. kaam gare ');
+    assert.equal(await output(p), 'मैले धेरै काम गरेँ। काम गरे ');
+  });
+  await test('replacement uses the subject at the cursor, not the end of the draft', async p => {
+    await input(p, 'maile kaam ');
+    const start = (await output(p)).length;
+    await input(p, 'file. timi gharma ');
+    await p.$eval('#out', (el, pos) => { el.focus(); el.setSelectionRange(pos, pos + 4); }, start);
+    await input(p, 'gare');
+    assert.equal(await p.$eval('.tcand.first', el => el.dataset.value), 'गरेँ');
+    await p.keyboard.press('Space');
+    assert.equal(await output(p), 'मैले काम गरेँ। तिमी घरमा ');
+  });
   await test('context distinguishes a head count from a destination', async p => {
     await input(p, 'dui jana ghar jana ');
     assert.equal(await output(p), 'दुई जना घर जान ');

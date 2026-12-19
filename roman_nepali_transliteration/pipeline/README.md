@@ -52,17 +52,33 @@ Word-form and bigram frequencies are derived from [Leipzig Corpora Collection, N
 
 ## Optional spelling predictor
 
-The typing page loads `assets/type/spelling.js` and `spelling.json` separately from the dictionaries. The weights are 117,987 bytes (about 85 KB gzip). Inference uses typed arrays in the browser. Normal builds need neither a training environment nor the upstream data.
+The typing page and the poetry editor share `assets/type/loader.js`. It loads `assets/type/spelling.js` and `spelling.json` separately from the dictionaries. The weights are 205,224 bytes (about 145 KB gzip, including the sentence table). Inference uses typed arrays in the browser. Normal builds need neither a training environment nor the upstream data.
 
-To regenerate the weights, use the [pinned AI4Bharat Aksharantar Nepali archive](https://huggingface.co/datasets/ai4bharat/Aksharantar/resolve/ffda2564149218a91126f2e327139ae7e58c4423/nep.zip) from the [evaluation guide](../eval/README.md). The training script verifies its SHA-256 and opens only `nep/nep_train.json`. Run these commands from the repository root in a separate Python environment. The reference run used Python 3.12, torch 2.16.0 (CPU), NumPy 2.3.5 and seed 42. Different numerical libraries or processors may change the resulting weights.
+To regenerate the weights, use the [pinned AI4Bharat Aksharantar Nepali archive](https://huggingface.co/datasets/ai4bharat/Aksharantar/resolve/ffda2564149218a91126f2e327139ae7e58c4423/nep.zip) from the [evaluation guide](../eval/README.md). The spelling trainer verifies its SHA-256 and opens only `nep/nep_train.json`. The sentence trainer verifies the decompressed Leipzig sentence file linked above. Keep the original file names and line endings. Run these commands from the repository root in a separate Python environment. The reference run used Python 3.12, torch 2.16.0 (CPU), NumPy 2.3.5 and seed 42. Different numerical libraries or processors may change the resulting weights.
 
 ```sh
 project=roman_nepali_transliteration
 python3 "$project/pipeline/train_spelling.py" "$project/data/nep.zip" "$project/build/spelling"
-# After all three passes finish, compare the final export with the installed asset.
-cmp "$project/build/spelling/spelling.json" assets/type/spelling.json
+out="$project/build/spelling"
+python3 "$project/pipeline/train_sentence.py" \
+  "$project/data/nep_news_2010_300K-sentences.txt" "$out/sentence.json"
+python3 "$project/pipeline/train_attention.py" \
+  "$out/aligned.tsv" "$out/spelling.json" "$out/sentence.json" "$out/combined.json"
+cmp "$out/combined.json" assets/type/spelling.json
 ```
 
 The aligner keeps only rows reconstructing the native spelling from the Roman letters. It emits a fragment or an empty string per letter. Of 2,093,014 aligned rows, 2,092,679 remain after removing rows containing fragments observed fewer than 50 times. The script reserves 8,192 development rows, leaving 2,084,487 training rows. The 4,085 unique Roman strings in the pinned word test had no exact matches in the aligned training file.
 
-Two hidden layers learn the distribution over 98 fragments from an 11-letter window. Export folds normalization into the weights, quantizes each output channel to signed 8-bit values and stores scales and biases with the labels. The progress log reports the update number, elapsed seconds, loss and fraction of development rows with every fragment correct. Use the evaluation guide to score the complete browser engine. Keep the intermediate alignment and checkpoints under the ignored build directory.
+Two hidden layers learn the distribution over 98 fragments from an 11-letter window. Export folds normalization into the weights, quantizes each output channel to signed 8-bit values and stores scales and biases with the labels. The local classifier progress log reports the update number, elapsed seconds, loss and fraction of development rows with every fragment correct. Use the evaluation guide to score the complete browser engine. Keep the intermediate alignment and checkpoints under the ignored build directory.
+
+### Whole-word decoding
+
+`train_attention.py` reads the frozen local weights and the same aligned rows. It reserves the same 8,192 development rows before grouping the training words by length. No validation or test split enters either optimizer. The second stage trains for three passes using the previous target fragment during training.
+
+At inference, a single attention head combines evidence from all Roman positions, with a learned relative offset for each distance between letters. The decoder uses the position's local features, the attention output and the previous fragment on each candidate path. It adds a correction to the original classifier's scores. Each Roman letter emits one fragment, which may be empty or contain multiple Devanagari characters. Only six paths survive each step. The browser reuses unchanged local encodings while typing and recomputes attention as the word grows.
+
+### Sentence context
+
+`train_sentence.py` estimates a small lookup table from the Leipzig news sentences. It pools verbs by inflection class and counts evidence from the nearest subject, adjacent words and earlier words in the clause. It retains only cues meeting the support and precision thresholds in the script. The editor supplies at most eight committed words preceding the caret. Punctuation, newlines and listed clause boundaries limit how far a subject can carry. The engine never needs the rest of the draft or future words.
+
+The sentence table and quantized decoder share the optional spelling download. To update the site after evaluating a new build, vendor the combined file as `assets/type/spelling.json`. Neither the intermediate weights nor the alignment belongs in the public tree.

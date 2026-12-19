@@ -210,6 +210,14 @@ export function previousWord(text, caret) {
   return match ? match[1] : '';
 }
 
+// Read only text before the insertion point, including when replacing a
+// selection or reopening a word. Never carry a subject into another clause.
+export function sentenceHistory(text, caret) {
+  const prefix = text.slice(Math.max(0, caret - 512), caret);
+  const clause = prefix.split(/[।॥.!?,;:|…\n\r]/u).at(-1);
+  return (clause.match(/[\p{L}\p{M}\p{N}]+/gu) || []).slice(-8);
+}
+
 // Score new characters before pruning, with the same backoff as the old
 // final reranker. Center and scale the quantized costs so a shorter spelling
 // does not win just by emitting fewer characters (tuned on validation words).
@@ -273,6 +281,29 @@ function spokenChoice(raw, previous) {
   return SPOKEN.get(raw);
 }
 
+// The sparse model sees up to eight committed words to the left of the caret.
+// A later subject, even one with no matching inflection, masks an earlier one.
+function sentenceChoice(raw, history, data) {
+  if (!history?.length || !data?.choices || !data.aliases || !data.persons ||
+      !Array.isArray(data.breaks) || data.window !== 8) return;
+  const key = Object.hasOwn(data.aliases, raw) ? data.aliases[raw] : raw;
+  if (!Object.hasOwn(data.choices, key)) return;
+  const cues = data.choices[key];
+  if (cues['+' + history.at(-1)]) return cues['+' + history.at(-1)];
+  let seenSubject = false;
+  for (let i = history.length - 1; i >= Math.max(0, history.length - data.window); i--) {
+    const word = history[i];
+    if (data.breaks.includes(word)) break;
+    if (!seenSubject && Object.hasOwn(data.persons, word)) {
+      seenSubject = true;
+      const form = cues['@' + data.persons[word]];
+      if (form) return form;
+    }
+    if (i < history.length - 1 && cues['~' + word]) return cues['~' + word];
+  }
+  return cues['*'];
+}
+
 // Rerank only the backoff paths. Preserve exact aliases, English and explicit
 // context. A productive suffix or two supported stems carry a stronger prior
 // than the first rule spelling. Costs and priors were compared on validation.
@@ -314,7 +345,7 @@ function combine(choices, guesses, spelling) {
 }
 
 export function createEngine(rules, autocorrect = {}, english = null) {
-  let lexicon = null, supplement = null, speller = null;
+  let lexicon = null, supplement = null, speller = null, sentence = null;
   const ac = autocorrect.map || {};
   const surfaces = new Map(Object.entries(autocorrect.surfaces || {}));
   const englishSurfaces = new Set(autocorrect.englishSurfaces || []);
@@ -446,7 +477,7 @@ export function createEngine(rules, autocorrect = {}, english = null) {
     return matches.sort((a, b) => b.score - a.score);
   }
 
-  function candidates(buffer, topN = 5, previous = null) {
+  function candidates(buffer, topN = 5, previous = null, history = []) {
     const cased = buffer.trim();
     if (cased && !/^[a-zA-Z]+$/.test(cased)) return [{ d: cased, src: 'lit' }];
     const raw = cased.toLowerCase();
@@ -462,7 +493,10 @@ export function createEngine(rules, autocorrect = {}, english = null) {
     if (englishFirst && (engSet.has(raw) || englishSurfaces.has(raw) || acronyms.has(cased))) {
       push(cased, 'eng');
     }
-    if (cased === raw) push(spokenChoice(raw, previous), 'spoken');
+    if (cased === raw) {
+      push(sentenceChoice(raw, history, sentence), 'sentence');
+      push(spokenChoice(raw, previous), 'spoken');
+    }
     // Context applies to the original spelling only: paani always means पानी.
     if (previous !== null && Object.hasOwn(supplement?.context || {}, raw)) {
       push(supplement.context[raw][previous], 'context');
@@ -517,10 +551,18 @@ export function createEngine(rules, autocorrect = {}, english = null) {
     return out.slice(0, topN);
   }
 
-  const setSpeller = predict => { speller = predict; };
+  // The displayed candidates and commits in both editors use this path.
+  function candidatesAt(buffer, text, caret, topN = 5) {
+    return candidates(buffer, topN, previousWord(text, caret), sentenceHistory(text, caret));
+  }
+
+  const setSpeller = (predict, context = null) => {
+    speller = predict;
+    sentence = context;
+  };
   const setSupplement = data => { supplement = data; };
   const setEnglish = lst => { engSet = lst instanceof Set ? lst : new Set(lst?.words || []); };
   const setEnglishFirst = value => { englishFirst = !!value; };
-  return { candidates, setSpeller, setLexicon, setSupplement, setEnglish, setEnglishFirst, normalize,
+  return { candidates, candidatesAt, setSpeller, setLexicon, setSupplement, setEnglish, setEnglishFirst, normalize,
     get lexiconSize() { return lexicon ? lexicon.words.length : 0; } };
 }
