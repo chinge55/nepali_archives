@@ -45,6 +45,13 @@ async function load() {
     }).catch(() => { if (!engine.lexiconSize) notice('dictionary', 'शब्दकोश लोड भएन — नियममा मात्र चल्दैछ। Dictionary unavailable; basic typing works.'); });
     json('lexicon-full').then(lx => { engine.setLexicon(lx); notice('dictionary', ''); render(); }).catch(() => {});
     json('lexicon-extra').then(data => { engine.setSupplement(data); render(); }).catch(() => {});
+    // Optional and independent of the dictionaries. Only the static files
+    // are fetched. Predictions use the current input in this browser.
+    Promise.all([import(bust('./spelling.js')), json('spelling')]).then(([module, data]) => {
+      engine.setSpeller(module.createSpeller(data));
+      $('type-tool').dataset.spelling = 'ready';
+      render();
+    }).catch(() => { $('type-tool').dataset.spelling = 'unavailable'; });
     json('english').then(words => { engine.setEnglish(words); render(); }).catch(() => {
       notice('english', 'English शब्दकोश लोड भएन — जस्ताको तस्तै राख्ने विकल्प प्रयोग गर्नुहोस्। Use “Keep as typed” for English.');
     });

@@ -9,7 +9,7 @@ cd roman_nepali_transliteration
 curl -sL -o data/nep.zip \
   "https://huggingface.co/datasets/ai4bharat/Aksharantar/resolve/main/nep.zip"
 (cd data && unzip -oq nep.zip)   # nep_train/valid/test.json (JSONL)
-# nep_test.json (4,133 human-judged pairs) is HELD OUT for Stage 3 evaluation —
+# nep_test.json (4,101 pairs in the pinned release) is HELD OUT for Stage 3 evaluation —
 # build_lexicon.py must never read it.
 
 # Leipzig Nepali news 2010 300K (CC-BY) — modern-register frequencies + bigram sentences
@@ -49,3 +49,20 @@ python3 roman_nepali_transliteration/pipeline/build_supplement.py roman_nepali_t
 ```
 
 Word-form and bigram frequencies are derived from [Leipzig Corpora Collection, Nepali news 2010, 300K](https://downloads.wortschatz-leipzig.de/corpora/nep_news_2010_300K.tar.gz). Attested spellings come from [AI4Bharat Aksharantar](https://indicnlp.ai4bharat.org/aksharantar/). The [evaluation guide](../eval/README.md) lists pinned inputs, scoring conventions and regression results.
+
+## Optional spelling predictor
+
+The typing page loads `assets/type/spelling.js` and `spelling.json` separately from the dictionaries. The weights are 117,987 bytes (about 85 KB gzip). Inference uses typed arrays in the browser. Normal builds need neither a training environment nor the upstream data.
+
+To regenerate the weights, use the [pinned AI4Bharat Aksharantar Nepali archive](https://huggingface.co/datasets/ai4bharat/Aksharantar/resolve/ffda2564149218a91126f2e327139ae7e58c4423/nep.zip) from the [evaluation guide](../eval/README.md). The training script verifies its SHA-256 and opens only `nep/nep_train.json`. Run these commands from the repository root in a separate Python environment. The reference run used Python 3.12, torch 2.16.0 (CPU), NumPy 2.3.5 and seed 42. Different numerical libraries or processors may change the resulting weights.
+
+```sh
+project=roman_nepali_transliteration
+python3 "$project/pipeline/train_spelling.py" "$project/data/nep.zip" "$project/build/spelling"
+# After all three passes finish, compare the final export with the installed asset.
+cmp "$project/build/spelling/spelling.json" assets/type/spelling.json
+```
+
+The aligner keeps only rows reconstructing the native spelling from the Roman letters. It emits a fragment or an empty string per letter. Of 2,093,014 aligned rows, 2,092,679 remain after removing rows containing fragments observed fewer than 50 times. The script reserves 8,192 development rows, leaving 2,084,487 training rows. The 4,085 unique Roman strings in the pinned word test had no exact matches in the aligned training file.
+
+Two hidden layers learn the distribution over 98 fragments from an 11-letter window. Export folds normalization into the weights, quantizes each output channel to signed 8-bit values and stores scales and biases with the labels. The progress log reports the update number, elapsed seconds, loss and fraction of development rows with every fragment correct. Use the evaluation guide to score the complete browser engine. Keep the intermediate alignment and checkpoints under the ignored build directory.

@@ -1,6 +1,7 @@
 /* Roman → Devanagari candidate engine. Direct dictionary matches compete with
  * a small set of pronunciation variants. Unseen words use morphology, compound
- * splits, and a phonetic beam scored with the optional character model.
+ * splits and phonetic rules. A small optional window classifier proposes
+ * additional spellings and can rerank low-priority guesses.
  *
  * normalize() MUST stay in sync with pipeline/translit_keys.py — the Python
  * test file is the spec.
@@ -205,7 +206,7 @@ const BEFORE_PRONOUN = new Set(['', 'आज', 'भोलि', 'हिजो', '�
 // beginning of a sentence. Null (the engine API default) means no context.
 export function previousWord(text, caret) {
   const prefix = text.slice(Math.max(0, caret - 128), caret).replace(/[ \t]+$/, '');
-  const match = prefix.match(/([\p{L}\p{M}]+)$/u);
+  const match = prefix.match(/([\p{L}\p{M}]+|[०-९0-9]+)$/u);
   return match ? match[1] : '';
 }
 
@@ -224,8 +225,96 @@ function transitionCost(prefix, text, costs) {
   return sum;
 }
 
+// Spoken variants use the literal Roman input. Folding b and v first would
+// conflate बन्यो and भन्यो. Keep both readings available through normal lookup.
+const SPOKEN = new Map([
+  ['तिमी', 'tmi tm'], ['तिम्रो', 'tmro'], ['तिमीलाई', 'tmlai'], ['तिमीले', 'tmle'],
+  ['मेरो', 'mro'], ['हाम्रो', 'hmro'], ['अहिले', 'ailey ahiley'], ['कहिले', 'kaile kailey'],
+  ['केही', 'kei kehi'], ['बाहिर', 'bahira baira'], ['भोलि', 'voli'],
+  ['त्यहाँ', 'teha tyaa tehaan'], ['यही', 'yei yehi'], ['त्यही', 'tei tehi tyehi'],
+  ['यति', 'yeti eti'], ['त्यति', 'teti'], ['यत्तिकै', 'yettikai yetikai ettikai'],
+  ['यस्तो', 'esto yesto'], ['यस्तै', 'estai yestai'], ['त्यस्तो', 'testo'], ['त्यस्तै', 'testai'],
+  ['यसरी', 'esari yesari'], ['त्यसरी', 'tesari'], ['बहिनी', 'baini bahini'],
+  ['भयो', 'vyo'], ['भए', 'vaye vae'], ['भएर', 'vayera vaera'], ['भएको', 'vaeko vako'],
+  ['भइसकेको', 'vaisakeko'], ['भइसक्यो', 'vaisakyo'], ['भन्दा', 'vanda vandaa'],
+  ['भन', 'vana'], ['भने', 'vane vaney'], ['भन्न', 'vanna'], ['भन्यो', 'vanyo'],
+  ['भनेर', 'vanera'], ['भनेको', 'vaneko'], ['भन्छ', 'vancha vanchha vanxa'],
+  ['भन्छु', 'vanchu vanchhu vanxu'], ['भन्दै', 'vandai'], ['भन्नुस्', 'vannus'],
+  ['छौं', 'chham cham xam'], ['थियो', 'thyo'], ['दिन', 'dina'], ['हुन', 'huna'],
+  ['थाहा', 'tha thaa'], ['गाह्रो', 'garho garo gahro'], ['मात्र', 'matra'], ['सञ्चै', 'sanchai sanchhai'],
+  ['आएन', 'aayena'], ['गएन', 'gayena'], ['आयौ', 'aayeu aayau'],
+  ['गयौ', 'gayeu'], ['खायौ', 'khayeu khayou'], ['आऊ', 'aau'], ['खाना', 'khaana'],
+].flatMap(([word, inputs]) => inputs.split(' ').map(key => [key, word])));
+
+function spokenChoice(raw, previous) {
+  const prev = previous ?? '';
+  if (raw === 'jana' || raw === 'jaana') {
+    if (/^(?:[०-९0-9]+|एक|दुई|तीन|चार|पाँच|छ|सात|आठ|नौ|दस|कति|केही|सबै|धेरै|जति|कुनै|अन्य|अरू|अर्को|एकै|सय|हजार)$/.test(prev)) return 'जना';
+    if (prev || raw === 'jaana') return 'जान';
+  }
+  if ((raw === 'khana' || raw === 'khaana') && /^(खाना|भात|चिया|खाजा|दूध|रोटी|पानी|औषधि|मासु|फलफूल|कफी|जागिर)$/.test(prev)) return 'खान';
+  if ((raw === 'gayo' || raw === 'gaayo') && prev === 'गीत') return 'गायो';
+  if (raw === 'bhana' && (prev === 'मलाई' || prev === 'अब')) return 'भन';
+  if (raw === 'kam' && /(?:भन्दा|एकदम|निकै|अलि|एकदमै|सबैभन्दा)$/.test(prev)) return 'कम';
+  if (raw === 'bhai' && /^(?:|हे|ए|दाइ|दाजु|दिदी|साथी|सानो|कान्छा|ठूलो|मेरो|तेरो|तिम्रो|उनको|उसको|आफ्नो|हाम्रो|तपाईंको|एक|दुई)$/.test(prev)) return 'भाइ';
+  if (raw === 'pani' && /^(?:चिसो|तातो|मनतातो|उमालेको|पिउने|धाराको|नदीको|लिटर|गिलास|शुद्ध|सफा|पर्ने|बोतल)$/.test(prev)) return 'पानी';
+  if (raw === 'tala' && !/^(?:चाबी|साँचो|ढोकामा|ताल्चा)$/.test(prev)) return 'तल';
+  if (raw === 'paila' && !/^(?:एक|दुई|तीन|पहिलो|अर्को)$/.test(prev)) return 'पहिला';
+  if (raw === 'thiye' && (prev === 'म' || /[ेए]को$/.test(prev))) return 'थिएँ';
+  if (prev === 'म' || prev === 'मैले') {
+    const past = {gare:'गरेँ', gaye:'गएँ', aaye:'आएँ', bhaye:'भएँ', khaye:'खाएँ', paye:'पाएँ', dekhe:'देखेँ'};
+    if (Object.hasOwn(past, raw)) return past[raw];
+  }
+  const determiner = raw.match(/^(tes|yes|es)(lai|ko|le|ma|ka|sanga|bata)$/);
+  if (determiner) {
+    const d = determiner[1] === 'tes' ? 'त्यस' : 'यस';
+    return d + ({lai:'लाई', ko:'को', ka:'का', le:'ले', ma:'मा', sanga:'सँग', bata:'बाट'})[determiner[2]];
+  }
+  return SPOKEN.get(raw);
+}
+
+// Rerank only the backoff paths. Preserve exact aliases, English and explicit
+// context. A productive suffix or two supported stems carry a stronger prior
+// than the first rule spelling. Costs and priors were compared on validation.
+function combine(choices, guesses, spelling) {
+  if (!guesses.length || !choices.length) return choices;
+  const first = choices[0];
+  // A typed b can represent either ब or व. Keep the spelling of a
+  // recognized stem when the predictor differs only on this choice.
+  const stem = first.src === 'suffix' || first.src === 'compound';
+  const ranks = new Map(choices.map(c => [c.d, c]));
+  const scored = guesses.map(({d, cost}) => {
+    const native = ranks.get(d);
+    return {candidate: native || {d, src: 'model'}, cost};
+  });
+  if (!guesses.some(g => g.d === first.d)) {
+    scored.push({candidate: first, cost: guesses[0].cost + 3});
+  }
+  const prior = first.src === 'rule' ? 0 : 2;
+  for (const item of scored) {
+    const {candidate} = item;
+    if (spelling) {
+      const d = candidate.d;
+      item.cost += 0.25 * transitionCost('', d + '$', spelling) / (d.length + 1);
+    }
+    if (candidate === first) item.cost -= prior;
+    if (candidate.src !== 'model') item.cost -= 0.5;
+  }
+  scored.sort((a, b) => a.cost - b.cost);
+  // Keep the original first choice reachable even when the model disagrees.
+  const result = new Map();
+  const add = c => result.set(c.d, c);
+  const best = scored[0].candidate;
+  if (stem && first.d.replaceAll('व', 'ब') === best.d.replaceAll('व', 'ब')) add(first);
+  add(best);
+  add(first);
+  for (const item of scored) add(item.candidate);
+  for (const c of choices) add(c);
+  return [...result.values()];
+}
+
 export function createEngine(rules, autocorrect = {}, english = null) {
-  let lexicon = null, supplement = null;
+  let lexicon = null, supplement = null, speller = null;
   const ac = autocorrect.map || {};
   const surfaces = new Map(Object.entries(autocorrect.surfaces || {}));
   const englishSurfaces = new Set(autocorrect.englishSurfaces || []);
@@ -373,6 +462,7 @@ export function createEngine(rules, autocorrect = {}, english = null) {
     if (englishFirst && (engSet.has(raw) || englishSurfaces.has(raw) || acronyms.has(cased))) {
       push(cased, 'eng');
     }
+    if (cased === raw) push(spokenChoice(raw, previous), 'spoken');
     // Context applies to the original spelling only: paani always means पानी.
     if (previous !== null && Object.hasOwn(supplement?.context || {}, raw)) {
       push(supplement.context[raw][previous], 'context');
@@ -401,7 +491,15 @@ export function createEngine(rules, autocorrect = {}, english = null) {
       if (raw.length <= 32) push(verb(raw), 'verb');
       for (const form of suffixed(raw)) push(form, 'suffix');
     }
-    if (out.length >= topN) return out.slice(0, topN);
+    const canSuggest = speller && raw === cased && raw.length >= 3 && raw.length <= 24
+      && !raw.includes('q') && !/(.)\1{3}/.test(raw);
+    const rerank = canSuggest && ((fallback && out[0]?.src !== 'verb') ||
+      out[0]?.src === 'supplement');
+    // Preserve high-priority choices. Use any spare slots to offer alternatives.
+    if (canSuggest && !rerank && out.length < topN && raw.length >= 4) {
+      for (const {d} of speller(raw).slice(0, 2)) push(d, 'model');
+    }
+    if (!rerank && out.length >= topN) return out.slice(0, topN);
     // Bound the scored search to ordinary words with no direct dictionary hit.
     const scoreSpelling = fallback && supplement?.spelling && cased.length >= 3 && cased.length <= 32;
     const phonetic = scoreSpelling
@@ -415,12 +513,14 @@ export function createEngine(rules, autocorrect = {}, english = null) {
     push(phonetic[0], 'rule');
     for (const pair of pairs.slice(0, 2)) push(pair.d, 'compound');
     for (const form of phonetic.slice(1)) push(form, 'rule');
+    if (rerank) return combine(out, speller(raw), supplement?.spelling).slice(0, topN);
     return out.slice(0, topN);
   }
 
+  const setSpeller = predict => { speller = predict; };
   const setSupplement = data => { supplement = data; };
   const setEnglish = lst => { engSet = lst instanceof Set ? lst : new Set(lst?.words || []); };
   const setEnglishFirst = value => { englishFirst = !!value; };
-  return { candidates, setLexicon, setSupplement, setEnglish, setEnglishFirst, normalize,
+  return { candidates, setSpeller, setLexicon, setSupplement, setEnglish, setEnglishFirst, normalize,
     get lexiconSize() { return lexicon ? lexicon.words.length : 0; } };
 }

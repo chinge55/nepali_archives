@@ -1,6 +1,7 @@
 // Hand-authored behavior checks. Some rows deliberately exercise exact aliases.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { createSpeller } from '../../assets/type/spelling.js';
 import { createEngine, previousWord } from '../../assets/type/engine.js';
 
 const data = name => JSON.parse(fs.readFileSync(new URL('../../assets/type/' + name + '.json', import.meta.url)));
@@ -8,14 +9,39 @@ const engine = createEngine(data('rules'), data('autocorrect'), data('english'))
 engine.setLexicon(data('lexicon-full'));
 engine.setSupplement(data('lexicon-extra'));
 const tests = JSON.parse(fs.readFileSync(new URL('smoke.json', import.meta.url)));
-const failures = [];
-for (const { roman, previous, expected } of tests) {
-  const choices = engine.candidates(roman, 5, previous).map(c => c.d);
-  assert.equal(new Set(choices).size, choices.length);
-  assert.equal(engine.candidates(roman, 1, previous)[0]?.d, choices[0], roman);
-  if (choices[0] !== expected) failures.push({roman, previous, expected, actual: choices[0]});
+const weights = data('spelling');
+const predict = createSpeller(weights);
+assert.throws(() => createSpeller({...weights, labels: ['']}), /Invalid label set/);
+assert.throws(() => createSpeller({...weights, layers: weights.layers.toReversed()}), /Bad layer dimensions/);
+for (const word of ['ka', 'x'.repeat(25), 'khaNa', 'abc2', 'घर']) {
+  assert.deepEqual(predict(word), []);
 }
-assert.deepEqual(failures, []);
+
+const newWords = [
+  ['abhilekhalaya', 'अभिलेखालय'],
+  ['bhumandalikaran', 'भूमण्डलीकरण'],
+  ['swayamsewak', 'स्वयंसेवक'],
+];
+const fallback = newWords.map(([word]) => engine.candidates(word)[0].d);
+for (const speller of [null, predict]) {
+  engine.setSpeller(speller);
+  const failures = [];
+  for (const { roman, previous, expected } of tests) {
+    const choices = engine.candidates(roman, 5, previous).map(c => c.d);
+    assert.equal(new Set(choices).size, choices.length);
+    assert.equal(engine.candidates(roman, 1, previous)[0]?.d, choices[0], roman);
+    if (choices[0] !== expected) failures.push({roman, previous, expected, actual: choices[0]});
+  }
+  assert.deepEqual(failures, []);
+}
+for (const [i, [word, expected]] of newWords.entries()) {
+  const choices = engine.candidates(word).map(c => c.d);
+  assert.equal(choices[0], expected);
+  assert.equal(engine.candidates(word, 1)[0].d, expected);
+  assert.ok(choices.slice(0, 2).includes(fallback[i]));
+}
+assert.equal(previousWord('३२ ', 3), '३२');
+assert.equal(previousWord('12 ', 3), '12');
 assert.equal(previousWord('घरमा छु। ', 9), '');
 assert.equal(previousWord('यो\n', 3), '');
 assert.equal(previousWord('the old man', 4), 'the');
@@ -33,4 +59,4 @@ for (const roman of ['jhrrtavya', 'ghrshnyata', 'xqzvnam', 'dhrrkshyata']) {
   assert.ok(choices.length > 0 && choices.length <= 5);
   assert.ok(choices.every(choice => typeof choice.d === 'string' && choice.d));
 }
-console.log('Passed', tests.length, 'product cases plus cursor, mode, alias and fallback checks.');
+console.log('Passed', tests.length, 'product cases with and without prediction, plus spelling and fallback checks.');

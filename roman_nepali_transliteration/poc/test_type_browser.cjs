@@ -47,6 +47,28 @@ const copy = async p => { await p.click('#copy'); await p.waitForFunction(() => 
     await p.keyboard.press('Space');
     assert.equal(await output(p), 'आज म घरमा आउँछु ');
   });
+  await test('spelling predictor works on unfamiliar words and preserves the alternate', async p => {
+    await p.waitForSelector('#type-tool[data-spelling="ready"]');
+    await input(p, 'abhilekhalaya');
+    assert.equal(await p.$eval('.tcand.first', el => el.dataset.value), 'अभिलेखालय');
+    assert.ok(await p.$('.tcand[data-value="अभिलेखलय"]'));
+    await p.keyboard.press('Space');
+    await input(p, 'bhumandalikaran ');
+    assert.equal(await output(p), 'अभिलेखालय भूमण्डलीकरण ');
+  });
+  await test('context distinguishes a head count from a destination', async p => {
+    await input(p, 'dui jana ghar jana ');
+    assert.equal(await output(p), 'दुई जना घर जान ');
+  });
+  await test('missing spelling weights leave dictionary and rules usable', async p => {
+    await p.waitForSelector('#type-tool[data-spelling="unavailable"]');
+    await p.waitForFunction(() => document.querySelector('#status').textContent === '');
+    await input(p, 'mero naam abhilekhalaya ');
+    assert.equal(await output(p), 'मेरो नाम अभिलेखलय ');
+  }, async p => {
+    await p.setRequestInterception(true);
+    p.on('request', r => r.url().includes('spelling.json') ? r.abort() : r.continue());
+  });
   await test('context follows the output cursor and resets at a new line', async p => {
     await input(p, 'ma office ma chhu');
     await p.keyboard.press('Enter');

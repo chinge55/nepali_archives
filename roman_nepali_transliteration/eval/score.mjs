@@ -11,6 +11,10 @@ const { createEngine } = await import(pathToFileURL(path.resolve(assets, 'engine
 const engine = createEngine(read(assets, 'rules'), read(assets, 'autocorrect'), read(assets, 'english'));
 engine.setLexicon(read(assets, 'lexicon-full'));
 if (engine.setSupplement) engine.setSupplement(read(assets, 'lexicon-extra'));
+if (engine.setSpeller && fs.existsSync(path.join(assets, 'spelling.json'))) {
+  const { createSpeller } = await import(pathToFileURL(path.resolve(assets, 'spelling.js')));
+  engine.setSpeller(createSpeller(read(assets, 'spelling')));
+}
 const percent = (correct, total) => +(100 * correct / total).toFixed(2);
 const words = read(manifests, 'words');
 const sentences = read(manifests, 'sentences');
@@ -53,6 +57,34 @@ for (const [roman, reference] of sentences) {
   editChars += distance([...predicted.join(' ')], [...gold.join(' ')]);
   totalChars += [...gold.join(' ')].length;
 }
+// The synthetic set has aligned token boundaries and slash-separated variants.
+// Commit predictions as context, never a reference token.
+function typingCheck() {
+  const lines = fs.readFileSync(new URL('typing.txt', import.meta.url), 'utf8').split(/\r?\n/);
+  let rows = 0, total = 0, strict = 0, top1 = 0, top5 = 0, exact = 0;
+  for (const line of lines) {
+    if (!line || line.startsWith('#')) continue;
+    const [source, target] = line.split(' | ');
+    const inputs = source.split(' '), refs = target.split(' ');
+    if (inputs.length !== refs.length) throw Error('Misaligned typing example: ' + source);
+    let previous = '', correct = 0;
+    for (const [i, word] of inputs.entries()) {
+      const accepted = refs[i].split('/').map(nfc);
+      const choices = engine.candidates(word, 5, previous).map(c => nfc(c.d));
+      previous = choices[0] || word;
+      if (choices[0] === accepted[0]) strict++;
+      if (accepted.includes(choices[0])) correct++;
+      if (choices.some(c => accepted.includes(c))) top5++;
+    }
+    total += inputs.length;
+    top1 += correct;
+    rows++;
+    if (correct === inputs.length) exact++;
+  }
+  return {rows, tokens: total, exactSentences: exact, strictTop1: percent(strict, total),
+    top1: percent(top1, total), top5: percent(top5, total)};
+}
+
 const timings = [];
 for (const [roman] of words.filter((_, i) => i % 25 === 0)) {
   for (let end = 1; end <= roman.length; end++) {
@@ -68,5 +100,5 @@ const counts = {rows: words.length, top1: percent(first, words.length),
   MRR: +(reciprocal / words.length).toFixed(4), CER: percent(errors, chars)};
 console.log(JSON.stringify({words: counts, sentences: {rows: sentences.length, referenceTokens: totalWords,
   WER: percent(editWords, totalWords), CER: percent(editChars, totalChars)},
-  engineP95ms: +timings[Math.ceil(.95*timings.length)-1].toFixed(3)}, null, 2));
+  typing: typingCheck(), engineP95ms: +timings[Math.ceil(.95*timings.length)-1].toFixed(3)}, null, 2));
 if (process.argv[4]) fs.writeFileSync(process.argv[4], JSON.stringify(rows));

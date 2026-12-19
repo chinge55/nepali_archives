@@ -2,26 +2,43 @@
 
 This benchmark compares the first word the editor would commit and the five candidates available for correction. The evaluation runs locally against the same engine and JSON assets used by the typing page.
 
-## Pronunciation variants, inflections and weighted search
+## Context and local spelling prediction
 
-The figures below use the same pinned input pairs, dictionaries and English-preservation setting. Only the JavaScript candidate engine changed. The word scorer runs without a previous word. The sentence scorer feeds each first choice into the next lookup and resets at each new example.
+All three versions use the same word pairs, sentence slice, dictionaries and default English preservation. The word scorer supplies no context. The sentence scorer passes the last predicted word to the next lookup and resets at each new sentence.
 
-| Metric | Baseline `bfa418d` | Revised engine |
-| --- | ---: | ---: |
-| Aksharantar top 1 | 36.77% | 42.84% |
-| Aksharantar top 3 | 49.79% | 54.01% |
-| Aksharantar top 5 | 51.55% | 57.40% |
-| Aksharantar mean reciprocal rank | 0.4324 | 0.4876 |
-| Aksharantar character error rate | 29.76% | 26.23% |
-| LipiMix word error rate | 60.89% | 57.41% |
-| LipiMix character error rate | 25.28% | 24.05% |
+| Metric | Main `bfa418d` | Rules and morphology `01ccf08` | With context and prediction |
+| --- | ---: | ---: | ---: |
+| Aksharantar top 1 | 36.77% | 42.84% | 50.18% |
+| Aksharantar top 3 | 49.79% | 54.01% | 61.08% |
+| Aksharantar top 5 | 51.55% | 57.40% | 63.74% |
+| Aksharantar mean reciprocal rank | 0.4324 | 0.4876 | 0.5570 |
+| Aksharantar character error rate | 29.76% | 26.23% | 22.03% |
+| LipiMix word error rate | 60.89% | 57.41% | 56.84% |
+| LipiMix character error rate | 25.28% | 24.05% | 23.61% |
 
-The first choice improved on 300 of 4,101 pairs and regressed on 51. Among the 1,681 inputs with at least nine Roman letters, 866 now match the reference, up from 638. Most of the gain came from words previously handled by phonetic rules alone (195 to 442 correct among 2,027). A single spelling per reference penalizes valid alternatives. Treat these numbers as regression measurements because the datasets have been inspected during development.
+Compared with main, 604 first choices improved and 54 regressed on 4,101 pairs. Of those 54, 49 still appear in the top five. Compared with the rules revision, 362 improved and 61 regressed. All 61 remain in the top five. On inputs of nine or more letters, correct first choices went from 638 to 866 to 1,039 out of 1,681.
 
-- Exact spellings compete with common pronunciation variants using the existing log-frequency scores. For example, `gharma` can produce घरमा even though the reverse spelling of घर्म matches the input exactly. Curated aliases and the English toggle retain priority.
-- The engine builds verb forms from dictionary infinitives, tests longer postpositions first and scores both halves of a compound. Shorter inputs need stronger evidence to promote a compound. The phonetic choice remains available.
-- For unknown words of 3–32 Roman letters, character costs now apply before the search discards partial spellings. The beam retains at most 12 states per intermediate position. It considers both a conjunct and an unwritten schwa between consonants. The character model is still optional. No new assets or network requests are required.
-- Development used Aksharantar validation words and examples outside the pinned LipiMix slice. No evaluation pairs were added to a dictionary. Keep the historical results below separate from this comparison.
+First-choice accuracy varies sharply by [source](https://github.com/AI4Bharat/IndicXlit/blob/master/Dataset_Format/README.md). The final engine matched 1,631/2,108 frequent words (`AK-Freq`), 367/1,176 Indian named entities (`AK-NEI`) and 60/817 foreign named entities (`AK-NEF`). Single references penalize spelling variants. English preservation can also conflict with a Devanagari reference. Treat both external datasets as regression checks since they have been inspected during development.
+
+### Synthetic typing check
+
+[typing.txt](typing.txt) contains 160 newly written sentences across everyday speech, informal chat, literary language and mixed English. The sentences and acceptable variants were fixed separately before scoring. No user typing logs were used. The examples can share vocabulary with development cases and have no independent human review. They are useful for comparing releases but cannot estimate accuracy for all users.
+
+| Metric | Main | Rules and morphology | With context and prediction |
+| --- | ---: | ---: | ---: |
+| First reference only | 664/847 | 694/847 | 716/847 |
+| Any listed spelling | 697/847 | 732/847 | 747/847 |
+| Whole sentences matching all tokens with variants | 51/160 | 75/160 | 79/160 |
+
+With the predictor disabled, the new engine still matched 746/847 tokens with variants. Context and spoken spellings account for most of this gain. Each line pairs space-separated input and output tokens. Slashes separate acceptable spellings, with the preferred form listed first. The scorer preserves token boundaries and NFC-normalizes candidates. Do not train or derive aliases from these examples.
+
+### How candidates are ranked
+
+- Common pronunciations compete with exact spellings using corpus frequency. For example, `gharma` can produce घरमा while घर्म remains selectable. The engine builds inflections from dictionary verbs, tries longer suffixes first and scores both halves of possible compounds. The phonetic search scores partial spellings before pruning to 12 states per position.
+- The previous word distinguishes readings such as `dui jana` → दुई जना and `ghar jana` → घर जान. Spoken variants use the literal lowercase input so `vanyo` and `banyo` stay distinct.
+- For lowercase words of 3–24 letters, an optional [spelling predictor](../pipeline/README.md#optional-spelling-predictor) uses up to five letters on either side of each keystroke. A six-way beam joins the predicted fragments. The engine combines those costs with character frequencies and evidence for suffixes or compounds. The previous first choice stays in the first two slots when prediction changes the winner.
+- Direct dictionary hits, recognized verbs, exact aliases, context and English mode keep priority over predictions. Predictions can supply extra alternatives. The browser fetches only static assets, and typing works if the optional module or weights fail to load. The poetry writer keeps its existing core dictionary.
+- Development used Aksharantar validation words and examples outside the pinned LipiMix slice. The predictor trains only on Aksharantar training rows. No test pair was added to the dictionaries.
 
 The design draws on [Akshar's morphology engine](https://github.com/Rajsitaula/akshar/blob/a0c4b50df06ceb9752c91b97073dbcebeb8ff8de/core/nepali-linguistics/src/commonMain/kotlin/org/akshar/linguistics/NepaliMorphologyEngine.kt) and research on [weighted transliteration](https://aclanthology.org/W17-4002/) and [Roman spelling variants](https://aclanthology.org/W19-3114/). The implementation uses the existing NepaliArchives rules and dictionaries.
 
@@ -38,7 +55,7 @@ The design draws on [Akshar's morphology engine](https://github.com/Rajsitaula/a
 
 Of 4,101 word pairs, 333 moved into first place and 11 previously correct first choices regressed. The five suggestions recovered 593 targets and lost 21. The 4,054 sentence pairs contain 48,325 reference tokens after punctuation normalization. The sentence references favor Devanagari spellings of English words. The separate mixed-language checks exercise literal English preservation.
 
-The Aksharantar test file and this LipiMix slice were previously used for error analysis. Treat these results as regression comparisons. A future release-quality estimate requires an independent, unseen set of naturally typed sentences and archive queries with accepted variants. The original 61 hand-authored cases are behavior specifications, including known errors.
+The Aksharantar test file and this LipiMix slice were previously used for error analysis. Treat these results as regression comparisons. A future release-quality estimate requires an independent, unseen set of naturally typed sentences and archive queries with accepted variants. The separate smoke tests specify expected product behavior.
 
 ## Reproduce
 
@@ -48,13 +65,18 @@ Run from the repository root with Python 3 and Node 20 or later. Supply the [AI4
 project=roman_nepali_transliteration
 python3 "$project/eval/prepare.py" "$project/data/nep.zip" "$project/data/LipiMix.csv" "$project/build/eval"
 
-# rank arrays keep input order; zero means absent from the five suggestions
+# Rank arrays keep input order. Zero means absent from the five suggestions.
 node "$project/eval/score.mjs" assets/type "$project/build/eval" "$project/build/new-ranks.json"
 
 # Extract the original engine and static dictionaries to compare the identical rows
 mkdir -p "$project/build/base"
 git archive bfa418debcb67ced440a5dba1658c1a38a5fc6df assets/type | tar -x -C "$project/build/base"
 node "$project/eval/score.mjs" "$project/build/base/assets/type" "$project/build/eval" "$project/build/base-ranks.json"
+
+# Also compare the revision before local prediction
+mkdir -p "$project/build/rules"
+git archive 01ccf0847fffc39f2df524ea8687ce8ac85c3588 assets/type | tar -x -C "$project/build/rules"
+node "$project/eval/score.mjs" "$project/build/rules/assets/type" "$project/build/eval"
 
 node "$project/eval/regression.mjs"
 node "$project/poc/test_engine.mjs"
