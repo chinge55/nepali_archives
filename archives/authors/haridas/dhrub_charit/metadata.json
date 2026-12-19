@@ -1,0 +1,48 @@
+{
+  "id": "dhrub_charit",
+  "title": "ध्रुव चरित",
+  "title_roman": "Dhruba Charit",
+  "subtitle": null,
+  "author": {
+    "id": "haridas",
+    "name": "कवि हरिदास",
+    "name_roman": "Kavi Haridas"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "मदन पुरस्कार पुस्तकालय",
+  "description": "कवि हरिदास's verse retelling of the story of Dhruva, in 42 numbered श्लोक, ending with the colophon 'इति श्री हरिदास कृतं भाषा ध्रुवचरितम्पूर्णम्'. The manuscript the edition follows has a lacuna: after श्लोक २१ the print has two dotted lines and the fragment '…रि जांचिन्', numbered २९, so श्लोक २२–२८ are missing; this is reproduced as printed and is not damage. In this typeface ी and ो are drawn with the same glyph, so those vowels are read from sense throughout; the words झञो (श्लोक १०) and साधार्मदेखन्को (श्लोक १२) are literal readings of clear but unidentified print. Edited by कमल दीक्षित, whose भूमिका is not included.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author born 1871; he cannot have lived past 1975, so the work is long in the public domain (Nepal's Copyright Act 2059: life + 50 years)."
+  },
+  "source": {
+    "name": "ध्रुव चरित, सं. कमल दीक्षित (पृ. १–११); E-Pustakalaya digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "dhrub_charit.pdf",
+    "html": null
+  },
+  "pages": 11,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": "dhrub_charit.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}
