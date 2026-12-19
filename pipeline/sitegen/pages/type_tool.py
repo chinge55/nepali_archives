@@ -2,15 +2,7 @@
 
 import shutil
 
-from ..assets import asset_version
 from ..config import SITE_NAME
-
-
-def typing_version(context):
-    """Both editors should reuse the same cached dictionaries and weights."""
-    src = context.root / "assets" / "type"
-    return asset_version("".join(f.read_text(encoding="utf-8") for f in sorted(src.glob("*"))
-                                 if f.suffix in {".js", ".json"} and f.name != "package.json"))
 
 
 def write_type_page(context, page, assets):
@@ -21,7 +13,7 @@ def write_type_page(context, page, assets):
     for f in sorted(src.glob("*")):
         if f.is_file() and f.name != "package.json":   # node-ESM marker, not a site asset
             shutil.copy(f, tdir / f.name)
-    ver = typing_version(context)
+    ver = assets.typing_version
     body = f"""<h1>नेपालीमा टाइप गर्नुहोस्</h1>
 <p class="lead">रोमनबाट नेपाली · mero naam → मेरो नाम</p>
 <section id="type-tool" aria-label="नेपाली टाइप गर्ने साधन">

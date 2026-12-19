@@ -4,7 +4,7 @@ This benchmark compares the first word the editor would commit and the five cand
 
 ## Whole-word attention and sentence context
 
-Both `/type/` and Roman input in `/kavita-lekhan/` use the same loader, dictionaries, model and candidate selection at the caret. The typing page retains its English toggle. The poetry editor keeps English preservation off and loads the full typing assets only after a Roman edit or opt-in. Its core vocabulary still supports metre suggestions independently. Archive search uses a separate index.
+Both `/type/` and Roman input in `/kavita-lekhan/` use the same loader, dictionaries, model and candidate selection at the caret. The typing page retains its English toggle. The poetry editor keeps English preservation off and loads the full typing assets only after a Roman edit or opt-in. Its core vocabulary still supports metre suggestions independently. [Archive search](../../pipeline/tests/browser/search-benchmark.md) uses the same predictions alongside its own dictionary and full-text index.
 
 The table compares the model in `613fec8` with two additions. The decoder attends to every letter of the word and uses its previous predicted fragment. A separate sparse model considers up to eight preceding words for lexical choices and verb agreement. It learns from the Leipzig Nepali news corpus. See the [training instructions](../pipeline/README.md#optional-spelling-predictor) for both stages.
 

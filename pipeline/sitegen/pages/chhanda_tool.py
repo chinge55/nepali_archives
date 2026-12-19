@@ -3,7 +3,6 @@
 import json
 import shutil
 
-from .type_tool import typing_version
 from ..assets import asset_version
 from ..config import SITE_NAME
 from ..prosody_guides import guide_example, load_guides
@@ -14,7 +13,7 @@ def write_chhanda_page(context, page, catalogue):
     target = context.site / "kavita-lekhan"
     target.mkdir(exist_ok=True)
     files = sorted(p for p in source.iterdir() if p.is_file() and p.name != "package.json")
-    type_version = typing_version(context)
+    type_version = page.assets.typing_version
     version = asset_version("".join(p.read_text(encoding="utf-8") for p in files) + type_version)
     for path in files:
         shutil.copy(path, target / path.name)

@@ -22,6 +22,7 @@ class AssetBundle:
     archive_css: str
     catalogue_css: str
     search_js: str
+    typing_version: str
     ui_js: str
     type_css: str
     patro_css: str
@@ -36,7 +37,12 @@ class AssetBundle:
         def read(name: str) -> str:
             return (source / name).read_text(encoding="utf-8")
 
-        search_js = read("search.js").replace(
+        # Both editors and archive search share the same module and data URLs.
+        typing_version = asset_version("".join(
+            f.read_text(encoding="utf-8") for f in sorted((root / "assets" / "type").glob("*"))
+            if f.suffix in {".js", ".json"} and f.name != "package.json"
+        ))
+        search_js = read("search.js").replace("__TYPE_VERSION__", typing_version).replace(
             "__GENRE_MAP__",
             json.dumps(
                 {genre: labels[0] for genre, labels in GENRE.items()},
@@ -48,6 +54,7 @@ class AssetBundle:
             archive_css=read("archive.css"),
             catalogue_css=read("catalogue.css"),
             search_js=search_js,
+            typing_version=typing_version,
             ui_js=read("ui.js"),
             type_css=read("type.css"),
             patro_css=read("patro.css"),

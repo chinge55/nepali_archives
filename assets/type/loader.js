@@ -1,4 +1,4 @@
-// Both Roman editors use the same versioned assets. Only the typing page
+// Search and both editors use the same versioned assets. Only the typing page
 // needs the English list. The poetry writer already loads the core vocabulary.
 const params = new URL(import.meta.url).searchParams;
 function asset(file, retryable = false) {
