@@ -12,12 +12,15 @@ reconciled text is declared in the decisions file, checked, and reported:
    task, applied as ``original_text`` → ``replacement_text`` in its section.
    A repair without those fields must be listed in ``handled_repairs`` and
    written as a replacement instead.
-3. ``replacements`` — exact ``from`` → ``to`` edits, each occurring once.
+3. ``replacements`` — exact ``from`` → ``to`` edits, each occurring once; then
+   ``char_map`` — per-section character normalisation, counted in the report.
 4. ASCII quotes become curly quotes (``curly_quotes``, default true); a first
    block equal to the title is dropped.
 
 Then one work folder per planned work: ``text.txt`` (its sections in plan
-order; sections after the first get their printed title as a heading),
+order; sections after the first get their printed title as a heading,
+unless ``section_headings`` gives another, or "" when the section's own text
+already prints its heading further in, e.g. after an interlude),
 ``metadata.json`` and the work's page range of the source PDF, plus the
 retained book scan.  ``book stage`` then manifests the tree for Gate 2.
 
@@ -63,7 +66,7 @@ _KNOWN = {
     "contract_version", "run_id", "date", "collection", "publisher", "source_name",
     "folio_offset", "genre", "checked_in", "titles", "notes", "gaps", "fixes",
     "replacements", "handled_repairs", "curly_quotes", "author", "rights_basis",
-    "title_roman", "pages_label",
+    "title_roman", "pages_label", "char_map", "section_headings",
 }
 
 
@@ -89,6 +92,18 @@ def _page_count(pdf: Path) -> int:
     return int(match.group(1))
 
 
+def _extract_pages(source_pdf: Path, target: Path, pages: list[int]) -> None:
+    """Write the listed PDF pages (sorted, distinct) of ``source_pdf`` to ``target``."""
+    ranges, start = [], pages[0]
+    for prev, page in zip(pages, pages[1:] + [None]):
+        if page != prev + 1:
+            ranges.append(f"{start}-{prev}" if start != prev else str(start))
+            start = page
+    subprocess.run(["gs", "-q", "-dNOPAUSE", "-dBATCH", "-sDEVICE=pdfwrite",
+                    f"-sPageList={','.join(ranges)}", f"-sOutputFile={target}", str(source_pdf)],
+                   check=True, stderr=subprocess.DEVNULL)
+
+
 def write_retained_scan(source_pdf: Path, target: Path, pages: list[int], run_dir: Path,
                         source_sha256: str) -> None:
     """Write the retained book scan: only the listed (public-domain) pages.
@@ -106,14 +121,7 @@ def write_retained_scan(source_pdf: Path, target: Path, pages: list[int], run_di
         shutil.copy2(source_pdf, target)
         record.unlink(missing_ok=True)
         return
-    ranges, start = [], pages[0]
-    for prev, page in zip(pages, pages[1:] + [None]):
-        if page != prev + 1:
-            ranges.append(f"{start}-{prev}" if start != prev else str(start))
-            start = page
-    subprocess.run(["gs", "-q", "-dNOPAUSE", "-dBATCH", "-sDEVICE=pdfwrite",
-                    f"-sPageList={','.join(ranges)}", f"-sOutputFile={target}", str(source_pdf)],
-                   check=True, stderr=subprocess.DEVNULL)
+    _extract_pages(source_pdf, target, pages)
     if _page_count(target) != len(pages):
         raise WorkflowError("retained scan page count does not match the plan")
     record.write_text(json.dumps({"source_sha256": source_sha256, "source_pages": total,
@@ -158,7 +166,7 @@ def materialize(workflow: BookWorkflow, run_id: str, decisions_path: str | Path)
         raise WorkflowError(f"decisions contract_version must be {CONTRACT!r}")
     if decisions.get("run_id") != run_id:
         raise WorkflowError("decisions file names another run")
-    for key in ("date", "collection", "source_name"):
+    for key in ("date", "source_name"):
         if not decisions.get(key):
             raise WorkflowError(f"decisions file needs {key!r}")
 
@@ -231,6 +239,16 @@ def materialize(workflow: BookWorkflow, run_id: str, decisions_path: str | Path)
         texts[rep["section"]] = _replace_once(texts[rep["section"]], rep["from"], rep["to"],
                                               f"replacement in {rep['section']}")
 
+    # 3b. per-section character normalisation (e.g. one dash glyph for a whole
+    # play), declared as {"section": {"—": "–"}} and counted in the report.
+    char_counts = {}
+    for section_id, mapping in decisions.get("char_map", {}).items():
+        if section_id not in texts:
+            raise WorkflowError(f"char_map names unknown section {section_id!r}")
+        for old_char, new_char in mapping.items():
+            char_counts[f"{section_id}:{old_char}"] = texts[section_id].count(old_char)
+            texts[section_id] = texts[section_id].replace(old_char, new_char)
+
     # 4. quotes and the title block
     titles = decisions.get("titles", {})
     straight = {}
@@ -250,6 +268,9 @@ def materialize(workflow: BookWorkflow, run_id: str, decisions_path: str | Path)
     basis = decisions.get("rights_basis") or basis
     if not author or not basis:
         raise WorkflowError("no existing work for this author: give author and rights_basis")
+    stray = set(decisions.get("section_headings", {})) - {s.id for s in sections}
+    if stray:
+        raise WorkflowError(f"section_headings name unknown sections: {sorted(stray)}")
     for key in ("titles", "notes", "gaps"):
         stray = set(decisions.get(key, {})) - work_ids
         if stray:
@@ -278,8 +299,10 @@ def materialize(workflow: BookWorkflow, run_id: str, decisions_path: str | Path)
         if (workflow.repo_root / "archives" / "authors" / run.author_id / work.id).exists():
             raise WorkflowError(f"work {work.id} already exists in the archive")
         parts = [texts[members[0].id]]
+        headings = decisions.get("section_headings", {})
         for section in members[1:]:
-            parts.append(f"{section.title_printed}\n\n{texts[section.id]}")
+            heading = headings.get(section.id, section.title_printed).strip()
+            parts.append(f"{heading}\n\n{texts[section.id]}" if heading else texts[section.id])
         text = "\n\n".join(parts).strip() + "\n"
         title = titles.get(work.id, work.title_printed)
         first, last = min(s.start_page for s in members), max(s.end_page for s in members)
@@ -291,9 +314,10 @@ def materialize(workflow: BookWorkflow, run_id: str, decisions_path: str | Path)
             if last > first:
                 span += "–" + str(last + offset).translate(_DIGITS)
             pages = f" (पृ. {span})"
-        description = f"From the collection {decisions['collection']}."
+        # A single-work book has no collection: its description is the notes alone.
+        description = f"From the collection {decisions['collection']}." if decisions.get("collection") else ""
         if decisions.get("notes", {}).get(work.id):
-            description += " " + decisions["notes"][work.id]
+            description = (description + " " + decisions["notes"][work.id]).strip()
         gaps = []
         for record in decisions.get("gaps", {}).get(work.id, []):
             if text.count(record["context"]) != 1:
@@ -308,10 +332,12 @@ def materialize(workflow: BookWorkflow, run_id: str, decisions_path: str | Path)
         folder = author_root / work.id
         folder.mkdir()
         (folder / "text.txt").write_text(text, encoding="utf-8")
-        subprocess.run(["gs", "-q", "-dNOPAUSE", "-dBATCH", "-sDEVICE=pdfwrite",
-                        f"-dFirstPage={first}", f"-dLastPage={last}",
-                        f"-sOutputFile={folder / pdf_name}", str(source_pdf)],
-                       check=True, stderr=subprocess.DEVNULL)
+        # The work's PDF holds only its own sections' pages that the plan retains:
+        # no excluded pages between sections, no duplicate scans.
+        kept = set(plan.retained_page_list())
+        work_pages = sorted({page for s in members for page in s.pages} & kept) or \
+            sorted({page for s in members for page in s.pages})
+        _extract_pages(source_pdf, folder / pdf_name, work_pages)
         meta = {
             "id": work.id, "title": title, "title_roman": roman, "subtitle": None,
             "author": author, "language": "ne", "script": "Devanagari",
@@ -321,7 +347,7 @@ def materialize(workflow: BookWorkflow, run_id: str, decisions_path: str | Path)
             "rights": {"status": "public-domain", "basis": basis},
             "source": {"name": decisions["source_name"].replace("{pages}", pages),
                        "url": None, "pdf": pdf_name, "html": None},
-            "pages": last - first + 1,
+            "pages": len(work_pages),
             "text": {"extraction_method": "ocr", "ocr_status": "ocr-done",
                      "proofread": False, "quality": None},
             "formats": {"pdf": pdf_name, "txt": "text.txt", "html": "reader.html", "epub": "reader.epub"},
@@ -337,6 +363,7 @@ def materialize(workflow: BookWorkflow, run_id: str, decisions_path: str | Path)
                        "last_block": text.strip().split("\n\n")[-1][:120]})
     return {"run_id": run_id, "stage": str(author_root), "fixes": len(fixes),
             "repairs_applied": applied_repairs, "replacements": len(decisions.get("replacements", [])),
+            "char_map": char_counts,
             "works": report}
 
 
