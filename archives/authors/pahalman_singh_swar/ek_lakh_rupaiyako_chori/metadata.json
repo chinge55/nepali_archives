@@ -1,0 +1,103 @@
+{
+  "id": "ek_lakh_rupaiyako_chori",
+  "title": "एक लाख रूपैयाँको चोरी",
+  "title_roman": "Ek Lakh Rupaiyanko Chori",
+  "subtitle": null,
+  "author": {
+    "id": "pahalman_singh_swar",
+    "name": "पहलमानसिंह स्वाँर",
+    "name_roman": "Pahalman Singh Swar"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "upanyas",
+    "novel"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "मदन पुरस्कार पुस्तकालय",
+  "description": "The surviving part of पहलमानसिंह स्वाँर's diary-form detective novel, written at the end of वि.सं. १९७४ (1917–18) while he was हाकिम of the जंगी कोतवाली, about the investigation of a theft of one lakh rupees. Its beginning and end are lost; the text breaks off where the print does. The book prints the surname स्वार. Printed as a परिशिष्ट in कथ्य कि तथ्य? (ed. कमल दीक्षित, 2038 BS), reprinted from the journal 'नेपाली' पूर्णाङ्क ८९; the editor's introduction, headings and notes are not included. The scan is low-resolution, so ब/व and the nasal marks need proofreading. Print damaged in the source is marked […] / [?] in the text; see text.gaps.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1934; long in the public domain (Nepal's Copyright Act 2059: life + 50 years)."
+  },
+  "source": {
+    "name": "कथ्य कि तथ्य?, सं. कमल दीक्षित (पृ. १९–४१) — मदन पुरस्कार पुस्तकालय, ललितपुर, वि.सं. २०३८ (परिशिष्ट); E-Pustakalaya digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "ek_lakh_rupaiyako_chori.pdf",
+    "html": null
+  },
+  "pages": 23,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null,
+    "gaps": [
+      {
+        "status": "open",
+        "checked_in": "कथ्य कि तथ्य?.pdf (sha256 70161271…, E-Pustakalaya digitized copy, native 150 dpi), 300 dpi renders and 3–4× crops; reconciler, crop-check verifier and coordinator",
+        "checked_on": "2026-12-19",
+        "id": "gap-1",
+        "marker": "[?]",
+        "context": "खाल्टा[?]ा",
+        "page": 47,
+        "folio": "३९",
+        "cause": "ink-loss",
+        "extent": "One letter lost to ink loss after खाल्टा.",
+        "conjecture": null
+      },
+      {
+        "status": "open",
+        "checked_in": "कथ्य कि तथ्य?.pdf (sha256 70161271…, E-Pustakalaya digitized copy, native 150 dpi), 300 dpi renders and 3–4× crops; reconciler, crop-check verifier and coordinator",
+        "checked_on": "2026-12-19",
+        "id": "gap-2",
+        "marker": "[?]",
+        "context": "का[?]माटीमा",
+        "page": 47,
+        "folio": "३९",
+        "cause": "ink-loss",
+        "extent": "One letter lost to ink loss in the place name.",
+        "conjecture": null
+      },
+      {
+        "status": "open",
+        "checked_in": "कथ्य कि तथ्य?.pdf (sha256 70161271…, E-Pustakalaya digitized copy, native 150 dpi), 300 dpi renders and 3–4× crops; reconciler, crop-check verifier and coordinator",
+        "checked_on": "2026-12-19",
+        "id": "gap-3",
+        "marker": "[?]",
+        "context": "ठाउँ[?]ा",
+        "page": 50,
+        "folio": "४२",
+        "cause": "ink-loss",
+        "extent": "One letter lost to ink loss after ठाउँ.",
+        "conjecture": null
+      },
+      {
+        "status": "open",
+        "checked_in": "कथ्य कि तथ्य?.pdf (sha256 70161271…, E-Pustakalaya digitized copy, native 150 dpi), 300 dpi renders and 3–4× crops; reconciler, crop-check verifier and coordinator",
+        "checked_on": "2026-12-19",
+        "id": "gap-4",
+        "marker": "[?]",
+        "context": "अ[?]श्य",
+        "page": 51,
+        "folio": "४३",
+        "cause": "ink-loss",
+        "extent": "One letter lost to ink loss; the OCR's अदृश्य is not supported by the ink.",
+        "conjecture": null
+      }
+    ]
+  },
+  "formats": {
+    "pdf": "ek_lakh_rupaiyako_chori.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}
