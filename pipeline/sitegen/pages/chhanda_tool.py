@@ -69,6 +69,11 @@ def write_chhanda_page(context, page, catalogue):
 </section>
 <p id="boot-status" class="ch-caption" role="status">लेखन सहायक तयार हुँदैछ…</p>
 <button id="boot-retry" type="button" hidden>फेरि प्रयास गर्नुहोस्</button>
+<details id="identify-panel" class="ch-identify"><summary>छन्द पत्ता लगाउनुहोस्</summary>
+<div class="ch-detail-body">
+<p id="identify-status" role="status">मस्यौदा यही ब्राउजरमा जाँचिन्छ।</p>
+<div id="identify-results"></div>
+</div></details>
 <div class="ch-secondary-tools"><details id="analysis-panel" class="ch-analysis"><summary>लय जाँच्नुहोस्</summary>
 <div class="ch-detail-body"><div class="ch-section-top"><span id="active-label" class="ch-caption"></span><span id="counts" class="ch-caption"></span></div>
 <div id="pada-tabs" class="ch-pada-tabs" role="group" aria-label="पाउका नतिजा"></div>

@@ -15,7 +15,7 @@ $('boot-retry').addEventListener('click', boot);
 
 async function start() {
   const attempt = bootstrapAttempt++;
-  const [{ createMetres, VOCABULARY }, { analyse, rebaseOverrides, splitPadas, suggestWords, digits, weightName }, { pendingWord, changedRange, transliterateEdit, inputScript }, { problemRanges, createUnderlines }, data] = await Promise.all([
+  const [{ createMetres, VOCABULARY, GANAS }, { analyse, rebaseOverrides, splitPadas, suggestWords, digits, weightName }, { pendingWord, changedRange, transliterateEdit, inputScript }, { problemRanges, createUnderlines }, data] = await Promise.all([
     import(`${versioned('./metres.js')}&attempt=${attempt}`), import(`${versioned('./engine.js')}&attempt=${attempt}`),
     import(`${versioned('./inline.js')}&attempt=${attempt}`),
     import(`${versioned('./underlines.js')}&attempt=${attempt}`),
@@ -33,6 +33,36 @@ async function start() {
   const romanEnabled = () => state.automatic || state.mode === 'roman';
   const clone = value => JSON.parse(JSON.stringify(value));
   const snapshot = () => ({ ...clone(state), selection: { ...selection } });
+
+  let updateDetector, detectorAttempt = 0;
+  const detector = $('identify-panel');
+  detector.addEventListener('toggle', async () => {
+    if (!detector.open) return;
+    try {
+      if (!updateDetector) {
+        const token = ++detectorAttempt;
+        const module = await import(versioned('./identify-panel.js') + '&attempt=' + token);
+        if (token !== detectorAttempt || !detector.open) return;
+        updateDetector = module.attachDetector({
+          metres: METRES, ganas: GANAS, digits, element, workerURL: versioned('./identify-worker.js'),
+          select(id) {
+            if (state.metre !== id) action(() => { state.metre = id; });
+            $('analysis-panel').open = true;
+            $('analysis-panel').scrollIntoView({block:'nearest'});
+          },
+          locate(start, end) {
+            selection = {start, end};
+            poem.focus();
+            poem.setSelectionRange(start, end);
+            render();
+          },
+        });
+      }
+      updateDetector(state);
+    } catch {
+      $('identify-status').textContent = 'छन्द पहिचान खुल्न सकेन। बन्द गरेर फेरि खोल्नुहोस्।';
+    }
+  });
 
   function validProject(value) {
     if (!value || ![1, 2].includes(value.version) || typeof value.text !== 'string' || value.text.length > 500000 ||
@@ -107,6 +137,7 @@ async function start() {
     state.overrides = preserveReadings(state.text, updated); state.text = updated;
     if (poem.value !== updated) { poem.value = updated; poem.setSelectionRange(caret, caret); }
     selection = { start: caret, end: poem.selectionEnd };
+    updateDetector?.(state);
     clearTimeout(timer); timer = setTimeout(() => { render(); save(); }, 75);
     $('undo').disabled = !undo.length; $('redo').disabled = !redo.length;
     if (needsTyping && !typingEngine) loadTyping();
@@ -130,6 +161,7 @@ async function start() {
   const statusLabels = { match: '✓ लय मिल्यो', counted: 'गणना मिल्यो', guided: 'लेख्दै…', partial: 'अधुरो पाउ', mismatch: '△ लय जाँच्नुहोस्', uncertain: '? पाठ जाँच्नुहोस्', empty: '', typing: 'लेख्दै…' };
 
   function render() {
+    updateDetector?.(state);
     preview = null; $('word-preview').hidden = true;
     const metre = currentMetre();
     $('guide-heading').textContent = metre.name;

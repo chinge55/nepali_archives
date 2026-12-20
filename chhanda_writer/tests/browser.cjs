@@ -70,6 +70,72 @@ const status = page => page.$eval('#analysis-status', node => node.dataset.statu
     assert.equal(await page.$eval('#example-dialog', node => node.open), false);
     await page.screenshot({ path: path.join(temporary, 'writer-empty.png'), fullPage: true });
   });
+  await test('identification is optional, local, reversible and follows the latest draft', async page => {
+    const totaka = 'सुनको भव भो सुनको जलले ।\nसुन तार बजाउँछ कल्कलले ॥';
+    const shardul = 'चिम्ली लोचन दीर्घकाल तपमा खोलेर वासन्तिका ।\nनाच्दी सुन्दर तालले पवनमा देखी फुलेकी लता ॥';
+    await write(page, totaka);
+    assert.equal(await page.$eval('#identify-panel', el => el.open), false);
+    assert.equal(await page.evaluate(() => performance.getEntriesByType('resource')
+      .some(r => r.name.includes('/identify'))), false);
+    const preset = await page.$eval('#metre-select', el => el.value);
+    await page.click('#identify-panel > summary');
+    await page.waitForSelector('#identify-results > [data-metre=totaka]');
+    assert.equal(await page.$eval('#metre-select', el => el.value), preset);
+    await page.click('#identify-results > [data-metre=totaka] button:last-child');
+    assert.equal(await page.$eval('#metre-select', el => el.value), 'totaka');
+    assert.equal(await text(page), totaka);
+    await page.click('#undo');
+    assert.equal(await page.$eval('#metre-select', el => el.value), preset);
+    assert.equal(await text(page), totaka);
+    await write(page, shardul);
+    const mixed = totaka + '\n\n' + shardul;
+    await write(page, mixed);
+    await page.waitForFunction(() => document.querySelector('#identify-status').textContent.includes('मिश्रित'));
+    await page.setViewport({width:360, height:800});
+    await page.evaluate(() => document.documentElement.setAttribute('data-theme','dark'));
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await page.click('.ch-stanza-list div button:nth-child(2)');
+    assert.match(await page.$eval('#poem', el => el.value.slice(el.selectionStart, el.selectionEnd)), /^चिम्ली/);
+    assert.equal(await text(page), mixed);
+    await write(page, 'अझै');
+    await page.waitForFunction(() => document.querySelector('#identify-status').textContent.includes('पर्याप्त'));
+    assert.equal(await page.$('.ch-identification'), null);
+    assert.equal(await text(page), 'अझै');
+  });
+  await test('folk and matra evidence preserves the source and shows the division', async page => {
+    const entries = await page.evaluate(async () => (await (await fetch('writer-data.json')).json()).metres);
+    const divisions = {jhyaure:'५+५+६', sawai:'४+४+४+२', arya:'१२+१८ / १२+१५', vir:'१६+१५', sar:'१६+१२'};
+    await page.click('#identify-panel > summary');
+    for (const {id,example} of entries.filter(m => divisions[m.id])) {
+      const draft = example + '\n' + example;
+      await write(page,draft);
+      const selector = '#identify-results > [data-metre="' + id + '"]';
+      await page.waitForSelector(selector);
+      assert((await page.$eval(selector, el => el.textContent)).includes(divisions[id]),id);
+      await page.click(selector + ' .ch-locate');
+      assert.equal(await text(page),draft);
+      const selected = await page.$eval('#poem', el => el.value.slice(el.selectionStart,el.selectionEnd));
+      assert(selected && draft.includes(selected));
+    }
+  });
+  await test('a failed detector leaves the draft and writer intact and can be retried', async page => {
+    const draft = 'सुन तार बजाउँछ कल्कलले ॥';
+    await write(page, draft);
+    await page.click('#identify-panel > summary');
+    await page.waitForFunction(() => document.querySelector('#identify-status').textContent.includes('खुल्न सकेन'));
+    assert.equal(await text(page), draft);
+    await page.click('#identify-panel > summary');
+    await page.waitForFunction(() => !document.querySelector('#identify-panel').open);
+    await page.click('#identify-panel > summary');
+    await page.waitForSelector('#identify-results > [data-metre=totaka]');
+    assert.equal(await text(page), draft);
+  }, page => page.evaluateOnNewDocument(() => {
+    const Worker = window.Worker;
+    window.Worker = function (...args) {
+      window.Worker = Worker;
+      throw new Error('Worker unavailable');
+    };
+  }));
   await test('old bookmarks preserve drafts, metre presets, fragments and undo at the new URL', async (page, metricLocations) => {
     // Live hosting metrics may record these intentional bookmark destinations.
     for (const relative of ['../chhanda/?metre=malini&from=bookmark#poem', '?metre=malini&from=bookmark#poem', '?from=bookmark#poem', '../chhanda/']) {
