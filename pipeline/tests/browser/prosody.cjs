@@ -65,6 +65,8 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
     await go('authors/bhimnidhi_tiwari/sharachchandra/');
     assert.match(await page.$eval('.meta', n => n.textContent), /छन्द: वंशस्थ/);
     await go('authors/bhanubhakta_acharya/n_mrityu_tarnya_ho_yasari/');
+    assert.match(await page.$eval('.meta', n => n.textContent), /छन्द: शिखरिणी/);
+    await go('authors/bhanubhakta_acharya/padhnu_gunnu_khelna_maya_nagarnu/');
     assert.equal(await page.$('.meta a[href*="chhandas/"]'), null, 'uncertain readings must not publish a tag');
     await go('authors/bhanubhakta_acharya/balaji/');
     assert.equal(await page.$eval('#chhanda-details', n => n.open), false);
@@ -185,8 +187,8 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
       }
       if (route.endsWith('/tarun_tapasi')) await page.screenshot({ path: '/tmp/prosody-tarun-passage.png', fullPage: false });
     }
-    assert.equal(passageCount, 60);
-    console.log('PASS: twelve added archive categories, unresolved exclusions and all sixty new passage links');
+    assert.equal(passageCount, 62);
+    console.log('PASS: twelve added archive categories, unresolved exclusions and all 62 passage links');
 
     await go('authors/devkota/pagal/');
     assert.match(await page.$eval('.meta', n => n.textContent), /मुक्तछन्द/);
