@@ -10,6 +10,8 @@
    if(sa||sc||sg||sm){SCOPE={};if(sa)SCOPE.author=sa;if(sc)SCOPE.collection=sc;if(sg)SCOPE.genre=sg;if(sm)SCOPE.metre=sm;}}
  var idx=null,indexPromise=null;
  function norm(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();}
+ // Titles are matched in Devanagari even while the page shows Roman Nepali.
+ function source(el){return window.NepaliRoman?NepaliRoman.source(el):el.textContent||'';}
  function isDev(s){return /[\u0900-\u097f]/.test(s);}
 
  // Levenshtein distance, bounded: returns >max as soon as the best path exceeds max.
@@ -106,8 +108,8 @@
  function domFilter(qn,qraw,pattern){
    if(!LIS) LIS=[].map.call(document.querySelectorAll('ul.works li'),function(li){
      var group=li.closest('[data-author]');
-     var title=li.querySelector('.wmeta')?.nextSibling?.textContent||'';
-     return {li:li,title:title,t:li.textContent||'',n:norm(li.textContent||''),author:group&&group.getAttribute('data-author')};});
+     var text=source(li),node=li.querySelector('.wmeta')?.nextSibling,title=node?source(node):'';
+     return {li:li,title:title,t:text,n:norm(text),author:group&&group.getAttribute('data-author')};});
    var shown=0;
    LIS.forEach(function(o){
      var hit=(!qn||(qraw&&o.t.indexOf(qraw)>=0)||scoreField(qn,o.n)>0||(pattern&&pattern.test(o.title)))&&(!authorSelect||!authorSelect.value||authorSelect.value===o.author);

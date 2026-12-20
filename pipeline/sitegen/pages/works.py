@@ -11,6 +11,7 @@ from ..introductions import work_intro
 from ..text import devnum, esc, reader_sections, work_html
 from .pdf_reader import write_pdf_reader
 from .pdf_choices import BOOK_ICON, DOWNLOAD_ICON, edition_display_label, pdf_edition_picker
+from .reading import reading_head, reading_tools
 from .prosody import passage_details, prosody_badge
 from prosody import annotation_anchors, published_metres, text_digest
 from devanagari_slug import romanize
@@ -344,7 +345,7 @@ def write_work_pages(context, page, assets, catalogue):
   <p class="byline"><a href="{up}authors/{author_slug}/">{esc(meta['author']['name'])}</a></p>
   <p class="meta">{" · ".join(bit for bit in meta_bits if bit)}</p>
   <p class="work-intro">{esc(introduction)}</p>
-  </header>{pdf_button}{prosody_details}
+  </header>{reading_tools(meta, str(relative) + "/", up, text=True)}{pdf_button}{prosody_details}
   <div class="work {'verse' if verse else 'prose'}" data-pagefind-body>{page_filters}
 {rendered_text}
   </div>
@@ -362,7 +363,7 @@ def write_work_pages(context, page, assets, catalogue):
                         canon=str(relative) + "/",
                         extra_head=(
                             '<script type="application/ld+json">'
-                            f"{linked_data}</script>\n" + reader_assets(up)
+                            f"{linked_data}</script>\n" + reading_head(assets, up, text=True) + reader_assets(up)
                         ),
                     ),
                     encoding="utf-8",
@@ -380,7 +381,7 @@ def write_work_pages(context, page, assets, catalogue):
   <p class="byline"><a href="{up}authors/{author_slug}/">{esc(meta['author']['name'])}</a></p>
   <p class="meta">{" · ".join(bit for bit in meta_bits if bit)}</p>
   <p class="work-intro">{esc(introduction)}</p>
-  </header>{pdf_button}{prosody_details}
+  </header>{reading_tools(meta, str(relative) + "/", up, text=False)}{pdf_button}{prosody_details}
   <p class="tochint">{devnum(section_count)} खण्डमा विभाजित — कुनै पनि खण्ड छानेर पढ्नुहोस् :</p>
   <ol class="toc">{contents}</ol>
   {related_works}
@@ -397,7 +398,7 @@ def write_work_pages(context, page, assets, catalogue):
                         canon=str(relative) + "/",
                         extra_head=(
                             '<script type="application/ld+json">'
-                            f"{linked_data}</script>\n" + reader_assets(up)
+                            f"{linked_data}</script>\n" + reading_head(assets, up, text=False) + reader_assets(up)
                         ),
                     ),
                     encoding="utf-8",
@@ -440,7 +441,7 @@ def write_work_pages(context, page, assets, catalogue):
   <h1>{esc(label)}</h1>
   <p class="byline"><a href="../">{esc(meta['title'])}</a> · {esc(meta['author']['name'])} · {devnum(section_index + 1)}/{devnum(section_count)}</p>
   {local_badge}
-  </header>
+  </header>{reading_tools(meta, str(relative) + "/", section_up, section=section)}
   {section_pdf_link(label)}
   <div class="work {'verse' if verse else 'prose'}" data-pagefind-body>{local_filters}
 {work_html(content, verse, drama=genre == "natak", line_anchors=annotation_anchors(annotation, content))}
@@ -454,7 +455,7 @@ def write_work_pages(context, page, assets, catalogue):
                             desc=f"{full_title}को ‘{label}’ खण्ड। {introduction}",
                             css_depth=section_depth,
                             active="works",
-                            extra_head=reader_assets(section_up, section.number),
+                            extra_head=reading_head(assets, section_up, text=True) + reader_assets(section_up, section.number),
                             canon=(
                                 str(relative)
                                 + f"/{section.number}/"

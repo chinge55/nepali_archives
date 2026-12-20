@@ -1,0 +1,1 @@
+(function(){try{var p=JSON.parse(localStorage.getItem('reading-preferences'))||{};['size','spacing'].forEach(function(k){var v=p[k];if(typeof v==='number'&&v>=.8&&v<=2)document.documentElement.style.setProperty('--reading-'+k,v);});}catch(e){}})();

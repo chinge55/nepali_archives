@@ -24,11 +24,13 @@ class AssetBundle:
     search_js: str
     typing_version: str
     ui_js: str
+    roman_js: str
     type_css: str
     patro_css: str
     patro_js: str
     pdf_reader_css: str
     pdf_reader_js: str
+    reading: dict[str, str]
 
     @classmethod
     def load(cls, root: Path) -> "AssetBundle":
@@ -56,11 +58,17 @@ class AssetBundle:
             search_js=search_js,
             typing_version=typing_version,
             ui_js=read("ui.js"),
+            roman_js=read("roman.js"),
             type_css=read("type.css"),
             patro_css=read("patro.css"),
             patro_js=read("patro.js"),
             pdf_reader_css=read("pdf-reader.css"),
             pdf_reader_js=read("pdf-reader.js"),
+            reading={
+                path.name: path.read_text(encoding="utf-8")
+                for path in sorted((source / "reading").iterdir())
+                if path.suffix in {".css", ".js"}
+            },
         )
 
     @property
@@ -83,6 +91,14 @@ class AssetBundle:
     def ui_version(self) -> str:
         return asset_version(self.ui_js)
 
+    @property
+    def roman_version(self) -> str:
+        return asset_version(self.roman_js)
+
+    @property
+    def reading_version(self) -> str:
+        return asset_version("".join(self.reading.values()))
+
 
 def install_common_assets(context: BuildContext, assets: AssetBundle) -> None:
     """Create the output root and install assets shared by generated pages."""
@@ -102,6 +118,14 @@ def install_common_assets(context: BuildContext, assets: AssetBundle) -> None:
     (site / "catalogue.css").write_text(assets.catalogue_css, encoding="utf-8")
     (site / "search.js").write_text(assets.search_js, encoding="utf-8")
     (site / "ui.js").write_text(assets.ui_js, encoding="utf-8")
+    (site / "roman.js").write_text(assets.roman_js, encoding="utf-8")
+    # Modules share one content-hashed folder, so their nested imports stay in step.
+    # The service worker sits at the root because its scope is its own folder.
+    reading = site / "reading" / assets.reading_version
+    reading.mkdir(parents=True)
+    for name, content in assets.reading.items():
+        if name != "early.js":  # inlined in reading pages
+            (site if name == "sw.js" else reading).joinpath(name).write_text(content, encoding="utf-8")
     if context.reader_assistance:
         shutil.copytree(root / "assets" / "site" / "reader-assistance", site / "reader-assistance")
 

@@ -16,6 +16,7 @@ from .pages.ocr import write_ocr_page
 from .pages.kundali import write_kundali_page
 from .pages.patro import write_patro_page
 from .pages.prosody import write_prosody_pages
+from .pages.reading import write_reading_list_page
 from .pages.type_tool import write_type_page
 from .pages.works import write_work_pages
 from .search import write_search_data
@@ -56,6 +57,7 @@ def build(
     )
     write_catalogue_pages(context, page, assets, catalogue)
     write_prosody_pages(context, page, assets, catalogue)
+    write_reading_list_page(context, page, assets)
     write_about_page(context, page, catalogue)
     write_ocr_page(context, page)
     write_type_page(context, page, assets)

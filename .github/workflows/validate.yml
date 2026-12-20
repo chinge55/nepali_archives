@@ -34,6 +34,7 @@ jobs:
       # 4) site-generator unit and fixture-build tests
       - run: python3 -m unittest discover -s pipeline/tests
       - run: node --test chhanda_writer/tests/*.mjs
+      - run: node --test pipeline/tests/roman.test.mjs
       # 5) dry-run the real build and audit generated links (nothing is deployed)
       - run: python3 pipeline/build_index.py
       - run: python3 pipeline/build_site.py --reader-assistance
@@ -61,6 +62,7 @@ jobs:
           trap 'kill "$search_server_pid"' EXIT
           NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node pipeline/tests/browser/search.cjs
           NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node pipeline/tests/browser/reader-assistance.cjs
+          NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node pipeline/tests/browser/reading-tools.cjs
           CHHANDA_TEST_URL=http://localhost:8262/kavita-lekhan/ NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node chhanda_writer/tests/browser.cjs
           CHHANDA_TEST_URL=http://localhost:8262/kavita-lekhan/ NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node chhanda_writer/tests/coverage.cjs
           NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node pipeline/tests/browser/patro.cjs
@@ -68,3 +70,4 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node pipeline/tests/browser/prosody-guides.cjs
           TYPE_TEST_URL=http://127.0.0.1:8262/type/ NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node roman_nepali_transliteration/poc/test_type_browser.cjs
           NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node pipeline/tests/browser/author-profiles.cjs
+          NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node pipeline/tests/browser/roman-nepali.cjs

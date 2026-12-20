@@ -29,8 +29,8 @@
   max-width: var(--frame-width);
   padding: 1rem 1.25rem;
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: .4rem 1.5rem;
+  grid-template-columns: auto 1fr auto auto;
+  gap: .4rem .5rem;
   border-bottom: 1px solid var(--line);
 }
 .archive-page header.site nav { gap: .15rem; justify-content: flex-end; }
@@ -45,6 +45,28 @@
   font-size: .88rem;
 }
 .archive-page .themebtn { min-width: 44px; }
+/* RN tag: a small label with a full-size touch area. */
+.archive-page .scriptbtn {
+  position: relative;
+  min-width: 36px;
+  min-height: 28px;
+  padding: 0 .4rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--link);
+  font-size: .78rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.archive-page .scriptbtn::after { content: ""; position: absolute; inset: -9px -5px; }
+.archive-page .scriptbtn:hover { border-color: var(--accent); }
+/* Hold the text until the saved Roman view is ready; never longer than a moment. */
+[data-script-pending] main, [data-script-pending] header.site nav, [data-script-pending] footer.site { animation: script-wait 1.5s step-end; }
+@keyframes script-wait { from { visibility: hidden; } to { visibility: visible; } }
+/* Latin letters need less height than Devanagari, and no second Roman title. */
+[data-script=roman] body { line-height: 1.7; }
+[data-script=roman] .archive-page ul.works .r, [data-script=roman] .writer-heading > .byline[lang=en] { display: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
 .archive-page header.site nav a.on { text-decoration: underline; text-underline-offset: .45em; }
 .archive-page header.site nav a:hover, .archive-page .themebtn:hover { background: var(--wash); }
 .archive-page main { max-width: var(--page-width); }
@@ -81,15 +103,31 @@
 .archive-page .ocr-hero h1 { font-size: 2.35rem; line-height: 1.5; letter-spacing: normal; }
 @media (max-width: 760px) {
   .archive-page .ocr-hero h1 { font-size: 2rem; }
-  .archive-page header.site { padding: .6rem 1.25rem .35rem; grid-template-columns: 1fr auto; gap: .2rem .8rem; }
-  .archive-page header.site nav { grid-column: 1 / -1; grid-row: 2; width: 100%; justify-content: flex-start; }
-  .archive-page header.site > .themebtn { grid-column: 2; grid-row: 1; }
-  .archive-page header.site nav a { font-size: .8rem; padding-inline: .4rem; }
+  .archive-page header.site { padding: .6rem 1.25rem .35rem; grid-template-columns: 1fr auto auto; gap: .2rem .5rem; }
+  .archive-page header.site nav { grid-column: 1 / -1; grid-row: 2; width: auto; margin-inline: -.4rem; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .archive-page header.site nav::-webkit-scrollbar { display: none; }
+  .archive-page header.site > .scriptbtn { grid-column: 2; grid-row: 1; }
+  .archive-page header.site > #themed { grid-column: 3; grid-row: 1; margin-right: -12px; } /* icon meets the text edge */
+  .archive-page header.site nav a { flex: none; font-size: .8rem; padding-inline: .4rem; }
   .archive-page :where(h1) { font-size: 2rem; }
 }
+@media (min-width: 761px) and (max-width: 960px) {
+  .archive-page header.site nav { flex-wrap: nowrap; gap: 0; }
+  .archive-page header.site nav a { font-size: .8rem; padding-inline: .35rem; white-space: nowrap; }
+}
 @media (max-width: 480px) {
-  .archive-page header.site { padding-inline: .9rem; }
+  .archive-page .pdf-edition { font-size: 1rem; }
+  html { font-size: 16px; } /* everything in rem follows; below this iPhones zoom into fields */
+  .archive-page header.site, .archive-page main, .archive-page footer.site { padding-inline: 1.1rem; }
+  .archive-page :where(h1), .archive-page .ocr-hero h1 { font-size: 1.8rem; }
+  .archive-page header.site nav { gap: 0; }
+  [data-script=roman] .archive-page header.site nav { margin-inline: -.25rem; }
+  [data-script=roman] .archive-page header.site nav a { font-size: .76rem; padding-inline: .25rem; }
   .archive-page main { padding-top: 1rem; }
+}
+@media (max-width: 374px) {
+  [data-script=roman] .archive-page header.site nav a { font-size: .72rem; padding-inline: .2rem; }
+  [data-script=roman] .archive-page header.site nav { margin-inline: -.2rem; }
 }
 /* One chapter-opening grammar for authors, works and sections. */
 .archive-page .page-heading { border-bottom: 1px solid var(--line); padding-bottom: 1.3rem; margin-bottom: 1.25rem; }
@@ -164,3 +202,4 @@
   .archive-page .skip-link, .archive-page header.site, .archive-page footer.site { display: none; }
   .archive-page main { max-width: none; padding: 0; }
 }
+[data-script=roman] .catalogue-page .writer-sources ol { list-style: decimal; }

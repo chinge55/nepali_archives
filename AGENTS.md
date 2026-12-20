@@ -128,6 +128,22 @@ author dir == `author.id`; `text.txt` non-empty Devanagari; `rights.status` ∈
   pipeline/build_lexicon.py --install`). JS loads only on `/type/`. Project docs,
   research, evals: `roman_nepali_transliteration/` (plan.md is the roadmap; the
   Aksharantar test split is HELD OUT for evaluation — never feed it to a build).
+- **Reading tools** (`pages/reading.py`, `citation.py`, `assets/site/reading/`): reading list
+  (`/reading-list/`, noindex), MLA-style citation, offline copies, text settings and focus
+  mode on work, contents and section pages. Everything stays in the browser: `reading-list`
+  and `reading-preferences` in localStorage, focus mode in sessionStorage, offline copies in
+  Cache Storage. Modules are served from one content-hashed folder; `sw.js` is served from
+  the site root, is registered only when a reader keeps a work offline, and always tries the
+  network first. A work kept offline is always on the list. New nested imports in these
+  modules must also be listed in `offline.js` (`pageAssets`). `.work` sizes in `reading.css`
+  must equal `style.css` at the default scale of 1. Run
+  `pipeline/tests/browser/reading-tools.cjs` (it serves `site/` itself) after changes.
+- **Roman Nepali** (`assets/site/roman.js`): the RN button in the header rewrites the visible
+  text in Roman Nepali and back; the choice is kept as `script` in localStorage. The page
+  source stays Devanagari. A script that reads page text must use `NepaliRoman.source()`, so
+  that search and explanation requests still quote the original. Run
+  `node --test pipeline/tests/roman.test.mjs` and `pipeline/tests/browser/roman-nepali.cjs`
+  after changes.
 - **Chhanda writer** (`write_chhanda_page`): `/kavita-lekhan/` — browser-local verse
   editor with all catalogue categories, form-specific patterns or count guidance,
   syllable explanations, explicit final-vowel

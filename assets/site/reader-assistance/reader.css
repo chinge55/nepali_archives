@@ -24,8 +24,11 @@
   .work:has(.snum) .ra-margin { inset-inline-end: calc(100% + 3.2rem); }
 }
 @media (max-width: 60rem) {
-  .ra-margin { inset-inline-end: 0; top: -44px; }
-  .ra-enabled .stanza:has(.ra-margin) { margin-bottom: max(1.7rem, 44px); }
+  /* No room at the left: the mark sits in the right page margin, clear of the text. */
+  .ra-margin { inset-inline-end: -1.1rem; top: 0; }
+  .ra-passage { justify-items: end; background: none; }
+  .ra-passage svg { width: 17px; height: 17px; }
+  .ra-hover .ra-passage, .ra-passage:focus-visible, .ra-passage[aria-expanded=true] { background: none; }
 }
 @media (min-width: 60rem) and (max-width: 68rem) {
   .ra-enabled .stanza.snum .ln { left: -2.05rem; width: 1.9rem; }

@@ -2,6 +2,8 @@ const meta = document.querySelector('script[data-reader-work]').dataset;
 const work = document.querySelector('article .work');
 const passages = [...(work?.querySelectorAll(':scope > .stanza:not(.snum)') || [])]
   .filter(p => /\p{L}/u.test(p.textContent));
+// Requests quote the preserved text, also while the page shows Roman Nepali.
+const source = target => globalThis.NepaliRoman?.source(target) ?? (target.textContent ?? target.toString());
 const types = {simple: 'सरल अर्थ', interpretation: 'भावार्थ'};
 const sheet = matchMedia('(max-width: 48rem), (pointer: coarse) and (max-height: 32rem)');
 const poem = ['kavita', 'balkavita', 'khandakavya', 'mahakavya'].includes(meta.genre);
@@ -184,7 +186,7 @@ document.addEventListener('selectionchange', readSelection);
 
 function contextFor(index, range) {
   const p = passages[index];
-  const selectedText = range?.toString().trim() || '';
+  const selectedText = range ? source(range).trim() : '';
   const wholeWork = !range && !p;
   let operation = 'stanza_explanation';
   if (wholeWork) operation = 'work_analysis';
@@ -194,10 +196,10 @@ function contextFor(index, range) {
     workId: meta.readerWork, title: meta.title, author: meta.author,
     sectionId: wholeWork ? null : meta.section || null,
     passageId: p ? (meta.section || 'work') + '/p' + (index + 1) : null,
-    selectedText, passageText: p?.textContent.trim() || '',
+    selectedText, passageText: p ? source(p).trim() : '',
     context: wholeWork ? null : {
-      before: passages[index - 1]?.textContent.trim().slice(-400) || '',
-      after: passages[index + 1]?.textContent.trim().slice(0, 400) || '',
+      before: passages[index - 1] ? source(passages[index - 1]).trim().slice(-400) : '',
+      after: passages[index + 1] ? source(passages[index + 1]).trim().slice(0, 400) : '',
     },
   };
 }

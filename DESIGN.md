@@ -149,8 +149,10 @@ corners; small genre chips use 2px corners. Focus outlines remain conspicuous.
 - Catalogue entries: wrapping titles, original genre colors, short descriptions and counts.
 - Author indexes: Nepali name, Roman name and count in compact rows.
 - Theme toggle: SVG sun/moon within a 44px target on every page; respects saved and system preferences.
+- Roman Nepali toggle: a small outlined RN tag beside the theme toggle on every page, with a 44px touch area.
 - Navigation: skip-to-content link and active-page indication on every generated page.
 - Reader actions: matching inline SVG book/download icons and at least 44px targets for chapter navigation, downloads and PDF zoom. Enlarged scans pan within their viewer without widening the page; zoom controls indicate their limits.
+- Reading tools: one quiet, borderless row below the work introduction, with inline SVG icons and 44px targets; panels open in place and never cover the text. Focus mode keeps the title, text, chapter links and a sticky exit control.
 - Printing: omit shared navigation, theme and skip controls.
 
 ## Do's and Don'ts
