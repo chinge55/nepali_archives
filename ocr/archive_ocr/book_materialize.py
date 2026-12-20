@@ -20,7 +20,8 @@ reconciled text is declared in the decisions file, checked, and reported:
 Then one work folder per planned work: ``text.txt`` (its sections in plan
 order; sections after the first get their printed title as a heading,
 unless ``section_headings`` gives another, or "" when the section's own text
-already prints its heading further in, e.g. after an interlude),
+already prints its heading further in, e.g. after an interlude; the first
+section gets a heading only when ``section_headings`` names it),
 ``metadata.json`` and the work's page range of the source PDF, plus the
 retained book scan.  ``book stage`` then manifests the tree for Gate 2.
 
@@ -298,8 +299,11 @@ def materialize(workflow: BookWorkflow, run_id: str, decisions_path: str | Path)
             continue
         if (workflow.repo_root / "archives" / "authors" / run.author_id / work.id).exists():
             raise WorkflowError(f"work {work.id} already exists in the archive")
-        parts = [texts[members[0].id]]
         headings = decisions.get("section_headings", {})
+        # The first section gets a heading only when section_headings names it
+        # (e.g. the first काण्ड of a work in several काण्ड).
+        opening = headings.get(members[0].id, "").strip()
+        parts = [f"{opening}\n\n{texts[members[0].id]}" if opening else texts[members[0].id]]
         for section in members[1:]:
             heading = headings.get(section.id, section.title_printed).strip()
             parts.append(f"{heading}\n\n{texts[section.id]}" if heading else texts[section.id])
