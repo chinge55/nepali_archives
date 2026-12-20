@@ -62,7 +62,7 @@ const status = page => page.$eval('#analysis-status', node => node.dataset.statu
     assert.equal(await page.$eval('link[rel=canonical]', n => n.href), 'https://www.nepaliarchives.org/kavita-lekhan/');
     assert.equal(await page.$eval('header nav a.on', n => n.textContent), 'कविता लेखन');
     assert.equal(await page.$$eval('textarea', nodes => nodes.length), 1);
-    assert.equal(await page.$$eval('#metre-select option', nodes => nodes.length), 32);
+    assert.equal(await page.$$eval('#metre-select option', nodes => nodes.length), 36);
     assert.equal(await page.$$eval('#roman', nodes => nodes.length), 0);
     assert.equal(await page.$eval('#example-dialog', node => node.open), false);
     for (const id of ['analysis-panel', 'word-panel', 'help-panel']) assert.equal(await page.$eval('#' + id, node => node.open), false);

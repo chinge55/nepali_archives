@@ -32,6 +32,11 @@ def write_chhanda_page(context, page, catalogue):
             # Keep the source quotation intact; the opt-in practice draft separates its two padas.
             definitions[-1]["draftExample"] = "\n".join(guide["example"]["reading"][0])
             definitions[-1]["exampleNote"] += " लेखन अभ्यासमा यी दुई पाउ अलग हरफमा राखिन्छन्।"
+        elif identifier == "arya" and example:
+            # Two printed halves, four practice padas. Keep the cited text unchanged.
+            parts = [part.strip() for row in guide["example"]["reading"] for part in row]
+            definitions[-1]["draftExample"] = "\n".join(parts)
+            definitions[-1]["exampleNote"] += " अभ्यासमा चारै पाउ छुट्टाछुट्टै हरफमा राखिन्छन्।"
     data = json.dumps({"metres": definitions}, ensure_ascii=False, separators=(",", ":"))
     (target / "writer-data.json").write_text(data, encoding="utf-8")
     version = asset_version(version + data)
