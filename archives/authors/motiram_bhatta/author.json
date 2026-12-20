@@ -94,20 +94,20 @@
   },
   "portrait": {
     "file": "portrait.jpg",
-    "width": 300,
-    "height": 515,
-    "sha256": "1c9c795d7c00ad841d1c378419c07445a3fa3f40231d88d90e6477eb2483988b",
-    "kind": "postage-stamp",
-    "alt": "नेपालको हुलाक टिकटमा मोतीराम भट्टको चित्र: टोपी लगाएर बसेका, एक हातमा किताब र अर्कोमा कलम",
+    "width": 768,
+    "height": 956,
+    "sha256": "2ec5d675e1d5057f83b53e6c936c8e5b6f93a1d22c94df4d0bcfef062049fd58",
+    "kind": "painting",
+    "alt": "मोतीराम भट्टको चित्र: टोपी लगाएर टेबलछेउ बसेका, एक हातमा किताब र अर्कोमा कलम",
     "creator": null,
-    "date": "नेपालको हुलाक टिकट, सन् १९६२",
-    "credit": "टिकटको स्क्यान, Sanskrit on Stamps ब्लगबाट",
-    "source_url": "http://sanskritonstamps.blogspot.com/",
-    "identification": "The stamp itself prints मोतीराम भट्ट and his years, 1923–1953 BS. It follows an older painted portrait.",
+    "date": "सन् १९६२ अघिको चित्र; चित्रकार अज्ञात",
+    "credit": "विकिमिडिया कमन्स",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Yubakabi_Motiram_Bhatta.jpg",
+    "identification": "Nepal’s 1962 postage stamp, which prints मोतीराम भट्ट and his years, 1923–1953 BS, follows this picture.",
     "rights": {
       "status": "public-domain",
-      "label": "सार्वजनिक डोमेन",
-      "basis": "Issued by the Government of Nepal in 1962 and uncredited on its face, so published more than 50 years ago. Copyright Act 2059, s. 14: anonymous works are protected for 50 years."
+      "label": "सार्वजनिक डोमेन मानिएको; चित्रकार अज्ञात",
+      "basis": "Wikimedia Commons marks it as public domain. It was in use by 1962. UNCONFIRMED: it is signed, but the signature could not be read, so the artist’s dates are unknown."
     }
   },
   "recognition": [
@@ -404,6 +404,6 @@
     "Death: Prasai gives Kushe Aunsi 1953 BS, 'the day he entered 31'. Only the year is stated. Hutt gives 1896.",
     "Prasai marks many publication years 'about' (तिर); those carry a note.",
     "The Madan Puraskar Pustakalaya catalogue and kavitakosh.org refused automated access, so neither could be checked.",
-    "The familiar painted portrait, which the stamp follows, is signed, but the signature could not be read and the artist’s dates are unknown, so the stamp is used instead."
+    "The portrait is signed, but the signature could not be read. Identify the artist to confirm its rights."
   ]
 }

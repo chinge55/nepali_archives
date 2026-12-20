@@ -6,6 +6,7 @@ and sources; each part is left out when the profile does not have it.
 """
 
 import json
+import re
 import shutil
 
 from ..assets import asset_version
@@ -66,7 +67,13 @@ class ProfileView:
     def portrait(self):
         image = self.profile.get("portrait")
         if not image:
-            return ""
+            if not self.profile.get("biography"):
+                return ""
+            return (
+                '<figure class="writer-portrait"><span class="portrait-missing" aria-hidden="true">'
+                f'{esc(initial(self.profile["names"]["ne"]))}</span>'
+                '<figcaption>तस्बिर भेटिएको छैन</figcaption></figure>'
+            )
         return (
             f'<figure class="writer-portrait">{self.image(image, "portrait")}'
             f'<figcaption>{esc(image["date"])}</figcaption></figure>'
@@ -252,6 +259,11 @@ class ProfileView:
         return f'<script type="application/ld+json">{text}</script>\n'
 
 
+def initial(name):
+    """The first written letter of a name, with its vowel sign: भी for भीमनिधि."""
+    return re.match(r"(?:.्)*.[\u0900-\u0903\u093a-\u094c]*", name)[0]
+
+
 def copy_profile_images(context, author, profile):
     images = [profile.get("portrait"), *(book.get("cover") for book in profile.get("books") or [])]
     for image in filter(None, images):
@@ -274,7 +286,8 @@ def author_list_item(catalogue, author, base, directory=False):
         thumbnail = (
             f'<img class="author-thumb" src="{base}images/authors/{author}/{image["file"]}?v={image["sha256"][:8]}" '
             f'width="{image["width"]}" height="{image["height"]}" alt="" loading="lazy">'
-            if image else ""
+            if image else
+            f'<span class="author-thumb portrait-missing" aria-hidden="true">{esc(initial(name))}</span>'
         )
     link_class = "row-link has-portrait" if thumbnail else "row-link"
     return (

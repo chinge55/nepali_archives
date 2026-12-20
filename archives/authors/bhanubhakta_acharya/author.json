@@ -92,20 +92,20 @@
   },
   "portrait": {
     "file": "portrait.jpg",
-    "width": 508,
-    "height": 904,
-    "sha256": "0265d16c3011de938efa5e9abbbd3b8d22abeeae61576987eef1491389862b62",
-    "kind": "postage-stamp",
-    "alt": "नेपालको हुलाक टिकटमा भानुभक्त आचार्यको चित्र: टोपी, जुँगा र काँधमा सेतो पछ्यौरा",
+    "width": 405,
+    "height": 495,
+    "sha256": "fac73a90c2110b99cd767c201c380205b6a354a02afe9c9af3dd61fa0c69df6b",
+    "kind": "painting",
+    "alt": "भानुभक्त आचार्यको चित्र: रातो ढाका टोपी, जुँगा, पहेँलो दौरा र काँधमा सेतो पछ्यौरा",
     "creator": null,
-    "date": "नेपालको हुलाक टिकट, सन् १९६२",
-    "credit": "विकिमिडिया कमन्समा रहेको टिकटको स्क्यान",
+    "date": "पछि बनाइएको चित्र; चित्रकार अज्ञात",
+    "credit": "अभिलेखलाई प्राप्त प्रति",
     "source_url": "https://commons.wikimedia.org/wiki/File:Bhanu_Bhakta_Acharya_(1814-1869)_author.jpg",
-    "identification": "The stamp itself prints श्रीभानुभक्ताचार्य and his years, 1871–1926 BS. It follows a later painting, not a likeness made in his lifetime.",
+    "identification": "Same pose, cap, sash and tied collar as the 1962 Nepal postage stamp that prints श्रीभानुभक्ताचार्य; the link is to that stamp, used for identification. The origin of this copy was not traced. It is a later painting, not a likeness made in his lifetime.",
     "rights": {
       "status": "public-domain",
-      "label": "सार्वजनिक डोमेन",
-      "basis": "Issued by the Government of Nepal in 1962 and uncredited on its face, so published more than 50 years ago. Copyright Act 2059, s. 14: anonymous works are protected for 50 years."
+      "label": "सार्वजनिक डोमेन मानिएको; चित्रकार अज्ञात",
+      "basis": "The composition was already in print on the 1962 stamp, and no artist is identified. Copyright Act 2059, s. 14: anonymous works are protected for 50 years. UNCONFIRMED: if this copy is a later repainting by a known artist, permission is needed."
     }
   },
   "recognition": [

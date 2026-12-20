@@ -134,6 +134,9 @@
 .catalogue-page .writer-heading { display: flow-root; }
 .catalogue-page .writer-portrait { float: right; width: min(13rem, 34%); margin: .4rem 0 1rem 2rem; }
 .catalogue-page .writer-portrait .portrait { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+/* A letter where no portrait is known. */
+.catalogue-page .portrait-missing { display: grid; place-items: center; background: var(--wash); border: 1px solid var(--line); color: var(--mut); font-weight: 600; }
+.catalogue-page .writer-portrait .portrait-missing { aspect-ratio: 4 / 5; font-size: 4.5rem; line-height: 1; }
 .catalogue-page .writer-portrait figcaption { margin-top: .4rem; font-size: .75rem; line-height: 1.7; color: var(--mut); }
 .catalogue-page .writer-life { margin: 1.2rem 0 0; }
 .catalogue-page .writer-life > div { display: grid; grid-template-columns: 4rem minmax(0, 1fr); column-gap: .5rem; padding-block: .35rem; }

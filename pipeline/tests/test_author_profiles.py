@@ -218,6 +218,16 @@ class ProfilePageTests(unittest.TestCase):
         self.assertEqual(find_broken_links(site), [])
         self.assertEqual(audit_site(site)[0], [])
 
+    def test_profile_without_a_portrait_says_so(self):
+        profile = full_profile()
+        del profile["portrait"]
+        self.write(profile)
+        site, html = self.pages("no-portrait")
+        self.assertIn(">प</span><figcaption>तस्बिर भेटिएको छैन", html)
+        self.assertNotIn('class="portrait"', html)
+        directory = (site / "authors/index.html").read_text(encoding="utf-8")
+        self.assertIn('class="author-thumb portrait-missing"', directory)
+
     def test_names_only_profile_omits_every_optional_section(self):
         profile = full_profile()
         for key in ("life", "biography", "portrait", "books", "recognition", "famous_works"):
