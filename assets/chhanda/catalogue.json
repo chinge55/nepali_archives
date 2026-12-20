@@ -246,6 +246,34 @@
       "pattern": "LGLGLGLG",
       "reference": "https://www.sanskrit-lexicon.uni-koeln.de/scans/csldev/csldoc/build/dictionaries/prefaces/ap90app1.html",
       "writer": "pramanika"
+    },
+    {
+      "id": "sawai",
+      "name": "सवाई",
+      "kind": "folk",
+      "reference": "https://ir.nbu.ac.in/server/api/core/bitstreams/a5be39eb-6a5f-4f55-aeb4-41bf9532be7e/content#page=63",
+      "writer": "sawai"
+    },
+    {
+      "id": "arya",
+      "name": "आर्या",
+      "kind": "matrika",
+      "reference": "https://www.sanskrit-lexicon.uni-koeln.de/scans/csldev/csldoc/build/dictionaries/prefaces/ap90app1.html",
+      "writer": "arya"
+    },
+    {
+      "id": "vir",
+      "name": "वीर",
+      "kind": "matrika",
+      "reference": "https://www.egyankosh.ac.in/bitstream/123456789/27895/1/Unit-36.pdf#page=4",
+      "writer": "vir"
+    },
+    {
+      "id": "sar",
+      "name": "सार",
+      "kind": "matrika",
+      "reference": "https://www.divyanarmada.in/2016/01/saar-chhand.html",
+      "writer": "sar"
     }
   ]
 }

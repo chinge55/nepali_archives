@@ -30,7 +30,7 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
     await go('chhandas/');
     assert.match(await page.$eval('h1', n => n.textContent), /छन्दअनुसार/);
     assert.match(await page.$eval('.lead', n => n.textContent), /कृतिको छन्द पहिचान समीक्षा गरिएको छ/);
-    assert.ok(await page.$$eval('.shelf > a', n => n.length) >= 32);
+    assert.ok(await page.$$eval('.shelf > a', n => n.length) >= 36);
     await page.screenshot({ path: '/tmp/prosody-browse-desktop.png', fullPage: true });
     await go('authors/lekhnath_paudyal/radhakrishna/');
     assert.match(await page.$eval('.meta', n => n.textContent), /छन्द: मालिनी/);
@@ -103,9 +103,9 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
       }
       if (route.endsWith('/manoladdu')) await page.screenshot({ path: '/tmp/prosody-manoladdu-ending.png', fullPage: false });
     }
-    await go('authors/lekhnath_paudyal/kabikabitalap_lalitya_bhag/');
-    assert.equal(await page.$('.meta a[href*="chhandas/"]'), null, 'a known ending alone cannot certify the whole poem');
-    console.log('PASS: anushtup, nine located passages and an unresolved mixed-form reading');
+    await go('authors/devkota/sitaharan/');
+    assert.equal(await page.$('.meta a[href*="chhandas/"]'), null, 'partial evidence alone cannot certify the whole poem');
+    console.log('PASS: anushtup, nine located passages and an unresolved reading');
 
     for (const [id, name] of [['panchachamara', 'पञ्चचामर'], ['upajati_12', 'द्वादशाक्षरी उपजाति'], ['viyogini', 'वियोगिनी']]) {
       await go('chhandas/' + id + '/');
@@ -144,7 +144,7 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 
     for (const id of ['ramal_musamman_mahzuf', 'hazaj_musamman_salim', 'hazaj_musaddas_mahzuf',
       'mutaqarib_musamman_mahzuf', 'kamil_musamman_salim', 'vidyunmala', 'mattamayuri',
-      'pramanika', 'giti', 'pushpitagra', 'aupachchhandasika', 'padakulak']) {
+      'pramanika', 'giti', 'pushpitagra', 'aupachchhandasika', 'padakulak', 'sawai', 'vir', 'sar', 'arya']) {
       await go('chhandas/' + id + '/');
       assert.ok(await page.$('.works li'));
       assert.ok(await page.$('.prosody-write'));
@@ -157,6 +157,7 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
       assert.equal(await page.$('.meta a[href*="chhandas/"]'), null, 'unresolved rhythms must not publish a guessed tag');
     }
     const remainingMixed = [
+      'lekhnath_paudyal/kabikabitalap', 'lekhnath_paudyal/kabikabitalap_lalitya_bhag',
       'bhanubhakta_acharya/roj_roj_darshan', 'bhanubhakta_acharya/sharir_chh_ati_kachcha_annajalle',
       'motiram_bhatta/panchak_prapanch', 'motiram_bhatta/pikadut',
       'jagannath_upadhyay_guraganyin/dharmako_phal', 'jagannath_upadhyay_guraganyin/matri_biyog',
@@ -187,8 +188,8 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
       }
       if (route.endsWith('/tarun_tapasi')) await page.screenshot({ path: '/tmp/prosody-tarun-passage.png', fullPage: false });
     }
-    assert.equal(passageCount, 62);
-    console.log('PASS: twelve added archive categories, unresolved exclusions and all 62 passage links');
+    assert.equal(passageCount, 69);
+    console.log('PASS: sixteen added archive categories, unresolved exclusions and all 69 passage links');
 
     await go('authors/devkota/pagal/');
     assert.match(await page.$eval('.meta', n => n.textContent), /मुक्तछन्द/);
