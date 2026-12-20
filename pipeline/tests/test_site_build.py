@@ -526,9 +526,9 @@ class FullBuildTests(unittest.TestCase):
                 section = re.search(r'<section[^>]+id="authors-' + group
                                     + r'".*?</section>', html, re.S).group()
                 self.assertIn("authors/" + slug + "/", section)
-                self.assertEqual(html.count('class="row-link" href="'
-                                            + ("../" if path.startswith("authors/") else "")
-                                            + "authors/" + slug + '/"'), 1)
+                prefix = "../" if path.startswith("authors/") else ""
+                self.assertEqual(len(re.findall(
+                    f'class="row-link(?: has-portrait)?" href="{prefix}authors/{slug}/"', html)), 1)
         contributed = (context.site / "authors/contributor_fixture/sample/index.html").read_text()
         inherited = (context.site / "authors/heritage_fixture/sample/index.html").read_text()
         self.assertIn("लेखकद्वारा सार्वजनिक डोमेनमा समर्पित", contributed)
