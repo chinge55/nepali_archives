@@ -9,7 +9,7 @@ Open **छन्द पत्ता लगाउनुहोस्** to identify
 metre preset or pronunciation. The manual analysis below always checks the
 chosen metre against the original line breaks.
 
-Every archive category is available in the writer: 31 named metres and मुक्तछन्द.
+Every archive category, including मुक्तछन्द, has a writing mode.
 `catalogue.json` and `guides.json` supply the names, definitions and reviewed
 examples; the site build emits `writer-data.json` for the editor. The same ids
 drive browse-page writing links and the dropdown. Adding a category cannot leave
@@ -51,9 +51,12 @@ Screen wrapping never changes the analysis.
   readings still need human review. Raw matra counts and the explicit final
   allowance remain visible. The optional अनुष्टुप् practice example separates
   the source's two padas into two lines without changing their words.
-- झ्याउरे provides syllable counts with its folk-rhythm guide; मुक्तछन्द gives
-  neutral counts. Neither imposes a universal fixed template or produces
-  metrical error underlines. Their word choices are vocabulary suggestions.
+- With the expanded catalogue, आर्या counts 12/18/12/15 across four padas,
+  वीर counts 31 without lengthening the final short syllable and सार counts
+  28. The आर्या example separates two printed lines into four practice padas.
+- Folk guides (झ्याउरे and, when installed, सवाई) show syllable counts.
+  मुक्तछन्द gives neutral counts. These modes leave the draft free of
+  metrical error underlines and offer vocabulary suggestions.
 
 Writing in any category preserves the same textarea, script detection, draft
 storage, exports and undo history. A category chosen from a browse page presets
@@ -207,9 +210,9 @@ record positive structural observations on the complete poems.
 The अनुष्टुप् category uses the closing stanza of मनोलड्डु, with eight syllables
 per pada and the reviewed fifth-to-seventh positions. It has no universal
 fixed `pattern`. The writer provides count guidance. The preceding twenty stanzas are स्वागता.
-कवि-कविताऽलाप's मालिनी ending is recognised in an uncertain assessment, while
-the preceding metrical dialogue needs further review; it receives no public
-tag and is not inferred to be free verse.
+In the initial review the मालिनी ending of कवि-कविताऽलाप alone was
+insufficient to label its dialogue. The follow-up review locates individual
+आर्या replies and the closing मालिनी prayer in each edition.
 
 Single-page mixed works carry every reviewed metre filter in their indexed
 body. Paginated works keep the filters local to the sections containing the
@@ -236,10 +239,10 @@ categories do not add unsupported writer presets.
 
 The complete remaining-work assessment dated 2026-10-31 examines 492 works:
 140 confirmed identifications (83 single, 20 mixed, 37 free verse) and 352
-uncertain assessments. Across all 679 poetic works, 327 now have a confirmed
-classification: 214 single, 37 mixed and 76 free verse. Every poetic work has
-an assessment; 352 still await a confirmed identification. These counts
-describe editorial coverage, not automatic classification accuracy.
+uncertain assessments. Of the 679 poetic works, that review classified
+214 single-metre, 37 mixed and 76 free-verse works. See the
+[paired comparison](identification.md#measuring-the-folk-and-matra-extension)
+for the later review and its separate detector results.
 
 The new mixed annotations locate 60 selected passages. Short source-backed
 poems were read in full; long books were examined through selected complete

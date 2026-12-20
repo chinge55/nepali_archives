@@ -11,17 +11,18 @@ import { assessmentIsCurrent } from './review-state.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2);
-let output, onlyUnreviewed = false, onlyUnassessed = false;
+let corpus = root, output, onlyUnreviewed = false, onlyUnassessed = false;
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--output' && args[i + 1]) output = args[++i];
+  else if (args[i] === '--corpus' && args[i + 1]) corpus = path.resolve(args[++i]);
   else if (args[i] === '--unreviewed') onlyUnreviewed = true;
   else if (args[i] === '--unassessed') onlyUnassessed = true;
-  else throw new Error('Usage: suggest.mjs [--unreviewed] [--unassessed] [--output FILE]');
+  else throw new Error('Usage: suggest.mjs [--corpus ROOT] [--unreviewed] [--unassessed] [--output FILE]');
 }
 const poetic = new Set(['kavita', 'balkavita', 'git', 'bhajan', 'gazal', 'mahakavya', 'khandakavya']);
 const catalogue = JSON.parse(fs.readFileSync(path.join(root, 'assets/chhanda/catalogue.json'), 'utf8')).metres;
 const identify = createIdentifier(scanner, createMetres(catalogue));
-const directory = path.join(root, 'archives/authors');
+const directory = path.join(corpus, 'archives/authors');
 const works = [];
 const sourceDigests = new Map();
 for (const author of fs.readdirSync(directory).sort()) {
@@ -42,9 +43,10 @@ for (const author of fs.readdirSync(directory).sort()) {
     const candidates = result.candidates.map(c => ({
       metre: c.metre, confidence: c.confidence, structural: c.structural, lines_per_unit: c.stride,
       matching_units: c.exact, examined_units: c.total, near_units: c.close, reading_units: c.readings,
+      wrapped_pairs: c.wrapped, division: c.examples[0].division,
       reading: c.reading, examples: c.examples.map(h => text.slice(h.start, h.end).trim()),
     }));
-    works.push({ work: path.relative(root, work).split(path.sep).join('/'), title: metadata.title,
+    works.push({ work: path.relative(corpus, work).split(path.sep).join('/'), title: metadata.title,
       text_sha256: digest, assessed, reviewed, candidates, mixed: result.mixed,
       stanzas: result.stanzas.map(({index, range, candidates}) => ({index, range,
         suggestions: candidates.map(({metre, confidence}) => ({metre, confidence}))})),

@@ -13,7 +13,7 @@ const top = (text, options) => identify(text, options).candidates[0];
 const repeat = (text, n = 4) => Array(n).fill(text).join('\n');
 const example = id => guides[id].example.lines.join('\n');
 
-test('all 31 named forms lead on repeated guide examples, without a target preset', () => {
+test('all catalogued named forms lead on repeated guide examples, without a target preset', () => {
   for (const m of metres.filter(m => m.kind !== 'free-verse')) {
     const candidate = top(repeat(example(m.id), 2));
     assert.equal(candidate?.metre, m.id);
@@ -111,4 +111,84 @@ test('mixed stanzas retain both ranges, including continuous quatrains', () => {
     assert(draft.slice(...result.stanzas[1].range).startsWith(second.split('।')[0]));
   }
   assert(!identify(first + '\n\n' + first).mixed);
+});
+
+// Exercise the extension with a minimal catalogue so these tests also run
+// on a checkout without the companion archive and guide changes.
+const extension = createIdentifier(scanner, createMetres([
+  {id:'sawai', kind:'folk'}, {id:'jhyaure', kind:'folk'},
+  ...['arya','vir','sar','padakulak','giti'].map(id => ({id,kind:'matrika'})),
+]));
+const detected = (id, text, options) => extension(text,options).candidates.find(c => c.metre === id);
+
+test('folk readings require recurrent word breaks, preserving mixed line layouts and offsets', () => {
+  const full = 'पृथिवीमा जीवनको किन हुन्छ हेँला';
+  const split = full.replace(' किन', '\nकिन');
+  const draft = [split,full,split].join('\n');
+  const c = detected('sawai',draft);
+  assert.equal(c.wrapped,2);
+  assert.equal(c.exact,5);
+  assert.equal(c.examples[0].division,'4+4+4+2');
+  assert.equal(draft.slice(c.examples[0].start,c.examples[0].end),split);
+  assert(!detected('sawai',split));
+  assert(!detected('sawai',repeat('क'.repeat(14))));
+  assert(detected('sawai',repeat('कककक कककक ककक ककक')));
+  for (const gap of ['\n\n','।\n','/','॥','|','\nabc\n']) {
+    assert(!detected('sawai',repeat(split.replace('\n',gap))), gap);
+  }
+  const song = 'आँखामा बत्ती नशामा जोश\nमुटुमा फुलाई';
+  assert(!detected('jhyaure',song));
+  assert(detected('jhyaure',repeat(song,2)));
+  assert(!detected('jhyaure',repeat('क'.repeat(16))));
+});
+
+test('an optional spoken reading must restore the actual folk pauses', () => {
+  const exact = 'तृप्त नभै चित्त पोख्थिन् प्रकृतिले पानी';
+  const spoken = 'बल्ल लाग्यो आज घाम, भदौको यो पुछार';
+  const text = repeat(exact,3) + '\n' + spoken;
+  const c = detected('sawai',text);
+  assert.equal(c.exact,3);
+  assert.equal(c.readings,1);
+  assert.equal(text.slice(c.reading.offset,c.reading.offset + c.reading.word.length),'पुछार');
+  assert.equal(detected('sawai',repeat(exact,3) + '\n' + 'क'.repeat(15)).readings,0);
+});
+
+test('वीर and सार need the caesura and ending, including the final-weight preference', () => {
+  const first = 'का'.repeat(8);
+  const vir = first + ' ' + 'का'.repeat(7) + 'क';
+  const sar = first + ' ' + 'का'.repeat(6);
+  for (const [id,line] of [['vir',vir],['sar',sar]]) {
+    assert(detected(id,repeat(line)));
+    assert(!detected(id,repeat(line.replace(' ',''))));
+    assert(!detected(id,line));
+  }
+  assert(!detected('vir',repeat(first + ' क' + 'का'.repeat(7))));
+  const finalShort = repeat(sar.slice(0,-1));
+  assert(detected('sar',finalShort).examples[0].final);
+  assert(!detected('sar',finalShort,{finalFlexible:false}));
+  assert(!detected('sar',repeat(first + ' ' + 'क'.repeat(12))));
+});
+
+test('आर्या distinguishes ordered halves and quarters from गीति and accidental totals', () => {
+  const parts = ['अक्षर अक्षर भाँची,','कनि कृथि गरि खालि छन्दमा नाची',
+    'प्रतिभा नभये कसरी ?', 'लेखन् कन्था अगाडि सरी ।'];
+  const first = parts.slice(0,2).join(' '), second = parts.slice(2).join(' ');
+  const pair = first + '\n' + second;
+  assert.equal(detected('arya',pair).examples[0].units,2);
+  assert.equal(detected('arya',parts.join('\n')).examples[0].units,4);
+  assert(!detected('arya',second + '\n' + first));
+  assert(!detected('arya',first + '\n\n' + second));
+  assert(!detected('arya',first));
+  assert(!detected('arya',repeat(first)));
+  assert(detected('giti',repeat(first,2)));
+  assert(!detected('giti',pair));
+  assert(!detected('arya','का'.repeat(6) + ' ' + 'का'.repeat(9) + '\n' + second));
+});
+
+test('four-matra groups rule out misleading two-line counts', () => {
+  assert(!detected('padakulak','म तृप्‍तिएर या रित्तिएर\nबियोगको धुन सुनाउदैछु'));
+  assert(!detected('giti','भैगो भन्या, भैगो;\nतिम्रो दया मलाई चाहिन्न;'));
+  const line = 'का'.repeat(8);
+  assert(detected('padakulak',repeat(line + ' ' + line)));
+  assert(!detected('padakulak',repeat(line + line)));
 });

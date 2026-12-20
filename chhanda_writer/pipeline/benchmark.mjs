@@ -9,9 +9,12 @@ import {createMetres} from '../../assets/chhanda/metres.js';
 import {createIdentifier} from '../../assets/chhanda/identify.js';
 import {matchesCataloguePattern, assessmentIsCurrent} from './review-state.mjs';
 
-const root = fileURLToPath(new URL('../../', import.meta.url));
+// Read the catalogue from this build even when comparing on a pinned checkout.
+const arg = process.argv.indexOf('--corpus');
+if (arg !== -1 && !process.argv[arg + 1]) throw new Error('Expected --corpus ROOT');
+const root = arg === -1 ? fileURLToPath(new URL('../../', import.meta.url)) : path.resolve(process.argv[arg + 1]);
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-const catalogue = JSON.parse(read('assets/chhanda/catalogue.json')).metres;
+const catalogue = JSON.parse(fs.readFileSync(new URL('../../assets/chhanda/catalogue.json', import.meta.url), 'utf8')).metres;
 const definitions = catalogue.filter(m => m.pattern || m.patterns?.length);
 const identify = createIdentifier(scanner, createMetres(catalogue));
 const digests = new Map(), manifest = crypto.createHash('sha256');

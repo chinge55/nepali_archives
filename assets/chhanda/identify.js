@@ -20,7 +20,7 @@ function reading(text, start, scan, overrides) {
     // One optional reading at a time. Never change the original syllables or the draft.
     if (word.canDrop && !word.dropped && pattern.length <= 24) {
       variants.push({ pattern: pattern.slice(0, i - 2) + 'G' + pattern.slice(i),
-        word: word.text, offset: start + word.start });
+        word: word.text, boundary:i, offset: start + word.start });
     }
   }
   return { start, end: start + text.length, pattern, breaks, variants,
@@ -66,20 +66,138 @@ function countHit(row, target, flexible, tail = '') {
   return { weight: 1, final };
 }
 
+// Folk phrasing counts spoken syllables. Only propose an optional final अ
+// if the resulting word boundaries actually support every required pause.
+function folk(row, sawai) {
+  const cuts = sawai ? [4, 8, 14] : [5, 10, 16];
+  const n = row.pattern.length;
+  // Map each spoken cut back to the source boundary before suppression.
+  const matches = (dropped = Infinity) => cuts.every(i => row.breaks.has(i < dropped - 1 ? i : i + 1));
+  if (n === cuts[2] && matches()) {
+    if (!sawai) return {weight:1, division:'5+5+6'};
+    const division = row.breaks.has(12) ? '4+4+4+2' : row.breaks.has(11) ? '4+4+3+3' : '4+4+6';
+    return {weight:1, division};
+  }
+  if (n === cuts[2] + 1) {
+    const variant = row.variants.find(v => matches(v.boundary));
+    if (variant) return {weight:0.7, variant};
+  }
+  if (!sawai && ((n === 16 && (row.breaks.has(5) || row.breaks.has(10))) ||
+      (n === 17 && row.breaks.has(5) && row.breaks.has(10)))) return {weight:0.4};
+  return null;
+}
+
+// A caesura is a real word boundary. Compute the left sum from the final
+// scanned pattern, since a following cluster can change a word's last weight.
+function divided(row, left, right, flexible, tail = '') {
+  const count = matras(row.pattern);
+  if (count !== left + right && !(flexible && count === left + right - 1)) return null;
+  for (const cut of row.breaks) {
+    const a = countHit({pattern:row.pattern.slice(0,cut)}, left, false);
+    if (!a) continue;
+    const b = countHit({pattern:row.pattern.slice(cut)}, right, flexible, tail);
+    if (b) return {weight:1, final:b.final, division:left + '+' + right};
+  }
+  return null;
+}
+
+function resolved(pattern, hit) {
+  return hit.final ? pattern.slice(0,-1) + 'G' : pattern;
+}
+
+// A पादाकुलक pada consists of four complete four-matra groups. A guru
+// crossing a boundary can give the same total but a different rhythm.
+function fourGroups(pattern, flexible) {
+  const hit = countHit({pattern},16,flexible);
+  if (!hit) return null;
+  let count = 0;
+  for (const w of resolved(pattern,hit)) {
+    count += w === 'G' ? 2 : 1;
+    if (count > 4) return null;
+    if (count === 4) count = 0;
+  }
+  return hit;
+}
+
+function padakulak(row, flexible) {
+  const single = fourGroups(row.pattern,flexible);
+  if (single) return single;
+  const total = countHit(row,16,flexible);
+  if (total) return {...total, weight:0.4};
+  if (matras(row.pattern) !== 32) return null;
+  for (const cut of row.breaks) {
+    if (fourGroups(row.pattern.slice(0,cut),false) && fourGroups(row.pattern.slice(cut),false)) {
+      return {weight:1, division:'16+16'};
+    }
+  }
+  return null;
+}
+
+// Test four-matra groups as well as totals in the आर्या family. The
+// shortened second half replaces group six by one laghu. No guru may
+// straddle a group boundary. This does not certify all classical variants.
+function aryaHalf(row, short, flexible, next) {
+  const end = short ? 15 : 18;
+  const total = matras(row.pattern) + (next ? matras(next.pattern) : 0);
+  if (total > 12 + end || total < 12 + end - (flexible ? 2 : 0)) return null;
+  const splits = next ? [row.pattern.length] : row.breaks;
+  for (const cut of splits) {
+    const a = row.pattern.slice(0,cut), b = next ? next.pattern : row.pattern.slice(cut);
+    const left = countHit({pattern:a},12,flexible), right = countHit({pattern:b},end,flexible);
+    if (!left || !right) continue;
+    const pattern = resolved(a,left) + resolved(b,right);
+    let pos = 0;
+    const valid = [4,4,4,4,4,short ? 1 : 4,4,2].every((size, i) => {
+      const start = pos;
+      while (size > 0 && pos < pattern.length) size -= pattern[pos++] === 'G' ? 2 : 1;
+      const group = pattern.slice(start,pos);
+      if (size !== 0 || (i % 2 === 0 && group === 'LGL')) return false;
+      if (i === 5 && !short) return group === 'LGL' || group === 'LLLL';
+      return i !== 7 || group === 'G';
+    });
+    if (valid) return {final:left.final || right.final};
+  }
+  return null;
+}
+
+function arya(rows, i, flexible, short) {
+  const [a,b,c,d] = rows.slice(i,i+4);
+  if (!b || a.uncertain || b.uncertain) return null;
+  const division = short ? '12+18 / 12+15' : '12+18 / 12+18';
+  const odd = aryaHalf(a,false,flexible);
+  if (odd) {
+    const even = aryaHalf(b,short,flexible);
+    if (even) return {weight:1, units:2, final:odd.final || even.final, division};
+  }
+  if (!short || !d || c.uncertain || d.uncertain) return null;
+  const first = aryaHalf(a,false,flexible,b);
+  const second = first && aryaHalf(c,true,flexible,d);
+  return second ? {weight:1, units:4, final:first.final || second.final, division} : null;
+}
+
 // Return evidence in units of the tested layout. For forms with alternating
 // padas, require the two halves together, in order, inside the same stanza.
 function evaluate(m, rows, i, flexible, patterns) {
   const a = rows[i], b = rows[i + 1], p = a.pattern;
   if (a.uncertain) return null;
   if (patterns.length && !m.sequence) return patternHit(a, patterns[0], flexible);
-  if (m.id === 'padakulak') return countHit(a, m.targets[0], flexible);
-  if (m.id === 'jhyaure') {
-    // This is evidence for the 5+5+6 gait only. A count of 16 alone is insufficient.
-    const first = a.breaks.has(5), second = a.breaks.has(10);
-    if (p.length === 16 && first && second) return {weight: 1};
-    if (p.length === 16 && (first || second)) return {weight: 0.4};
-    if (p.length === 17 && first && second) return {weight: 0.4};
-    return null;
+  if (m.id === 'jhyaure' || m.id === 'sawai') {
+    const direct = folk(a, m.id === 'sawai');
+    if (!direct && a.wrap) {
+      const joined = folk(a.wrap, m.id === 'sawai');
+      if (joined && joined.weight >= 0.7) return {...joined, units:2, wrapped:true};
+    }
+    return direct;
+  }
+  if (m.id === 'arya') return arya(rows,i,flexible,true);
+  if (m.id === 'vir') return divided(a,16,15,false,'GL');
+  if (m.id === 'sar') return divided(a,16,12,flexible,'GG');
+  if (m.id === 'padakulak') return padakulak(a,flexible);
+  if (m.id === 'giti') {
+    if (matras(p) >= 28) return arya(rows,i,flexible,false);
+    if (!b || b.uncertain) return null;
+    const half = aryaHalf(a,false,flexible,b);
+    return half && {weight:1, pair:true, final:half.final, division:'12+18'};
   }
   if (m.id === 'anushtup' && p.length === 16) {
     return p.slice(4, 7) === 'LGG' && p.slice(12, 15) === 'LGL' ? {weight: 1} : null;
@@ -119,10 +237,11 @@ function evidence(rule, rows, stride) {
   for (let i = 0; i < rows.length; i++) {
     const hit = evaluate(m, rows, i, flexible, patterns);
     if (!hit) continue;
-    const start = rows[i].start;
-    if (hit.pair) i++;
-    hits.push({ ...hit, start, end: rows[i].end, units: hit.pair ? 2 : 1,
-      pattern: hit.pair ? rows[i-1].pattern + '/' + rows[i].pattern : rows[i].pattern });
+    const units = hit.units || (hit.pair ? 2 : 1);
+    const parts = rows.slice(i,i+units);
+    hits.push({...hit, units, pair:units > 1, start:parts[0].start, end:parts.at(-1).end,
+      pattern:parts.map(r => r.pattern).join('/')});
+    i += units - 1;
   }
   return { rule, stride, hits, total: rows.length };
 }
@@ -142,9 +261,25 @@ function rank(groups, localVotes = new Map()) {
     // Loose count coincidences, isolated edits and scattered fragments are
     // especially common in prose. Require repetition before offering them.
     // Plain matra totals are weaker evidence than an ordered ending.
-    if (m.id === 'padakulak' && ratio < 0.5) continue;
-    if (['padakulak','giti'].includes(m.id) && total <= 4 && exact < total) continue;
-    const minimum = m.id === 'jhyaure' && exact >= 4 ? 0.20 : 0.30;
+    if (m.id === 'padakulak') {
+      // A lone correct count never rescues a couplet. In a quatrain one
+      // misplaced internal boundary may count as weak support.
+      if (exact < Math.ceil(total / 2) || (hits.some(h => h.division) && exact < 3)) continue;
+      if (total <= 4 && (hits.length !== total || exact < Math.min(total,3))) continue;
+    }
+    if (m.kind === 'folk' && hits.filter(h => h.weight === 1).length < 2) continue;
+    if (m.id === 'sawai') {
+      const complete = hits.filter(h => h.division === '4+4+4+2' || h.division === '4+4+3+3').length;
+      const phrases = total - hits.filter(h => h.wrapped).length;
+      if (complete < (phrases > 4 ? 3 : 2) || ratio < 0.34) continue;
+    }
+    if (m.id === 'arya' && total > 4 && hits.length < 2) continue;
+    if (['vir','sar'].includes(m.id) && (ratio < 0.4 || exact < Math.min(3,total))) continue;
+    if (m.id === 'giti' && total <= 4 && exact < total) continue;
+    // Two independently scanned आर्या stanzas can be a minority in a
+    // mixed work. Keep them available alongside the other local metre.
+    const recurringArya = m.id === 'arya' && localVotes.get(m.id) >= 2;
+    const minimum = recurringArya ? 0 : m.id === 'jhyaure' && exact >= 4 ? 0.20 : 0.30;
     if (structural && (ratio < minimum || (exact < 2 && m.id !== 'anushtup'))) continue;
     if (!structural && !localVotes.has(m.id) && (ratio < 0.12 || (!exact && readings < 2 &&
         (close < 3 || close / total < 0.6)))) continue;
@@ -160,12 +295,13 @@ function rank(groups, localVotes = new Map()) {
     // pattern. Require a full stanza of support for full count credit.
     const countOnly = m.id === 'padakulak' || m.id === 'giti';
     const specificity = countOnly ? 0.72 * Math.min(1, exact / 4)
-      : m.id === 'jhyaure' ? 0.55 : structural ? 0.72 : 1;
+      : m.kind === 'folk' ? 0.55 : structural ? 0.72 : 1;
     const score = strength * familyPenalty * specificity / stride ** 0.25;
     if (score <= (best.get(m.id)?.score || 0)) continue;
     best.set(m.id, { metre: m.id, structural, countOnly, stride, score, exact, readings, close, total,
       examples: hits.sort((a,b) => b.weight - a.weight).slice(0, 2),
       deviation: hits.find(h => h.edit),
+      wrapped: hits.filter(h => h.wrapped).length,
       reading: hits.find(h => h.variant)?.variant });
   }
   const ranked = [...best.values()].sort((a,b) => b.score - a.score || b.exact - a.exact ||
@@ -206,6 +342,18 @@ export function createIdentifier({scan, splitPadas, metrePatterns}, metres) {
     }
     const stanzas = [], aggregate = new Map();
     for (const rows of stanzaGroups(blocks.values())) {
+      // Unevenly printed songs mix full lines with 10+6 or 8+6 fragments.
+      // Join only consecutive eligible lines. A danda after the second
+      // line is allowed. Never join across a pause. Count both source rows.
+      for (let i = 1; i < rows.length; i++) {
+        const a = rows[i-1], b = rows[i];
+        if (a.uncertain || b.uncertain || ![8,9,10,11].includes(a.pattern.length) ||
+            ![6,7].includes(b.pattern.length)) continue;
+        const gap = text.slice(a.end,b.start);
+        if (!/^[^\S\r\n]*\r?\n[^\S\r\n]*$/u.test(gap) || /[।॥|/]/u.test(text.slice(a.start,a.end))) continue;
+        const joined = reading(text.slice(a.start,b.end).replace(/[\n\r]/g,' '),a.start,scan,overrides);
+        if (!joined.uncertain) a.wrap = joined;
+      }
       const groups = [];
       for (const stride of [1, 2, 3]) {
         // Count unjoinable blocks in the denominator too. A single join in a long
@@ -240,7 +388,7 @@ export function createIdentifier({scan, splitPadas, metrePatterns}, metres) {
       if (!top || top.confidence === 'low') continue;
       // A matching count alone cannot establish a change of metre. Nor can
       // switching between a family and one of its component patterns.
-      if (top.structural && top.metre !== 'anushtup') continue;
+      if (top.structural && !['anushtup','arya'].includes(top.metre)) continue;
       if (top.exact < 2 || top.exact / top.total < 0.4) continue;
       // A competing pattern that still directly matches this stanza can
       // explain small variations in a recurring metre.
@@ -251,7 +399,7 @@ export function createIdentifier({scan, splitPadas, metrePatterns}, metres) {
       votes.set(top.metre, (votes.get(top.metre) || 0) + 1);
     }
     // A lone quotation in a long poem is still listed, without relabelling the work.
-    const recurring = [...families.values()].filter(n => n >= (stanzas.length > 100 ? 2 : 1));
+    const recurring = [...families].filter(([id,n]) => n >= (id === 'arya' || stanzas.length > 100 ? 2 : 1));
     const mixed = recurring.length > 1;
     const candidates = rank(aggregate.values(), mixed ? votes : undefined);
     return { candidates, stanzas, mixed, skipped, uncertain };

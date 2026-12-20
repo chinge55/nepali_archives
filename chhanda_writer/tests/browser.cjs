@@ -102,6 +102,22 @@ const status = page => page.$eval('#analysis-status', node => node.dataset.statu
     assert.equal(await page.$('.ch-identification'), null);
     assert.equal(await text(page), 'अझै');
   });
+  await test('folk and matra evidence preserves the source and shows the division', async page => {
+    const entries = await page.evaluate(async () => (await (await fetch('writer-data.json')).json()).metres);
+    const divisions = {jhyaure:'५+५+६', sawai:'४+४+४+२', arya:'१२+१८ / १२+१५', vir:'१६+१५', sar:'१६+१२'};
+    await page.click('#identify-panel > summary');
+    for (const {id,example} of entries.filter(m => divisions[m.id])) {
+      const draft = example + '\n' + example;
+      await write(page,draft);
+      const selector = '#identify-results > [data-metre="' + id + '"]';
+      await page.waitForSelector(selector);
+      assert((await page.$eval(selector, el => el.textContent)).includes(divisions[id]),id);
+      await page.click(selector + ' .ch-locate');
+      assert.equal(await text(page),draft);
+      const selected = await page.$eval('#poem', el => el.value.slice(el.selectionStart,el.selectionEnd));
+      assert(selected && draft.includes(selected));
+    }
+  });
   await test('a failed detector leaves the draft and writer intact and can be retried', async page => {
     const draft = 'सुन तार बजाउँछ कल्कलले ॥';
     await write(page, draft);

@@ -20,6 +20,9 @@ export function attachDetector({metres, ganas, digits, element, select, locate, 
     if (c.close) evidence.push(digits(c.close) + ' नजिक');
     if (c.readings) evidence.push(digits(c.readings) + ' वैकल्पिक उच्चारणमा');
     const sample = c.examples[0];
+    if (sample.division) evidence.push('नमुना · ' + sample.division.replace(/[0-9]+/g, digits)
+      + (m.kind === 'folk' ? ' अक्षर' : ' मात्रा'));
+    if (c.wrapped) evidence.push(digits(c.wrapped) + ' जोडी हरफ जोडेर');
     if (sample.final) evidence.push('नमुनामा पदान्त छुट');
     card.append(heading, element('p', evidence.join(' · ')), element('p', m.structure, 'ch-caption'));
     if (m.pauses.length) card.append(element('p', 'यति अभ्यास · ' + m.pauses.map(digits).join(', ') + ' अक्षरपछि', 'ch-caption'));
@@ -46,7 +49,7 @@ export function attachDetector({metres, ganas, digits, element, select, locate, 
       detail.addEventListener('click', () => locate(d.start, d.end));
       card.append(detail);
     }
-    if (c.stride > 1) card.append(element('p', 'सम्पादकमा छुट्टाछुट्टै हरफको जाँच हुन्छ।', 'ch-caption'));
+    if (c.stride > 1 || c.wrapped || (m.id === 'arya' && sample.units === 2)) card.append(element('p', 'सम्पादकमा छुट्टाछुट्टै हरफको जाँच हुन्छ।', 'ch-caption'));
     card.append(use);
     return card;
   }

@@ -24,12 +24,12 @@ node --test chhanda_writer/tests/*.mjs
 
 The benchmark compares the ranking from [a3897fe](https://github.com/chinge55/nepali_archives/blob/a3897fe1b6a01c2c98d607ee5e27e8b5649185c3/chhanda_writer/pipeline/suggest.mjs)
 with the shared detector. Both receive the same text. The original scanner,
-catalogue and matching helper are unchanged in this comparison. The baseline
+24 fixed-pattern entries and matching helper are unchanged in this comparison. The baseline
 orders exact matching पाउ by frequency, then by metre ID. The new detector
 ranks up to three suggestions and may return none. An abstention counts as
 a miss wherever a metre is expected.
 
-The corpus contains 679 assessments. The script checks text and source
+The original corpus at `a3897fe` contains 679 assessments. The script checks text and source
 fingerprints, sets aside 352 uncertain annotations and uses the 327 reviewed
 works. Its manifest hash covers the paths, text digests, statuses, types,
 metres and passage locators in sorted order.
@@ -74,17 +74,17 @@ labels or reference passages.
   द्वादशाक्षरी उपजाति to वंशस्थ, its opening component. दशैं gets a weak
   विद्युन्माला suggestion. On two lines it abstains 64 times.
 - On the 76 reviewed free-verse works the number with a whole-work suggestion
-  falls from 8 to 0. Both give zero suggestions on four-line openings.
-  On two lines the original gives zero and the proposed detector gives two
-  weak count-based suggestions, for तिमी र म and बियोग. Returning no match
-  says only that the evidence was insufficient. It never assigns मुक्तछन्द.
+  falls from 8 to 0. Both give zero suggestions on four- and two-line
+  openings. Checking internal groups removes the two weak suggestions for
+  तिमी र म and बियोग seen in the previous detector. The detector never
+  infers मुक्तछन्द from insufficient evidence.
 
 ### Confidence check
 
 The panel shows qualitative evidence bands. Only a leading candidate with
 a score margin of at least 0.12 can rise above low. Strong evidence requires
 three direct pattern matches and a score of at least 0.65. Medium requires
-two matching units and at least 0.30. Mere totals for गीति and पादाकुलक
+two matching units and at least 0.30. Short readings of गीति and पादाकुलक
 stay low until four matching units. Counts and folk gait never reach strong.
 
 For each offered first choice on the two- and four-line openings, the script
@@ -96,8 +96,8 @@ excludes the author, and the ranking rules were developed on the full corpus.
 | Evidence | Correct / offered | Mean estimated agreement | Brier score |
 | --- | ---: | ---: | ---: |
 | Strong | 95/95 | 98.50% | 0.0002 |
-| Medium | 157/157 | 99.13% | 0.0001 |
-| Low | 95/99 | 94.10% | 0.0400 |
+| Medium | 154/154 | 99.13% | 0.0001 |
+| Low | 98/100 | 97.22% | 0.0200 |
 
 The two stronger levels have indistinguishable observed accuracy here.
 The interface avoids presenting these sample rates as a probability for a draft.
@@ -117,15 +117,90 @@ The interface avoids presenting these sample rates as a probability for a draft.
 - वियोगिनी and पुष्पिताग्रा use ordered odd/even templates, including
   two पाउ printed together. अनुष्टुप् tests the पथ्या cadence at positions
   five through seven. औपच्छन्दसिक also tests the र–य ending. गीति checks
-  alternating 12/18 totals, पादाकुलक checks repeated 16-matra lines and
-  झ्याउरे looks for recurring 5+5+6 phrasing at word boundaries. These are
-  clues for review. Other variants, internal मात्रा groups, historical
-  pronunciation and folk rhythms still need a human reading.
+  12/18 pairs and can compare two printed 30-matra halves. पादाकुलक
+  checks four groups of four matras, including repeated 16+16 lines.
+  A guru cannot span a group boundary. In a quatrain with three direct
+  matches a fourth line with only the correct total adds weak evidence.
+- झ्याउरे tests 5+5+6 word breaks. The 14-syllable सवाई reading tests
+  4+4+4+2 or 4+4+3+3. Both require repeated phrasing. A short printed pair
+  can form one phrase even alongside full lines. A proposed dropped अ
+  must preserve the required breaks. Shorter सवाई variants remain open.
+- आर्या needs the ordered 12+18 and 12+15 halves, printed in two or four
+  lines. The आर्या family checks the internal groups, including the short
+  sixth group of the second half. A 30-matra opening alone is ambiguous.
+  At least two local आर्या decisions are needed to flag a change of metre.
+  वीर needs 16+15 with a गुरु–लघु ending. सार tests 16+12 ending in two
+  गुरु. Both require an actual word break at 16. These are selected
+  readings, with other traditions and historical pronunciation left open.
 - Ranking uses weighted support per examined unit with discounts for joined
   lines and less specific evidence. The twelve-syllable उपजाति family needs
   evidence of इन्द्रवंशा to outrank consistent वंशस्थ. Local decisions with
   competing strong forms can trigger a mixed reading. A local count alone
   cannot establish a change. Reader and search labels remain editorial.
+
+## Measuring the folk and matra extension
+
+The four new IDs (सवाई, आर्या, वीर and सार) come from the companion
+[reading guides and archive review](https://github.com/chinge55/nepali_archives/pull/12).
+The detector follows the installed catalogue. With just the original
+catalogue, झ्याउरे, पादाकुलक and गीति still get the updated rules.
+
+On the same 352 original uncertain records, the earlier detector offered
+50 whole-work suggestions. The combined update offers 76. It adds 33
+(19 सवाई, 7 झ्याउरे, 4 सार, 2 आर्या, 1 वीर), withdraws seven weak
+पादाकुलक readings and changes गाउँ दिने कथा from विद्युन्माला to सवाई.
+Counting only the 335 records pending after the first editorial pass
+gives 36 versus 62 suggestions. Of the 16 further editorial decisions,
+15 have a new suggestion and one has the revised reading. Two records
+are editions of कविकवितालाप. Of 319 still uncertain, 46 have suggestions.
+
+The following comparison scores both versions against the **same expanded
+review**. The original benchmark above stays separate. The expanded review
+uses all 679 text files with 360 reviewed records. Its manifest digest is
+`16519232adc3b0c485aabd6baad932a490320c6528772f3c021c80a8f8880889`.
+
+| Measure | Earlier detector (3d4dbc9) | With both changes |
+| --- | ---: | ---: |
+| Single-metre first choice | 228/242 | 242/242 |
+| Located passages | 113/119 | 118/119 |
+| Mixed works flagged | 35/39 | 37/39 |
+| False mixed flags | 0/321 | 0/321 |
+| First four lines | 207/242 | 210/242 |
+| First two lines | 157/242 | 158/242 |
+| Free-verse suggestions, full / four / two lines | 0 / 0 / 2 of 79 | 0 / 0 / 0 of 79 |
+
+This is a regression test. Candidate selection influenced the review, and
+an edition is a record even when another version of the poem exists.
+Short pastes remain difficult. Just three of the 14 additional single-metre
+readings are recognised from the first four lines.
+
+### Reproduction
+
+Run in a checkout containing both changes. Use a separate corpus directory
+to keep annotation changes independent of the scanner and catalogue.
+`--corpus` takes a repository root containing `archives/`. The commands
+below use a temporary directory and leave the working tree untouched.
+
+```sh
+d=$(mktemp -d)
+mkdir "$d/fixed" "$d/before"
+git archive a3897fe1b6a01c2c98d607ee5e27e8b5649185c3 archives | tar -x -C "$d/fixed"
+git archive 3d4dbc9fbd6da3c09fe1ad1cf5d3e897cc2e0162 assets/chhanda chhanda_writer/pipeline | tar -x -C "$d/before"
+cp chhanda_writer/pipeline/benchmark.mjs chhanda_writer/pipeline/suggest.mjs "$d/before/chhanda_writer/pipeline/"
+for version in before after; do
+  code="$d/before"
+  if [ "$version" = after ]; then code="$PWD"; fi
+  runner="$code/chhanda_writer/pipeline"
+  node "$runner/benchmark.mjs" --corpus "$d/fixed" --details > "$d/$version-original.json"
+  node "$runner/benchmark.mjs" --corpus "$PWD" --details > "$d/$version-expanded.json"
+  node "$runner/suggest.mjs" --corpus "$d/fixed" --unreviewed --output "$d/$version-pending.json"
+done
+```
+
+Compare the second element of each `top1` array across files. The first
+element always uses the original fixed-pattern baseline. Check identical
+`sha256` values within each pair. For pending records, join on `work`,
+verify equal `text_sha256` and compare `candidates[0]?.metre`.
 
 ## Archive review
 
@@ -138,7 +213,9 @@ Report version 2 retains the work identifiers, digests and review flags.
 Candidates now expose `matching_units`, `near_units`, `reading_units`,
 `examined_units` and `lines_per_unit` in place of the old exact-pada counts.
 A unit may be a printed line, a reconstruction or a line holding two पाउ.
-For ordered pairs the evidence is scored together. Structural candidates
+For ordered pairs the evidence is scored together. `wrapped_pairs` counts
+pairs read as one folk phrase within a mixed layout. Both source rows
+contribute to unit counts. `division` gives the sample's grouping when known. Structural candidates
 are marked separately. Each stanza gives a zero-based index, a half-open
 UTF-16 range into the unmodified source, and up to three suggestions.
 The script writes only its report. Source evidence and editorial review
