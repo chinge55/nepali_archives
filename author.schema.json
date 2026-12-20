@@ -145,7 +145,7 @@
         "width": {"type": "integer", "minimum": 1},
         "height": {"type": "integer", "minimum": 1},
         "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-        "kind": {"enum": ["photograph", "painting", "drawing", "engraving", "printed-cover", "title-page"], "description": "Generated or reconstructed likenesses are not accepted."},
+        "kind": {"enum": ["photograph", "painting", "drawing", "engraving", "postage-stamp", "printed-cover", "title-page"], "description": "Generated or reconstructed likenesses are not accepted."},
         "alt": {"$ref": "#/definitions/text"},
         "creator": {"type": ["string", "null"], "pattern": "\\S", "description": "null when the maker is unknown."},
         "date": {"$ref": "#/definitions/text"},

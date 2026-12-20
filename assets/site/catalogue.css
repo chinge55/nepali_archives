@@ -155,9 +155,14 @@
 .catalogue-page .book { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1.1rem; margin: 0; padding-top: 1.4rem; border-top: 1px solid var(--line); }
 /* One frame for every cover; contain keeps each edition's own proportions. */
 .catalogue-page .book-cover { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; align-self: start; background: var(--wash); border: 1px solid var(--line); }
-.catalogue-page .book-type { display: flex; flex-direction: column; justify-content: space-between; padding: .7rem .55rem; text-align: center; }
-.catalogue-page .book-type b { font-size: .88rem; line-height: 1.6; overflow-wrap: anywhere; }
-.catalogue-page .book-type span { padding-top: .4rem; border-top: 1px solid var(--line); font-size: .62rem; line-height: 1.7; color: var(--mut); }
+/* Covers made by the archive: a cloth-bound look, one colour for each form. */
+.catalogue-page .book-type { --cloth: #5b3a29; display: flex; flex-direction: column; justify-content: space-between; gap: .4rem; padding: 1rem .75rem .9rem; text-align: center; color: #f6ecd6; background: linear-gradient(90deg, rgb(0 0 0 / .28) 0 4%, transparent 7%), var(--cloth); border-color: transparent; outline: 1px solid rgb(246 236 214 / .5); outline-offset: -.4rem; }
+.catalogue-page .book-type:is([data-form=poetry], [data-form=songs]) { --cloth: #6d2433; }
+.catalogue-page .book-type:is([data-form=drama], [data-form=criticism]) { --cloth: #24405c; }
+.catalogue-page .book-type:is([data-form=stories], [data-form=novel]) { --cloth: #2c4d3c; }
+.catalogue-page .book-type i { font-size: .6rem; font-style: normal; line-height: 1.6; opacity: .9; }
+.catalogue-page .book-type b { font-size: .98rem; line-height: 1.5; overflow-wrap: anywhere; }
+.catalogue-page .book-type span { padding-top: .4rem; border-top: 1px solid rgb(246 236 214 / .45); font-size: .64rem; line-height: 1.7; }
 .catalogue-page .book-details { display: flex; flex-direction: column; font-size: .85rem; line-height: 1.75; }
 .catalogue-page .book-details p { margin: .5rem 0 0; }
 .catalogue-page .book-facts span { display: block; color: var(--mut); }

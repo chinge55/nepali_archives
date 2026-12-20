@@ -144,7 +144,8 @@ class ProfileView:
                 continue
             cover = (
                 self.image(book["cover"], "book-cover", lazy=True) if book.get("cover") else
-                f'<span class="book-cover book-type" aria-hidden="true"><b>{esc(book["title"])}</b>'
+                f'<span class="book-cover book-type" data-form="{book["form"]}" aria-hidden="true">'
+                f'<i>{esc(book["kind"])}</i><b>{esc(book["title"])}</b>'
                 f'<span>{esc(self.profile["names"]["ne"])}</span></span>'
             )
             lines = "".join(
@@ -156,8 +157,11 @@ class ProfileView:
                       f'<h3 class="book-title">{esc(book["title"])}</h3>{self.other_title(book)}'
                       f'<div class="book-facts">{lines}</div>'
                       f'<p>{esc(book["description"])}{self.cite(book)}</p>{note}{self.book_link(book)}</div></li>')
+        made = any(book.get("featured") and not book.get("cover") for book in self.profile.get("books") or [])
+        note = ('<p class="genre-intro">मूल आवरण नभेटिएका पुस्तकमा शीर्षक र लेखकको नाम राखी अभिलेखले '
+                'बनाएको आवरण देखाइएको छ।</p>' if made else "")
         return ('<section id="books"><h2>प्रमुख प्रकाशित पुस्तकहरू</h2>'
-                f'<ul class="book-list">{items}</ul></section>' if items else "")
+                f'{note}<ul class="book-list">{items}</ul></section>' if items else "")
 
     def famous_works(self):
         items = ""

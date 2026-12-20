@@ -191,6 +191,9 @@ class ProfilePageTests(unittest.TestCase):
         self.assertIn("../../collections/", html)
         self.assertEqual(html.count("मरणोपरान्त"), 1)
         self.assertEqual(html.count("book-cover book-type"), 1)
+        # A cover the archive made is drawn in the form's colour and said to be one.
+        self.assertIn('data-form="poetry"', html)
+        self.assertIn("अभिलेखले बनाएको आवरण", html)
         # The introduction stays first; the new sections follow in a fixed order.
         order = [html.index(f'id="{name}"') for name in ("biography", "recognition", "books", "famous", "other-books", "works")]
         self.assertEqual(order, sorted(order))

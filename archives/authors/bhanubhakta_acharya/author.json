@@ -90,6 +90,24 @@
       }
     ]
   },
+  "portrait": {
+    "file": "portrait.jpg",
+    "width": 508,
+    "height": 904,
+    "sha256": "0265d16c3011de938efa5e9abbbd3b8d22abeeae61576987eef1491389862b62",
+    "kind": "postage-stamp",
+    "alt": "नेपालको हुलाक टिकटमा भानुभक्त आचार्यको चित्र: टोपी, जुँगा र काँधमा सेतो पछ्यौरा",
+    "creator": null,
+    "date": "नेपालको हुलाक टिकट, सन् १९६२",
+    "credit": "विकिमिडिया कमन्समा रहेको टिकटको स्क्यान",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bhanu_Bhakta_Acharya_(1814-1869)_author.jpg",
+    "identification": "The stamp itself prints श्रीभानुभक्ताचार्य and his years, 1871–1926 BS. It follows a later painting, not a likeness made in his lifetime.",
+    "rights": {
+      "status": "public-domain",
+      "label": "सार्वजनिक डोमेन",
+      "basis": "Issued by the Government of Nepal in 1962 and uncredited on its face, so published more than 50 years ago. Copyright Act 2059, s. 14: anonymous works are protected for 50 years."
+    }
+  },
   "recognition": [
     {
       "title": "आदिकवि",
@@ -259,7 +277,7 @@
     "Birth: Motiram Bhatta wrote 1869 BS; Bhanubhakta's granddaughter Vishnumaya Devi published 29 Asar 1871 BS in 1998 BS, with a horoscope whose authenticity Prasai questions. 13 July 1814 is the commonly printed Gregorian date, not verified here: the repository's BS table starts in 1975 BS.",
     "Portrait omitted. The circulating pictures are later artists' impressions, not likenesses from life. The 1950 painting on Commons is credited to a named painter whose year of death, and so whose copyright term, was not established.",
     "The attribution of the short poem घाँसी rests on Motiram Bhatta’s biography, whose reliability Hutt questions.",
-    "A picture supplied as a portrait is a modern painting by an unknown artist, so it was not used.",
+    "The uncaptioned drawing facing page 1 of the 1964 Darjeeling edition of Motiram’s biography shows Bhanubhakta, not Motiram.",
     "The Madan Puraskar Pustakalaya catalogue and kavitakosh.org refused automated access, so neither could be checked."
   ]
 }

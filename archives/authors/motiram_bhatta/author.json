@@ -92,6 +92,24 @@
       }
     ]
   },
+  "portrait": {
+    "file": "portrait.jpg",
+    "width": 300,
+    "height": 515,
+    "sha256": "1c9c795d7c00ad841d1c378419c07445a3fa3f40231d88d90e6477eb2483988b",
+    "kind": "postage-stamp",
+    "alt": "नेपालको हुलाक टिकटमा मोतीराम भट्टको चित्र: टोपी लगाएर बसेका, एक हातमा किताब र अर्कोमा कलम",
+    "creator": null,
+    "date": "नेपालको हुलाक टिकट, सन् १९६२",
+    "credit": "टिकटको स्क्यान, Sanskrit on Stamps ब्लगबाट",
+    "source_url": "http://sanskritonstamps.blogspot.com/",
+    "identification": "The stamp itself prints मोतीराम भट्ट and his years, 1923–1953 BS. It follows an older painted portrait.",
+    "rights": {
+      "status": "public-domain",
+      "label": "सार्वजनिक डोमेन",
+      "basis": "Issued by the Government of Nepal in 1962 and uncredited on its face, so published more than 50 years ago. Copyright Act 2059, s. 14: anonymous works are protected for 50 years."
+    }
+  },
   "recognition": [
     {
       "title": "भानुभक्तलाई पाठकसम्म पुर्‍याउने",
@@ -385,7 +403,7 @@
     "Birth: Prasai gives Saturday, 25 Bhadra 1923 BS, Kushe Aunsi. 8 September 1866 was a Saturday, one day before the mean new moon, which agrees.",
     "Death: Prasai gives Kushe Aunsi 1953 BS, 'the day he entered 31'. Only the year is stated. Hutt gives 1896.",
     "Prasai marks many publication years 'about' (तिर); those carry a note.",
-    "Portrait omitted: the images found are an undated sketch and a signed painted or retouched picture. Neither the artist nor the rights could be established.",
-    "The Madan Puraskar Pustakalaya catalogue and kavitakosh.org refused automated access, so neither could be checked."
+    "The Madan Puraskar Pustakalaya catalogue and kavitakosh.org refused automated access, so neither could be checked.",
+    "The familiar painted portrait, which the stamp follows, is signed, but the signature could not be read and the artist’s dates are unknown, so the stamp is used instead."
   ]
 }

@@ -95,8 +95,25 @@
       "first_published": {
         "bs": 1997
       },
-      "cover_missing": "Checked 2026-12-20: the archive’s own scans, the Internet Archive and Wikimedia Commons hold no cover of this book. Bookshop images of modern editions exist but carry no licence.",
       "collection": "गुण रत्नमाला",
+      "cover": {
+        "file": "cover_gunaratnamala.jpg",
+        "width": 420,
+        "height": 547,
+        "sha256": "b367dc7db79a344dc6c932584c98d678c221c5ab8bc9c9017a671562d5cc5e77",
+        "kind": "printed-cover",
+        "alt": "‘गुण-रत्नमाला’ को आवरण, तेस्रो संस्करण, संवत् २००८",
+        "creator": null,
+        "date": "तेस्रो संस्करण, संवत् २००८",
+        "credit": "इन्टरनेट आर्काइभको स्क्यान",
+        "source_url": "https://archive.org/details/gunaratnamala-pdf",
+        "identification": "Cover of the third printing (2000 copies, संवत् २००८); title, author, printing and year are printed on it. The inside pages of this file are a later retyping.",
+        "rights": {
+          "status": "public-domain",
+          "label": "सार्वजनिक डोमेन",
+          "basis": "Published more than 50 years ago with no artist credited in the scan. Copyright Act 2059, s. 14: an anonymous work is protected for 50 years from first publication."
+        }
+      },
       "sources": [
         "parajuli"
       ]
