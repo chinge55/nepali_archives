@@ -4,6 +4,11 @@ The `/kavita-lekhan/` writer analyses the spelling under an explicit verse readi
 The retired `/chhanda/` URL redirects to it, preserving query parameters and
 fragments. The original local draft key stays unchanged for saved writing.
 
+Open **छन्द पत्ता लगाउनुहोस्** to identify an unknown metre. The optional
+[detector](identification.md) compares readings without changing the draft,
+metre preset or pronunciation. The manual analysis below always checks the
+chosen metre against the original line breaks.
+
 Every archive category is available in the writer: 31 named metres and मुक्तछन्द.
 `catalogue.json` and `guides.json` supply the names, definitions and reviewed
 examples; the site build emits `writer-data.json` for the editor. The same ids
@@ -201,7 +206,7 @@ record positive structural observations on the complete poems.
 
 The अनुष्टुप् category uses the closing stanza of मनोलड्डु, with eight syllables
 per pada and the reviewed fifth-to-seventh positions. It has no universal
-fixed `pattern` or writer preset. The preceding twenty stanzas are स्वागता.
+fixed `pattern`. The writer provides count guidance. The preceding twenty stanzas are स्वागता.
 कवि-कविताऽलाप's मालिनी ending is recognised in an uncertain assessment, while
 the preceding metrical dialogue needs further review; it receives no public
 tag and is not inferred to be free verse.
@@ -269,7 +274,7 @@ form is supported by the source poems and the original
 Additional झ्याउरे readings use the existing category and record their
 16-syllable 5+5+6 gait, including spoken contractions; that folk form is also
 described in [field research](https://elibrary.tucl.edu.np/bitstreams/40e854bd-01ee-446a-ac87-127150738383/download).
-All twelve additions remain outside the writer's ten supported presets.
+The writer now includes all twelve in the modes described above.
 
 `assets/chhanda/catalogue.json` is the archive's build-time name and pattern
 catalogue. A `pattern` is one fixed sequence; `patterns` lists the alternative
@@ -293,8 +298,8 @@ node chhanda_writer/pipeline/suggest.mjs --unassessed --output /tmp/prosody-unas
 excludes a current recorded assessment even when its result is uncertain.
 Text or source changes reopen that assessment, as does a newly available source
 for a documented source gap. Neither flag changes metadata or publishes a tag.
-The report ranks spelling-based candidates (including a family's alternative
-patterns and final-syllable flexibility) and identifies uncertainty. An उपजाति
+The version 2 report ranks candidates using the same detector as the editor.
+See [interpretation and field changes](identification.md#archive-review). An उपजाति
 candidate still needs review of the actual combination within its stanzas.
 Review the original source before adding metadata. Record a precise note for
 reading choices or source differences. After text or source changes, recheck
