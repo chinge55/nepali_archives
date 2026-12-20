@@ -1,11 +1,12 @@
-"""Home, collection, genre, and author browse pages."""
+"""Home, collection and genre browse pages."""
 
 from functools import partial
 from pathlib import Path
 
-from ..config import AUTHOR_GROUPS, GENRE, GENRE_ORDER, SITE_NAME
+from ..config import GENRE, SITE_NAME
 from ..introductions import GENRE_INTROS
 from ..text import devnum, esc
+from .authors import author_sections, write_author_pages
 
 
 def write_catalogue_pages(context, page, assets, catalogue):
@@ -187,160 +188,11 @@ def write_catalogue_pages(context, page, assets, catalogue):
         encoding="utf-8",
     )
 
-    devkota_titles = {
-        work["id"]: meta["title"]
-        for work, meta, _ in catalogue.by_author.get("devkota", [])
-    }
-    for author in catalogue.author_order:
-        author_records = catalogue.by_author[author]
-        author_name, author_roman, author_dates = catalogue.author_info(
-            author, author_records[0][1]
-        )
-        by_genre = {}
-        for work, meta, _ in author_records:
-            genre = meta["genre"][0] if meta["genre"] else "kavita"
-            by_genre.setdefault(genre, []).append((work, meta))
-        present = [
-            genre
-            for genre in GENRE_ORDER
-            + [key for key in by_genre if key not in GENRE_ORDER]
-            if by_genre.get(genre)
-        ]
-        toc = " ".join(
-            f'<a href="#{genre}">{esc(GENRE.get(genre, (genre, ""))[0])} '
-            f'<span class="count">{len(by_genre[genre])}</span></a>'
-            for genre in present
-        )
-        author_collections = [
-            collection
-            for collection in sorted(
-                catalogue.collections,
-                key=lambda item: -len(catalogue.collections[item]),
-            )
-            if any(
-                catalogue.author_slug(work) == author
-                for work, _ in catalogue.collections[collection]
-            )
-        ]
-        collection_links = " · ".join(
-            f'<a href="../../collections/{catalogue.collection_slugs[collection]}/">'
-            f"{esc(collection)}</a>"
-            for collection in author_collections
-        )
-        groups = []
-        for genre in present:
-            items = sorted(
-                by_genre[genre], key=lambda item: item[1]["title"]
-            )
-            genre_name, genre_english = GENRE.get(genre, (genre, ""))
-            list_items = "".join(
-                catalogue.work_list_item(
-                    work, meta, f'{esc(work["id"])}/'
-                )
-                for work, meta in items
-            )
-            groups.append(
-                f'<div class="group" id="{genre}"><h2>'
-                f'<a href="../../genres/{genre}/">{esc(genre_name)}</a> '
-                f'<span class="count">{genre_english} · {len(items)}</span></h2>'
-                f'<ul class="works">{list_items}</ul></div>'
-            )
-        contribution_note = (
-            '<p class="genre-intro">स्रष्टाको योगदान — यस अभिलेखमा रहेका आफ्ना '
-            'कृति लेखकले सार्वजनिक डोमेनमा समर्पित गर्नुभएको छ।</p>'
-            if AUTHOR_GROUPS.get(author) == "contributions"
-            and all(meta.get("rights", {}).get("status") == "public-domain"
-                    and meta["rights"].get("public_domain_basis") == "author-dedication"
-                    for _, meta, _ in author_records)
-            else ""
-        )
-        page_title = f"{author_name} — कृतिहरू"
-        selected_works = ""
-        if author == "devkota":
-            page_title = f"{author_name}का कृतिहरू"
-            links = " ".join(
-                f'<a href="{slug}/">{esc(devkota_titles[slug])}</a>'
-                for slug in ("munamadan", "pagal", "shakuntala")
-                if slug in devkota_titles
-            )
-            if links:
-                selected_works = f'<nav class="hint" aria-label="चयनित कृति">चयनित कृति: {links}</nav>'
-        body = f"""<nav class="crumb" aria-label="पढाइको बाटो"><a href="../../">गृह</a><span aria-hidden="true">/</span><a href="../">लेखकहरू</a></nav>
-<header class="page-heading">
-<h1>{esc(author_name)}</h1>
-<p class="byline">{esc(author_roman)}{' · ' + author_dates if author_dates else ''}</p>
-<p class="lead">{devnum(len(author_records))} कृति</p>
-{contribution_note}
-</header>
-<div class="catalogue-search"><label for="q">{esc(author_name)}का कृतिभित्र खोज्नुहोस्</label><input id="q" type="search" placeholder="शीर्षक वा पाठ (रोमनमा पनि)" autocomplete="off" aria-describedby="hint"></div>
-<p class="hint" id="hint"></p>
-<div id="ft" data-base="../../" data-scope-author="{esc(author_name)}"></div>
-{selected_works}
-<nav class="section-index" aria-label="लेखकका विधा">{toc}</nav>
-{f'<details class="collection-index"><summary>सङ्ग्रहअनुसार हेर्नुहोस्</summary><p>{collection_links}</p></details>' if collection_links else ''}
-{''.join(groups)}
-<script src="../../search.js?v={assets.search_version}" defer></script>"""
-        output = site / "authors" / author
-        output.mkdir(parents=True, exist_ok=True)
-        (output / "index.html").write_text(
-            page(
-                page_title,
-                body,
-                css_depth=2,
-                active="works",
-                desc=(f"{author_name}का {devnum(len(author_records))} कृति नि:शुल्क पढ्नुहोस्। "
-                      "शीर्षक वा पाठभित्र खोज्नुहोस् र उपलब्ध मूल पाठ, PDF तथा EPUB डाउनलोड गर्नुहोस्।"),
-                canon=f"authors/{author}/",
-            ),
-            encoding="utf-8",
-        )
-
-    def author_list_item(author, base):
-        name, roman, _ = catalogue.author_info(
-            author, catalogue.by_author[author][0][1]
-        )
-        return (
-            f'<li><a class="row-link" href="{base}authors/{author}/"><span class="author-name">{esc(name)}</span>'
-            f'<span class="r">{esc(roman)}</span>'
-            f'<span class="author-count">{devnum(len(catalogue.by_author[author]))} कृति</span></a></li>'
-        )
-
-    def author_sections(base, heading_level=2):
-        return "".join(
-            f'<section class="home-sec author-section" id="authors-{key}" '
-            f'aria-labelledby="authors-{key}-title">'
-            f'<h{heading_level} id="authors-{key}-title">{esc(title)}</h{heading_level}>'
-            f'<p class="genre-intro">{esc(intro)}</p><ul class="works">'
-            + "".join(author_list_item(author, base) for author in authors)
-            + '</ul></section>'
-            for key, title, intro, authors in catalogue.author_sections()
-        )
-
-    authors_body = (
-        f'<nav class="crumb"><a href="../">← {esc(SITE_NAME)}</a></nav>'
-        f'<h1>लेखकहरू</h1><p class="lead">{len(catalogue.by_author)} लेखक · '
-        f'{len(catalogue.records)} कृति।</p>'
-        + author_sections("../")
-    )
-    (site / "authors").mkdir(parents=True, exist_ok=True)
-    (site / "authors" / "index.html").write_text(
-        page(
-            "लेखकहरू — " + SITE_NAME,
-            authors_body,
-            css_depth=1,
-            active="works",
-            desc=(
-                f"{devnum(len(catalogue.by_author))} लेखकका {devnum(len(catalogue.records))} नेपाली साहित्यिक कृति खोज्नुहोस्। "
-                "लेखक छानेर रचनाको सूची, छोटो परिचय, मूल पाठ र उपलब्ध डाउनलोड हेर्नुहोस्।"
-            ),
-            canon="authors/",
-        ),
-        encoding="utf-8",
-    )
+    write_author_pages(context, page, assets, catalogue)
 
     muna_reader = (
         '<a href="authors/devkota/munamadan/">मुना मदन पढ्नुहोस्</a>'
-        if "munamadan" in devkota_titles else ""
+        if any(work["id"] == "munamadan" for work, _, _ in catalogue.by_author.get("devkota", [])) else ""
     )
     home_body = f"""<section class="home-hero" aria-labelledby="home-title">
 <h1 class="home-title" id="home-title">नेपाली साहित्य,<span>सबैका लागि।</span></h1>
@@ -357,7 +209,7 @@ def write_catalogue_pages(context, page, assets, catalogue):
 <div class="home-browse" id="library" tabindex="-1">
 <div class="library-heading"><h2>लेखकहरू</h2><p>{devnum(len(catalogue.by_author))} लेखक · {devnum(len(catalogue.records))} कृति</p></div>
 <nav class="browse-links" aria-label="कृति खोज्ने तरिका"><a href="authors/">लेखकअनुसार</a><a href="genres/">विधाअनुसार</a><a href="collections/">सङ्ग्रहअनुसार</a><a href="chhandas/">छन्दअनुसार</a></nav>
-{author_sections("", heading_level=3)}
+{author_sections(catalogue, "", heading_level=3)}
 <div class="home-sec"><h2><a href="genres/">विधा</a></h2>{catalogue.genre_cards("")}</div>
 <div class="home-sec"><h2><a href="collections/">सङ्ग्रह</a></h2>
 {collection_cards(sorted(catalogue.collections.items(), key=lambda item: (-len(item[1]), item[0]))[:6], "collections/")}

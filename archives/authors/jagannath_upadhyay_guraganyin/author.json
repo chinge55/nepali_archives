@@ -1,0 +1,159 @@
+{
+  "id": "jagannath_upadhyay_guraganyin",
+  "names": {
+    "ne": "जगन्नाथ उपाध्याय गुरागाञीं",
+    "roman": "Jagannath Upadhyaya Guragain",
+    "also": [
+      "जगन्नाथ गुरागाईं",
+      "Jagannath Guragain",
+      "Jagannath Upadhyaya Guragāñī"
+    ]
+  },
+  "group": "heritage",
+  "review": {
+    "status": "sourced",
+    "date": "2026-12-20"
+  },
+  "life": {
+    "born": {
+      "ad": "1902",
+      "bs": "1959",
+      "place": "हाङदेवा, ताप्लेजुङ",
+      "note": "निधनको वर्ष र स्थानबारे स्रोतहरू एकमत छैनन्।",
+      "sources": [
+        "parajuli"
+      ]
+    }
+  },
+  "biography": {
+    "ne": [
+      {
+        "text": "जगन्नाथ गुरागाईं ताप्लेजुङको हाङदेवामा जन्मिए। उनी संस्कृत र शास्त्रका ज्ञाता थिए। भारतबाट निस्कने संस्कृत पत्रिका ‘ब्राह्मणमहासम्मेलनम्’ को सम्पादक पनि भए।",
+        "sources": [
+          "parajuli"
+        ]
+      },
+      {
+        "text": "बनारसमा नेपाली विद्यार्थी र तीर्थयात्रीका लागि धर्मशाला र छात्रावास स्थापना गर्ने काममा उनले ठूलो भूमिका खेले। त्यसका लागि उनले आसाम र शिलाङका नेपालीबाट चन्दा उठाएका थिए।",
+        "sources": [
+          "parajuli"
+        ]
+      },
+      {
+        "text": "पाठकमाझ उनी ‘गुणरत्नमाला’ का कविका रूपमा चिनिन्छन्। लोकरञ्जन पराजुलीका अनुसार पूर्वी नेपालका पहाडमा यसका पद्य सिलोकका रूपमा भनिन्थे।",
+        "sources": [
+          "parajuli"
+        ]
+      }
+    ],
+    "en": [
+      {
+        "text": "Jagannath Guragain was born at Hangdewa in Taplejung. He was learned in Sanskrit and the shastras, and at one time edited Brahmanamahasammelanam, a Sanskrit periodical published in India.",
+        "sources": [
+          "parajuli"
+        ]
+      },
+      {
+        "text": "He played a large part in founding a rest house and student hostel in Banaras for Nepali pilgrims and students, raising money for it among Nepalis in Assam and Shillong.",
+        "sources": [
+          "parajuli"
+        ]
+      },
+      {
+        "text": "Readers know him as the poet of Gunaratnamala. Lokranjan Parajuli writes that people in the hills of eastern Nepal used to recite its verses.",
+        "sources": [
+          "parajuli"
+        ]
+      }
+    ]
+  },
+  "recognition": [
+    {
+      "title": "‘गुणरत्नमाला’ का कवि",
+      "text": "लोकरञ्जन पराजुलीका अनुसार पूर्वी पहाडका मानिसहरू ‘गुणरत्नमाला’ का श्लोक कण्ठ गरेर सुनाउने गर्थे।",
+      "sources": [
+        "parajuli"
+      ]
+    },
+    {
+      "title": "नेपाली यात्री र विद्यार्थीका लागि काम",
+      "text": "बनारसमा नेपाली तीर्थयात्री र विद्यार्थीका लागि धर्मशाला र छात्रावास बनाउन उनको ठूलो भूमिका थियो।",
+      "sources": [
+        "parajuli"
+      ]
+    }
+  ],
+  "books": [
+    {
+      "title": "गुणरत्नमाला",
+      "title_roman": "Gunaratnamala",
+      "title_en": "Garland of Virtues",
+      "featured": true,
+      "form": "poetry",
+      "kind": "काव्य",
+      "description": "धर्म, सन्तोष, इन्द्रियसंयम र वैराग्यका उपदेश सरल श्लोकमा दिने काव्य।",
+      "first_published": {
+        "bs": 1997
+      },
+      "cover_missing": "Checked 2026-12-20: the archive’s own scans, the Internet Archive and Wikimedia Commons hold no cover of this book. Bookshop images of modern editions exist but carry no licence.",
+      "collection": "गुण रत्नमाला",
+      "sources": [
+        "parajuli"
+      ]
+    },
+    {
+      "title": "नम्र निवेदन",
+      "form": "poetry",
+      "kind": "काव्य",
+      "first_published": {
+        "bs": 1996
+      },
+      "sources": [
+        "parajuli"
+      ]
+    },
+    {
+      "title": "मन्त्रीको गुणदोष",
+      "form": "poetry",
+      "kind": "काव्य",
+      "first_published": {
+        "bs": 2026
+      },
+      "sources": [
+        "parajuli"
+      ]
+    }
+  ],
+  "famous_works": [
+    {
+      "title": "मातृ वियोग",
+      "kind": "कविता",
+      "description": "आमाको निधनमा लेखिएको शोककविता, ‘गुणरत्नमाला’ मा सङ्गृहीत।",
+      "work": "matri_biyog",
+      "sources": [
+        "text_matri"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "parajuli",
+      "citation": "लोकरञ्जन पराजुली, ‘खोजखाज: गुमनाम गुरागाईं’, कान्तिपुर (कोसेली), ६ कात्तिक २०७८।",
+      "url": "https://ekantipur.com/koseli/2021/10/23/16349590191913593.html",
+      "lang": "ne",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "text_matri",
+      "citation": "‘मातृ वियोग’, गुणरत्नमाला; यस अभिलेखमा रहेको पाठ।",
+      "lang": "ne"
+    }
+  ],
+  "research_notes": [
+    "Birth: 1959 BS runs from April 1902 to April 1903, so the registry's 1900 is wrong.",
+    "Death: UNRESOLVED. The registry and the rights basis in the work metadata say 1966. Parajuli reports that accounts disagree on year and place, and puts the death in the 2020s or 2030s BS (about 1963–1983). He also dates Mantriko Gunadosh to 2026 BS (about 1969). The date must be settled, because life + 50 years depends on it.",
+    "The profile rests on one newspaper article, which cites an essay by Mahesh Raj Pant in 'Nepali Itihasko Parivesh'. That essay should be consulted.",
+    "Portrait omitted: no photograph with a confirmed source was found.",
+    "The Madan Puraskar Pustakalaya catalogue and kavitakosh.org refused automated access, so neither could be checked."
+  ]
+}

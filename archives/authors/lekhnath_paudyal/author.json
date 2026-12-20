@@ -1,0 +1,416 @@
+{
+  "id": "lekhnath_paudyal",
+  "names": {
+    "ne": "लेखनाथ पौड्याल",
+    "roman": "Lekhnath Paudyal",
+    "also": [
+      "कविशिरोमणि लेखनाथ",
+      "Kavi Shiromani Lekhnath Paudyal",
+      "Lekhnath Poudyal"
+    ]
+  },
+  "group": "heritage",
+  "review": {
+    "status": "sourced",
+    "date": "2026-12-20"
+  },
+  "life": {
+    "born": {
+      "ad": "1885",
+      "bs": "1941-09-15",
+      "place": "अर्घौँ अर्चले, कास्की",
+      "note": "हटले सन् १८८५ दिएका छन्; वि.सं. १९४१ पुस १५ भने सन् १८८४ को डिसेम्बरको अन्त्यतिर पर्छ।",
+      "sources": [
+        "hutt",
+        "nai"
+      ]
+    },
+    "died": {
+      "ad": "1966-02-18",
+      "bs": "2022-11-07",
+      "sources": [
+        "hutt",
+        "nai"
+      ]
+    }
+  },
+  "biography": {
+    "ne": [
+      {
+        "text": "लेखनाथ पौड्याल कास्कीको अर्घौँ अर्चलेमा दुर्गादत्त र वसुन्धरादेवीका छोराका रूपमा जन्मिए। पन्ध्र वर्षको उमेरमा उनी काठमाडौँको तीनधारा संस्कृत पाठशालामा भर्ना भए र पछि बनारस गए। उनका पहिला कविता सन् १९०४ मा छापिए।",
+        "sources": [
+          "hutt",
+          "nai"
+        ]
+      },
+      {
+        "text": "बनारसपछि केही वर्ष कामको खोजीमा भौँतारिएका उनी सन् १९०९ मा काठमाडौँ फर्किए र भीमशमशेरको घरमा पुरोहित तथा शिक्षक भए। त्यो काम उनले पच्चीस वर्ष गरे।",
+        "sources": [
+          "hutt"
+        ]
+      },
+      {
+        "text": "माइकल हटले उनलाई बीसौँ शताब्दीको नेपाली कविताका संस्थापक भनेका छन्। हटका अनुसार उनको मुख्य योगदान भाषाको परिष्कार हो; संस्कृत काव्यको अनुशासन उनले नेपालीमा ल्याए। ‘ऋतुविचार’ र ‘पिँजराको सुगा’ उनका चर्चित रचना हुन्, र सन् १९५३ को ‘तरुण तपसी’ लाई अहिले उनको सर्वोत्कृष्ट कृति मानिन्छ।",
+        "sources": [
+          "hutt"
+        ]
+      },
+      {
+        "text": "राजा त्रिभुवनले सन् १९५१ मा उनलाई ‘कविशिरोमणि’ उपाधि दिए। सत्तरीऔँ जन्मदिनमा उनलाई रथमा राखेर काठमाडौँका सडकमा घुमाइयो। सन् १९५७ मा उनी एकेडेमीका सदस्य भए, र निधनपछि सन् १९६९ मा त्रिभुवन पुरस्कारबाट सम्मानित भए।",
+        "sources": [
+          "hutt",
+          "nai"
+        ]
+      }
+    ],
+    "en": [
+      {
+        "text": "Lekhnath Paudyal was born at Arghaun Archale in Kaski, the son of Durgadatta and Vasundhara Devi. At fifteen he entered the Tindhara Sanskrit school in Kathmandu, and later went to Banaras. His first published poems appeared in 1904.",
+        "sources": [
+          "hutt",
+          "nai"
+        ]
+      },
+      {
+        "text": "After some years of looking for work he returned to Kathmandu in 1909 and became priest and tutor in the household of Bhim Shamsher, a post he held for twenty-five years.",
+        "sources": [
+          "hutt"
+        ]
+      },
+      {
+        "text": "Michael Hutt calls him the founding father of twentieth-century Nepali poetry. In Hutt’s view his main contribution was to refine the language, bringing the discipline of Sanskrit verse into Nepali. “Ritu Vichara” (Contemplation of the Seasons) and “Pinjarako Suga” (A Parrot in a Cage) are among his best-known works, and Tarun Tapasi (The Young Ascetic, 1953) is now regarded as his masterpiece.",
+        "sources": [
+          "hutt"
+        ]
+      },
+      {
+        "text": "King Tribhuvan gave him the title kavi shiromani, usually translated as poet laureate, in 1951. For his seventieth birthday he was drawn through Kathmandu in a ceremonial carriage. He became a member of the academy in 1957 and received the Tribhuvan Puraskar posthumously in 1969.",
+        "sources": [
+          "hutt",
+          "nai"
+        ]
+      }
+    ]
+  },
+  "portrait": {
+    "file": "portrait.jpg",
+    "width": 691,
+    "height": 1023,
+    "sha256": "56b7ba4ccbf077cc7cea0a2c355b2903338f011a9285507a376cfa88a6ced619",
+    "kind": "photograph",
+    "alt": "कालो फ्रेमको चस्मा र लामो सेतो दाह्री भएका, हात जोडेर बसेका लेखनाथ पौड्यालको श्यामश्वेत तस्बिर",
+    "creator": null,
+    "date": "सन् १९६६ वा त्यसअघि",
+    "credit": "मदन पुरस्कार पुस्तकालयको सङ्ग्रह, विकिमिडिया कमन्समार्फत",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lekhnath_Paudyal_2.jpg",
+    "identification": "Wikimedia Commons identifies the sitter and names the Madan Puraskar Pustakalaya album on Flickr as its source. The long white beard and spectacles match Hutt's description of his portraits (p. 25) and the portrait published by Nai Academy. The file is unaltered from Commons.",
+    "rights": {
+      "status": "public-domain",
+      "label": "सार्वजनिक डोमेन (नेपाल)",
+      "basis": "Nepal's Copyright Act 2059, section 14(5), protects a photographic work for 25 years from the year it was made. The sitter is photographed alive and died in 1966, so the photograph was made no later than that year and the term has long expired. The photographer is not recorded."
+    }
+  },
+  "recognition": [
+    {
+      "title": "बीसौँ शताब्दीको नेपाली कविताका संस्थापक",
+      "text": "माइकल हटले उनलाई बीसौँ शताब्दीको नेपाली कविताका संस्थापक भनेका छन्। नेपाली काव्यभाषालाई खार्नु र समृद्ध बनाउनु उनको सबैभन्दा ठूलो योगदान हो।",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "कविशिरोमणि",
+      "text": "राजा त्रिभुवनले सन् १९५१ मा उनलाई कविशिरोमणि उपाधि दिए। हटका अनुसार उनीपछि अर्को कुनै कविले यो सम्मान पाएका छैनन्।",
+      "sources": [
+        "hutt",
+        "nai"
+      ]
+    },
+    {
+      "title": "खण्डकाव्यको प्रतिष्ठा",
+      "text": "‘ऋतुविचार’ ले त्यतिन्जेल नेपाली कवितामा नदेखिएको प्रौढता देखायो। नेपालीमा खण्डकाव्य विधाले पाएको प्रतिष्ठा धेरै हदसम्म उनकै देन मानिन्छ।",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "सम्मान",
+      "text": "सन् १९५५ मा कविहरूले उनलाई रथमा राखी काठमाडौँ घुमाए, सन् १९५७ मा उनी एकेडेमीका सदस्य भए, र मरणोपरान्त सन् १९६९ मा त्रिभुवन पुरस्कार पाए।",
+      "sources": [
+        "hutt"
+      ]
+    }
+  ],
+  "books": [
+    {
+      "title": "तरुण तपसी",
+      "title_roman": "Tarun Tapasi",
+      "title_en": "The Young Ascetic",
+      "featured": true,
+      "form": "mahakavya",
+      "kind": "नव्यकाव्य",
+      "description": "पत्नीशोकमा परेका कविलाई रूखको आत्माले संन्यासीका रूपमा आफ्नो जीवनानुभव सुनाउने लामो आख्यानकाव्य। लेखनाथको सर्वोत्कृष्ट कृति मानिन्छ।",
+      "first_published": {
+        "ad": 1953,
+        "bs": 2010
+      },
+      "work": "tarun_tapasi",
+      "cover": {
+        "file": "cover_tarun_tapasi.jpg",
+        "width": 387,
+        "height": 640,
+        "sha256": "4542b53f4424dc9b94b45478248354f29fb3a16144a372117f0da12b0066ee0a",
+        "kind": "printed-cover",
+        "alt": "‘तरुण तपसी’ को आवरण, साझा प्रकाशन संस्करण",
+        "creator": null,
+        "date": "साझा प्रकाशन संस्करण",
+        "credit": "यस अभिलेखमा रहेको स्क्यान",
+        "source_url": "https://www.nepaliarchives.org/authors/lekhnath_paudyal/tarun_tapasi/",
+        "identification": "First page of the complete scan of this edition held and published by the archive; title and author are printed on it; no cover artist was found in the scan.",
+        "rights": {
+          "status": "archive-scan",
+          "label": "अभिलेखमै उपलब्ध स्क्यानको आवरण; आवरणकलाको अधिकार सम्बन्धित धारकमा हुन सक्छ",
+          "basis": "Reduced image of a page the archive already publishes in full. The cover art is not claimed to be in the public domain."
+        }
+      },
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "ऋतुविचार",
+      "title_roman": "Ritu Vichar",
+      "title_en": "Reflections on the Seasons",
+      "featured": true,
+      "form": "khandakavya",
+      "kind": "खण्डकाव्य",
+      "description": "छ ऋतुमा सय-सय श्लोकको काव्य, कालिदासको ऋतुसंहारबाट प्रेरित।",
+      "first_published": {
+        "ad": 1916,
+        "bs": 1973
+      },
+      "work": "ritu_bichar",
+      "note": "परिवर्धित रूप सन् १९३४ (वि.सं. १९९१) मा निस्कियो।",
+      "cover": {
+        "file": "cover_ritu_bichar.jpg",
+        "width": 417,
+        "height": 640,
+        "sha256": "62e218ad0604ad89c0df8c972535326d5fffeea934443ec6a029fa057d28bea0",
+        "kind": "printed-cover",
+        "alt": "‘ऋतुविचार’ को आवरण, साझा प्रकाशन संस्करण",
+        "creator": "टेकवीर मुखिया",
+        "date": "साझा प्रकाशन संस्करण",
+        "credit": "यस अभिलेखमा रहेको स्क्यान",
+        "source_url": "https://www.nepaliarchives.org/authors/lekhnath_paudyal/ritu_bichar/",
+        "identification": "First page of the complete scan of this edition held and published by the archive; title and author are printed on it; the imprint page names the cover artist.",
+        "rights": {
+          "status": "archive-scan",
+          "label": "अभिलेखमै उपलब्ध स्क्यानको आवरण; आवरणकलाको अधिकार सम्बन्धित धारकमा हुन सक्छ",
+          "basis": "Reduced image of a page the archive already publishes in full. The cover art is not claimed to be in the public domain."
+        }
+      },
+      "sources": [
+        "hutt",
+        "ras"
+      ]
+    },
+    {
+      "title": "लालित्य भाग १",
+      "title_roman": "Lalitya 1",
+      "title_en": "Delicacy",
+      "featured": true,
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "description": "उनका फुटकर कविताको दुई भागे सङ्ग्रहको पहिलो भाग। दुवै भागमा गरी सय कविता छन्।",
+      "first_published": {
+        "ad": 1967
+      },
+      "cover_missing": "Checked 2026-12-20: the archive’s own scans, the Internet Archive and Wikimedia Commons hold no cover of this book. Bookshop images of modern editions exist but carry no licence.",
+      "collection": "लालित्य भाग १",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "लालित्य भाग २",
+      "title_roman": "Lalitya 2",
+      "title_en": "Delicacy",
+      "featured": true,
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "description": "फुटकर कविताको दोस्रो भाग, पहिलो भागको अर्को वर्ष प्रकाशित।",
+      "first_published": {
+        "ad": 1968
+      },
+      "cover_missing": "Checked 2026-12-20: the archive’s own scans, the Internet Archive and Wikimedia Commons hold no cover of this book. Bookshop images of modern editions exist but carry no licence.",
+      "collection": "लालित्य भाग २",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "बुद्धि-विनोद",
+      "form": "khandakavya",
+      "kind": "खण्डकाव्य",
+      "work": "buddhibinod",
+      "sources": [
+        "ras3"
+      ]
+    },
+    {
+      "title": "सत्य-कलि-संवाद",
+      "form": "khandakavya",
+      "kind": "खण्डकाव्य",
+      "first_published": {
+        "bs": 1976
+      },
+      "work": "satyakalisanbad",
+      "sources": [
+        "ras2"
+      ]
+    },
+    {
+      "title": "अमर-ज्योतिको सत्य-स्मृति",
+      "form": "khandakavya",
+      "kind": "काव्य",
+      "work": "amarajyotiko_satyasmriti",
+      "note": "महात्मा गान्धीको निधनमा लेखिएको शोककाव्य।",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "भर्तृहरि निर्वेद",
+      "form": "drama",
+      "kind": "नाटक",
+      "first_published": {
+        "bs": 2020
+      },
+      "publisher": "नेपाल एकेडेमी",
+      "sources": [
+        "bhartrihari"
+      ]
+    },
+    {
+      "title": "लेखनाथका प्रमुख कविता",
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "posthumous": true,
+      "publisher": "साझा प्रकाशन",
+      "sources": [
+        "pramukh"
+      ]
+    }
+  ],
+  "famous_works": [
+    {
+      "title": "पिँजराको सुगा",
+      "title_en": "A Parrot in a Cage",
+      "kind": "कविता",
+      "description": "पिँजरामा थुनिएको सुगाको विलाप। शरीरमा बाँधिएको आत्मा र राणाको जागिरमा बाँधिएका कवि दुवैको रूपक मानिने, नेपालमा अत्यन्त प्रसिद्ध कविता।",
+      "work": "pijarako_suga",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "गौँथलीको चिरिबिरी",
+      "title_en": "The Chirruping of a Swallow",
+      "kind": "कविता",
+      "description": "घर कसको हो भनी कविलाई प्रश्न गर्ने गौँथलीमार्फत जीवनको अनित्यता देखाउने सरल कविता, पहिलो पटक सन् १९३५ मा प्रकाशित।",
+      "work": "gaunthaliko_chiribiri",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "सरस्वती स्मृति",
+      "title_en": "Remembering Saraswati",
+      "kind": "कविता",
+      "description": "उनका भक्तिपरक कविताको सौन्दर्य र भावको इमानदारीको प्रमुख उदाहरण।",
+      "work": "sarasbati_smriti",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "अरूणोदय",
+      "title_en": "Dawn",
+      "kind": "कविता",
+      "description": "ध्यानभित्रको ध्वनि र उज्यालोलाई पछ्याउने दार्शनिक कविता, सन् १९३५।",
+      "work": "arunoday",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "चरीको विलाप",
+      "kind": "कवितांश",
+      "description": "शिकारीको प्रहारमा परेको चरीको पुकार; ‘तरुण तपसी’ को एउटा मार्मिक अंश।",
+      "work": "chariko_bilap",
+      "sources": [
+        "text_chari"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "hutt",
+      "citation": "Michael James Hutt, Himalayan Voices: An Introduction to Modern Nepali Literature (Berkeley: University of California Press, 1991), “Lekhnath Paudyal (1885–1966)”, pp. 22–26 and bibliography.",
+      "url": "https://publishing.cdlib.org/ucpressebooks/view?docId=ft729007x1&brand=ucpress",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "nai",
+      "citation": "नरेन्द्रराज प्रसाईं, ‘लेखनाथ पौड्याल’, नइ एकेडेमी (nai.com.np)।",
+      "url": "https://nai.com.np/लेखनाथ-पौड्याल/",
+      "lang": "ne",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "ras",
+      "citation": "साहित्यरस (sahityaras.com), पुस्तक विवरण: ऋतु-विचार।",
+      "url": "https://sahityaras.com/book/ritu-bichar/",
+      "lang": "ne",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "ras2",
+      "citation": "साहित्यरस (sahityaras.com), पुस्तक विवरण: सत्य-कलि-संवाद।",
+      "url": "https://sahityaras.com/book/satya-kali-sambad/",
+      "lang": "ne",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "ras3",
+      "citation": "साहित्यरस (sahityaras.com), पुस्तक विवरण: बुद्धि-विनोद।",
+      "url": "https://sahityaras.com/book/buddhi-binod/",
+      "lang": "ne",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "bhartrihari",
+      "citation": "लेखनाथ पौड्याल, भर्तृहरि निर्वेद नाटक (कान्तिपुर: नेपाल एकेडेमी, वि.सं. २०२०), प्रकाशकीय।",
+      "lang": "ne",
+      "url": "https://archive.org/details/znti_bhartrihari-nirveda-nataka-by-lekhnath-poudyal-nepali-drama-illustrated-kan",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "pramukh",
+      "citation": "वासुदेव त्रिपाठी (सम्पा.), लेखनाथका प्रमुख कविता (साझा प्रकाशन); यस अभिलेखमा रहेको प्रति।",
+      "lang": "ne"
+    },
+    {
+      "id": "text_chari",
+      "citation": "‘चरीको विलाप’; यस अभिलेखमा रहेको पाठ।",
+      "lang": "ne"
+    }
+  ],
+  "research_notes": [
+    "Birth: 15 Pus 1941 BS falls in late December 1884, but Hutt and other English sources print 1885. The page keeps 1885 and explains the difference; a reviewer should decide.",
+    "Death: 7 Fagun 2022 BS converts to 18 February 1966 with horoscope/engine/bs.mjs, which agrees with Prasai's statement that it was Shivaratri.",
+    "Ritu Vichara: Hutt's bibliography gives [1916] 1934.",
+    "Carriage procession: Hutt says 1955; Prasai says 20 Pus 2011 BS, early January 1955.",
+    "The Madan Puraskar Pustakalaya catalogue and kavitakosh.org refused automated access, so neither could be checked."
+  ]
+}

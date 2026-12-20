@@ -30,6 +30,7 @@ archives/
     reader.epub            # EPUB (pandoc)                          [GENERATED — git-ignored]
   index.json               # catalogue of every work               [GENERATED — git-ignored]
 metadata.schema.json       # JSON Schema for every metadata.json
+author.schema.json         # JSON Schema for optional writer profiles (author.json)
 assets/
   site/                    # tracked CSS/JS sources used by the static-site generator
   fonts-full/              # full Noto Serif Devanagari woff2 (subset inputs)       [tracked]
@@ -86,6 +87,10 @@ After building the archive index, use `python3 pipeline/build_site.py --reader-a
 With the existing Puppeteer test dependency installed, run `node pipeline/tests/browser/reader-assistance.cjs` against the preview on port 8262, or set `ARCHIVE_TEST_URL` to its local base URL.
 
 ## Metadata
+
+A writer may also have `archives/authors/<author-id>/author.json`, conforming to
+[`author.schema.json`](./author.schema.json): sourced life dates, biographies, a portrait, reasons
+for renown, books with covers, and famous works. Drafts stay off the public site.
 
 Every work has a `metadata.json` conforming to [`metadata.schema.json`](./metadata.schema.json).
 Key fields:

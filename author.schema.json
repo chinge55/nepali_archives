@@ -1,0 +1,169 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://nepali-archives/author.schema.json",
+  "title": "Nepali Archives — Writer Profile",
+  "description": "Optional profile for one writer: archives/authors/<author>/author.json. Every factual statement names its sources. Writers without this file get a page built from work metadata.",
+  "type": "object",
+  "required": ["id", "names", "group", "review", "sources"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"$ref": "#/definitions/slug", "description": "Matches the author directory and author.id in every work."},
+    "names": {
+      "type": "object", "required": ["ne"], "additionalProperties": false,
+      "properties": {
+        "ne": {"$ref": "#/definitions/text"},
+        "roman": {"$ref": "#/definitions/text"},
+        "also": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/definitions/text"}, "description": "Other spellings, used only by the directory filter."}
+      }
+    },
+    "group": {"enum": ["heritage", "contributions", "other"], "description": "Editorial browse group; independent of rights."},
+    "review": {
+      "type": "object", "required": ["status"], "additionalProperties": false,
+      "description": "A draft is validated but never published. 'sourced' is published: every statement cites a source that was read, but no person has signed the page off yet. Set 'reviewed' only after a person has checked every statement, source and image.",
+      "properties": {
+        "status": {"enum": ["draft", "sourced", "reviewed"]},
+        "date": {"$ref": "#/definitions/isodate"}
+      },
+      "if": {"properties": {"status": {"enum": ["sourced", "reviewed"]}}},
+      "then": {"required": ["date"]}
+    },
+    "life": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"born": {"$ref": "#/definitions/event"}, "died": {"$ref": "#/definitions/event"}}
+    },
+    "biography": {
+      "type": "object", "additionalProperties": false, "minProperties": 1,
+      "properties": {"ne": {"$ref": "#/definitions/paragraphs"}, "en": {"$ref": "#/definitions/paragraphs"}}
+    },
+    "portrait": {"$ref": "#/definitions/image"},
+    "recognition": {
+      "type": "array", "minItems": 1,
+      "description": "Why the writer is known: specific, sourced contributions and honours. Not a second biography.",
+      "items": {
+        "type": "object", "required": ["title", "text", "sources"], "additionalProperties": false,
+        "properties": {
+          "title": {"$ref": "#/definitions/text"},
+          "text": {"$ref": "#/definitions/text"},
+          "sources": {"$ref": "#/definitions/citations"}
+        }
+      }
+    },
+    "famous_works": {
+      "type": "array", "minItems": 1,
+      "description": "Individual poems, stories, essays or plays singled out by a source, not whole books. The order is editorial.",
+      "items": {
+        "type": "object", "required": ["title", "kind", "description", "sources"], "additionalProperties": false,
+        "properties": {
+          "title": {"$ref": "#/definitions/text"},
+          "title_en": {"$ref": "#/definitions/text"},
+          "kind": {"$ref": "#/definitions/text"},
+          "description": {"$ref": "#/definitions/text"},
+          "work": {"$ref": "#/definitions/slug"},
+          "sources": {"$ref": "#/definitions/citations"}
+        }
+      }
+    },
+    "books": {
+      "type": "array",
+      "description": "Books only: a poem or story that was not a book of its own belongs in famous_works.",
+      "items": {
+        "type": "object", "required": ["title", "form", "sources"], "additionalProperties": false,
+        "properties": {
+          "title": {"$ref": "#/definitions/text"},
+          "title_roman": {"$ref": "#/definitions/text"},
+          "title_en": {"$ref": "#/definitions/text", "description": "English title or translation, as given by a cited source."},
+          "featured": {"type": "boolean", "default": false, "description": "Shown as a card with its cover; other books are listed by form."},
+          "form": {"enum": ["mahakavya", "khandakavya", "poetry", "songs", "children", "stories", "novel", "essays", "drama", "criticism", "history", "other"], "description": "What kind of book it is; groups the list of other books."},
+          "kind": {"$ref": "#/definitions/text", "description": "Short Nepali form label, e.g. खण्डकाव्य."},
+          "description": {"$ref": "#/definitions/text", "description": "One or two sourced sentences."},
+          "posthumous": {"type": "boolean", "description": "Set when the book appeared after the writer's death and the year alone does not show it."},
+          "first_published": {
+            "type": "object", "additionalProperties": false, "minProperties": 1,
+            "properties": {"ad": {"type": "integer"}, "bs": {"type": "integer"}}
+          },
+          "publisher": {"$ref": "#/definitions/text"},
+          "edition": {"$ref": "#/definitions/text"},
+          "note": {"$ref": "#/definitions/text", "description": "Reader-facing Nepali note, e.g. where sources disagree."},
+          "work": {"$ref": "#/definitions/slug", "description": "This author's work id, when the book is a work in the archive."},
+          "collection": {"$ref": "#/definitions/text", "description": "Exact collection name, when the book is a collection in the archive."},
+          "cover": {"$ref": "#/definitions/image", "description": "A real cover or title page of the named edition; otherwise omit it and a typographic cover is drawn."},
+          "cover_missing": {"$ref": "#/definitions/text", "description": "Why a featured book has no cover image, and what was checked. Not shown on the site."},
+          "sources": {"$ref": "#/definitions/citations"}
+        },
+        "not": {"anyOf": [{"required": ["work", "collection"]}, {"required": ["cover", "cover_missing"]}]},
+        "if": {"properties": {"featured": {"const": true}}, "required": ["featured"]},
+        "then": {"required": ["kind", "description"], "anyOf": [{"required": ["cover"]}, {"required": ["cover_missing"]}]}
+      }
+    },
+    "sources": {
+      "type": "array",
+      "description": "Empty only when the profile makes no cited statement.",
+      "items": {
+        "type": "object", "required": ["id", "citation"], "additionalProperties": false,
+        "properties": {
+          "id": {"$ref": "#/definitions/slug"},
+          "citation": {"$ref": "#/definitions/text"},
+          "lang": {"enum": ["ne", "en"], "default": "en"},
+          "url": {"$ref": "#/definitions/url"},
+          "accessed": {"$ref": "#/definitions/isodate"}
+        }
+      }
+    },
+    "research_notes": {
+      "type": "array", "items": {"$ref": "#/definitions/text"},
+      "description": "Public in the repository but not shown on the site: disagreements, checks and open questions for reviewers."
+    }
+  },
+  "definitions": {
+    "slug": {"type": "string", "pattern": "^[a-z0-9_-]+$"},
+    "text": {"type": "string", "pattern": "\\S"},
+    "url": {"type": "string", "pattern": "^https?://\\S+$"},
+    "isodate": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "citations": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/definitions/slug"}},
+    "paragraphs": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["text", "sources"], "additionalProperties": false,
+        "properties": {"text": {"$ref": "#/definitions/text"}, "sources": {"$ref": "#/definitions/citations"}}
+      }
+    },
+    "event": {
+      "type": "object", "required": ["ad", "sources"], "additionalProperties": false,
+      "properties": {
+        "ad": {"type": "string", "pattern": "^[0-9]{4}(-[0-9]{2}-[0-9]{2})?$", "description": "Gregorian year or full date."},
+        "bs": {"type": "string", "pattern": "^[0-9]{4}(-[0-9]{2}-[0-9]{2})?$", "description": "Bikram Sambat year or full date."},
+        "place": {"$ref": "#/definitions/text"},
+        "note": {"$ref": "#/definitions/text", "description": "Reader-facing Nepali note on a disputed date."},
+        "sources": {"$ref": "#/definitions/citations"}
+      }
+    },
+    "image": {
+      "type": "object", "additionalProperties": false,
+      "required": ["file", "width", "height", "sha256", "kind", "alt", "creator", "date", "credit", "source_url", "identification", "rights"],
+      "properties": {
+        "file": {"type": "string", "pattern": "^[a-z0-9_-]+\\.(jpg|png)$", "description": "File beside author.json."},
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "kind": {"enum": ["photograph", "painting", "drawing", "engraving", "printed-cover", "title-page"], "description": "Generated or reconstructed likenesses are not accepted."},
+        "alt": {"$ref": "#/definitions/text"},
+        "creator": {"type": ["string", "null"], "pattern": "\\S", "description": "null when the maker is unknown."},
+        "date": {"$ref": "#/definitions/text"},
+        "credit": {"$ref": "#/definitions/text"},
+        "source_url": {"$ref": "#/definitions/url"},
+        "identification": {"$ref": "#/definitions/text", "description": "How the subject and date were established."},
+        "rights": {
+          "type": "object", "required": ["status", "label", "basis"], "additionalProperties": false,
+          "properties": {
+            "status": {"enum": ["public-domain", "open-licence", "permission-granted", "archive-scan"], "description": "archive-scan: a small image of a cover whose whole scanned edition this archive already publishes; the cover art itself may still be in copyright. Book covers only."},
+            "label": {"$ref": "#/definitions/text", "description": "Reader-facing Nepali rights line."},
+            "basis": {"$ref": "#/definitions/text"},
+            "licence_url": {"$ref": "#/definitions/url"}
+          },
+          "if": {"properties": {"status": {"const": "open-licence"}}},
+          "then": {"required": ["licence_url"]}
+        }
+      }
+    }
+  }
+}

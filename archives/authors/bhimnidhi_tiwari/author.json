@@ -1,0 +1,869 @@
+{
+  "id": "bhimnidhi_tiwari",
+  "names": {
+    "ne": "भीमनिधि तिवारी",
+    "roman": "Bhimnidhi Tiwari",
+    "also": [
+      "Bhim Nidhi Tiwari"
+    ]
+  },
+  "group": "heritage",
+  "review": {
+    "status": "sourced",
+    "date": "2026-12-20"
+  },
+  "life": {
+    "born": {
+      "ad": "1912",
+      "bs": "1968-11-30",
+      "place": "डिल्लीबजार, काठमाडौँ",
+      "note": "अङ्ग्रेजी स्रोतमा प्रायः सन् १९११ पाइन्छ, तर वि.सं. १९६८ को फागुन सन् १९१२ मा पर्छ।",
+      "sources": [
+        "samakalin",
+        "wiki"
+      ]
+    },
+    "died": {
+      "ad": "1973",
+      "bs": "2030",
+      "sources": [
+        "samakalin",
+        "prarambha"
+      ]
+    }
+  },
+  "biography": {
+    "ne": [
+      {
+        "text": "भीमनिधि तिवारी काठमाडौँको डिल्लीबजारमा लालनिधि तिवारीका छोराका रूपमा जन्मिए। सात वर्षको उमेरमा आमा गुमाएपछि उनी जेठीआमाको स्नेहमा हुर्किए, र २४ वर्षमा बुबाको निधनपछि घरको जिम्मेवारी उनैमाथि आयो।",
+        "sources": [
+          "samakalin",
+          "wiki"
+        ]
+      },
+      {
+        "text": "उनले ३२ वर्ष सरकारी सेवा गरे। साथमा नेपाली साहित्य प्रेस र नेपाल नाटक सङ्घ पनि स्थापना गरे।",
+        "sources": [
+          "samakalin",
+          "prarambha"
+        ]
+      },
+      {
+        "text": "नाटक, कविता, कथा, गजल, भजन, निबन्ध र उपन्यास सबै विधामा उनले सर्वसाधारणले बुझ्ने सरल भाषामा लेखे। वि.सं. १९९५ को ‘सहनशीला सुशीला’ उनको पहिलो सामाजिक नाटक थियो। माइकल हटले ‘नेपाली सामाजिक कहानी’ का दस भागलाई गरिबी र महिलाको अवस्थाप्रति सहानुभूति राख्ने, अन्धविश्वास र रूढिको विरोध गर्ने कथाधारामा राखेका छन्।",
+        "sources": [
+          "samakalin",
+          "hutt"
+        ]
+      },
+      {
+        "text": "कवितासङ्ग्रह ‘विस्फोट’ का लागि उनले वि.सं. २०१७ को मदन पुरस्कार पाए।",
+        "sources": [
+          "samakalin",
+          "prarambha"
+        ]
+      }
+    ],
+    "en": [
+      {
+        "text": "Bhimnidhi Tiwari was born in Dillibazar, Kathmandu, the son of Lalnidhi Tiwari. He lost his mother at seven and was brought up with the affection of his aunt. When his father died, the household became his responsibility at the age of 24.",
+        "sources": [
+          "samakalin",
+          "wiki"
+        ]
+      },
+      {
+        "text": "He spent 32 years in government service. He also founded the Nepali Sahitya Press and the Nepal Natak Sangh, a theatre association.",
+        "sources": [
+          "samakalin",
+          "prarambha"
+        ]
+      },
+      {
+        "text": "He wrote plays, poems, stories, ghazals, bhajans, essays and a novel, in plain language meant for ordinary readers. Sahanshila Sushila (1995 BS, about 1938) was his first social play. Michael Hutt places his ten volumes of “Nepali social stories” in a tradition that portrayed poverty with sympathy, opposed superstition and gave close attention to the status of women.",
+        "sources": [
+          "samakalin",
+          "hutt"
+        ]
+      },
+      {
+        "text": "He received the Madan Puraskar for 2017 BS (about 1960) for his poetry collection Visphot.",
+        "sources": [
+          "samakalin",
+          "prarambha"
+        ]
+      }
+    ]
+  },
+  "portrait": {
+    "file": "portrait.jpg",
+    "width": 199,
+    "height": 266,
+    "sha256": "d461ee2578882f1900da71c8c625fcfbac237478bd90a4e93f4ddc381fcd59cc",
+    "kind": "photograph",
+    "alt": "भीमनिधि तिवारीको श्यामश्वेत तस्बिर: कालो टोपी, चस्मा र कोट",
+    "creator": null,
+    "date": "मिति अज्ञात, वि.सं. २०३० अघि",
+    "credit": "यही तस्बिर पाठ्यक्रम विकास केन्द्र, English Grade 12 (सन् २०२१) मा छापिएको छ",
+    "source_url": "https://giwmscdnone.gov.np/media/pdf_upload/Reds-eng%2012%20for%20website_yjjiry3.pdf",
+    "identification": "The same photograph is printed beside his biography in the government’s Grade 12 English textbook (2021), p. 293.",
+    "rights": {
+      "status": "public-domain",
+      "label": "सार्वजनिक डोमेन",
+      "basis": "A photograph of a man who died in 1973, so made by then. Copyright Act 2059, s. 14: photographs are protected for 25 years. The photographer was not identified."
+    }
+  },
+  "recognition": [
+    {
+      "title": "विस्फोट र मदन पुरस्कार",
+      "text": "‘विस्फोट’ कवितासङ्ग्रहका लागि उनले वि.सं. २०१७ को मदन पुरस्कार पाए। सङ्ग्रहको वक्तव्यमा उनले फूल र पुतलीका विषय छोडी समाजभित्र पसेर ‘जन-जीवनको आर्तनाद’ लेख्न चाहेको बताएका छन्।",
+      "sources": [
+        "samakalin",
+        "prarambha",
+        "baktabya"
+      ]
+    },
+    {
+      "title": "नाटक लेखन र रङ्गमञ्च",
+      "text": "उनले नेपाल नाटक सङ्घ खोले र त्यसमार्फत नाटक मञ्चन गराए अनि अरूलाई पनि नाटक लेख्न हौस्याए। ‘माटोको माया’, ‘शिलान्यास’ र ‘सहनशीला सुशीला’ उनका परिचित नाटक हुन्।",
+      "sources": [
+        "cdc"
+      ]
+    },
+    {
+      "title": "नेपाली सामाजिक कहानी",
+      "text": "दस भागको यो कथामालालाई माइकल हटले गरिबीप्रति सहानुभूति, अन्धविश्वासको विरोध र महिलाको सामाजिक अवस्थामा ध्यान दिने सामाजिक यथार्थवादी कथापरम्पराको उदाहरण मानेका छन्।",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "ऐतिहासिक एकाङ्कीको व्यङ्ग्य",
+      "text": "राजा रणबहादुर शाहको साँढेमोहमा आधारित एकाङ्की ‘The Bull’ सरकारी कक्षा १२ को अङ्ग्रेजी पाठ्यपुस्तकमा छ। पुस्तकले यसलाई सामन्ती व्यवस्थामाथिको कडा व्यङ्ग्य भनेको छ।",
+      "sources": [
+        "cdc"
+      ]
+    }
+  ],
+  "books": [
+    {
+      "title": "विस्फोट",
+      "title_roman": "Visphot",
+      "title_en": "Explosion",
+      "featured": true,
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "description": "वि.सं. २००७ पछिका असत्य, अन्याय र अविवेक देख्दा मनमा उठेको भूकम्प नै कविता बनेको लेखक बताउँछन्। वि.सं. २०१७ को मदन पुरस्कार पाएको कृति।",
+      "first_published": {
+        "bs": 2017
+      },
+      "cover_missing": "Checked 2026-12-20: the archive’s own scans, the Internet Archive and Wikimedia Commons hold no cover of this book. Bookshop images of modern editions exist but carry no licence.",
+      "collection": "विस्फोट",
+      "sources": [
+        "samakalin",
+        "baktabya"
+      ]
+    },
+    {
+      "title": "माटोको माया",
+      "title_roman": "Matoko Maya",
+      "title_en": "Love of the Soil",
+      "featured": true,
+      "form": "drama",
+      "kind": "ऐतिहासिक नाटक",
+      "description": "देशप्रेमलाई केन्द्रमा राखेको दुःखान्त ऐतिहासिक नाटक।",
+      "cover_missing": "Checked 2026-12-20: the archive’s own scans, the Internet Archive and Wikimedia Commons hold no cover of this book. Bookshop images of modern editions exist but carry no licence.",
+      "publisher": "साझा प्रकाशन",
+      "note": "पहिलो प्रकाशन वर्ष पुष्टि भएको छैन।",
+      "sources": [
+        "rupakheti",
+        "cdc",
+        "thuprai"
+      ]
+    },
+    {
+      "title": "सहनशीला सुशीला",
+      "title_roman": "Sahanshila Sushila",
+      "featured": true,
+      "form": "drama",
+      "kind": "सामाजिक नाटक",
+      "description": "तिवारीको पहिलो सामाजिक नाटक।",
+      "first_published": {
+        "bs": 1995
+      },
+      "cover_missing": "Checked 2026-12-20: the archive’s own scans, the Internet Archive and Wikimedia Commons hold no cover of this book. Bookshop images of modern editions exist but carry no licence.",
+      "note": "नेपाली विकिपिडियाले वि.सं. १९९८ दिएको छ।",
+      "sources": [
+        "samakalin",
+        "newiki"
+      ]
+    },
+    {
+      "title": "सिद्धार्थ गौतम",
+      "title_roman": "Siddhartha Gautam",
+      "featured": true,
+      "form": "drama",
+      "kind": "मौलिक नाटक",
+      "description": "बुद्धको जीवनमा आधारित नाटक, काठमाडौँमा भएको चौथो विश्व बौद्ध सम्मेलनको अवसरमा छापिएको।",
+      "first_published": {
+        "bs": 2013
+      },
+      "publisher": "धर्मोदय सभा, काठमाडौँ",
+      "cover": {
+        "file": "cover_siddhartha_gautam.jpg",
+        "width": 420,
+        "height": 619,
+        "sha256": "bad773f1e8e1ad60409839cd8a3a65d0fce18c7a46527327f0cf5fa751fc80f8",
+        "kind": "printed-cover",
+        "alt": "‘सिद्धार्थ गौतम’ को आवरण, धर्मोदय सभा संस्करण, वि.सं. २०१३",
+        "creator": null,
+        "date": "धर्मोदय सभा संस्करण, वि.सं. २०१३",
+        "credit": "इन्टरनेट आर्काइभको स्क्यान",
+        "source_url": "https://archive.org/details/stph-siddhartha-gautam-maulik-natak-bhim-nidhi-tiwari-n",
+        "identification": "Scan of the 2013 BS Dharmodaya Sabha edition; title, author and publisher are printed on the cover.",
+        "rights": {
+          "status": "public-domain",
+          "label": "सार्वजनिक डोमेन",
+          "basis": "Published more than 50 years ago with no artist credited in the scan. Copyright Act 2059, s. 14: an anonymous work is protected for 50 years from first publication."
+        }
+      },
+      "sources": [
+        "siddhartha"
+      ]
+    },
+    {
+      "title": "नेपाली सामाजिक कहानी",
+      "title_roman": "Nepali Samajik Kahani",
+      "title_en": "Nepali social stories",
+      "featured": true,
+      "form": "stories",
+      "kind": "कथासङ्ग्रह, दस भाग",
+      "description": "समाजका दैनिक समस्यामा आधारित कथामाला। दोस्रो संस्करण साझा प्रकाशनले वि.सं. २०४१ मा निकालेको अभिलेख छ।",
+      "cover_missing": "Checked 2026-12-20: the archive’s own scans, the Internet Archive and Wikimedia Commons hold no cover of this book. Bookshop images of modern editions exist but carry no licence.",
+      "sources": [
+        "hutt",
+        "samakalin",
+        "rml"
+      ]
+    },
+    {
+      "title": "यशस्वी शव",
+      "title_roman": "Yashasvi Shav",
+      "featured": true,
+      "form": "khandakavya",
+      "kind": "शोककाव्य",
+      "description": "दिवङ्गत राजाको सम्झनामा लेखिएको शोककाव्य। दोस्रो संस्करण साझा प्रकाशनले वि.सं. २०२४ मा निकालेको हो।",
+      "first_published": {
+        "bs": 2013
+      },
+      "cover": {
+        "file": "cover_yashasvi_shav.jpg",
+        "width": 420,
+        "height": 638,
+        "sha256": "9c14bfa20d01ea2dc905da2c1ddfb9f5aa84e2ee14217150813c2f2a20a3ee98",
+        "kind": "title-page",
+        "alt": "‘यशस्वी शव’ को मुखपृष्ठ, साझा प्रकाशन, दोस्रो संस्करण, वि.सं. २०२४",
+        "creator": null,
+        "date": "साझा प्रकाशन, दोस्रो संस्करण, वि.सं. २०२४",
+        "credit": "इन्टरनेट आर्काइभको स्क्यान",
+        "source_url": "https://archive.org/details/baqe-yashaswi-shav-shok-kavya-bhim-nidhi-tiwari-nepali-",
+        "identification": "Title page of the second edition (2024 BS), which prints title, form, author and publisher.",
+        "rights": {
+          "status": "public-domain",
+          "label": "सार्वजनिक डोमेन",
+          "basis": "Printed lettering and rules only, with no separate pictorial work; the text is by an author whose copyright has expired."
+        }
+      },
+      "sources": [
+        "shav",
+        "newiki"
+      ]
+    },
+    {
+      "title": "बयासी भजन",
+      "title_roman": "Bayasi Bhajan",
+      "title_en": "Eighty-two Bhajans",
+      "featured": true,
+      "form": "songs",
+      "kind": "भजनसङ्ग्रह",
+      "description": "लेखक आफैँले छपाएको भजनसङ्ग्रह। पहिलो पटक एक हजार प्रति छापिएको थियो; सबै भजन यहाँ पढ्न सकिन्छ।",
+      "first_published": {
+        "bs": 2010
+      },
+      "publisher": "लेखक स्वयं",
+      "collection": "बयासी भजन",
+      "cover": {
+        "file": "cover_bayasi_bhajan.jpg",
+        "width": 397,
+        "height": 640,
+        "sha256": "bdf75be5e1272c769e1ea17ae66b71b3f73b997535a7becbec8829e0fe53e6cb",
+        "kind": "printed-cover",
+        "alt": "‘बयासी भजन’ को आवरण, पहिलो संस्करण, वि.सं. २०१०",
+        "creator": null,
+        "date": "पहिलो संस्करण, वि.सं. २०१०",
+        "credit": "यस अभिलेखमा रहेको स्क्यान",
+        "source_url": "https://www.nepaliarchives.org/authors/bhimnidhi_tiwari/bhumika/",
+        "identification": "Cover of the first edition (2010 BS) scan held by the archive, with the printed title and the author’s signature.",
+        "rights": {
+          "status": "public-domain",
+          "label": "सार्वजनिक डोमेन",
+          "basis": "Printed lettering and rules only, with no separate pictorial work; the text is by an author whose copyright has expired."
+        }
+      },
+      "sources": [
+        "bhajan"
+      ]
+    },
+    {
+      "title": "बयासी र बीस गजल",
+      "title_roman": "Bayasi ra Bis Gazal",
+      "featured": true,
+      "form": "songs",
+      "kind": "गजलसङ्ग्रह",
+      "description": "तिवारीका गजलको सङ्ग्रह। यसको एउटा गजल अभिलेखमा छ।",
+      "first_published": {
+        "bs": 2010
+      },
+      "cover_missing": "Checked 2026-12-20: the archive’s own scans, the Internet Archive and Wikimedia Commons hold no cover of this book. Bookshop images of modern editions exist but carry no licence.",
+      "collection": "बयासी र बीस गजल",
+      "sources": [
+        "samakalin",
+        "newiki"
+      ]
+    },
+    {
+      "title": "इन्साफ",
+      "title_roman": "Insaf",
+      "title_en": "Justice",
+      "featured": true,
+      "form": "novel",
+      "kind": "उपन्यास",
+      "description": "तिवारीको उपन्यास, उनको निधनभन्दा तीन वर्षअघि निस्किएको।",
+      "first_published": {
+        "bs": 2027
+      },
+      "cover_missing": "Checked 2026-12-20: the archive’s own scans, the Internet Archive and Wikimedia Commons hold no cover of this book. Bookshop images of modern editions exist but carry no licence.",
+      "sources": [
+        "newiki",
+        "samakalin"
+      ]
+    },
+    {
+      "title": "चाडबाड",
+      "title_roman": "Chadbad",
+      "title_en": "Festivals",
+      "featured": true,
+      "form": "poetry",
+      "kind": "व्यङ्ग्य कविता, पुस्तिका",
+      "description": "वर्षभरिका चाडपर्व पछ्याउँदै समाज र राजनीतिमाथि व्यङ्ग्य गर्ने बत्तीस श्लोकको पुस्तिका।",
+      "first_published": {
+        "bs": 2027
+      },
+      "publisher": "कौवा प्रकाशन",
+      "work": "chadbad",
+      "cover": {
+        "file": "cover_chadbad.jpg",
+        "width": 416,
+        "height": 640,
+        "sha256": "1a7e00fc63701adcadaed0f41f234d01af8fbf5176b606eda3742f6d2a23852f",
+        "kind": "printed-cover",
+        "alt": "‘चाडबाड’ को आवरण, कौवा प्रकाशन, दसैँ वि.सं. २०२७",
+        "creator": null,
+        "date": "कौवा प्रकाशन, दसैँ वि.सं. २०२७",
+        "credit": "यस अभिलेखमा रहेको स्क्यान",
+        "source_url": "https://www.nepaliarchives.org/authors/bhimnidhi_tiwari/chadbad/",
+        "identification": "Cover of the 2027 BS booklet scan held by the archive, with title, year and author printed on it.",
+        "rights": {
+          "status": "public-domain",
+          "label": "सार्वजनिक डोमेन",
+          "basis": "Published more than 50 years ago with no artist credited in the scan. Copyright Act 2059, s. 14: an anonymous work is protected for 50 years from first publication."
+        }
+      },
+      "sources": [
+        "chadbad"
+      ]
+    },
+    {
+      "title": "तर्पण",
+      "form": "khandakavya",
+      "kind": "शोककाव्य",
+      "first_published": {
+        "bs": 1994
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "कवितानन्द",
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "first_published": {
+        "bs": 2010
+      },
+      "collection": "कवितानन्द",
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "वरशिक्षा",
+      "form": "poetry",
+      "kind": "कविता",
+      "first_published": {
+        "bs": 2012
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "कविताकुञ्ज",
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "first_published": {
+        "bs": 2020
+      },
+      "collection": "कविताकुञ्ज",
+      "sources": [
+        "newiki",
+        "samakalin"
+      ]
+    },
+    {
+      "title": "सिंहदरबार",
+      "form": "poetry",
+      "kind": "६३ कविताको सङ्ग्रह",
+      "first_published": {
+        "bs": 2025
+      },
+      "publisher": "तिवारी साहित्य समिति",
+      "sources": [
+        "rml",
+        "newiki"
+      ]
+    },
+    {
+      "title": "बत्तीसपुतली",
+      "form": "poetry",
+      "kind": "चुट्किला",
+      "first_published": {
+        "bs": 2027
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "तिवारीका अप्रकाशित कविता",
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "first_published": {
+        "bs": 2043
+      },
+      "posthumous": true,
+      "publisher": "साझा प्रकाशन",
+      "sources": [
+        "rml"
+      ]
+    },
+    {
+      "title": "पुतली",
+      "form": "drama",
+      "kind": "नाटक",
+      "first_published": {
+        "bs": 1999
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "किसान",
+      "form": "drama",
+      "kind": "नाटक",
+      "first_published": {
+        "bs": 2003
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "नैनिकाराम",
+      "form": "drama",
+      "kind": "नाटक",
+      "first_published": {
+        "bs": 2004
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "आदर्श जीवन",
+      "form": "drama",
+      "kind": "नाटक",
+      "first_published": {
+        "bs": 2008
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "पाँच ऐतिहासिक एकाङ्की",
+      "form": "drama",
+      "kind": "एकाङ्कीसङ्ग्रह",
+      "first_published": {
+        "bs": 2008
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "इन्द्रधनुष",
+      "form": "drama",
+      "kind": "एकाङ्कीसङ्ग्रह",
+      "first_published": {
+        "bs": 2008
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "काशीवास",
+      "form": "drama",
+      "kind": "नाटक",
+      "first_published": {
+        "bs": 2010
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "विवाह",
+      "form": "drama",
+      "kind": "नाटक",
+      "first_published": {
+        "bs": 2010
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "एकाङ्की पल्लव",
+      "form": "drama",
+      "kind": "एकाङ्कीसङ्ग्रह",
+      "first_published": {
+        "bs": 2011
+      },
+      "publisher": "लेखक स्वयं",
+      "sources": [
+        "rml",
+        "newiki"
+      ]
+    },
+    {
+      "title": "एकाङ्की कली",
+      "form": "drama",
+      "kind": "एकाङ्कीसङ्ग्रह",
+      "first_published": {
+        "bs": 2011
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "सत्य हरिश्चन्द्र",
+      "form": "drama",
+      "kind": "नाटक",
+      "first_published": {
+        "bs": 2013
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "नोकर",
+      "form": "drama",
+      "kind": "नाटक",
+      "first_published": {
+        "bs": 2014
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "शिलान्यास",
+      "form": "drama",
+      "kind": "नाटक",
+      "first_published": {
+        "bs": 2023
+      },
+      "sources": [
+        "newiki",
+        "cdc"
+      ]
+    },
+    {
+      "title": "चौतारा लक्ष्मीनारायण",
+      "form": "drama",
+      "kind": "मौलिक ऐतिहासिक नाटक",
+      "first_published": {
+        "bs": 2025
+      },
+      "publisher": "साझा प्रकाशन",
+      "note": "नेपाली विकिपिडियाले वि.सं. २०२४ दिएको छ।",
+      "sources": [
+        "rml",
+        "newiki"
+      ]
+    },
+    {
+      "title": "आत्महत्या",
+      "form": "drama",
+      "kind": "नाटक",
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "महाराज भूपतीन्द्र",
+      "form": "drama",
+      "kind": "नाटक",
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "पन्ध्र प्रबन्ध",
+      "form": "essays",
+      "kind": "प्रबन्धसङ्ग्रह",
+      "first_published": {
+        "bs": 2004
+      },
+      "sources": [
+        "newiki",
+        "samakalin"
+      ]
+    },
+    {
+      "title": "तिवारी सूक्ति सङ्ग्रह",
+      "form": "other",
+      "kind": "सूक्तिसङ्ग्रह",
+      "first_published": {
+        "bs": 2026
+      },
+      "publisher": "तिवारी साहित्य समिति",
+      "sources": [
+        "rml",
+        "newiki"
+      ]
+    },
+    {
+      "title": "तितौरा मस्यौरा",
+      "form": "other",
+      "kind": "विधा पुष्टि नभएको",
+      "first_published": {
+        "bs": 2026
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "आत्मजीवनी",
+      "form": "history",
+      "kind": "आत्मकथा",
+      "first_published": {
+        "ad": 2022
+      },
+      "publisher": "फिनिक्स बुक्स",
+      "sources": [
+        "thuprai"
+      ]
+    }
+  ],
+  "famous_works": [
+    {
+      "title": "दरबार पसेकी नानी !",
+      "kind": "कविता",
+      "description": "दरबार पसेकी युवतीलाई सम्बोधन गर्दै वैभव र जवानी क्षणिक हुने चेतावनी दिने कविता। ‘विस्फोट’ मा सङ्गृहीत।",
+      "work": "darabar_paseki_nani",
+      "sources": [
+        "text_nani"
+      ]
+    },
+    {
+      "title": "मेरो जीवन",
+      "title_en": "My Life",
+      "kind": "कविता",
+      "description": "भित्तेघडीको लङ्गुरझैँ ‘घर अड्डा, घर अड्डा’ मै घुमिरहने सरकारी कर्मचारीको जीवनमाथि कविता। तिवारी आफैँले ३२ वर्ष सरकारी सेवा गरेका थिए। ‘विस्फोट’ मा सङ्गृहीत।",
+      "work": "mero_jiban",
+      "sources": [
+        "text_jiban",
+        "samakalin"
+      ]
+    },
+    {
+      "title": "The Bull",
+      "kind": "एकाङ्की",
+      "description": "राजाको मरेको साँढेको खबर सुनाउनै डराउने गोठालाको कथा, वि.सं. १८५४ को काठमाडौँमा। कक्षा १२ को अङ्ग्रेजी पाठ्यपुस्तकमा समाविष्ट; मूल नेपाली शीर्षक पाठ्यपुस्तकमा दिइएको छैन।",
+      "sources": [
+        "cdc"
+      ]
+    },
+    {
+      "title": "काम्यो लुगलुग त्यो",
+      "kind": "कविता",
+      "description": "माघको जाडोमा काम्दै गरेको गरिबप्रति करुणा जगाउने कविता, साहित्यिक पत्रिका ‘अक्षराङ्ग’ ले सन् २०२५ मा पुनः प्रकाशित गरेको।",
+      "work": "kamyo_lugalug_tyo",
+      "sources": [
+        "aksharang"
+      ]
+    },
+    {
+      "title": "अमर पुत्र",
+      "title_en": "Immortal Son",
+      "kind": "कथा",
+      "description": "मूर्तिकार भाजुलालले मरेको छोराको सादृश्यमा कृष्णको मूर्ति कुँद्छन् र त्यो कसैलाई नदिने अठोट गर्छन्।",
+      "work": "amar_putra",
+      "sources": [
+        "text_putra"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "samakalin",
+      "citation": "‘भीमनिधि तिवारी, नेपाली साहित्याकासको उज्याला तारा’, समकालीन साहित्य (samakalinsahitya.com)।",
+      "url": "https://www.samakalinsahitya.com/sahitya/details/6832",
+      "lang": "ne",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "wiki",
+      "citation": "“Bhim Nidhi Tiwari”, English Wikipedia, read 20 December 2026.",
+      "url": "https://en.wikipedia.org/wiki/Bhim_Nidhi_Tiwari",
+      "lang": "en",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "prarambha",
+      "citation": "‘बहुविधाका श्रष्टा भीमनिधि तिवारी’, प्रारम्भ खबर; नेपाल प्रज्ञा प्रतिष्ठानमा भएको १०८औँ जन्मजयन्तीको समाचार।",
+      "url": "https://prarambhakhabar.com/22491/",
+      "lang": "ne",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "hutt",
+      "citation": "Michael James Hutt, Himalayan Voices: An Introduction to Modern Nepali Literature (Berkeley: University of California Press, 1991), p. 175.",
+      "url": "https://publishing.cdlib.org/ucpressebooks/view?docId=ft729007x1&brand=ucpress",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "bhajan",
+      "citation": "भीमनिधि तिवारी, बयासी भजन, प्रथम संस्करण (काठमाडौँ: श्री पशुपति प्रेस, वि.सं. २०१०); यस अभिलेखमा रहेको प्रति।",
+      "lang": "ne",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "cdc",
+      "citation": "English: Grade 12 (सानोठिमी: पाठ्यक्रम विकास केन्द्र, नेपाल सरकार, सन् २०२१), पृ. २९३–२९९।",
+      "lang": "ne",
+      "url": "https://giwmscdnone.gov.np/media/pdf_upload/Reds-eng%2012%20for%20website_yjjiry3.pdf",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "newiki",
+      "citation": "‘भीमनिधि तिवारी’, नेपाली विकिपिडिया।",
+      "lang": "ne",
+      "url": "https://ne.wikipedia.org/wiki/भीमनिधि_तिवारी",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "rml",
+      "citation": "डिल्लीरमण–कल्याणी रेग्मी स्मारक पुस्तकालयको सूची (nkcs.org.np), भीमनिधि तिवारीका पुस्तक।",
+      "lang": "ne",
+      "url": "https://nkcs.org.np/dkrml/catalog/opac_css/index.php?lvl=author_see&id=7949",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "rupakheti",
+      "citation": "Rupakheti, article on ‘Matoko Maya’, Prajnik Bimarsha 7, no. 14 (2025): 30–38.",
+      "lang": "en",
+      "url": "https://doi.org/10.3126/pb.v7i14.84947",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "thuprai",
+      "citation": "थुप्रै (thuprai.com), भीमनिधि तिवारीका पुस्तकको विवरण।",
+      "lang": "ne",
+      "url": "https://thuprai.com/author/bhimnidhi-tiwari/",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "siddhartha",
+      "citation": "भीमनिधि तिवारी, सिद्धार्थ गौतम (काठमाडौँ: धर्मोदय सभा, वि.सं. २०१३), मुखपृष्ठ र प्रकाशकीय।",
+      "lang": "ne",
+      "url": "https://archive.org/details/stph-siddhartha-gautam-maulik-natak-bhim-nidhi-tiwari-n",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "shav",
+      "citation": "भीमनिधि तिवारी, यशस्वी शव, दोस्रो संस्करण (साझा प्रकाशन, वि.सं. २०२४), मुखपृष्ठ।",
+      "lang": "ne",
+      "url": "https://archive.org/details/baqe-yashaswi-shav-shok-kavya-bhim-nidhi-tiwari-nepali-",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "chadbad",
+      "citation": "भीमनिधि तिवारी, चाडबाड (कौवा प्रकाशन, वि.सं. २०२७); यस अभिलेखमा रहेको प्रति।",
+      "lang": "ne"
+    },
+    {
+      "id": "baktabya",
+      "citation": "भीमनिधि तिवारी, ‘वक्तव्य’, विस्फोट, २०१७ फागुन १४; यस अभिलेखमा रहेको पाठ।",
+      "lang": "ne"
+    },
+    {
+      "id": "aksharang",
+      "citation": "‘काम्यो लुगलुग त्यो’, अक्षराङ्ग, २३ कात्तिक २०८२।",
+      "lang": "ne",
+      "url": "https://aksharang.com/2025/11/09/34358",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "text_nani",
+      "citation": "‘दरबार पसेकी नानी !’, विस्फोट; यस अभिलेखमा रहेको पाठ।",
+      "lang": "ne"
+    },
+    {
+      "id": "text_jiban",
+      "citation": "‘मेरो जीवन’, विस्फोट; यस अभिलेखमा रहेको पाठ।",
+      "lang": "ne"
+    },
+    {
+      "id": "text_putra",
+      "citation": "‘अमर पुत्र’; यस अभिलेखमा रहेको पाठ।",
+      "lang": "ne"
+    }
+  ],
+  "research_notes": [
+    "Birth: 30 Fagun 1968 BS is mid-March 1912. The registry and English sources give 1911, apparently by subtracting 57 from 1968.",
+    "Death: only the year 2030 BS was found (mid-April 1973 to mid-April 1974); English sources give 1973.",
+    "Output: the birth-anniversary report counts 19 plays, 12 books of poetry and 10 story collections; Samakalin says more than four dozen works. The page gives no total.",
+    "The Nepali Wikipedia list supplies most years for the plays and lesser books; check them against printed title pages.",
+    "The Grade 12 textbook dates the Madan Puraskar to 1970. Other sources give 2017 BS (about 1960–61), which also fits the foreword of Visphot, dated 14 Fagun 2017 BS.",
+    "मेरो जीवन and दरबार पसेकी नानी were checked: both are single poems in Visphot, not books.",
+    "The Nepali title of “The Bull” was not found.",
+    "The Madan Puraskar Pustakalaya catalogue and kavitakosh.org refused automated access, so neither could be checked."
+  ]
+}

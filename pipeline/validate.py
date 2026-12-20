@@ -19,6 +19,8 @@ import sys
 import argparse
 from pathlib import Path
 
+from author_profiles import PROFILE_NAME, load_profile, validate_profile
+from build_index import collection_of
 from prosody import validate_prosody
 
 try:
@@ -29,6 +31,8 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 AUTHORS = ROOT / "archives" / "authors"
 SCHEMA = json.loads((ROOT / "metadata.schema.json").read_text(encoding="utf-8"))
+
+AUTHOR_SCHEMA = json.loads((ROOT / "author.schema.json").read_text(encoding="utf-8"))
 
 SLUG_RE = re.compile(r"^[a-z0-9_-]+$")
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
@@ -146,6 +150,40 @@ def validate_pdf_editions(work: Path, metadata: dict) -> list[str]:
     return errors
 
 
+def validate_profiles(authors: Path = AUTHORS) -> tuple[int, int, list[str]]:
+    """Validate optional writer profiles; return (published, drafts, errors)."""
+    published = drafts = 0
+    errors: list[str] = []
+    for path in sorted(authors.glob(f"*/{PROFILE_NAME}")):
+        author_dir = path.parent
+        label = f"{author_dir.name}/{PROFILE_NAME}"
+        try:
+            profile = load_profile(author_dir)
+            jsonschema.validate(profile, AUTHOR_SCHEMA)
+        except json.JSONDecodeError as e:
+            errors.append(f"{label}: not valid JSON: {e}")
+            continue
+        except jsonschema.ValidationError as e:
+            errors.append(f"{label}: fails schema: {e.message} (at /{'/'.join(map(str, e.path))})")
+            continue
+        names, works, collections = set(), set(), set()
+        for meta_path in author_dir.glob("*/metadata.json"):
+            try:
+                meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                continue  # validate_authors reports it
+            names.add((meta.get("author") or {}).get("name"))
+            works.add(meta_path.parent.name)
+            collections.update(collection_of(meta.get("description")) or [])
+        errors += [f"{label}: {error}" for error in
+                   validate_profile(author_dir, profile, names=names, works=works, collections=collections)]
+        if profile["review"]["status"] != "draft":
+            published += 1
+        else:
+            drafts += 1
+    return published, drafts, errors
+
+
 def validate_authors(authors: Path = AUTHORS) -> tuple[int, int, list[str]]:
     """Validate the canonical authors tree or an isolated staged mirror."""
     errors: list[str] = []
@@ -223,6 +261,9 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     nworks, nauthors, errors = validate_authors(args.authors_root.resolve())
     print(f"validated {nworks} works across {nauthors} authors")
+    published, drafts, profile_errors = validate_profiles(args.authors_root.resolve())
+    print(f"validated {published + drafts} writer profiles ({drafts} unpublished drafts)")
+    errors += profile_errors
     if errors:
         print(f"\n✗ {len(errors)} problem(s) found:\n")
         for e in errors:

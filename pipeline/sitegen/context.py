@@ -26,6 +26,7 @@ class BuildContext:
     build_date: date = date.min
     reader_assistance: bool = False
     reader_endpoint: str = ""
+    draft_profiles: bool = False
 
     @classmethod
     def for_root(
@@ -37,6 +38,7 @@ class BuildContext:
         build_date: date | None = None,
         reader_assistance: bool = False,
         reader_endpoint: str = "",
+        draft_profiles: bool = False,
     ) -> "BuildContext":
         root = Path(root).resolve()
         site = Path(output_dir).resolve() if output_dir else root / "site"
@@ -55,6 +57,7 @@ class BuildContext:
             build_date=build_date or npt_today(),
             reader_assistance=reader_assistance or bool(reader_endpoint),
             reader_endpoint=reader_endpoint,
+            draft_profiles=draft_profiles,
         )
 
 

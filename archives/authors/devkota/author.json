@@ -1,0 +1,1005 @@
+{
+  "id": "devkota",
+  "names": {
+    "ne": "लक्ष्मीप्रसाद देवकोटा",
+    "roman": "Laxmi Prasad Devkota",
+    "also": [
+      "Lakshmiprasad Devkota",
+      "Lakshmi Prasad Devkota",
+      "महाकवि देवकोटा",
+      "Mahakavi Devkota"
+    ]
+  },
+  "group": "heritage",
+  "review": {
+    "status": "sourced",
+    "date": "2026-12-20"
+  },
+  "life": {
+    "born": {
+      "ad": "1909-11-12",
+      "bs": "1966",
+      "place": "धोबीधारा, डिल्लीबजार, काठमाडौँ",
+      "note": "प्रसाईंको जीवनीमा सन् १९०८ छापिएको छ। तर त्यही जीवनीले उल्लेख गरेको लक्ष्मीपूजाको औँसी सन् १९०९ को यही मितिसँग मिल्छ; हटले पनि सन् १९०९ नै दिएका छन्।",
+      "sources": [
+        "hutt",
+        "prasai"
+      ]
+    },
+    "died": {
+      "ad": "1959-09-14",
+      "bs": "2016-05-29",
+      "place": "आर्यघाट, काठमाडौँ",
+      "sources": [
+        "hutt",
+        "prasai"
+      ]
+    }
+  },
+  "biography": {
+    "ne": [
+      {
+        "text": "लक्ष्मीप्रसाद देवकोटाको जन्म काठमाडौँको डिल्लीबजारस्थित धोबीधारामा लक्ष्मीपूजाको रात भएको थियो। बुबा तिलमाधव र दाजु लेखनाथले उनलाई घरमै नेपाली, संस्कृत र अङ्ग्रेजी पढाए। सन् १९२१ मा उनी दरबार स्कुल भर्ना भए र सन् १९२६ मा पटनाबाट म्याट्रिक उत्तीर्ण गरे। त्यसपछि त्रिचन्द्र कलेजमा पढेका उनले सन् १९३० मा बी.ए. पूरा गरे।",
+        "sources": [
+          "hutt",
+          "prasai"
+        ]
+      },
+      {
+        "text": "‘मुना मदन’ उनको पहिलो ठूलो सफलता थियो। माइकल हटका अनुसार यो काव्य एउटा पुरानो नेवारी लोककथामा आधारित छ, र लोकगीतको झ्याउरे लयलाई गम्भीर कवितामा प्रयोग गर्ने पहिलो नेपाली कवि देवकोटा नै हुन्। हटले यसलाई नेपाली साहित्यकै सबैभन्दा लोकप्रिय कृति भनेका छन्।",
+        "sources": [
+          "hutt"
+        ]
+      },
+      {
+        "text": "परिवार पाल्न उनले जीवनको धेरै समय पढाएर बिताए। सन् १९३९ मा भारतको राँचीमा उनको करिब पाँच महिना मानसिक उपचार भयो; हट ‘पागल’ कवितालाई त्यही अनुभवबाट प्रेरित मान्छन्। सन् १९४३ मा उनी नेपाली भाषानुवाद परिषद्‌मा लेखक भए र सन् १९४६ मा त्रिचन्द्र कलेजमा पढाउन थाले। यही अवधिमा उनका महाकाव्य ‘शाकुन्तल’ (सन् १९४५) र ‘सुलोचना’ (सन् १९४६) प्रकाशित भए।",
+        "sources": [
+          "hutt",
+          "prasai"
+        ]
+      },
+      {
+        "text": "सन् १९४० को दशकको अन्त्यतिर उनी बनारस गए र नेपाली राष्ट्रिय कांग्रेसको साप्ताहिक ‘युगवाणी’ को सम्पादनमा लागे। सन् १९५७ मा उनी नेपाल एकेडेमीका सदस्य भए। त्यही वर्ष जुलाई २६ देखि नोभेम्बर १४ सम्म उनी डा. के.आई. सिंहको मन्त्रिमण्डलमा शिक्षामन्त्री थिए।",
+        "sources": [
+          "prasai"
+        ]
+      },
+      {
+        "text": "क्यान्सरबाट पीडित देवकोटाको सन् १९५९ मा काठमाडौँमा निधन भयो। हटका अनुसार उनले पच्चीस वर्षमा चालीसभन्दा बढी पुस्तक लेखे, जसमा कविता, नाटक, कथा, निबन्ध, अनुवाद र एउटा उपन्यास पर्छन्। उनका धेरै कविता निधनपछि मात्र प्रकाशित भए।",
+        "sources": [
+          "hutt",
+          "prasai"
+        ]
+      }
+    ],
+    "en": [
+      {
+        "text": "Laxmi Prasad Devkota was born in Dhobidhara, Dillibazar, Kathmandu, on the night of Laxmi Puja. His father, Tilamadhav, and eldest brother, Lekhnath, taught him Nepali, Sanskrit and English at home. He entered Durbar School in 1921 and passed the matriculation examination from Patna in 1926. He then studied at Tri-Chandra College and completed his B.A. in 1930.",
+        "sources": [
+          "hutt",
+          "prasai"
+        ]
+      },
+      {
+        "text": "Muna Madan was his first great success. According to Michael Hutt, the poem is based on an old Newar folktale, and Devkota was the first Nepali poet to use the jhyaure metre of folk song for serious poetry. Hutt calls it the most popular work in all of Nepali literature.",
+        "sources": [
+          "hutt"
+        ]
+      },
+      {
+        "text": "He supported his family for much of his life by teaching. In 1939 he received psychiatric treatment in Ranchi, India, for about five months; Hutt sees that experience as the inspiration for his poem “Pagal” (“Mad”). He became a writer for the Nepali Language Translation Council in 1943 and began teaching at Tri-Chandra College in 1946. His epics Shakuntala (1945) and Sulochana (1946) appeared in the same period.",
+        "sources": [
+          "hutt",
+          "prasai"
+        ]
+      },
+      {
+        "text": "In the late 1940s he went to Banaras, where he worked on Yugavani, the weekly of the Nepali National Congress. In 1957 he became a member of the Nepal Academy. From 26 July to 14 November that year he was Minister of Education in the cabinet of Dr. K. I. Singh.",
+        "sources": [
+          "prasai"
+        ]
+      },
+      {
+        "text": "Devkota, who had cancer, died in Kathmandu in 1959. Hutt credits him with more than forty books in twenty-five years, among them poems, plays, stories, essays, translations and a novel. Much of his poetry was published only after his death.",
+        "sources": [
+          "hutt",
+          "prasai"
+        ]
+      }
+    ]
+  },
+  "portrait": {
+    "file": "portrait.jpg",
+    "width": 652,
+    "height": 1024,
+    "sha256": "6909f9e0f8e518f0f316f478159e878f83f8c76c8226b571c4f12ce7e76bdaa7",
+    "kind": "photograph",
+    "alt": "चारखाने कोट लगाएका, तलतिर हेरिरहेका लक्ष्मीप्रसाद देवकोटाको श्यामश्वेत तस्बिर",
+    "creator": null,
+    "date": "वि.सं. २०१३",
+    "credit": "मदन पुरस्कार पुस्तकालयको सङ्ग्रह, विकिमिडिया कमन्समार्फत",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Laxmi_Prasad_Devkota_2.jpg",
+    "identification": "Wikimedia Commons identifies the sitter as Devkota and names the Madan Puraskar Pustakalaya portrait album on Flickr as its source. The year 2013 (BS) is handwritten on the print's border. The file is unaltered from Commons (SHA-1 bb2df4b3253cba91bcd7655f380f6dbba8e17396).",
+    "rights": {
+      "status": "public-domain",
+      "label": "सार्वजनिक डोमेन (नेपाल)",
+      "basis": "Nepal's Copyright Act 2059, section 14(5), protects a photographic work for 25 years from the year it was made. A photograph made in 2013 BS, and in any case before Devkota's death in 2016 BS, has long passed that term. Wikimedia Commons records it as PD-Nepal. The library's Flickr album is marked all rights reserved."
+    }
+  },
+  "recognition": [
+    {
+      "title": "नेपाली साहित्यकै सबैभन्दा लोकप्रिय कृति",
+      "text": "‘मुना मदन’ लाई माइकल हटले नेपाली साहित्यको सबैभन्दा लोकप्रिय कृति भनेका छन्। सन् १९३६ मा २०० प्रति मात्र छापिएको यो काव्यको सन् १९८६ को अठारौँ संस्करण २५,००० प्रति छापियो।",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "लोकलयलाई गम्भीर कवितामा ल्याउने",
+      "text": "अघिल्ला कविहरूले हेला गरेको लोकगीतको झ्याउरे लयलाई गम्भीर कवितामा प्रयोग गर्ने पहिलो नेपाली कवि उनै थिए।",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "नेपाली महाकाव्यको विस्तार",
+      "text": "हटका अनुसार उनले आफ्नो भाषाका सबैभन्दा ठूला महाकाव्य लेखे; ‘शाकुन्तल’ मा मात्र बीसभन्दा बढी छन्द प्रयोग भएका छन्। पछि उनले मुक्त लयमा पनि उत्कृष्ट कविता रचे।",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "पच्चीस वर्षमा चालीसभन्दा बढी पुस्तक",
+      "text": "उनले कविता, नाटक, कथा, निबन्ध, अनुवाद र उपन्यास लेखे। सन् १९५७ मा उनी नेपाल एकेडेमीका सदस्य र त्यही वर्ष केही महिना शिक्षामन्त्री भए।",
+      "sources": [
+        "hutt",
+        "prasai"
+      ]
+    }
+  ],
+  "books": [
+    {
+      "title": "मुना मदन",
+      "title_roman": "Muna Madan",
+      "title_en": "Muna and Madan",
+      "featured": true,
+      "form": "khandakavya",
+      "kind": "खण्डकाव्य",
+      "description": "धन कमाउन ल्हासा हिँडेका मदन र घरमा पर्खिने मुनाको कथा, झ्याउरे लयमा। एउटा पुरानो नेवारी लोककथामा आधारित।",
+      "first_published": {
+        "ad": 1936
+      },
+      "work": "munamadan",
+      "note": "हटले सन् १९३६ र प्रसाईंले सन् १९३५ दिएका छन्।",
+      "cover": {
+        "file": "cover_munamadan.jpg",
+        "width": 414,
+        "height": 640,
+        "sha256": "3ed1e3e35004be82ad3a1ed7860753cf7f85fcffd7fc74a8d4df51858448104a",
+        "kind": "printed-cover",
+        "alt": "‘मुनामदन’ को आवरण, साझा प्रकाशन संस्करण",
+        "creator": "टेकवीर मुखिया",
+        "date": "साझा प्रकाशन संस्करण",
+        "credit": "यस अभिलेखमा रहेको स्क्यान",
+        "source_url": "https://www.nepaliarchives.org/authors/devkota/munamadan/",
+        "identification": "First page of the complete scan of this edition held and published by the archive; title and author are printed on it; the imprint page names the cover artist.",
+        "rights": {
+          "status": "archive-scan",
+          "label": "अभिलेखमै उपलब्ध स्क्यानको आवरण; आवरणकलाको अधिकार सम्बन्धित धारकमा हुन सक्छ",
+          "basis": "Reduced image of a page the archive already publishes in full. The cover art is not claimed to be in the public domain."
+        }
+      },
+      "sources": [
+        "hutt",
+        "prasai"
+      ]
+    },
+    {
+      "title": "शाकुन्तल",
+      "title_roman": "Shakuntal",
+      "title_en": "The Epic of Shakuntala",
+      "featured": true,
+      "form": "mahakavya",
+      "kind": "महाकाव्य",
+      "description": "शकुन्तला र दुष्यन्तको कथालाई बीसभन्दा बढी छन्दमा बाँधेको महाकाव्य।",
+      "first_published": {
+        "ad": 1945
+      },
+      "work": "shakuntala",
+      "cover": {
+        "file": "cover_shakuntala.jpg",
+        "width": 401,
+        "height": 640,
+        "sha256": "8dc995ee77f2c7c6f1136e98ac11b2a9e611ac720ae05de526a8f77fc61e841c",
+        "kind": "printed-cover",
+        "alt": "‘नेपाली शाकुन्तल’ को आवरण, साझा प्रकाशन संस्करण",
+        "creator": "टेकवीर मुखिया",
+        "date": "साझा प्रकाशन संस्करण",
+        "credit": "यस अभिलेखमा रहेको स्क्यान",
+        "source_url": "https://www.nepaliarchives.org/authors/devkota/shakuntala/",
+        "identification": "First page of the complete scan of this edition held and published by the archive; title and author are printed on it; the imprint page names the cover artist.",
+        "rights": {
+          "status": "archive-scan",
+          "label": "अभिलेखमै उपलब्ध स्क्यानको आवरण; आवरणकलाको अधिकार सम्बन्धित धारकमा हुन सक्छ",
+          "basis": "Reduced image of a page the archive already publishes in full. The cover art is not claimed to be in the public domain."
+        }
+      },
+      "sources": [
+        "hutt",
+        "prasai"
+      ]
+    },
+    {
+      "title": "सुलोचना",
+      "title_roman": "Sulochana",
+      "featured": true,
+      "form": "mahakavya",
+      "kind": "महाकाव्य",
+      "description": "देवकोटाले भूमिकामा दस दिनमै लेखेको बताएको सामाजिक कथावस्तुको महाकाव्य।",
+      "first_published": {
+        "ad": 1946
+      },
+      "publisher": "नेपाली भाषाप्रकाशिनी समिति",
+      "cover": {
+        "file": "cover_sulochana.jpg",
+        "width": 418,
+        "height": 640,
+        "sha256": "915f3132807c0b90ea64711e7b3efcb1663fb92583dec0fa405aac5378b05c09",
+        "kind": "title-page",
+        "alt": "‘सुलोचना’ को मुखपृष्ठ, नेपाली भाषाप्रकाशिनी समिति, पहिलो संस्करण",
+        "creator": null,
+        "date": "नेपाली भाषाप्रकाशिनी समिति, पहिलो संस्करण",
+        "credit": "इन्टरनेट आर्काइभको स्क्यान",
+        "source_url": "https://archive.org/details/tvpj_sulochana-mahakavya-by-lakshmi-prasad-devkota-nepali-poetry-illustrated-kat",
+        "identification": "Title page of the first printing (1000 copies) with the Nepali Bhasha Prakashini Samiti imprint.",
+        "rights": {
+          "status": "public-domain",
+          "label": "सार्वजनिक डोमेन",
+          "basis": "Printed lettering and rules only, with no separate pictorial work; the text is by an author whose copyright has expired."
+        }
+      },
+      "sources": [
+        "hutt",
+        "sulochana"
+      ]
+    },
+    {
+      "title": "लक्ष्मी निबन्धसङ्ग्रह",
+      "title_roman": "Laxmi Nibandha Sangraha",
+      "featured": true,
+      "form": "essays",
+      "kind": "निबन्धसङ्ग्रह",
+      "description": "देवकोटाले आफ्नो जीवनदर्शन खुलाएका निबन्धको सङ्ग्रह। ‘के नेपाल सानो छ ?’ र ‘आषाढको पन्ध’ यसैका हुन्।",
+      "first_published": {
+        "ad": 1945
+      },
+      "collection": "लक्ष्मी निबन्ध सङ्ग्रह",
+      "cover": {
+        "file": "cover_laxmi_nibandha.jpg",
+        "width": 420,
+        "height": 639,
+        "sha256": "ddb9d425f439fc735f84967aa59d64ebe6878430c515500a1b24ea2351d9a8cf",
+        "kind": "printed-cover",
+        "alt": "‘लक्ष्मी निबन्धसङ्ग्रह’ को आवरण, साझा प्रकाशन संस्करण",
+        "creator": "टेकवीर मुखिया",
+        "date": "साझा प्रकाशन संस्करण",
+        "credit": "यस अभिलेखमा रहेको स्क्यान",
+        "source_url": "https://www.nepaliarchives.org/authors/devkota/ke_nepal_sano_chha/",
+        "identification": "First page of the complete scan of this edition held and published by the archive; title and author are printed on it; the imprint page names the cover artist.",
+        "rights": {
+          "status": "archive-scan",
+          "label": "अभिलेखमै उपलब्ध स्क्यानको आवरण; आवरणकलाको अधिकार सम्बन्धित धारकमा हुन सक्छ",
+          "basis": "Reduced image of a page the archive already publishes in full. The cover art is not claimed to be in the public domain."
+        }
+      },
+      "sources": [
+        "hutt",
+        "prasai"
+      ]
+    },
+    {
+      "title": "म्हेन्दु",
+      "title_roman": "Mhendu",
+      "title_en": "The Flower",
+      "featured": true,
+      "form": "khandakavya",
+      "kind": "गीतिकाव्य",
+      "description": "गोसाइँकुण्डतिरको यात्राबाट जन्मिएको काल्पनिक प्रेमकथा। देवकोटाले यसलाई ‘तामाङ लयको फूल’ भनेका छन्।",
+      "first_published": {
+        "ad": 1958
+      },
+      "work": "mhendu",
+      "cover": {
+        "file": "cover_mhendu.jpg",
+        "width": 419,
+        "height": 640,
+        "sha256": "a5a4e066c5bec3ab27f4ba25356328a8058911e97beb9b8becfc535455b82216",
+        "kind": "printed-cover",
+        "alt": "‘म्हेन्दु’ को आवरण, साझा प्रकाशन संस्करण",
+        "creator": "टेकवीर मुखिया",
+        "date": "साझा प्रकाशन संस्करण",
+        "credit": "यस अभिलेखमा रहेको स्क्यान",
+        "source_url": "https://www.nepaliarchives.org/authors/devkota/mhendu/",
+        "identification": "First page of the complete scan of this edition held and published by the archive; title and author are printed on it; the imprint page names the cover artist.",
+        "rights": {
+          "status": "archive-scan",
+          "label": "अभिलेखमै उपलब्ध स्क्यानको आवरण; आवरणकलाको अधिकार सम्बन्धित धारकमा हुन सक्छ",
+          "basis": "Reduced image of a page the archive already publishes in full. The cover art is not claimed to be in the public domain."
+        }
+      },
+      "sources": [
+        "hutt",
+        "prasai",
+        "mhendu"
+      ]
+    },
+    {
+      "title": "सुनको बिहान",
+      "title_roman": "Sunko Bihan",
+      "title_en": "Golden Morning",
+      "featured": true,
+      "form": "children",
+      "kind": "बालकवितासङ्ग्रह",
+      "description": "बालबालिकाका लागि लेखिएका कविताको सङ्ग्रह।",
+      "first_published": {
+        "ad": 1953
+      },
+      "collection": "सुनको बिहान (बालसाहित्य)",
+      "cover": {
+        "file": "cover_sunko_bihan.jpg",
+        "width": 420,
+        "height": 640,
+        "sha256": "de70967e77f58ef3d8e32cecdba02998beb77eeb460fe505bf5b6647a31f4d99",
+        "kind": "printed-cover",
+        "alt": "‘सुनको बिहान’ को आवरण, साझा प्रकाशन संस्करण",
+        "creator": "टेकवीर मुखिया",
+        "date": "साझा प्रकाशन संस्करण",
+        "credit": "यस अभिलेखमा रहेको स्क्यान",
+        "source_url": "https://www.nepaliarchives.org/authors/devkota/sunako_bihan/",
+        "identification": "First page of the complete scan of this edition held and published by the archive; title and author are printed on it; the imprint page names the cover artist.",
+        "rights": {
+          "status": "archive-scan",
+          "label": "अभिलेखमै उपलब्ध स्क्यानको आवरण; आवरणकलाको अधिकार सम्बन्धित धारकमा हुन सक्छ",
+          "basis": "Reduced image of a page the archive already publishes in full. The cover art is not claimed to be in the public domain."
+        }
+      },
+      "sources": [
+        "hutt",
+        "prasai"
+      ]
+    },
+    {
+      "title": "लूनी",
+      "title_roman": "Luni",
+      "featured": true,
+      "form": "khandakavya",
+      "kind": "खण्डकाव्य",
+      "description": "हेलम्बुको शेर्पा परिवेशमा लेखिएको गीतिकाव्य।",
+      "first_published": {
+        "ad": 1966
+      },
+      "work": "luni",
+      "note": "अभिलेखमा रहेको साझा संस्करणले पहिलो संस्करण वि.सं. २०२५ भनेको छ।",
+      "cover": {
+        "file": "cover_luni.jpg",
+        "width": 420,
+        "height": 618,
+        "sha256": "22120d937d6751b6d8627546ffbb692a51d4ea191eacd27421ceaff87460578b",
+        "kind": "printed-cover",
+        "alt": "‘लूनी’ को आवरण, साझा प्रकाशन संस्करण",
+        "creator": "टेकवीर मुखिया",
+        "date": "साझा प्रकाशन संस्करण",
+        "credit": "यस अभिलेखमा रहेको स्क्यान",
+        "source_url": "https://www.nepaliarchives.org/authors/devkota/luni/",
+        "identification": "First page of the complete scan of this edition held and published by the archive; title and author are printed on it; the imprint page names the cover artist.",
+        "rights": {
+          "status": "archive-scan",
+          "label": "अभिलेखमै उपलब्ध स्क्यानको आवरण; आवरणकलाको अधिकार सम्बन्धित धारकमा हुन सक्छ",
+          "basis": "Reduced image of a page the archive already publishes in full. The cover art is not claimed to be in the public domain."
+        }
+      },
+      "sources": [
+        "hutt",
+        "prasai",
+        "luni"
+      ]
+    },
+    {
+      "title": "चम्पा",
+      "title_roman": "Champa",
+      "featured": true,
+      "form": "novel",
+      "kind": "उपन्यास",
+      "description": "देवकोटाको एक मात्र उपन्यास, सामाजिक विषयमा।",
+      "first_published": {
+        "ad": 1967
+      },
+      "work": "champa",
+      "cover": {
+        "file": "cover_champa.jpg",
+        "width": 415,
+        "height": 640,
+        "sha256": "c525e9cb65b7690491dce43d5d2da2bb5259440455280e63e46fa8783efaf0a7",
+        "kind": "printed-cover",
+        "alt": "‘चम्पा’ को आवरण, साझा प्रकाशन संस्करण",
+        "creator": "टेकवीर मुखिया",
+        "date": "साझा प्रकाशन संस्करण",
+        "credit": "यस अभिलेखमा रहेको स्क्यान",
+        "source_url": "https://www.nepaliarchives.org/authors/devkota/champa/",
+        "identification": "First page of the complete scan of this edition held and published by the archive; title and author are printed on it; the imprint page names the cover artist.",
+        "rights": {
+          "status": "archive-scan",
+          "label": "अभिलेखमै उपलब्ध स्क्यानको आवरण; आवरणकलाको अधिकार सम्बन्धित धारकमा हुन सक्छ",
+          "basis": "Reduced image of a page the archive already publishes in full. The cover art is not claimed to be in the public domain."
+        }
+      },
+      "sources": [
+        "prasai"
+      ]
+    },
+    {
+      "title": "प्रमिथस",
+      "title_roman": "Pramithas",
+      "title_en": "Prometheus",
+      "featured": true,
+      "form": "mahakavya",
+      "kind": "महाकाव्य",
+      "description": "मानिसका लागि आगो ल्याउने प्रोमिथियसको ग्रीक पुराकथालाई नेपालीमा पुनः रचेको महाकाव्य।",
+      "first_published": {
+        "ad": 1971
+      },
+      "work": "pramithas",
+      "cover": {
+        "file": "cover_prometheus.jpg",
+        "width": 381,
+        "height": 640,
+        "sha256": "df030c954f98849b4b8520eb945b587615537e53d8bf688ab6a09d19b219f3a8",
+        "kind": "printed-cover",
+        "alt": "‘प्रमिथस’ को आवरण, साझा प्रकाशन संस्करण",
+        "creator": "टेकवीर मुखिया",
+        "date": "साझा प्रकाशन संस्करण",
+        "credit": "यस अभिलेखमा रहेको स्क्यान",
+        "source_url": "https://www.nepaliarchives.org/authors/devkota/pramithas/",
+        "identification": "First page of the complete scan of this edition held and published by the archive; title and author are printed on it; the imprint page names the cover artist.",
+        "rights": {
+          "status": "archive-scan",
+          "label": "अभिलेखमै उपलब्ध स्क्यानको आवरण; आवरणकलाको अधिकार सम्बन्धित धारकमा हुन सक्छ",
+          "basis": "Reduced image of a page the archive already publishes in full. The cover art is not claimed to be in the public domain."
+        }
+      },
+      "sources": [
+        "hutt",
+        "prasai"
+      ]
+    },
+    {
+      "title": "भिखारी",
+      "title_roman": "Bhikhari",
+      "title_en": "The Beggar",
+      "featured": true,
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "description": "साधारण मानिसको असलपन र बाल्यकालको सम्झनाका कविता; अङ्ग्रेजी रोमान्टिक कविताको प्रभाव देखिने सुरुका रचना।",
+      "first_published": {
+        "ad": 1953
+      },
+      "cover_missing": "Checked 2026-12-20: the archive’s own scans, the Internet Archive and Wikimedia Commons hold no cover of this book. Bookshop images of modern editions exist but carry no licence.",
+      "collection": "भिखारी (कवितासङ्ग्रह)",
+      "sources": [
+        "hutt",
+        "prasai"
+      ]
+    },
+    {
+      "title": "वनकुसुम",
+      "form": "mahakavya",
+      "kind": "महाकाव्य",
+      "first_published": {
+        "ad": 1968
+      },
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "महाराणा प्रताप",
+      "form": "mahakavya",
+      "kind": "महाकाव्य",
+      "first_published": {
+        "ad": 1967
+      },
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "पृथ्वीराज चौहान",
+      "form": "mahakavya",
+      "kind": "महाकाव्य",
+      "first_published": {
+        "ad": 1992
+      },
+      "work": "prithviraj_chauhan",
+      "sources": [
+        "prasai"
+      ]
+    },
+    {
+      "title": "कुञ्जिनी",
+      "form": "khandakavya",
+      "kind": "खण्डकाव्य",
+      "first_published": {
+        "ad": 1945
+      },
+      "work": "kunyjini",
+      "sources": [
+        "hutt",
+        "prasai"
+      ]
+    },
+    {
+      "title": "सावित्री-सत्यवान",
+      "form": "khandakavya",
+      "kind": "गीतिनाटक",
+      "first_published": {
+        "ad": 1940
+      },
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "राजकुमार प्रभाकर",
+      "form": "khandakavya",
+      "kind": "खण्डकाव्य",
+      "first_published": {
+        "ad": 1940
+      },
+      "work": "raj_kumar_prabhakar",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "पहाडी पुकार",
+      "form": "khandakavya",
+      "kind": "खण्डकाव्य",
+      "first_published": {
+        "ad": 1948
+      },
+      "work": "pahadi_pukar",
+      "sources": [
+        "hutt",
+        "prasai"
+      ]
+    },
+    {
+      "title": "वसन्ती",
+      "form": "khandakavya",
+      "kind": "खण्डकाव्य",
+      "first_published": {
+        "ad": 1952
+      },
+      "work": "basanti",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "मैना",
+      "form": "khandakavya",
+      "kind": "खण्डकाव्य",
+      "first_published": {
+        "ad": 1952
+      },
+      "work": "maina",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "सुन्दरी प्रोजर्पिना",
+      "form": "khandakavya",
+      "kind": "खण्डकाव्य",
+      "first_published": {
+        "ad": 1952
+      },
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "रावण-जटायु युद्ध",
+      "form": "khandakavya",
+      "kind": "खण्डकाव्य",
+      "first_published": {
+        "ad": 1958
+      },
+      "work": "raban_jatayu_yuddha",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "कृषिबाला",
+      "form": "khandakavya",
+      "kind": "गीतिनाटक",
+      "first_published": {
+        "ad": 1964
+      },
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "मायाविनी सर्सी",
+      "form": "khandakavya",
+      "kind": "खण्डकाव्य",
+      "first_published": {
+        "ad": 1967
+      },
+      "work": "mayabini_sarsi",
+      "sources": [
+        "hutt",
+        "prasai"
+      ]
+    },
+    {
+      "title": "सीताहरण",
+      "form": "khandakavya",
+      "kind": "खण्डकाव्य",
+      "first_published": {
+        "ad": 1968
+      },
+      "work": "sitaharan",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "दुष्यन्त-शकुन्तला भेट",
+      "form": "khandakavya",
+      "kind": "खण्डकाव्य",
+      "first_published": {
+        "ad": 1968
+      },
+      "work": "dushyantashakuntala_bhet",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "नवरस",
+      "form": "khandakavya",
+      "kind": "खण्डकाव्य",
+      "first_published": {
+        "ad": 1968
+      },
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "पुतली",
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "first_published": {
+        "ad": 1952
+      },
+      "collection": "पुतली",
+      "sources": [
+        "hutt",
+        "prasai"
+      ]
+    },
+    {
+      "title": "जन्मोत्सव मुटुको थोपा",
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "first_published": {
+        "ad": 1958
+      },
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "छहरा",
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "first_published": {
+        "ad": 1959
+      },
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "मृत्युशय्याबाट",
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "first_published": {
+        "ad": 1959
+      },
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "चिल्ला पातहरू",
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "first_published": {
+        "ad": 1964
+      },
+      "collection": "चिल्ला पातहरू",
+      "sources": [
+        "hutt",
+        "prasai"
+      ]
+    },
+    {
+      "title": "छाँगासँग कुरा",
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "first_published": {
+        "ad": 1966
+      },
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "भावनागाङ्गेय",
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "first_published": {
+        "ad": 1967
+      },
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "मनोरञ्जन",
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "first_published": {
+        "ad": 1967
+      },
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "आकाश बोल्छ",
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "first_published": {
+        "ad": 1968
+      },
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "कटक",
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "first_published": {
+        "ad": 1969
+      },
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "लक्ष्मी कवितासङ्ग्रह",
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "first_published": {
+        "ad": 1976
+      },
+      "collection": "लक्ष्मी कवितासङ्ग्रह",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "गाइने गीत",
+      "form": "songs",
+      "kind": "गीतसङ्ग्रह",
+      "first_published": {
+        "ad": 1967
+      },
+      "sources": [
+        "hutt",
+        "prasai"
+      ]
+    },
+    {
+      "title": "आँसु",
+      "form": "khandakavya",
+      "kind": "खण्डकाव्य",
+      "first_published": {
+        "ad": 1949
+      },
+      "sources": [
+        "prasai"
+      ]
+    },
+    {
+      "title": "नेपाली मेघदूत",
+      "form": "khandakavya",
+      "kind": "खण्डकाव्य",
+      "first_published": {
+        "ad": 1983
+      },
+      "sources": [
+        "prasai"
+      ]
+    },
+    {
+      "title": "महाकवि देवकोटाका कविता",
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "first_published": {
+        "ad": 1991
+      },
+      "sources": [
+        "prasai"
+      ]
+    },
+    {
+      "title": "दाडिमको रूखनेर",
+      "form": "essays",
+      "kind": "निबन्धसङ्ग्रह",
+      "first_published": {
+        "ad": 1983
+      },
+      "collection": "दाडिमको रूखनेर",
+      "sources": [
+        "prasai"
+      ]
+    },
+    {
+      "title": "लक्ष्मी कथासङ्ग्रह",
+      "form": "stories",
+      "kind": "कथासङ्ग्रह",
+      "first_published": {
+        "ad": 1976
+      },
+      "collection": "लक्ष्मी कथासङ्ग्रह",
+      "sources": [
+        "prasai"
+      ]
+    },
+    {
+      "title": "प्रसिद्ध प्रबन्धसङ्ग्रह",
+      "form": "essays",
+      "kind": "प्रबन्धसङ्ग्रह",
+      "collection": "प्रसिद्ध प्रबन्धसङ्ग्रह",
+      "sources": [
+        "thuprai"
+      ]
+    }
+  ],
+  "famous_works": [
+    {
+      "title": "पागल",
+      "title_en": "Mad",
+      "kind": "कविता",
+      "description": "समाजले पागल ठानेको कविको आत्मस्वर। हटका अनुसार राँचीको अस्पतालको अनुभवबाट स्पष्ट रूपमा प्रेरित।",
+      "work": "pagal",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "के नेपाल सानो छ ?",
+      "title_en": "Is Nepal Small?",
+      "kind": "निबन्ध",
+      "description": "नक्सामा सानो देखिने नेपालको सांस्कृतिक र प्राकृतिक विशालताबारे निबन्ध।",
+      "work": "ke_nepal_sano_chha",
+      "sources": [
+        "text_nepal"
+      ]
+    },
+    {
+      "title": "निद्रित भरिया",
+      "title_en": "Sleeping Porter",
+      "kind": "कविता",
+      "description": "हिउँमा उकालो चढ्ने भरियाको चित्र; साधारण मानिसको महिमा गाउने देवकोटाका सुरुका कविताको प्रतिनिधि।",
+      "work": "nidrit_bhariya",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "माघको खुलेको बिहान",
+      "title_en": "Prayer on a Clear Morning in the Month of Magh",
+      "kind": "कविता",
+      "description": "हिन्दू पुराकथा र प्रकृतिवर्णनलाई बुनेर निजी तर सार्वभौम अनुभूति दिने कविता।",
+      "work": "maghako_khuleko_bihan",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "शून्यमा शून्य सरी",
+      "title_en": "Like Nothing into Nothing",
+      "kind": "कविता",
+      "description": "मृत्युशय्यामा, निधनको केही घण्टाअघिसम्म कविता रचिरहेका कविको अन्तिम रचनामध्ये एक।",
+      "work": "sunyama_sunya_sari",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "यात्री",
+      "kind": "कविता",
+      "description": "मन्दिर खोज्दै हिँड्ने यात्रीलाई ईश्वर आफ्नै शरीर र मनभित्र देखाइदिने कविता।",
+      "work": "yatri",
+      "sources": [
+        "text_yatri"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "hutt",
+      "citation": "Michael James Hutt, Himalayan Voices: An Introduction to Modern Nepali Literature (Berkeley: University of California Press, 1991), “Lakshmiprasad Devkota (1909–1959)”, pp. 40–45.",
+      "url": "https://publishing.cdlib.org/ucpressebooks/view?docId=ft729007x1&brand=ucpress",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "prasai",
+      "citation": "Narendra Raj Prasai, The Great Poet of Nepal, trans. Anukritika (Kathmandu: Trimurti Niketan, 2017), pp. 35–43, 92–96, 104–105, 211, 241–243, 248, 267, 271.",
+      "url": "https://nai.com.np/wp-content/uploads/2024/12/The-great-Poet.pdf",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "sulochana",
+      "citation": "लक्ष्मीप्रसाद देवकोटा, सुलोचना, पहिलो संस्करण (नेपाली भाषाप्रकाशिनी समिति), मुखपृष्ठ र भूमिका।",
+      "lang": "ne",
+      "url": "https://archive.org/details/tvpj_sulochana-mahakavya-by-lakshmi-prasad-devkota-nepali-poetry-illustrated-kat",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "luni",
+      "citation": "लक्ष्मीप्रसाद देवकोटा, लूनी (साझा प्रकाशन); यस अभिलेखमा रहेको प्रति।",
+      "lang": "ne"
+    },
+    {
+      "id": "mhendu",
+      "citation": "लक्ष्मीप्रसाद देवकोटा, ‘म्हेन्दुको विषयमा’, म्हेन्दु (साझा प्रकाशन); यस अभिलेखमा रहेको प्रति।",
+      "lang": "ne"
+    },
+    {
+      "id": "thuprai",
+      "citation": "थुप्रै (thuprai.com), लक्ष्मीप्रसाद देवकोटाका पुस्तकको विवरण।",
+      "lang": "ne",
+      "url": "https://thuprai.com/author/mahakavi-laxmi-prasad-devkota/",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "text_nepal",
+      "citation": "‘के नेपाल सानो छ ?’, लक्ष्मी निबन्धसङ्ग्रह; यस अभिलेखमा रहेको पाठ।",
+      "lang": "ne"
+    },
+    {
+      "id": "text_yatri",
+      "citation": "‘यात्री’, भिखारी; यस अभिलेखमा रहेको पाठ।",
+      "lang": "ne"
+    }
+  ],
+  "research_notes": [
+    "Birth year: Prasai (p. 35) prints 12 November 1908 but says it was the new-moon day of Laxmi Puja. The nearest new moon in 1908 was 23 November; in 1909 it fell on 12–13 November. Hutt gives 1909. Prasai also reports that Devkota himself wrote 1907.",
+    "BS dates are equivalents of the cited Gregorian dates. The death date was converted with horoscope/engine/bs.mjs. Its table starts at 1975 BS, so only the year is given for the birth; 27 Kartik 1966 is commonly stated but was not verified.",
+    "Ministry: some online biographies extend the term to May 1958. Prasai (p. 105) gives 14 November 1957, 110 days in total.",
+    "Luni: both book lists give 1966; the Sajha edition in this archive gives a first edition of 2025 BS (1968–69). Unresolved.",
+    "Portrait: the matching individual Flickr page was not confirmed, only the album named by Commons.",
+    "Devkota’s remaining book titles come from the list in Hutt (pp. 44–45), transliterated back to Devanagari; check the spelling of the less common ones against printed copies.",
+    "The Madan Puraskar Pustakalaya catalogue and kavitakosh.org refused automated access, so neither could be checked."
+  ]
+}

@@ -1,8 +1,8 @@
 ---
 name: add-author
 description: >-
-  Onboard a NEW author into the archive: author dir + registry entry in
-  build_site.py, rights-basis string, first works, and the stats stopword pass
+  Onboard a NEW author into the archive: author dir + optional writer
+  profile (author.json), rights-basis string, first works, and the stats stopword pass
   for their register. Use the first time works are added for an author that has
   no directory under archives/authors/ yet. Read AGENTS.md first.
 ---
@@ -17,17 +17,28 @@ A new author needs four things beyond their first works:
 (`devanagari_slug.py`), matches `author.id` in every work's metadata. The author
 block (id / name / name_roman) must be IDENTICAL across all their works.
 
-## 2. Registry entry (code — `pipeline/build_site.py`)
+## 2. Writer profile (data — `archives/authors/<author_id>/author.json`)
 
-The display registry near the top (`AUTHORS = {…}`, ~line 45) maps
-`author_id → (देवनागरी name, Roman name, "birth–death")`:
+Optional: without it the page is built from work metadata (names, no life dates).
+With it the writer gets dates, biographies, portrait, books and sources, and no
+code change is needed. Use `archives/authors/devkota/author.json` as the model and
+`author.schema.json` as the reference.
 
-```python
-"lekhnath_paudyal": ("लेखनाथ पौड्याल", "Lekhnath Paudyal", "1885–1966"),
-```
+- Every date, paragraph and book cites `sources`; prefer scholarly books over
+  encyclopaedias, and two independent sources for dates. Record disagreements.
+- `names.ne` must equal `author.name` in the metadata (scoped search relies on it).
+- Portraits: real, identified, with confirmed rights. Never generated or guessed.
+  No clear rights for a cover → omit `cover`; a typographic one is drawn.
+- Living writers: only a biography and photo they supplied or approved.
+- `books` holds verified books only (`form` is required); single poems, stories and essays go
+  in `famous_works`. A `featured` book needs a description and a `cover` or `cover_missing`.
+  Cover rights `archive-scan` is only for page one of a scan the archive already publishes.
+- `review.status`: `draft` never reaches the public site; `sourced` is published with every
+  claim cited but no sign-off; only a person who has checked the facts sets `reviewed`. Preview:
+  `python3 pipeline/build_site.py --draft-profiles`.
 
-Unlisted authors fall back to metadata names (no life dates shown) — so the site
-won't break without it, but add it.
+The older registry in `pipeline/sitegen/config.py` (`AUTHORS`, `AUTHOR_GROUPS`) still
+covers writers who have no published profile. Don't add new writers there.
 
 ## 3. Rights-basis string (canonical per author)
 

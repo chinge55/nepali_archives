@@ -1,0 +1,391 @@
+{
+  "id": "motiram_bhatta",
+  "names": {
+    "ne": "मोतीराम भट्ट",
+    "roman": "Motiram Bhatta",
+    "also": [
+      "युवाकवि मोतीराम",
+      "Moti Ram Bhatta"
+    ]
+  },
+  "group": "heritage",
+  "review": {
+    "status": "sourced",
+    "date": "2026-12-20"
+  },
+  "life": {
+    "born": {
+      "ad": "1866-09-08",
+      "bs": "1923-05-25",
+      "place": "भोसिको टोल, काठमाडौँ",
+      "sources": [
+        "hutt",
+        "nai"
+      ]
+    },
+    "died": {
+      "ad": "1896",
+      "bs": "1953",
+      "place": "आर्यघाट, काठमाडौँ",
+      "note": "कुशे औँसीका दिन, जन्मदिनमै।",
+      "sources": [
+        "hutt",
+        "nai"
+      ]
+    }
+  },
+  "biography": {
+    "ne": [
+      {
+        "text": "मोतीराम भट्ट काठमाडौँको भोसिको टोलमा दयाराम भट्ट र रिपुमर्दिनीदेवीका छोराका रूपमा जन्मिए। छ वर्षको उमेरमा उनी बनारस पुगे। त्यहाँ उनले फारसी र उर्दू पढे, सितार सिके र भारतेन्दु हरिश्चन्द्रसँग सङ्गत गरे।",
+        "sources": [
+          "nai"
+        ]
+      },
+      {
+        "text": "वि.सं. १९३७ मा काठमाडौँ फर्केपछि एउटा बिहेमा भानुभक्तका श्लोक सुनेर उनी नेपाली कवितातिर आकर्षित भए। उनले भानुभक्तका कृति खोजी-खोजी प्रकाशित गरे; रामायण सन् १८८७ मा र भानुभक्तको जीवनचरित्र सन् १८९१ मा निस्कियो। माइकल हटले यो जीवनी रोचक भए पनि यसको ऐतिहासिक प्रामाणिकतामा प्रश्न उठ्ने बताएका छन्।",
+        "sources": [
+          "hutt",
+          "nai"
+        ]
+      },
+      {
+        "text": "बनारस र काठमाडौँमा उनले साथीहरूको मण्डली बनाएर समस्यापूर्ति, साहित्यिक छलफल र प्रकाशनको काम चलाए। वि.सं. १९४५ मा मामाहरूको सहयोगमा काठमाडौँको ठहिटीमा मोतीकृष्ण कम्पनी खोले। भक्तिमा सीमित नेपाली कवितामा उनले गजल र शृङ्गार रस भित्र्याए।",
+        "sources": [
+          "hutt",
+          "nai"
+        ]
+      },
+      {
+        "text": "उनले वि.सं. १९४८ मा कलकत्ताबाट प्रवेशिका परीक्षा उत्तीर्ण गरे। पछि पढ्न कलकत्ता गएका बेला बिरामी परी काठमाडौँ फर्किए र वि.सं. १९५३ मा एकतीस वर्ष लागेकै दिन उनको निधन भयो।",
+        "sources": [
+          "nai"
+        ]
+      }
+    ],
+    "en": [
+      {
+        "text": "Motiram Bhatta was born in Bhosiko Tol, Kathmandu, the son of Dayaram Bhatta and Ripumardini Devi. He went to Banaras at the age of six, where he studied Persian and Urdu, learned the sitar and came to know the Hindi writer Bharatendu Harishchandra.",
+        "sources": [
+          "nai"
+        ]
+      },
+      {
+        "text": "Back in Kathmandu in 1937 BS (about 1880), he heard Bhanubhakta’s verses sung at a wedding and turned to Nepali poetry. He searched out and published Bhanubhakta’s works: the Ramayana appeared in 1887 and his biography of the poet in 1891. Michael Hutt calls the biography delightful but says its historical authenticity is open to question.",
+        "sources": [
+          "hutt",
+          "nai"
+        ]
+      },
+      {
+        "text": "In Banaras and Kathmandu he gathered friends for verse-making, literary debate and publishing. In 1945 BS (about 1888) he opened the Motikrishna Company at Thahiti, Kathmandu, with the help of his maternal uncles. He brought the ghazal and shringar, or love poetry, into a Nepali verse that was still largely devotional.",
+        "sources": [
+          "hutt",
+          "nai"
+        ]
+      },
+      {
+        "text": "He passed the Calcutta entrance examination in 1948 BS (about 1891). He later fell ill while in Calcutta for further study, returned to Kathmandu, and died in 1953 BS (1896) on the day he entered his thirty-first year.",
+        "sources": [
+          "nai"
+        ]
+      }
+    ]
+  },
+  "recognition": [
+    {
+      "title": "भानुभक्तलाई पाठकसम्म पुर्‍याउने",
+      "text": "भानुभक्तको रामायणको महत्त्व सबैभन्दा पहिले चिन्ने उनै थिए। उनकै प्रयासले रचनाको झन्डै चालीस वर्षपछि, सन् १८८७ मा रामायण प्रकाशित भयो।",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "नेपाली गजलका प्रवर्तक",
+      "text": "बनारस र दरबारमा सुनेको उर्दू गजलबाट प्रेरित भई उनले नेपालीमा गजल लेखे, गाए र साथीहरूलाई पनि लेख्न लगाए।",
+      "sources": [
+        "nai"
+      ]
+    },
+    {
+      "title": "जीवनीकार र प्रकाशक",
+      "text": "‘कवि भानुभक्तको जीवनचरित्र’ (सन् १८९१) लेखे, पुस्तक छपाए, र वि.सं. १९४५ मा काठमाडौँको ठहिटीमा मोतीकृष्ण कम्पनी खोले।",
+      "sources": [
+        "hutt",
+        "nai"
+      ]
+    }
+  ],
+  "books": [
+    {
+      "title": "कवि भानुभक्तको जीवनचरित्र",
+      "title_roman": "Kavi Bhanubhaktako Jivan Charitra",
+      "featured": true,
+      "form": "history",
+      "kind": "जीवनी",
+      "description": "कविताका उद्धरणसहित भानुभक्तको जीवन सुनाउने जीवनी। हटले यसलाई रमाइलो भने पनि ऐतिहासिक प्रामाणिकतामाथि प्रश्न रहेको बताएका छन्।",
+      "first_published": {
+        "ad": 1891,
+        "bs": 1948
+      },
+      "work": "kabi_bhanubhaktako_jibanacharitr",
+      "cover": {
+        "file": "cover_bhanubhakta_jivan.jpg",
+        "width": 420,
+        "height": 609,
+        "sha256": "52a09e5ddc358d988bf39055fbd1eee6842edbf882cb27399ef0e618fdc17a3b",
+        "kind": "printed-cover",
+        "alt": "‘कवि भानुभक्ताचार्यको जीवनचरित्र’ को आवरण, नेपाली साहित्य सम्मेलन, दार्जीलिङ, सन् १९६४",
+        "creator": null,
+        "date": "नेपाली साहित्य सम्मेलन, दार्जीलिङ, सन् १९६४",
+        "credit": "इन्टरनेट आर्काइभको स्क्यान",
+        "source_url": "https://archive.org/details/rexy_kavi-bhanubhakta-acharya-ko-jivan-charitra-by-motiram-bhatta-indra-bahadur-",
+        "identification": "Cover of the 1964 Darjeeling edition edited by Indra Bahadur Rai; not the 1891 first edition.",
+        "rights": {
+          "status": "public-domain",
+          "label": "सार्वजनिक डोमेन",
+          "basis": "Printed lettering, a type border and the publisher’s emblem, published more than 50 years ago."
+        }
+      },
+      "sources": [
+        "hutt",
+        "nai",
+        "jivan"
+      ]
+    },
+    {
+      "title": "पिकदूत",
+      "title_roman": "Pikadut",
+      "title_en": "The Cuckoo Messenger",
+      "featured": true,
+      "form": "khandakavya",
+      "kind": "काव्य",
+      "description": "कोइलीलाई दूत बनाएर विरहको सन्देश पठाउने काव्य।",
+      "first_published": {
+        "bs": 1945
+      },
+      "cover_missing": "Checked 2026-12-20: the archive’s own scans, the Internet Archive and Wikimedia Commons hold no cover of this book. Bookshop images of modern editions exist but carry no licence.",
+      "work": "pikadut",
+      "note": "वर्ष अनुमानित।",
+      "sources": [
+        "nai"
+      ]
+    },
+    {
+      "title": "पञ्चकप्रपञ्च",
+      "title_roman": "Panchak Prapancha",
+      "featured": true,
+      "form": "khandakavya",
+      "kind": "काव्य",
+      "description": "पञ्चकका दिन खेलिने जुवाले घर उजाडेको वर्णन गर्दै जुवाडेलाई सम्झाउने पद्य। उपशीर्षक: ‘दरिद्रीको जूवा’।",
+      "first_published": {
+        "bs": 1944
+      },
+      "cover_missing": "Checked 2026-12-20: the archive’s own scans, the Internet Archive and Wikimedia Commons hold no cover of this book. Bookshop images of modern editions exist but carry no licence.",
+      "work": "panchak_prapanch",
+      "sources": [
+        "nai",
+        "text_panchak"
+      ]
+    },
+    {
+      "title": "सत्य हरिश्चन्द्र कथा",
+      "title_roman": "Satya Harishchandra Katha",
+      "featured": true,
+      "form": "khandakavya",
+      "kind": "पद्यकथा",
+      "description": "सत्यका लागि राज्य र परिवार गुमाउने राजा हरिश्चन्द्रको कथा पद्यमा।",
+      "publisher": "रत्न पुस्तक भण्डार",
+      "work": "satya_harishchandra_katha",
+      "note": "पहिलो प्रकाशन वर्ष थाहा छैन; प्रकाशक अभिलेखमा रहेको संस्करणको हो।",
+      "cover": {
+        "file": "cover_satya_harishchandra.jpg",
+        "width": 415,
+        "height": 640,
+        "sha256": "c6ae175cb1f65e94f011b3b6e229469beb6fea47ac70649d518186dc0107a854",
+        "kind": "printed-cover",
+        "alt": "‘सत्य हरिश्चन्द्र कथा’ को आवरण, रत्न पुस्तक भण्डार संस्करण",
+        "creator": null,
+        "date": "रत्न पुस्तक भण्डार संस्करण",
+        "credit": "यस अभिलेखमा रहेको स्क्यान",
+        "source_url": "https://www.nepaliarchives.org/authors/motiram_bhatta/satya_harishchandra_katha/",
+        "identification": "First page of the complete scan of this edition held and published by the archive; title and author are printed on it; no cover artist was found in the scan.",
+        "rights": {
+          "status": "archive-scan",
+          "label": "अभिलेखमै उपलब्ध स्क्यानको आवरण; आवरणकलाको अधिकार सम्बन्धित धारकमा हुन सक्छ",
+          "basis": "Reduced image of a page the archive already publishes in full. The cover art is not claimed to be in the public domain."
+        }
+      },
+      "sources": [
+        "harish"
+      ]
+    },
+    {
+      "title": "मनोद्वेगप्रवाह",
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "first_published": {
+        "bs": 1942
+      },
+      "note": "वर्ष अनुमानित।",
+      "sources": [
+        "nai"
+      ]
+    },
+    {
+      "title": "प्रह्लाद भक्तिकथा",
+      "form": "khandakavya",
+      "kind": "काव्य",
+      "first_published": {
+        "bs": 1943
+      },
+      "note": "वर्ष अनुमानित।",
+      "sources": [
+        "nai"
+      ]
+    },
+    {
+      "title": "गजेन्द्रमोक्ष",
+      "form": "khandakavya",
+      "kind": "काव्य",
+      "first_published": {
+        "bs": 1944
+      },
+      "note": "वर्ष अनुमानित।",
+      "sources": [
+        "nai"
+      ]
+    },
+    {
+      "title": "उषाचरित्र",
+      "form": "khandakavya",
+      "kind": "काव्य",
+      "first_published": {
+        "bs": 1944
+      },
+      "note": "वर्ष अनुमानित।",
+      "sources": [
+        "nai"
+      ]
+    },
+    {
+      "title": "तीजको कथा",
+      "form": "khandakavya",
+      "kind": "पद्यकथा",
+      "work": "tijako_katha_sasu_buhariko_jhagara",
+      "sources": [
+        "nai"
+      ]
+    },
+    {
+      "title": "सङ्गीत चन्द्रोदय",
+      "form": "songs",
+      "kind": "गजल",
+      "first_published": {
+        "bs": 1944
+      },
+      "note": "वर्ष अनुमानित।",
+      "sources": [
+        "nai"
+      ]
+    },
+    {
+      "title": "शकुन्तला",
+      "form": "drama",
+      "kind": "नाटक",
+      "first_published": {
+        "bs": 1944
+      },
+      "note": "वर्ष अनुमानित।",
+      "sources": [
+        "nai"
+      ]
+    },
+    {
+      "title": "प्रियदर्शिका",
+      "form": "drama",
+      "kind": "नाटक",
+      "first_published": {
+        "bs": 1949
+      },
+      "note": "वर्ष अनुमानित।",
+      "sources": [
+        "nai"
+      ]
+    },
+    {
+      "title": "गुलसनोवर",
+      "form": "other",
+      "kind": "आख्यान",
+      "first_published": {
+        "bs": 1946
+      },
+      "note": "वर्ष अनुमानित।",
+      "sources": [
+        "nai"
+      ]
+    },
+    {
+      "title": "चाणक्यनीति",
+      "form": "other",
+      "kind": "नीति",
+      "first_published": {
+        "bs": 1945
+      },
+      "note": "वर्ष अनुमानित।",
+      "sources": [
+        "nai"
+      ]
+    }
+  ],
+  "famous_works": [
+    {
+      "title": "यता हेर्‍यो यतै…",
+      "kind": "गजल",
+      "description": "‘नजरमा राम प्यारा छन्’ भन्ने रदीफको गजल। दरबारमा चल्न थालेका उनका गजलको उदाहरणका रूपमा प्रसाईंले यही उद्धृत गरेका छन्।",
+      "work": "yata_herya_yatai",
+      "sources": [
+        "nai"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "hutt",
+      "citation": "Michael James Hutt, Himalayan Voices: An Introduction to Modern Nepali Literature (Berkeley: University of California Press, 1991), pp. 6–7 and bibliography.",
+      "url": "https://publishing.cdlib.org/ucpressebooks/view?docId=ft729007x1&brand=ucpress",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "nai",
+      "citation": "नरेन्द्रराज प्रसाईं, ‘मोतीराम भट्ट’, नइ एकेडेमी (nai.com.np)।",
+      "url": "https://nai.com.np/मोतीराम-भट्ट/",
+      "lang": "ne",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "jivan",
+      "citation": "मोतीराम भट्ट, कवि भानुभक्ताचार्यको जीवनचरित्र, सम्पा. इन्द्रबहादुर राई (दार्जीलिङ: नेपाली साहित्य सम्मेलन, सन् १९६४), आवरण।",
+      "lang": "ne",
+      "url": "https://archive.org/details/rexy_kavi-bhanubhakta-acharya-ko-jivan-charitra-by-motiram-bhatta-indra-bahadur-",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "text_panchak",
+      "citation": "‘पंचक प्रपंच’; यस अभिलेखमा रहेको पाठ।",
+      "lang": "ne"
+    },
+    {
+      "id": "harish",
+      "citation": "मोतीराम भट्ट, सत्य हरिश्चन्द्र कथा (काठमाडौँ: रत्न पुस्तक भण्डार); यस अभिलेखमा रहेको प्रति।",
+      "lang": "ne"
+    }
+  ],
+  "research_notes": [
+    "Birth: Prasai gives Saturday, 25 Bhadra 1923 BS, Kushe Aunsi. 8 September 1866 was a Saturday, one day before the mean new moon, which agrees.",
+    "Death: Prasai gives Kushe Aunsi 1953 BS, 'the day he entered 31'. Only the year is stated. Hutt gives 1896.",
+    "Prasai marks many publication years 'about' (तिर); those carry a note.",
+    "Portrait omitted: the images found are an undated sketch and a signed painted or retouched picture. Neither the artist nor the rights could be established.",
+    "The Madan Puraskar Pustakalaya catalogue and kavitakosh.org refused automated access, so neither could be checked."
+  ]
+}

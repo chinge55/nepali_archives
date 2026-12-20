@@ -67,3 +67,4 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node pipeline/tests/browser/prosody.cjs
           NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node pipeline/tests/browser/prosody-guides.cjs
           TYPE_TEST_URL=http://127.0.0.1:8262/type/ NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node roman_nepali_transliteration/poc/test_type_browser.cjs
+          NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node pipeline/tests/browser/author-profiles.cjs

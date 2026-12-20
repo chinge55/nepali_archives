@@ -129,3 +129,75 @@
   .catalogue-home .home-intro { font-size: .95rem; margin-block: .9rem 1.6rem; }
   .catalogue-home .library-link { padding-top: 1.3rem; }
 }
+
+/* Writer profiles: each part is optional, so none relies on another. */
+.catalogue-page .writer-heading { display: flow-root; }
+.catalogue-page .writer-portrait { float: right; width: min(13rem, 34%); margin: .4rem 0 1rem 2rem; }
+.catalogue-page .writer-portrait .portrait { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.catalogue-page .writer-portrait figcaption { margin-top: .4rem; font-size: .75rem; line-height: 1.7; color: var(--mut); }
+.catalogue-page .writer-life { margin: 1.2rem 0 0; }
+.catalogue-page .writer-life > div { display: grid; grid-template-columns: 4rem minmax(0, 1fr); column-gap: .5rem; padding-block: .35rem; }
+.catalogue-page .writer-life dt { color: var(--mut); }
+.catalogue-page .writer-life dd { margin: 0; }
+.catalogue-page .life-note { display: block; max-width: 34rem; font-size: .8rem; line-height: 1.75; color: var(--mut); }
+.catalogue-page .writer-bio { max-width: 65ch; }
+.catalogue-page .writer-bio p { margin: 0 0 1.1rem; text-wrap: pretty; }
+.catalogue-page .writer-bio[lang="en"] { line-height: 1.7; }
+.catalogue-page .cite { margin-left: .2rem; font-size: .68rem; line-height: 1; white-space: nowrap; }
+.catalogue-page .cite a { padding: .3rem .1rem; text-decoration: none; }
+.catalogue-page .cite a:hover { text-decoration: underline; }
+.catalogue-page .writer-recognition { max-width: 65ch; }
+.catalogue-page .writer-recognition ul { margin: 0; padding: 0; list-style: none; }
+.catalogue-page .writer-recognition li { margin: 0; padding: .9rem 0; border-top: 1px solid var(--line); }
+.catalogue-page .writer-recognition p { margin: .2rem 0 0; }
+.catalogue-page :is(.book-list, .famous-list) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 2.4rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+/* Cards in a row share their height, so the reading links line up. */
+.catalogue-page .book { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1.1rem; margin: 0; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+/* One frame for every cover; contain keeps each edition's own proportions. */
+.catalogue-page .book-cover { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; align-self: start; background: var(--wash); border: 1px solid var(--line); }
+.catalogue-page .book-type { display: flex; flex-direction: column; justify-content: space-between; padding: .7rem .55rem; text-align: center; }
+.catalogue-page .book-type b { font-size: .88rem; line-height: 1.6; overflow-wrap: anywhere; }
+.catalogue-page .book-type span { padding-top: .4rem; border-top: 1px solid var(--line); font-size: .62rem; line-height: 1.7; color: var(--mut); }
+.catalogue-page .book-details { display: flex; flex-direction: column; font-size: .85rem; line-height: 1.75; }
+.catalogue-page .book-details p { margin: .5rem 0 0; }
+.catalogue-page .book-facts span { display: block; color: var(--mut); }
+.catalogue-page :is(.book-title, .famous-list h3) { margin: 0; font-size: 1.08rem; font-weight: 600; line-height: 1.6; }
+.catalogue-page .other-title { display: block; font-size: .8rem; line-height: 1.6; color: var(--mut); }
+.catalogue-page .book-note { font-size: .78rem; color: var(--mut); }
+.catalogue-page .book-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.catalogue-page .book-details .book-link { align-self: flex-start; margin-top: auto; }
+.catalogue-page .famous-list li { margin: 0; padding: .9rem 0 0; border-top: 1px solid var(--line); }
+.catalogue-page .famous-list h3 a { display: inline-block; padding-block: .25rem; }
+.catalogue-page .famous-list h3:not(:has(a)) { padding-block: .25rem; }
+.catalogue-page .famous-list p { margin: .35rem 0 0; font-size: .9rem; line-height: 1.8; }
+.catalogue-page .famous-kind { display: block; font-size: .8rem; color: var(--mut); }
+.catalogue-page .other-books { columns: 2; column-gap: 2.4rem; margin-top: 1rem; }
+.catalogue-page .other-group { margin-bottom: 1.4rem; }
+.catalogue-page .other-group h3 { break-after: avoid-column; margin: 0 0 .2rem; font-size: .95rem; font-weight: 600; }
+.catalogue-page .other-group ul { margin: 0; padding: 0; list-style: none; }
+.catalogue-page .other-group li { break-inside: avoid-column; margin: 0; padding: .5rem 0; border-top: 1px solid var(--line); font-size: .9rem; line-height: 1.7; }
+.catalogue-page .other-group li > span { display: block; font-size: .8rem; color: var(--mut); }
+.catalogue-page .writer-sources { font-size: .85rem; overflow-wrap: anywhere; }
+.catalogue-page .writer-sources h3 { font-size: 1rem; font-weight: 600; }
+.catalogue-page .writer-sources ol { list-style: devanagari; }
+.catalogue-page .writer-sources li { margin-bottom: .5rem; }
+.catalogue-page :is(.writer-bio, .writer-recognition, .writer-sources li, #books, #famous, #other-books, #works) { scroll-margin-top: 1rem; }
+.catalogue-page .author-section [hidden], .catalogue-page .author-section[hidden] { display: none; }
+.catalogue-page .author-section .has-portrait { grid-template-columns: 3rem minmax(0, 1fr) auto; }
+.catalogue-page .author-thumb { grid-column: 1; grid-row: 1 / span 2; width: 3rem; height: 3.75rem; object-fit: cover; object-position: 50% 20%; border: 1px solid var(--line); }
+.catalogue-page .has-portrait :is(.author-name, .r) { grid-column: 2; }
+.catalogue-page .has-portrait .author-count { grid-column: 3; }
+@media (max-width: 760px) {
+  .catalogue-page :is(.book-list, .famous-list) { grid-template-columns: minmax(0, 1fr); }
+  .catalogue-page .other-books { columns: auto; }
+}
+@media (max-width: 480px) {
+  /* Name first, then the portrait, then the dates. */
+  .catalogue-page .writer-heading { display: flex; flex-direction: column; }
+  .catalogue-page .writer-heading > * { order: 2; }
+  .catalogue-page .writer-heading > :is(h1, .byline) { order: 0; }
+  .catalogue-page .writer-heading > .writer-portrait { order: 1; width: 8.5rem; margin: .9rem 0 .4rem; }
+  .catalogue-page .cite { font-size: .75rem; }
+  .catalogue-page .book { grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; }
+  .catalogue-page .book-type b { font-size: .82rem; }
+}

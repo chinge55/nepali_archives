@@ -7,6 +7,7 @@ import json
 import hashlib
 from pathlib import Path
 
+from author_profiles import load_profile, validate_profile
 from devanagari_slug import slugify
 from prosody import FREE_VERSE, load_metres, published_metres, published_prosody, validate_prosody
 
@@ -33,13 +34,23 @@ class Catalogue:
     metres: dict[str, dict]
     by_metre: dict[str, list[tuple[dict, dict, dict]]]
     prosody_count: int
+    # Publishable writer profiles, and editorial groups (which drafts may set).
+    profiles: dict[str, dict]
+    author_groups: dict[str, str]
 
     @staticmethod
     def author_slug(work: dict) -> str:
         return Path(work["path"]).relative_to("archives").parts[1]
 
-    @staticmethod
-    def author_info(slug: str, sample_meta: dict) -> tuple[str, str, str]:
+    def author_info(self, slug: str, sample_meta: dict) -> tuple[str, str, str]:
+        """Names and life years: published profile, then registry, then metadata."""
+        profile = self.profiles.get(slug)
+        if profile:
+            names, life = profile["names"], profile.get("life") or {}
+            born, died = (life[key]["ad"][:4] if key in life else "" for key in ("born", "died"))
+            # "1902–" would read as a living writer when only the birth is known.
+            years = f"{born}–{died}" if born and died else f"जन्म {born}" if born else f"निधन {died}" if died else ""
+            return names["ne"], names.get("roman") or "", years
         if slug in AUTHORS:
             return AUTHORS[slug]
         author = sample_meta["author"]
@@ -49,7 +60,7 @@ class Catalogue:
         """Partition authors once, retaining unclassified authors without guessing."""
         groups = {key: [] for key in AUTHOR_SECTIONS}
         for author in self.author_order:
-            group = AUTHOR_GROUPS.get(author, "other")
+            group = self.author_groups.get(author, "other")
             groups[group if group in groups else "other"].append(author)
         return [(key, *AUTHOR_SECTIONS[key], authors)
                 for key, authors in groups.items() if authors]
@@ -124,6 +135,28 @@ def collection_routes(names):
     return routes, aliases
 
 
+def load_profiles(context, by_author):
+    """Check every profile; return those this build may show, and all groups."""
+    profiles, groups = {}, dict(AUTHOR_GROUPS)
+    for author, records in by_author.items():
+        directory = context.archives / "authors" / author
+        profile = load_profile(directory)
+        if profile is None:
+            continue
+        errors = validate_profile(
+            directory, profile,
+            names={meta["author"]["name"] for _, meta, _ in records},
+            works={work["id"] for work, _, _ in records},
+            collections={name for work, _, _ in records for name in work.get("collection") or []},
+        )
+        if errors:
+            raise ValueError(f"{author}/author.json: {'; '.join(errors)}")
+        groups[author] = profile["group"]
+        if profile["review"]["status"] != "draft" or context.draft_profiles:
+            profiles[author] = profile
+    return profiles, groups
+
+
 def load_catalogue(context: BuildContext) -> Catalogue:
     metres = load_metres(context.root)
     works = json.loads(
@@ -193,6 +226,7 @@ def load_catalogue(context: BuildContext) -> Catalogue:
         for identifier in published_metres(annotation):
             by_metre.setdefault(identifier, []).append((work, meta, annotation))
     metres[FREE_VERSE["id"]] = FREE_VERSE
+    profiles, author_groups = load_profiles(context, by_author)
     return Catalogue(
         records=records,
         extras=extras,
@@ -206,4 +240,6 @@ def load_catalogue(context: BuildContext) -> Catalogue:
         metres=metres,
         by_metre=by_metre,
         prosody_count=prosody_count,
+        profiles=profiles,
+        author_groups=author_groups,
     )

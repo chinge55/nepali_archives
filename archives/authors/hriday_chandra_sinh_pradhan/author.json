@@ -1,0 +1,415 @@
+{
+  "id": "hriday_chandra_sinh_pradhan",
+  "names": {
+    "ne": "हृदयचन्द्रसिंह प्रधान",
+    "roman": "Hridaya Chandra Singh Pradhan",
+    "also": [
+      "Hridayachandra Singh Pradhan",
+      "Hriday Chandra Singh Pradhan",
+      "चन्द्रप्रसाद प्रधान"
+    ]
+  },
+  "group": "heritage",
+  "review": {
+    "status": "sourced",
+    "date": "2026-12-20"
+  },
+  "life": {
+    "born": {
+      "ad": "1916",
+      "bs": "1972-10-12",
+      "place": "मरुहिटी, काठमाडौँ",
+      "sources": [
+        "nai",
+        "thapamagar"
+      ]
+    },
+    "died": {
+      "ad": "1960-01-24",
+      "bs": "2016-10-10",
+      "sources": [
+        "nai"
+      ]
+    }
+  },
+  "biography": {
+    "ne": [
+      {
+        "text": "हृदयचन्द्रसिंह प्रधान काठमाडौँको मरुहिटीमा सूर्यप्रसादका छोराका रूपमा जन्मिए। उनको पहिलो नाम चन्द्रप्रसाद थियो। पाँच वर्षकै उमेरमा लागेको दम र घरको कमजोर आर्थिक अवस्थाले उनको पढाइ धेरै अघि बढ्न सकेन।",
+        "sources": [
+          "nai",
+          "thapamagar"
+        ]
+      },
+      {
+        "text": "घरमा नेपाल भाषा बोल्ने उनले नेपाली आफ्नै मिहिनेतले सिके। ‘शारदा’ मा छापिएको ‘मातृस्नेह’ बाट उनी साहित्यमा आए। सानो जागिरबाट सुरु गरेर उनी पछि नेपाली भाषाको सरकारी प्रकाशन संस्थामा ग्रन्थकार भए, र ‘साहित्यस्रोत’, ‘जागरण’ तथा ‘जनचेतना’ पत्रिका सम्पादन गरे।",
+        "sources": [
+          "nai",
+          "thapamagar"
+        ]
+      },
+      {
+        "text": "वि.सं. २००७ को क्रान्तिमा सक्रिय भएकाले उनी साढे दुई महिना थुनिए। त्यसपछि क्षयरोगले च्याप्यो; टोखा अस्पतालमा उपचार र छातीको शल्यक्रियाका बीच पनि उनले लेख्न छोडेनन्।",
+        "sources": [
+          "nai"
+        ]
+      },
+      {
+        "text": "निबन्ध उनको मुख्य विधा हो। ‘जुँगा’ निबन्धले वि.सं. २००४ को साहित्य सम्मेलनमा प्रथम पुरस्कार पायो। उनले कथा, एकाङ्की, समालोचना, व्याकरण र दुई उपन्यास पनि लेखे; ‘एक चिहान’ उनको निधनपछि प्रकाशित भयो।",
+        "sources": [
+          "nai",
+          "thapamagar"
+        ]
+      }
+    ],
+    "en": [
+      {
+        "text": "Hridaya Chandra Singh Pradhan was born in Maruhiti, Kathmandu, the son of Suryaprasad. His first name was Chandraprasad. Asthma from the age of five and the family’s poor finances kept him from much schooling.",
+        "sources": [
+          "nai",
+          "thapamagar"
+        ]
+      },
+      {
+        "text": "He grew up speaking Nepal Bhasa (Newar) at home and taught himself to write in Nepali. His literary career began with “Matrisneha” (A Mother’s Love) in the journal Sharada. Starting in a minor clerical post, he later became a staff author at the government’s Nepali-language publishing body, and he edited the periodicals Sahitya Srot, Jagaran and Janachetana.",
+        "sources": [
+          "nai",
+          "thapamagar"
+        ]
+      },
+      {
+        "text": "He took part in the revolution of 2007 BS (1950–51) and was jailed for two and a half months. Tuberculosis followed, but he went on writing through treatment at Tokha hospital and chest surgery.",
+        "sources": [
+          "nai"
+        ]
+      },
+      {
+        "text": "The essay was his main form. “Junga” (The Moustache) won first prize at a literary conference in 2004 BS (about 1947). He also wrote stories, one-act plays, criticism, grammar and two novels, of which Ek Chihan was published after his death.",
+        "sources": [
+          "nai",
+          "thapamagar"
+        ]
+      }
+    ]
+  },
+  "portrait": {
+    "file": "portrait.jpg",
+    "width": 374,
+    "height": 483,
+    "sha256": "eb44a03adb6cd60fce3ca0caa0c5692cf0af8a6c479b1f8d77b81358bdb3a2a1",
+    "kind": "photograph",
+    "alt": "गोलो चस्मा र कोट लगाएका, हात बाँधेर बसेका हृदयचन्द्रसिंह प्रधानको श्यामश्वेत तस्बिर",
+    "creator": null,
+    "date": "सन् १९६० वा त्यसअघि",
+    "credit": "सुहित प्रधान, विकिमिडिया कमन्समार्फत",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hridaya_Chandra_Singh_Pradhan.jpg",
+    "identification": "Wikimedia Commons identifies the sitter. The face, spectacles and dress match the different photograph published with Nai Academy's biography. The uploader labels the copy their own work under CC BY-SA 4.0; the photograph itself dates from the sitter's lifetime. The file is unaltered from Commons.",
+    "rights": {
+      "status": "public-domain",
+      "label": "सार्वजनिक डोमेन (नेपाल)",
+      "basis": "Nepal's Copyright Act 2059, section 14(5), protects a photographic work for 25 years from the year it was made. The sitter is photographed alive and died in 1960, so the photograph was made no later than that year and the term has long expired. The photographer is not recorded."
+    }
+  },
+  "recognition": [
+    {
+      "title": "आत्मपरक निबन्धकार",
+      "text": "निबन्ध उनको मुख्य विधा हो। प्रसाईंका अनुसार तिनमा उनले प्रायः आफ्नै जीवनको वेदना, कष्ट र दुःख लेखेका छन्।",
+      "sources": [
+        "nai"
+      ]
+    },
+    {
+      "title": "‘जुँगा’ को प्रथम पुरस्कार",
+      "text": "वि.सं. २००४ को साहित्यसम्मेलनको प्रतियोगितामा ‘जुँगा’ निबन्ध प्रथम भयो।",
+      "sources": [
+        "nai"
+      ]
+    },
+    {
+      "title": "समाज बदल्ने उपन्यास",
+      "text": "‘एक चिहान’ ले धार्मिक अन्धविश्वास, आर्थिक शोषण र जातीय विभेदविरुद्ध प्रगतिवादी दृष्टि राख्छ।",
+      "sources": [
+        "ekchihan",
+        "thapamagar"
+      ]
+    }
+  ],
+  "books": [
+    {
+      "title": "एक चिहान",
+      "title_roman": "Ek Chihan",
+      "title_en": "One Grave",
+      "featured": true,
+      "form": "novel",
+      "kind": "उपन्यास",
+      "description": "धार्मिक अन्धविश्वास, आर्थिक शोषण र जातीय विभेदको विरोध गर्ने सामाजिक यथार्थवादी उपन्यास।",
+      "first_published": {
+        "bs": 2017
+      },
+      "posthumous": true,
+      "cover_missing": "An Internet Archive scan (Sajha, 2048 BS) has a cover covered in library handwriting, including what may be a borrower’s name, so it was not used.",
+      "work": "ek_chihan",
+      "sources": [
+        "thapamagar",
+        "newiki",
+        "ekchihan"
+      ]
+    },
+    {
+      "title": "तीस रुपियाँ नोट",
+      "title_roman": "Tis Rupiya Note",
+      "title_en": "The Thirty-Rupee Note",
+      "featured": true,
+      "form": "essays",
+      "kind": "निबन्धसङ्ग्रह",
+      "description": "‘घण्टाकर्ण’, ‘माग्ने’ र ‘मेरो नयाँ कलम’ जस्ता निबन्ध समेटिएको सङ्ग्रह; यसका रचना यहाँ पढ्न सकिन्छ।",
+      "first_published": {
+        "bs": 2004
+      },
+      "cover_missing": "Checked 2026-12-20: the archive’s own scans, the Internet Archive and Wikimedia Commons hold no cover of this book. Bookshop images of modern editions exist but carry no licence.",
+      "collection": "तीस रुपियाँ नोट",
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "छेउ लागेर",
+      "title_roman": "Chheu Lagera",
+      "featured": true,
+      "form": "drama",
+      "kind": "एकाङ्कीसङ्ग्रह",
+      "description": "साथीहरूको आर्थिक सहयोगमा एक हजार प्रति छापिएको एकाङ्कीसङ्ग्रह। सम्मति सिद्धिचरण श्रेष्ठको छ।",
+      "first_published": {
+        "bs": 2006
+      },
+      "publisher": "साथीहरू",
+      "cover": {
+        "file": "cover_chheu_lagera.jpg",
+        "width": 407,
+        "height": 640,
+        "sha256": "681af133b552eeb3df8ed776f5fff76a178b9ef7dc11db8d9d5182b03a5ab971",
+        "kind": "title-page",
+        "alt": "‘छेउ लागेर’ को मुखपृष्ठ, पहिलो संस्करण, वि.सं. २००६",
+        "creator": null,
+        "date": "पहिलो संस्करण, वि.सं. २००६",
+        "credit": "इन्टरनेट आर्काइभको स्क्यान",
+        "source_url": "https://archive.org/details/usml-chheu-lagera-ekanki-sangraha-by-hridayachandra-sin",
+        "identification": "Title page of the first edition. The illustrated front cover is credited to Keshav Duwadi, whose copyright term was not established, so the title page is shown instead.",
+        "rights": {
+          "status": "public-domain",
+          "label": "सार्वजनिक डोमेन",
+          "basis": "Printed lettering and rules only, with no separate pictorial work; the text is by an author whose copyright has expired."
+        }
+      },
+      "sources": [
+        "chheu",
+        "newiki"
+      ]
+    },
+    {
+      "title": "स्वास्नीमान्छे",
+      "title_roman": "Swasnimanchhe",
+      "title_en": "Woman",
+      "featured": true,
+      "form": "novel",
+      "kind": "उपन्यास",
+      "description": "नारीको अवस्था र मुक्तिलाई केन्द्रमा राखेको उपन्यास।",
+      "first_published": {
+        "bs": 2011
+      },
+      "cover_missing": "Checked 2026-12-20: the archive’s own scans, the Internet Archive and Wikimedia Commons hold no cover of this book. Bookshop images of modern editions exist but carry no licence.",
+      "sources": [
+        "thapamagar",
+        "newiki"
+      ]
+    },
+    {
+      "title": "जुँगा",
+      "title_roman": "Junga",
+      "title_en": "The Moustache",
+      "featured": true,
+      "form": "essays",
+      "kind": "निबन्धसङ्ग्रह",
+      "description": "वि.सं. २००४ को सम्मेलनमा प्रथम भएको निबन्धकै शीर्षकमा निस्किएको सङ्ग्रह।",
+      "first_published": {
+        "bs": 2009
+      },
+      "cover_missing": "Checked 2026-12-20: the archive’s own scans, the Internet Archive and Wikimedia Commons hold no cover of this book. Bookshop images of modern editions exist but carry no licence.",
+      "sources": [
+        "newiki",
+        "nai"
+      ]
+    },
+    {
+      "title": "भूस्वर्ग",
+      "form": "essays",
+      "kind": "निबन्धसङ्ग्रह",
+      "first_published": {
+        "bs": 2003
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "कुरा साँचो हो",
+      "form": "essays",
+      "kind": "निबन्धसङ्ग्रह",
+      "first_published": {
+        "bs": 2011
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "अफसोच",
+      "form": "essays",
+      "kind": "निबन्धसङ्ग्रह",
+      "first_published": {
+        "bs": 2014
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "केही नेपाली",
+      "form": "drama",
+      "kind": "नाटक",
+      "first_published": {
+        "bs": 2002
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "गङ्गालालको चिता",
+      "form": "drama",
+      "kind": "नाटक",
+      "first_published": {
+        "bs": 2011
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "उनी देवता हुन्",
+      "form": "drama",
+      "kind": "नाटक",
+      "first_published": {
+        "bs": 2015
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "साहित्य: एक दृष्टिकोण",
+      "form": "criticism",
+      "kind": "समालोचना",
+      "first_published": {
+        "bs": 2004
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "भानुभक्त: एक समीक्षा",
+      "form": "criticism",
+      "kind": "समालोचना",
+      "first_published": {
+        "bs": 2013
+      },
+      "sources": [
+        "newiki"
+      ]
+    },
+    {
+      "title": "नेपाली काव्य र उसका प्रतिनिधि कवि",
+      "form": "criticism",
+      "kind": "समालोचना",
+      "first_published": {
+        "ad": 1964,
+        "bs": 2021
+      },
+      "publisher": "रत्न पुस्तक भण्डार",
+      "sources": [
+        "hutt",
+        "newiki"
+      ]
+    }
+  ],
+  "famous_works": [
+    {
+      "title": "जुँगा",
+      "title_en": "The Moustache",
+      "kind": "निबन्ध",
+      "description": "वि.सं. २००४ को साहित्यसम्मेलनमा प्रथम भएको, उनको सबैभन्दा चिनिएको निबन्ध।",
+      "sources": [
+        "nai"
+      ]
+    },
+    {
+      "title": "तीस रुपियाँ नोट",
+      "kind": "निबन्ध",
+      "description": "उनको दोस्रो निबन्धसङ्ग्रहको शीर्षक निबन्ध।",
+      "work": "tis_rupiya_not",
+      "sources": [
+        "newiki"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "nai",
+      "citation": "नरेन्द्रराज प्रसाईं, ‘हृदयचन्द्रसिंह प्रधान’, नइ एकेडेमी (nai.com.np)।",
+      "url": "https://nai.com.np/बाँचेका-मान्छे/हृदयचन्द्रसिंह-प्रधान-ridhaya-chandra-si/",
+      "lang": "ne",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "thapamagar",
+      "citation": "अनुराधा थापामगर, ‘एक चिहान’ उपन्यासको शैलीवैज्ञानिक अध्ययन, साहित्य सङ्ग्रहालय, १ सेप्टेम्बर २०१६।",
+      "url": "https://sahityasangraha.com/2016/09/01/एक-चिहान-उपन्यासको-शैलीव/",
+      "lang": "ne",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "newiki",
+      "citation": "‘हृदयचन्द्रसिंह प्रधान रचनासूची’, नेपाली विकिपिडिया, संस्करण १३९१६५१।",
+      "url": "https://ne.wikipedia.org/w/index.php?oldid=1391651",
+      "lang": "ne",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "hutt",
+      "citation": "Michael James Hutt, Himalayan Voices: An Introduction to Modern Nepali Literature (Berkeley: University of California Press, 1991), bibliography.",
+      "url": "https://publishing.cdlib.org/ucpressebooks/view?docId=ft729007x1&brand=ucpress",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "chheu",
+      "citation": "हृदयचन्द्रसिंह प्रधान, छेउ लागेर, पहिलो संस्करण (साथीहरू, वि.सं. २००६), मुखपृष्ठ, सम्मति र धन्यवाद।",
+      "lang": "ne",
+      "url": "https://archive.org/details/usml-chheu-lagera-ekanki-sangraha-by-hridayachandra-sin",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "ekchihan",
+      "citation": "थुप्रै (thuprai.com), ‘एक चिहान’ को पछिल्लो आवरणमा छापिएको परिचय।",
+      "lang": "ne",
+      "url": "https://thuprai.com/book/ek-chihan/",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "research_notes": [
+    "Book years mostly rest on the Nepali Wikipedia list; check them against printed title pages. Other lists disagree (Ek Chihan 2027, Kura Sancho Ho 2001 or 2011).",
+    "Surgery: Prasai says Bhopal and six ribs; English Wikipedia says Ranchi and seven. The page gives neither.",
+    "Birth: 12 Magh 1972 BS is late January 1916. Thapamagar gives the lunar date Magh Shukla Dwadashi.",
+    "The Madan Puraskar Pustakalaya catalogue and kavitakosh.org refused automated access, so neither could be checked."
+  ]
+}

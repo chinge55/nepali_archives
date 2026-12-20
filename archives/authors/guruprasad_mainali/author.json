@@ -1,0 +1,217 @@
+{
+  "id": "guruprasad_mainali",
+  "names": {
+    "ne": "गुरुप्रसाद मैनाली",
+    "roman": "Guru Prasad Mainali",
+    "also": [
+      "Guruprasad Mainali"
+    ]
+  },
+  "group": "heritage",
+  "review": {
+    "status": "sourced",
+    "date": "2026-12-20"
+  },
+  "life": {
+    "born": {
+      "ad": "1900",
+      "bs": "1957",
+      "note": "हटले जन्मस्थान काभ्रेपलाञ्चोकको कानपुर र प्रसाईंले धनकुटा बताएका छन्।",
+      "sources": [
+        "hutt",
+        "nai"
+      ]
+    },
+    "died": {
+      "ad": "1971-06-08",
+      "bs": "2028-02-25",
+      "place": "काठमाडौँ",
+      "sources": [
+        "hutt",
+        "nai"
+      ]
+    }
+  },
+  "biography": {
+    "ne": [
+      {
+        "text": "गुरुप्रसाद मैनाली काशीनाथ र काशीरूपा मैनालीका छोरा थिए। परिवारको पुर्ख्यौली थलो काभ्रेको कानपुर हो। बुबाको जागिर सरुवा भइरहने हुँदा उनले नियमित स्कुले शिक्षा पाएनन्, तर १७ वर्षमा निजामती मध्यमा उत्तीर्ण गरे।",
+        "sources": [
+          "nai"
+        ]
+      },
+      {
+        "text": "उनले जीवनको धेरैजसो समय सरकारी सेवामा बिताए; प्रसाईंका अनुसार बागलुङको डिठ्ठाबाट सुरु गरेर न्यायाधीशसम्म भए। प्रशासन र अदालतको अनुभव उनका कथामा झल्किन्छ।",
+        "sources": [
+          "hutt",
+          "nai"
+        ]
+      },
+      {
+        "text": "माइकल हटले उनलाई आधुनिक नेपाली कथा विकास गर्ने पहिलो पुस्ताका लेखक भनेका छन्। उनका कथा सन् १९३५ देखि १९३८ सम्म ‘शारदा’ मा छापिन थाले। जम्मा एघार कथा मात्र प्रकाशित भए, तर हटका अनुसार ती सबै अहिले कालजयी मानिन्छन्। ‘नासो’, ‘परालको आगो’ र ‘सहिद’ सबैभन्दा प्रसिद्ध छन्।",
+        "sources": [
+          "hutt"
+        ]
+      },
+      {
+        "text": "मैनालीले ‘नासो’ वि.सं. १९८४ मै लेखेको आफ्नै भूमिकामा बताएका छन्। एघारै कथा ‘नासो’ नामको सङ्ग्रहमा छन्।",
+        "sources": [
+          "preface",
+          "hutt"
+        ]
+      }
+    ],
+    "en": [
+      {
+        "text": "Guru Prasad Mainali was the son of Kashinath and Kashirupa Mainali, from a family with its ancestral home in Kanpur, Kavre. His father’s postings kept moving the family, so he had no regular schooling, but he passed the civil service madhyama examination at 17.",
+        "sources": [
+          "nai"
+        ]
+      },
+      {
+        "text": "He spent most of his life in government service; according to Prasai he began as a court officer in Baglung and rose to be a judge. His experience of administration and the courts is reflected in his stories.",
+        "sources": [
+          "hutt",
+          "nai"
+        ]
+      },
+      {
+        "text": "Michael Hutt places him in the first generation of writers to develop the modern short story in Nepali. His first stories appeared in Sharada between 1935 and 1938. Only eleven were ever published, but Hutt says each is now considered a classic. “Naso” (The Ward), “Paralko Ago” (A Blaze in the Straw) and “Sahid” (The Martyr) are the most famous.",
+        "sources": [
+          "hutt"
+        ]
+      },
+      {
+        "text": "In his own preface Mainali says he wrote “Naso” as early as 1984 BS (about 1927). All eleven stories are collected in the book Naso.",
+        "sources": [
+          "preface",
+          "hutt"
+        ]
+      }
+    ]
+  },
+  "portrait": {
+    "file": "portrait.jpg",
+    "width": 385,
+    "height": 600,
+    "sha256": "292743b31dc35837d075a7251601f093828367326ed45c02ea8e22deba5e96e4",
+    "kind": "photograph",
+    "alt": "टोपी र कोट लगाएका गुरुप्रसाद मैनालीको श्यामश्वेत तस्बिर",
+    "creator": null,
+    "date": "सन् १९७१ वा त्यसअघि",
+    "credit": "विकिमिडिया कमन्समार्फत",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Guru-prasad-mainali.jpg",
+    "identification": "Wikimedia Commons identifies the sitter, giving the Shabda Sopan website as its source. Nai Academy prints the same photograph with its biography of him. The print has old retouching at the collar; the file is unaltered from Commons.",
+    "rights": {
+      "status": "public-domain",
+      "label": "सार्वजनिक डोमेन (नेपाल)",
+      "basis": "Nepal's Copyright Act 2059, section 14(5), protects a photographic work for 25 years from the year it was made. The sitter is photographed alive and died in 1971, so the photograph was made no later than that year and the term has long expired. The photographer is not recorded."
+    }
+  },
+  "recognition": [
+    {
+      "title": "आधुनिक नेपाली कथाका सुरुका शिल्पी",
+      "text": "नेपालीमा आधुनिक कथा विकास गर्ने पहिलो पुस्ताका लेखकमध्ये एक। उनका कथा सन् १९३५ देखि १९३८ बीच ‘शारदा’ मा छापिन थाले।",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "एघार कथा, सबै कालजयी",
+      "text": "उनका एघार कथा मात्र प्रकाशित भए, तर हटका अनुसार ती प्रत्येकलाई अहिले क्लासिक मानिन्छ।",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "गाउँ र अदालतको अनुभव",
+      "text": "धेरै वर्ष सरकारी सेवामा बिताएका उनले प्रशासन र अदालतमा देखेका मानिस र समस्यालाई कथामा उतारे।",
+      "sources": [
+        "hutt",
+        "nai"
+      ]
+    }
+  ],
+  "books": [
+    {
+      "title": "नासो",
+      "title_roman": "Naso",
+      "title_en": "The Ward",
+      "featured": true,
+      "form": "stories",
+      "kind": "कथासङ्ग्रह",
+      "description": "मैनालीका सबै एघार कथा समेटिएको सङ्ग्रह, उनको एक मात्र कथापुस्तक।",
+      "first_published": {
+        "ad": 1969
+      },
+      "cover_missing": "Checked 2026-12-20: the archive’s own scans, the Internet Archive and Wikimedia Commons hold no cover of this book. Bookshop images of modern editions exist but carry no licence.",
+      "collection": "नासो",
+      "note": "हटले सन् १९६९ दिएका छन्; प्रसाईंले वि.सं. २०२० लेखेका छन्।",
+      "sources": [
+        "hutt",
+        "nai"
+      ]
+    }
+  ],
+  "famous_works": [
+    {
+      "title": "नासो",
+      "title_en": "The Ward",
+      "kind": "कथा",
+      "description": "सन्तान नभएपछि दोस्रो विवाह गर्ने वृद्ध ब्राह्मण र उनकी जेठी पत्नीको कथा। लेखकले वि.सं. १९८४ तिरै लेखेको बताएका छन्।",
+      "work": "naso",
+      "sources": [
+        "hutt",
+        "preface"
+      ]
+    },
+    {
+      "title": "परालको आगो",
+      "title_en": "A Blaze in the Straw",
+      "kind": "कथा",
+      "description": "झगडा गरिरहने चामे र गौँथलीको दाम्पत्य: परालको आगोजस्तै झट्ट बल्ने र झट्ट निभ्ने रिस।",
+      "work": "paralako_ago",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "सहिद",
+      "title_en": "The Martyr",
+      "kind": "कथा",
+      "description": "राणाविरुद्धको सङ्घर्षमा ज्यान दिने मानिसको कथा।",
+      "work": "sahid",
+      "sources": [
+        "hutt"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "hutt",
+      "citation": "Michael James Hutt, Himalayan Voices: An Introduction to Modern Nepali Literature (Berkeley: University of California Press, 1991), “Guruprasad Mainali (1900–1971)”, p. 190 and bibliography.",
+      "url": "https://publishing.cdlib.org/ucpressebooks/view?docId=ft729007x1&brand=ucpress",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "nai",
+      "citation": "नरेन्द्रराज प्रसाईं, ‘गुरुप्रसाद मैनाली’, नइ एकेडेमी (nai.com.np)।",
+      "url": "https://nai.com.np/बाँचेका-मान्छे/गुरुप्रसाद-मैनाली-guru-prasad-mainali/",
+      "lang": "ne",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "preface",
+      "citation": "गुरुप्रसाद मैनाली, ‘मेरा दुई शब्द’, नासो, पाँचौँ संस्करण (साझा प्रकाशन, वि.सं. २०७६); यस अभिलेखमा रहेको पाठ।",
+      "url": "https://sahityaras.com/book/naaso/mero-dui-sabda/",
+      "lang": "ne",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "research_notes": [
+    "Birthplace: Hutt says Kanpur, Kavre Palanchok; Prasai says Dhankuta, where his father was posted. Unresolved and stated on the page.",
+    "Death: 25 Jeth 2028 BS converts to 8 June 1971.",
+    "Naso: Hutt's bibliography gives [1969] 1986; Prasai gives 2020 BS. Posthumous label does not apply.",
+    "The Madan Puraskar Pustakalaya catalogue and kavitakosh.org refused automated access, so neither could be checked."
+  ]
+}

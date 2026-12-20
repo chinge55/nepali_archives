@@ -1,0 +1,265 @@
+{
+  "id": "bhanubhakta_acharya",
+  "names": {
+    "ne": "भानुभक्त आचार्य",
+    "roman": "Bhanubhakta Acharya",
+    "also": [
+      "आदिकवि भानुभक्त",
+      "Adikavi Bhanubhakta",
+      "Bhanu Bhakta Acharya"
+    ]
+  },
+  "group": "heritage",
+  "review": {
+    "status": "sourced",
+    "date": "2026-12-20"
+  },
+  "life": {
+    "born": {
+      "ad": "1814",
+      "bs": "1871-03-29",
+      "place": "चुँदी रम्घा, तनहुँ",
+      "note": "मोतीराम भट्टले वि.सं. १८६९ लेखेका थिए; १८७१ असार २९ भानुभक्तकी नातिनी विष्णुमायादेवीले दिएको मिति हो।",
+      "sources": [
+        "hutt",
+        "nai"
+      ]
+    },
+    "died": {
+      "ad": "1868",
+      "bs": "1925-06-06",
+      "sources": [
+        "hutt",
+        "nai"
+      ]
+    }
+  },
+  "biography": {
+    "ne": [
+      {
+        "text": "भानुभक्त आचार्य तनहुँको चुँदी रम्घामा धनञ्जय र धर्मावतीदेवीका छोराका रूपमा जन्मिए। उनले हजुरबुबा श्रीकृष्ण आचार्यसँग शिक्षा पाए।",
+        "sources": [
+          "nai"
+        ]
+      },
+      {
+        "text": "नरेन्द्रराज प्रसाईंको जीवनीअनुसार भानुभक्तले ३७ वर्षको उमेरमा सरकारी जागिर पाए, तर दुई वर्षमै त्यो जागिर गयो। सरकारी रकम हिनामिनाको अभियोगमा उनी पाँच महिना कुमारीचोकमा थुनिए, र त्यहीँ उनले रामायणका अयोध्या, अरण्य, किष्किन्धा र सुन्दर काण्ड पद्यमा अनुवाद गरे।",
+        "sources": [
+          "nai"
+        ]
+      },
+      {
+        "text": "सरल, बोलीचालीको नेपालीमा उतारिएको रामायण उनको प्रमुख कृति हो। माइकल हटका अनुसार नेपाली भाषामा यसअघि यस्तो काम भएको थिएन, र नेपालीलाई साहित्यिक भाषा बनाउन भानुभक्तको भूमिका आधारभूत रह्यो। त्यसैले उनलाई ‘आदिकवि’ भनिन्छ, यद्यपि नेपालीमा कविता लेख्ने उनी पहिलो व्यक्ति थिएनन्।",
+        "sources": [
+          "hutt"
+        ]
+      },
+      {
+        "text": "रामायण भानुभक्तको जीवनकालमा छापिएन। मोतीराम भट्टको प्रयासमा यो सन् १८८७ मा प्रकाशित भयो। ‘प्रश्नोत्तर’, ‘भक्तमाला’, ‘वधूशिक्षा’ र ‘रामगीता’ उनका अन्य कृति हुन्; ‘रामगीता’ उनले मृत्युअघि बिरामी अवस्थामा छोरा रमानाथलाई टिपाएका थिए।",
+        "sources": [
+          "hutt",
+          "nai"
+        ]
+      }
+    ],
+    "en": [
+      {
+        "text": "Bhanubhakta Acharya was born at Chundi Ramgha in Tanahun, the son of Dhananjaya and Dharmavati Devi. He was taught by his grandfather, Shrikrishna Acharya.",
+        "sources": [
+          "nai"
+        ]
+      },
+      {
+        "text": "According to Narendra Raj Prasai’s biography, he entered government service at 37 but lost the post within two years. Accused of misusing government money, he was held for five months at Kumarichok, where he translated the Ayodhya, Aranya, Kishkindha and Sundara books of the Ramayana into verse.",
+        "sources": [
+          "nai"
+        ]
+      },
+      {
+        "text": "That Ramayana, in simple and idiomatic Nepali, is his major work. Michael Hutt writes that it had no known precedent in the language and that Bhanubhakta played a fundamental role in making Nepali a literary language. He is honoured as the adikavi, or founder poet, although he was not the first person to write Nepali verse.",
+        "sources": [
+          "hutt"
+        ]
+      },
+      {
+        "text": "The Ramayana was not printed in his lifetime. It was published in 1887 through the efforts of Motiram Bhatta. His other works are Prashnottar, Bhaktamala, Vadhushiksha and Ramgita, the last of which he dictated to his son Ramanath during his final illness.",
+        "sources": [
+          "hutt",
+          "nai"
+        ]
+      }
+    ]
+  },
+  "recognition": [
+    {
+      "title": "आदिकवि",
+      "text": "नेपालीलाई साहित्यिक भाषा बनाउन मूलभूत भूमिका खेलेकाले उनलाई आदिकवि भनेर सम्मान गरिन्छ, यद्यपि नेपालीमा कविता लेख्ने उनी पहिलो व्यक्ति होइनन्।",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "सरल नेपालीमा रामायण",
+      "text": "उनको रामायण सरल र बोलीचालीको नेपालीमा छ। हटका अनुसार यो भाषामा त्यसअघि यस्तो कृति थिएन, र पछिका लेखकका लागि यो नमुना बन्यो।",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "आज पनि प्रिय",
+      "text": "हटले यसलाई नेपाली साहित्यका सबैभन्दा महत्त्वपूर्ण र मन पराइएका कृतिमध्ये एक मानेका छन्।",
+      "sources": [
+        "hutt"
+      ]
+    }
+  ],
+  "books": [
+    {
+      "title": "रामायण",
+      "title_roman": "Ramayana",
+      "featured": true,
+      "form": "mahakavya",
+      "kind": "महाकाव्य",
+      "description": "सात काण्डमा रामकथा। कवि बितेको झन्डै दुई दशकपछि मोतीराम भट्टले पूरा छपाए; बालकाण्ड मात्र वि.सं. १९४१ मै निस्किएको थियो।",
+      "first_published": {
+        "ad": 1887,
+        "bs": 1944
+      },
+      "work": "ramayana",
+      "cover": {
+        "file": "cover_ramayana.jpg",
+        "width": 392,
+        "height": 640,
+        "sha256": "21d5bfe47eef672588767f07c4163bac34b7ea8cf7ede11438a3c7b337aeda92",
+        "kind": "title-page",
+        "alt": "‘भानुभक्तको रामायण’ को मुखपृष्ठ, नेपाली साहित्य सम्मेलन, दार्जीलिङ, दोस्रो संस्करण, सन् १९५४",
+        "creator": null,
+        "date": "नेपाली साहित्य सम्मेलन, दार्जीलिङ, दोस्रो संस्करण, सन् १९५४",
+        "credit": "इन्टरनेट आर्काइभको स्क्यान",
+        "source_url": "https://archive.org/details/utcw-bhanubhakta-ko-ramayana-by-bhanubhakta-acharya-sur",
+        "identification": "Title page of the second Darjeeling edition edited by Surya Bikram Gyawali; not the 1887 first edition.",
+        "rights": {
+          "status": "public-domain",
+          "label": "सार्वजनिक डोमेन",
+          "basis": "Printed lettering, a type border and the publisher’s emblem, published more than 50 years ago."
+        }
+      },
+      "sources": [
+        "hutt",
+        "nai",
+        "ram54"
+      ]
+    },
+    {
+      "title": "प्रश्नोत्तर",
+      "form": "khandakavya",
+      "kind": "लघुकाव्य",
+      "work": "prashnottaramala",
+      "sources": [
+        "nai"
+      ]
+    },
+    {
+      "title": "भक्तमाला",
+      "form": "khandakavya",
+      "kind": "लघुकाव्य",
+      "work": "bhaktamala",
+      "sources": [
+        "nai"
+      ]
+    },
+    {
+      "title": "वधूशिक्षा",
+      "form": "khandakavya",
+      "kind": "लघुकाव्य",
+      "work": "badhushiksha",
+      "sources": [
+        "nai"
+      ]
+    },
+    {
+      "title": "रामगीता",
+      "form": "khandakavya",
+      "kind": "अनुवाद",
+      "note": "अन्तिम बिरामीका बेला छोरा रमानाथलाई टिपाएको।",
+      "sources": [
+        "nai"
+      ]
+    }
+  ],
+  "famous_works": [
+    {
+      "title": "घाँसी",
+      "kind": "कविता",
+      "description": "गरिब घाँसीले कुवा खनाएको देखेर आफूले कीर्ति नराखेकोमा कविलाई लागेको ग्लानि।",
+      "work": "ghasi",
+      "sources": [
+        "text_ghasi"
+      ]
+    },
+    {
+      "title": "वधूशिक्षा",
+      "kind": "लघुकाव्य",
+      "description": "घरगृहस्थीमा बुहारीको आचरणबारे उपदेश, आफ्नो युगको सामाजिक सोच देखाउने रचना।",
+      "work": "badhushiksha",
+      "sources": [
+        "nai",
+        "text_badhu"
+      ]
+    },
+    {
+      "title": "भक्तमाला",
+      "kind": "लघुकाव्य",
+      "description": "यमराजसँग गरेको भक्तिको प्रतिज्ञा बिर्सिएकोमा पछुताउने भक्तिकाव्य।",
+      "work": "bhaktamala",
+      "sources": [
+        "nai",
+        "text_bhakta"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "hutt",
+      "citation": "Michael James Hutt, Himalayan Voices: An Introduction to Modern Nepali Literature (Berkeley: University of California Press, 1991), pp. 5–6.",
+      "url": "https://publishing.cdlib.org/ucpressebooks/view?docId=ft729007x1&brand=ucpress",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "nai",
+      "citation": "नरेन्द्रराज प्रसाईं, ‘भानुभक्त आचार्य’ र ‘मोतीराम भट्ट’, नइ एकेडेमी (nai.com.np)।",
+      "url": "https://nai.com.np/भानुभक्त-आचार्य/",
+      "lang": "ne",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "ram54",
+      "citation": "सूर्यविक्रम ज्ञवाली (सम्पा.), भानुभक्तको रामायण, दोस्रो संस्करण (दार्जीलिङ: नेपाली साहित्य सम्मेलन, सन् १९५४), मुखपृष्ठ।",
+      "lang": "ne",
+      "url": "https://archive.org/details/utcw-bhanubhakta-ko-ramayana-by-bhanubhakta-acharya-sur",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "text_bhakta",
+      "citation": "‘भक्तमाला’; यस अभिलेखमा रहेको पाठ।",
+      "lang": "ne"
+    },
+    {
+      "id": "text_ghasi",
+      "citation": "‘घाँसी’; यस अभिलेखमा रहेको पाठ।",
+      "lang": "ne"
+    },
+    {
+      "id": "text_badhu",
+      "citation": "‘वधूशिक्षा’; यस अभिलेखमा रहेको पाठ।",
+      "lang": "ne"
+    }
+  ],
+  "research_notes": [
+    "Birth: Motiram Bhatta wrote 1869 BS; Bhanubhakta's granddaughter Vishnumaya Devi published 29 Asar 1871 BS in 1998 BS, with a horoscope whose authenticity Prasai questions. 13 July 1814 is the commonly printed Gregorian date, not verified here: the repository's BS table starts in 1975 BS.",
+    "Portrait omitted. The circulating pictures are later artists' impressions, not likenesses from life. The 1950 painting on Commons is credited to a named painter whose year of death, and so whose copyright term, was not established.",
+    "The attribution of the short poem घाँसी rests on Motiram Bhatta’s biography, whose reliability Hutt questions.",
+    "A picture supplied as a portrait is a modern painting by an unknown artist, so it was not used.",
+    "The Madan Puraskar Pustakalaya catalogue and kavitakosh.org refused automated access, so neither could be checked."
+  ]
+}

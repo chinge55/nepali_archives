@@ -36,6 +36,7 @@ def build(
     build_date: date | None = None,
     reader_assistance: bool = False,
     reader_endpoint: str = "",
+    draft_profiles: bool = False,
 ) -> BuildStats:
     """Build the site and preserve the historical command's status output."""
     context = BuildContext.for_root(
@@ -45,6 +46,7 @@ def build(
         build_date=build_date,
         reader_assistance=reader_assistance,
         reader_endpoint=reader_endpoint,
+        draft_profiles=draft_profiles,
     )
     result = build_site(
         context,
@@ -98,6 +100,8 @@ def main() -> None:
     parser.add_argument("--reader-assistance", action="store_true",
                         help="Enable the local literary explanation prototype (mock provider).")
     parser.add_argument("--reader-endpoint", default="", help="Enable the HTTP reader provider at this /api/explain URL.")
+    parser.add_argument("--draft-profiles", action="store_true",
+                        help="Local preview: also show writer profiles not yet marked reviewed.")
     arguments = parser.parse_args()
     build(
         arguments.archive_base,
@@ -105,6 +109,7 @@ def main() -> None:
         build_date=arguments.date,
         reader_assistance=arguments.reader_assistance,
         reader_endpoint=arguments.reader_endpoint,
+        draft_profiles=arguments.draft_profiles,
     )
 
 

@@ -1,0 +1,293 @@
+{
+  "id": "gopalaprasad_rimal",
+  "names": {
+    "ne": "गोपालप्रसाद रिमाल",
+    "roman": "Gopal Prasad Rimal",
+    "also": [
+      "Gopalprasad Rimal",
+      "गोपाल प्रसाद रिमाल"
+    ]
+  },
+  "group": "heritage",
+  "review": {
+    "status": "sourced",
+    "date": "2026-12-20"
+  },
+  "life": {
+    "born": {
+      "ad": "1918-05-31",
+      "bs": "1975-02-18",
+      "place": "लगनटोल, काठमाडौँ",
+      "note": "केही स्रोतमा सन् १९१७ पनि पाइन्छ।",
+      "sources": [
+        "hutt",
+        "collegenp"
+      ]
+    },
+    "died": {
+      "ad": "1973-10-24",
+      "bs": "2030-07-08",
+      "place": "काठमाडौँ",
+      "sources": [
+        "hutt",
+        "collegenp"
+      ]
+    }
+  },
+  "biography": {
+    "ne": [
+      {
+        "text": "गोपालप्रसाद रिमाल काठमाडौँको लगनटोलमा उमाकान्त र आदित्यकुमारी रिमालका छोराका रूपमा जन्मिए। उनले दरबार हाई स्कुल र त्रिचन्द्र कलेजमा पढे।",
+        "sources": [
+          "collegenp"
+        ]
+      },
+      {
+        "text": "माइकल हटका अनुसार रिमाललाई पहिलो ‘क्रान्तिकारी’ नेपाली कवि र छन्द त्याग्ने पहिलो कविका रूपमा सम्झिइन्छ। सन् १९३५ मा गोरखापत्रमा छापिएको ‘कविको गान’ लाई मुक्त छन्दको पहिलो नेपाली कविता भनियो। उनको सबैभन्दा प्रसिद्ध कविता ‘आमाको सपना’ हो, जसमा आमा नेपालको प्रतीक हुन्।",
+        "sources": [
+          "hutt"
+        ]
+      },
+      {
+        "text": "राणा शासनको विरोधमा उनी खुलेर लागे। सन् १९४१ मा राजनीतिक कार्यकर्तालाई मृत्युदण्ड दिइएपछि उनले युवा कविहरूलाई जम्मा गरी पशुपतिनाथ र शोभाभगवतीमा भजन गाएर विरोध गरे। दुई महिनामै उनलाई ‘शारदा’ को सम्पादकबाट हटाइयो, र उनी पटक-पटक थुनिए।",
+        "sources": [
+          "hutt"
+        ]
+      },
+      {
+        "text": "सन् १९५०–५१ को क्रान्तिले उनी उत्साहित भए, तर त्यसपछिको राजनीतिक कलहले निराश बने। उनी लामो समय राँचीको मानसिक अस्पतालमा रहे। ‘आमाको सपना’ सङ्ग्रहले मदन पुरस्कार पायो।",
+        "sources": [
+          "hutt",
+          "collegenp"
+        ]
+      }
+    ],
+    "en": [
+      {
+        "text": "Gopal Prasad Rimal was born in Lagan Tol, Kathmandu, the son of Umakanta and Adityakumari Rimal. He studied at Durbar High School and Tri-Chandra College.",
+        "sources": [
+          "collegenp"
+        ]
+      },
+      {
+        "text": "Michael Hutt writes that he is remembered as the first “revolutionary” Nepali poet and the first to reject metre. “Kaviko Gan” (The Poet’s Song), printed in Gorkhapatra in 1935, was acclaimed as the first Nepali poem in free verse. His most famous poem is “Amako Sapna” (A Mother’s Dream), in which the mother stands for Nepal.",
+        "sources": [
+          "hutt"
+        ]
+      },
+      {
+        "text": "He openly opposed Rana rule. After a number of political agitators were executed in 1941, he gathered young poets to sing hymns in protest at the Pashupatinath and Shobha Bhagavati shrines. He was removed as editor of Sharada after two months and was imprisoned several times.",
+        "sources": [
+          "hutt"
+        ]
+      },
+      {
+        "text": "The revolution of 1950–51 delighted him, but the factional politics that followed left him disillusioned. He spent a long period in the asylum at Ranchi. His collection Amako Sapna won the Madan Puraskar.",
+        "sources": [
+          "hutt",
+          "collegenp"
+        ]
+      }
+    ]
+  },
+  "portrait": {
+    "file": "portrait.jpg",
+    "width": 434,
+    "height": 420,
+    "sha256": "0128f8c5f9fdb1f26d1dc4669aabfaac91fe5f4915a309f9394a07f542baa045",
+    "kind": "photograph",
+    "alt": "कालो टोपी र कोट लगाएका गोपालप्रसाद रिमालको खैरो रङको पुरानो तस्बिर",
+    "creator": null,
+    "date": "सन् १९७३ वा त्यसअघि",
+    "credit": "विकिमिडिया कमन्समार्फत",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gopal_Prasad_Rimal.jpg",
+    "identification": "Wikimedia Commons identifies the sitter. Kantipur daily printed the same photograph with Abhi Subedi's article on Rimal (21 November 2020). The file is unaltered from Commons; its original print has not been traced.",
+    "rights": {
+      "status": "public-domain",
+      "label": "सार्वजनिक डोमेन (नेपाल)",
+      "basis": "Nepal's Copyright Act 2059, section 14(5), protects a photographic work for 25 years from the year it was made. The sitter is photographed alive and died in 1973, so the photograph was made no later than that year and the term has long expired. The photographer is not recorded."
+    }
+  },
+  "recognition": [
+    {
+      "title": "गद्य कविताका अग्रणी",
+      "text": "‘कविको गान’ (सन् १९३५) लाई मुक्त लयको पहिलो नेपाली कविता मानियो। सन् १९३० को दशकको अन्त्यसम्ममा छन्द पूरै छोड्ने पहिलो नेपाली कवि उनै भए।",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "पहिलो ‘क्रान्तिकारी’ कवि",
+      "text": "राणा शासनको अन्यायविरुद्ध उनले कविताबाट आवाज उठाए र पटक-पटक थुनिए। उनका कवितामा नेपाल प्रायः छोराको प्रतीक्षा गर्ने आमा बनेर आउँछ।",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "मदन पुरस्कार",
+      "text": "एक मात्र कवितासङ्ग्रह ‘आमाको सपना’ ले मदन पुरस्कार पायो।",
+      "sources": [
+        "hutt",
+        "collegenp"
+      ]
+    },
+    {
+      "title": "नाटककार",
+      "text": "उनका नाटकमध्ये ‘मसान’ विशेष चर्चित भयो।",
+      "sources": [
+        "hutt"
+      ]
+    }
+  ],
+  "books": [
+    {
+      "title": "आमाको सपना",
+      "title_roman": "Amako Sapana",
+      "title_en": "A Mother’s Dream",
+      "featured": true,
+      "form": "poetry",
+      "kind": "कवितासङ्ग्रह",
+      "description": "रिमालको एक मात्र कवितासङ्ग्रह। आमा, विद्रोह र आउने युगको आशा यसका मूल विषय हुन्।",
+      "first_published": {
+        "ad": 1962
+      },
+      "cover_missing": "Checked 2026-12-20: the archive’s own scans, the Internet Archive and Wikimedia Commons hold no cover of this book. Bookshop images of modern editions exist but carry no licence.",
+      "collection": "आमाको सपना",
+      "sources": [
+        "hutt",
+        "collegenp"
+      ]
+    },
+    {
+      "title": "मसान",
+      "title_roman": "Masan",
+      "title_en": "Cremation Ground",
+      "featured": true,
+      "form": "drama",
+      "kind": "सामाजिक नाटक",
+      "description": "नेपाली भाषानुवाद परिषद्‌मा जागिरे हुँदा लेखिएको, रिमालको सबैभन्दा चर्चित नाटक।",
+      "first_published": {
+        "ad": 1946
+      },
+      "work": "masan",
+      "note": "लेखकको ‘दुई कुरा’ मा वि.सं. २००२ माघ ७ मिति छ।",
+      "cover": {
+        "file": "cover_masan.jpg",
+        "width": 416,
+        "height": 640,
+        "sha256": "454d47b4cf17f9341735d0b79e295db7f399a7d12216d761e59a57b7248a95c3",
+        "kind": "printed-cover",
+        "alt": "‘मसान’ को आवरण, साझा प्रकाशन संस्करण",
+        "creator": "टेकवीर मुखिया",
+        "date": "साझा प्रकाशन, सत्रौँ संस्करण, वि.सं. २०५८",
+        "credit": "यस अभिलेखमा रहेको स्क्यान",
+        "source_url": "https://www.nepaliarchives.org/authors/gopalaprasad_rimal/masan/",
+        "identification": "First page of the complete scan of this edition held and published by the archive; title and author are printed on it; the imprint page names the cover artist.",
+        "rights": {
+          "status": "archive-scan",
+          "label": "अभिलेखमै उपलब्ध स्क्यानको आवरण; आवरणकलाको अधिकार सम्बन्धित धारकमा हुन सक्छ",
+          "basis": "Reduced image of a page the archive already publishes in full. The cover art is not claimed to be in the public domain."
+        }
+      },
+      "sources": [
+        "hutt",
+        "masan"
+      ]
+    },
+    {
+      "title": "यो प्रेम",
+      "form": "drama",
+      "kind": "नाटक",
+      "publisher": "साझा प्रकाशन",
+      "sources": [
+        "thuprai"
+      ]
+    }
+  ],
+  "famous_works": [
+    {
+      "title": "आमाको सपना",
+      "title_en": "A Mother’s Dream",
+      "kind": "कविता",
+      "description": "अन्यायसँग लड्न ‘ऊ’ पक्कै आउने विश्वास दिलाउने आमा र छोराको संवाद। रिमालको सबैभन्दा प्रसिद्ध कविता।",
+      "work": "amako_sapana",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "कविको गान",
+      "title_en": "The Poet’s Song",
+      "kind": "कविता",
+      "description": "सन् १९३५ मा गोरखापत्रमा छापिएको, नेपालीको पहिलो मुक्त लयको कविता मानिएको रचना।",
+      "work": "kabiko_gan",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "परिवर्तन",
+      "title_en": "A Change",
+      "kind": "कविता",
+      "description": "सन् १९५०–५१ को क्रान्तिले राणा शासन ढाल्दाको उल्लास।",
+      "work": "paribartan",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "तिमी को ?",
+      "title_en": "Who Are You?",
+      "kind": "कविता",
+      "description": "क्रान्तिपछिको गुटबन्दीले दिएको निराशाको कविता।",
+      "work": "timi_ko",
+      "sources": [
+        "hutt"
+      ]
+    },
+    {
+      "title": "आमाको वेदना",
+      "title_en": "A Mother’s Pain",
+      "kind": "कविता",
+      "description": "आमा र आउने मुक्तिदाताको विषयलाई फेरि उठाउने कविता।",
+      "work": "amako_bedana",
+      "sources": [
+        "hutt"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "hutt",
+      "citation": "Michael James Hutt, Himalayan Voices: An Introduction to Modern Nepali Literature (Berkeley: University of California Press, 1991), “Gopalprasad Rimal (1918–1973)”, pp. 74–76 and bibliography.",
+      "url": "https://publishing.cdlib.org/ucpressebooks/view?docId=ft729007x1&brand=ucpress",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "collegenp",
+      "citation": "“Gopal Prasad Rimal: Biography, Literary Career, Works and Contributions”, CollegeNP, 18 October 2026, citing the records of the Madan Puraskar Guthi.",
+      "url": "https://www.collegenp.com/biography/gopal-prasad-rimal-biography",
+      "lang": "en",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "masan",
+      "citation": "गोपालप्रसाद रिमाल, ‘दुई कुरा’, मसान, सत्रौँ संस्करण (साझा प्रकाशन, वि.सं. २०५८); यस अभिलेखमा रहेको प्रति।",
+      "lang": "ne",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "thuprai",
+      "citation": "थुप्रै (thuprai.com), गोपालप्रसाद रिमालका पुस्तकको विवरण।",
+      "lang": "ne",
+      "url": "https://thuprai.com/author/gopal-prasad-rimal/",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "research_notes": [
+    "Birth: 18 Jeth 1975 BS converts to 31 May 1918, agreeing with Hutt. The registry and Wikipedia give 1917.",
+    "The Guthi's own site could not be opened; its records are cited through CollegeNP.",
+    "Madan Puraskar: 2019 BS in most accounts, 2020 BS in some, so the page gives no year.",
+    "The Madan Puraskar Pustakalaya catalogue and kavitakosh.org refused automated access, so neither could be checked."
+  ]
+}

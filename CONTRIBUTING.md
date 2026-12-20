@@ -44,9 +44,29 @@ source file, then open a PR. Conventions the validator checks for you:
   standalone line is a section heading (put a blank line before the next block); verse vs prose
   is decided by `genre[0]` (`nibandha`/`upanyas`/`katha`/`natak` → prose, else verse).
 
-Adding a **new author** may also need a small maintainer code change when custom life dates
-are wanted (the optional display registry lives in `pipeline/sitegen/config.py`) — please
-open an issue and we'll wire it. Names otherwise fall back to the work metadata automatically.
+A **new author** gets a page automatically from the work metadata. To give them life dates, a
+biography, a portrait or a book list, add an optional writer profile (below); no code change
+is needed.
+
+### 3. Add or improve a writer profile
+Create `archives/authors/<author>/author.json`, with any images beside it. It must validate
+against [`author.schema.json`](./author.schema.json). Every part is optional.
+
+- **Cite everything.** Each date, biography paragraph and book lists the `sources` it rests on.
+  Where sources disagree, say so in `note` or `research_notes`.
+- **Write biographies yourself**, in Nepali and, if you can, English. Don't copy published text.
+- **Images need confirmed rights**, a source, and an account of how the person was identified.
+  AI-generated or unverified portraits are not accepted. If a cover's rights are unclear, leave
+  `cover` out and the site draws a typographic one.
+- **Books are books.** List a title under `books` only when a source shows it was published as
+  one, with its `form`. Put single poems, stories and essays under `famous_works`. Mark the
+  main books `featured`; each needs a `description` and either a `cover` or a `cover_missing`
+  note saying where you looked.
+- **Living writers:** use only a biography and photo they supplied or approved.
+- Start with `"review": {"status": "draft"}`. Drafts are checked but not published. `sourced`
+  (with a date) publishes a profile whose every claim is cited but which nobody has yet signed
+  off. `reviewed` is for a person who has checked the facts against the sources. Preview a draft with
+  `python3 pipeline/build_site.py --draft-profiles`.
 
 ## Rights — read before submitting
 
