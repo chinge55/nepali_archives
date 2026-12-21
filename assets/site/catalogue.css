@@ -129,3 +129,15 @@
   .catalogue-home .home-intro { font-size: .95rem; margin-block: .9rem 1.6rem; }
   .catalogue-home .library-link { padding-top: 1.3rem; }
 }
+
+/* Keep genre links from briefly wrapping to an extra row during the font swap.
+   Only the local fallback is scaled. The archive font keeps its original metrics. */
+@font-face {
+  font-family: "Archive index fallback";
+  src: local("NotoSerifDevanagari-Regular"), local("Noto Serif Devanagari Regular");
+  unicode-range: U+0900-097F;
+  size-adjust: 95%;
+}
+.catalogue-page .section-index a {
+  font-family: "Noto Serif Devanagari", "Archive index fallback", "Mukta", "Kalimati", Georgia, "Times New Roman", serif;
+}
