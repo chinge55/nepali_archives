@@ -1,0 +1,142 @@
+{
+  "id": "shakuntala_natak",
+  "title": "शकुन्तला नाटक",
+  "title_roman": "Shakuntala Natak",
+  "subtitle": null,
+  "author": {
+    "id": "shambhuprasad_dhungyal",
+    "name": "शम्भुप्रसाद ढुंग्याल",
+    "name_roman": "Shambhu Prasad Dhungyal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "natak",
+    "drama"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "साझा प्रकाशन",
+  "description": "शम्भुप्रसाद ढुंग्याल's seven-act Nepali play after Kalidasa's Abhijnanashakuntalam, in prose with ghazals and verse, opening with his own भूमिका. The closing pages, lost from the second edition, were restored in this edition from the Kesar Library copy and are Dhungyal's text. Two asterisk glosses (in the sixth act) are the author's and are kept, each after its speech. A numbered note on मालिनी and शुकताल in the fifth act may be the editor's and is left out. The scan clips margins on two pages; the lost text is marked […]. The editor कमल दीक्षित's matter (प्रकाशकीय, सम्पादकीय, notes) is not included. Print damaged in the source is marked […] / [?] in the text; see text.gaps.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1929; long in the public domain (Nepal's Copyright Act 2059: life + 50 years)."
+  },
+  "source": {
+    "name": "शकुन्तला नाटक, तेस्रो संस्करण वि.सं. २०५१, सं. कमल दीक्षित (पृ. ६–२१६ and the unnumbered भूमिका and प्रस्तावना) — साझा प्रकाशन; E-Pustakalaya digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "shakuntala_natak.pdf",
+    "html": null
+  },
+  "pages": 218,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null,
+    "gaps": [
+      {
+        "status": "open",
+        "checked_in": "शकुन्तला नाटक.pdf (sha256 3915c283…, E-Pustakalaya digitized copy), 300–400 dpi renders and 3–5× crops; reconcilers, crop-check verifiers and coordinator. The duplicate scans PDF 12–13 and 46–47 were compared where the main scan is clipped.",
+        "checked_on": "2026-12-19",
+        "id": "gap-1",
+        "marker": "[…]",
+        "context": "[…] कान दिएर ससंभ्रम",
+        "page": 45,
+        "folio": "३३",
+        "cause": "trimmed",
+        "extent": "The scan clips the left margin: the start of this stage direction (its opening parenthesis and probably its subject) is lost. The duplicate scan PDF 47 is clipped the same way.",
+        "conjecture": null
+      },
+      {
+        "status": "open",
+        "checked_in": "शकुन्तला नाटक.pdf (sha256 3915c283…, E-Pustakalaya digitized copy), 300–400 dpi renders and 3–5× crops; reconcilers, crop-check verifiers and coordinator. The duplicate scans PDF 12–13 and 46–47 were compared where the main scan is clipped.",
+        "checked_on": "2026-12-19",
+        "id": "gap-2",
+        "marker": "[…]",
+        "context": "[…]ज- (मनमनै) धत्तेरिका",
+        "page": 45,
+        "folio": "३३",
+        "cause": "trimmed",
+        "extent": "The scan clips the left margin: only the last letter ज of this speaker label is visible.",
+        "conjecture": "राज- (the king), from the speech; not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "शकुन्तला नाटक.pdf (sha256 3915c283…, E-Pustakalaya digitized copy), 300–400 dpi renders and 3–5× crops; reconcilers, crop-check verifiers and coordinator. The duplicate scans PDF 12–13 and 46–47 were compared where the main scan is clipped.",
+        "checked_on": "2026-12-19",
+        "id": "gap-3",
+        "marker": "[…]",
+        "context": "[…] आर्य ! हामीहरू",
+        "page": 45,
+        "folio": "३३",
+        "cause": "trimmed",
+        "extent": "The scan clips the left margin: this speech's speaker label is lost entirely.",
+        "conjecture": null
+      },
+      {
+        "status": "open",
+        "checked_in": "शकुन्तला नाटक.pdf (sha256 3915c283…, E-Pustakalaya digitized copy), 300–400 dpi renders and 3–5× crops; reconcilers, crop-check verifiers and coordinator. The duplicate scans PDF 12–13 and 46–47 were compared where the main scan is clipped.",
+        "checked_on": "2026-12-19",
+        "id": "gap-4",
+        "marker": "[…]",
+        "context": "अपराधिनी गर्दिन । […]",
+        "page": 96,
+        "folio": "८२",
+        "cause": "trimmed",
+        "extent": "The scan cuts off the right edge of the line: the end of the line is lost (a fragment like १ is visible).",
+        "conjecture": null
+      },
+      {
+        "status": "open",
+        "checked_in": "शकुन्तला नाटक.pdf (sha256 3915c283…, E-Pustakalaya digitized copy), 300–400 dpi renders and 3–5× crops; reconcilers, crop-check verifiers and coordinator. The duplicate scans PDF 12–13 and 46–47 were compared where the main scan is clipped.",
+        "checked_on": "2026-12-19",
+        "id": "gap-5",
+        "marker": "[…]",
+        "context": "कञ्चट चकाउ[…]",
+        "page": 96,
+        "folio": "८२",
+        "cause": "trimmed",
+        "extent": "The scan cuts off the right edge: the rest of the word is lost.",
+        "conjecture": null
+      },
+      {
+        "status": "open",
+        "checked_in": "शकुन्तला नाटक.pdf (sha256 3915c283…, E-Pustakalaya digitized copy), 300–400 dpi renders and 3–5× crops; reconcilers, crop-check verifiers and coordinator. The duplicate scans PDF 12–13 and 46–47 were compared where the main scan is clipped.",
+        "checked_on": "2026-12-19",
+        "id": "gap-6",
+        "marker": "[…]",
+        "context": "यो द[…]",
+        "page": 96,
+        "folio": "८२",
+        "cause": "trimmed",
+        "extent": "The scan cuts off the right edge: the rest of the word is lost.",
+        "conjecture": null
+      },
+      {
+        "status": "open",
+        "checked_in": "शकुन्तला नाटक.pdf (sha256 3915c283…, E-Pustakalaya digitized copy), 300–400 dpi renders and 3–5× crops; reconcilers, crop-check verifiers and coordinator. The duplicate scans PDF 12–13 and 46–47 were compared where the main scan is clipped.",
+        "checked_on": "2026-12-19",
+        "id": "gap-7",
+        "marker": "[…]",
+        "context": "उचित होला के[…]",
+        "page": 96,
+        "folio": "८२",
+        "cause": "trimmed",
+        "extent": "The scan cuts off the right edge: the rest of the line is lost.",
+        "conjecture": null
+      }
+    ]
+  },
+  "formats": {
+    "pdf": "shakuntala_natak.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

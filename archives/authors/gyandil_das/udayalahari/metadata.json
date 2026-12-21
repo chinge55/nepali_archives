@@ -1,0 +1,48 @@
+{
+  "id": "udayalahari",
+  "title": "उदयलहरी",
+  "title_roman": "Udayalahari",
+  "subtitle": null,
+  "author": {
+    "id": "gyandil_das",
+    "name": "ज्ञानदिल दास",
+    "name_roman": "Gyandil Das"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "2007 AD",
+  "publisher": "Sahitya Akademi (Sant Jnandildas by Kitab Singh Rai)",
+  "description": "Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1883; long in the public domain (Nepal's Copyright Act 2059: life + 50 years)."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/udayalahari/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}
