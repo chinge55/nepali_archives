@@ -50,7 +50,15 @@ AUTHORS = {
     "baburam_acharya": ("बाबुराम आचार्य", "Baburam Acharya", "1888–1972"),
     "guruprasad_mainali": ("गुरुप्रसाद मैनाली", "Guru Prasad Mainali", "1900–1971"),
     "jagannath_upadhyay_guraganyin": ("जगन्नाथ उपाध्याय गुरागाञीं", "Jagannath Upadhyaya Guragāñī", "1900–1966"),
+    "shankar_lamichhane": ("शङ्कर लामिछाने", "Shankar Lamichhane", "1928–1976"),
+    "gyandil_das": ("ज्ञानदिल दास", "Gyandil Das", "1821–1883"),
+    "tarini_prasad_koirala": ("तारिणीप्रसाद कोइराला", "Tarini Prasad Koirala", "1922–1974"),
     "shilaj_baral": ("शिलज बराल", "Shilaj Baral", ""),
+    "shambhuprasad_dhungyal": ("शम्भुप्रसाद ढुंग्याल", "Shambhu Prasad Dhungyal", "1885–1929"),
+    "sundarananda_banda": ("सुन्दरानन्द बाँडा", "Sundarananda Banda", "c. 1793–1833"),
+    "haridas": ("कवि हरिदास", "Kavi Haridas", "1871–"),
+    "pahalman_singh_swar": ("पहलमानसिंह स्वाँर", "Pahalman Singh Swar", "1878–1934"),
+    "agyat": ("अज्ञात", "Anonymous", ""),
 }
 
 PROSE_GENRES = {"upanyas", "natak", "katha", "nibandha"}
@@ -68,7 +76,15 @@ AUTHOR_GROUPS = {
     "baburam_acharya": "heritage",
     "guruprasad_mainali": "heritage",
     "jagannath_upadhyay_guraganyin": "heritage",
+    "shankar_lamichhane": "heritage",
+    "gyandil_das": "heritage",
+    "tarini_prasad_koirala": "heritage",
     "shilaj_baral": "contributions",
+    "shambhuprasad_dhungyal": "heritage",
+    "sundarananda_banda": "heritage",
+    "haridas": "heritage",
+    "pahalman_singh_swar": "heritage",
+    "agyat": "heritage",
 }
 
 AUTHOR_SECTIONS = {

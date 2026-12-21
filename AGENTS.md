@@ -67,7 +67,8 @@ relevant subset (`build_index.py` then `build_formats.py <dir>` then `build_site
 **Verify** (CI does this on PRs via `pipeline/validate.py`, sitegen unit/fixture tests,
 a dry-run build, and `pipeline/check_site_links.py site`): all
 `metadata.json` validate against `metadata.schema.json`; dir name == `id` == `[a-z0-9_-]`,
-author dir == `author.id`; `text.txt` non-empty Devanagari; `rights.status` ∈
+author dir == `author.id`; `text.txt` non-empty in its `script` (Devanagari, or Latin with a declared
+`language`); `rights.status` ∈
 {public-domain, permission-granted}; `build_site.py` runs clean.
 
 ## Conventions you must follow
@@ -86,6 +87,11 @@ author dir == `author.id`; `text.txt` non-empty Devanagari; `rights.status` ∈
   the first sentence, rich text can follow); `source` = `source.name` only when
   `source.url` is set, else null; `formats` = non-null format keys. Order is cosmetic
   (build_site re-sorts), so don't worry if it reshuffles.
+- **An author's own work in another language** (e.g. Devkota's English *Shakuntala*): `script: "Latin"`,
+  `language: "en"`, and `companion_of: "<host id>"` naming the same author's Nepali work. The site
+  lists it beneath that work (not as a separate entry), links the two pages both ways, marks only the
+  literary text `lang="en"` (site chrome stays Nepali), and treats all-capitals lines such as
+  `CANTO ONE` as chapter headings. It is the author's own text — never a translation by others.
 - **Reader introductions**: optional `summary` is reviewed Nepali context, separate from the
   original text. Without it, the site derives a factual author/genre/collection line.
   Genre introductions live in `pipeline/sitegen/introductions.py`.
@@ -198,6 +204,10 @@ author dir == `author.id`; `text.txt` non-empty Devanagari; `rights.status` ∈
 
 - Genuine **manuscript lacunae** exist (e.g. प्रमिथस: षष्ठ सर्ग jumps श्लोक १०→३३) —
   printed numbering gaps are faithful, not bugs. Preserve them.
+- **Damaged print** (ink loss, tears) is not a lacuna: mark it `[…]` (missing text) or
+  `[?]` (one unreadable character) in text.txt, never a guess, with a matching
+  `text.gaps` record — protocol in [`docs/gaps.md`](docs/gaps.md), enforced by
+  `validate.py`; `python3 pipeline/gaps.py` lists every open gap (the wanted list).
 - Agents mangle numbered verse in both directions: they **over-preserve garbled OCR
   numerals** (`रर`, `3१`) *and* **hallucinate numbers onto unnumbered sections**.
   Always verify numbering against the page image. (Full OCR-workflow lessons —

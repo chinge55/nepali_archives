@@ -40,7 +40,7 @@ source file, then open a PR. Conventions the validator checks for you:
   introduction stays separate from the original text and from `description`, which
   records source and collection information. Without a summary, the site can show
   only a generic catalogue introduction.
-- **`text.txt`** is non-empty Devanagari; blank lines separate stanzas/paragraphs; a short
+- **`text.txt`** is non-empty Devanagari (or Latin, for an author's own work in another language — see AGENTS.md); blank lines separate stanzas/paragraphs; a short
   standalone line is a section heading (put a blank line before the next block); verse vs prose
   is decided by `genre[0]` (`nibandha`/`upanyas`/`katha`/`natak` → prose, else verse).
 

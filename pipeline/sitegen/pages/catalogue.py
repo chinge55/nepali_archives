@@ -8,6 +8,36 @@ from ..introductions import GENRE_INTROS
 from ..text import devnum, esc
 
 
+
+def split_companions(items):
+    """Separate works listed beneath another work (``companion_of``) from the rest.
+
+    ``items`` are (work, meta) pairs; a companion whose host is not among them
+    stays a normal entry.
+    """
+    ids = {work["id"] for work, _ in items}
+    hosted = {}
+    for work, meta in items:
+        if meta.get("companion_of") in ids:
+            hosted.setdefault(meta["companion_of"], []).append((work, meta))
+    rest = [(work, meta) for work, meta in items
+            if not (meta.get("companion_of") in ids)]
+    return rest, hosted
+
+
+def companion_rows(hosted, work, href_for):
+    """The second line under a work: its companion in another language."""
+    rows = []
+    for other, meta in hosted.get(work["id"], []):
+        lang = meta.get("language") or "und"
+        label = "अङ्ग्रेजीमा" if lang == "en" else "अर्को भाषामा"
+        rows.append(
+            f'<a class="companion-row" href="{href_for(other)}">'
+            f'<span class="lang-tag">{label}</span> '
+            f'<span lang="{esc(lang)}">{esc(meta["title"])}</span></a>'
+        )
+    return "".join(rows)
+
 def write_catalogue_pages(context, page, assets, catalogue):
     page = partial(page, surface="catalogue")
     site = context.site
@@ -123,11 +153,14 @@ def write_catalogue_pages(context, page, assets, catalogue):
             author_name = catalogue.author_info(
                 author, author_items[0][1]
             )[0]
+            author_items, hosted = split_companions(author_items)
             list_items = "".join(
                 catalogue.work_list_item(
                     work,
                     meta,
                     f'../../authors/{author}/{esc(work["id"])}/',
+                    extra_html=companion_rows(
+                        hosted, work, lambda other, a=author: f'../../authors/{a}/{esc(other["id"])}/'),
                 )
                 for work, meta in author_items
             )
@@ -229,13 +262,14 @@ def write_catalogue_pages(context, page, assets, catalogue):
         )
         groups = []
         for genre in present:
-            items = sorted(
+            items, hosted = split_companions(sorted(
                 by_genre[genre], key=lambda item: item[1]["title"]
-            )
+            ))
             genre_name, genre_english = GENRE.get(genre, (genre, ""))
             list_items = "".join(
                 catalogue.work_list_item(
-                    work, meta, f'{esc(work["id"])}/'
+                    work, meta, f'{esc(work["id"])}/',
+                    extra_html=companion_rows(hosted, work, lambda other: f'{esc(other["id"])}/'),
                 )
                 for work, meta in items
             )

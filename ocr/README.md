@@ -451,10 +451,24 @@ through the normal agent loop, then claim and execute the corresponding QA
 node. After round 2, unresolved high-risk findings require human intervention.
 Claim `stage` only when `ready` actually exposes it.
 
-Before running `book stage`, the coordinator materializes the complete proposed
-source tree below `<run>/stage/archives/authors/...`: every `metadata.json` and
-`text.txt`, every per-work PDF slice, and the retained original scan. Canonical
-`archives/` paths remain untouched. Then build and verify the exact manifest:
+Once every section is reconciled, `book crops <run-id>` aligns each reconciled
+text with Tesseract's word boxes and writes `<run>/crops/`: `diffs.json`,
+numbered crop sheets of each word whose reading differs in a mark that page
+images are too small to show (ँ/ं, ब/व, झ/भ, ङ्क/ङ्ग), and `index.md`. A reader
+with image input decides each item from the ink.
+
+Before running `book stage`, `book materialize <run-id> <decisions.json>` writes
+the complete proposed source tree below `<run>/stage/archives/authors/...`:
+every `metadata.json` and `text.txt`, every per-work PDF slice, and the retained
+original scan. The decisions file (`book-materialize/v1`) declares every change
+to the reconciled texts — crop fixes, replacements, gap records, titles,
+description notes and source wording — and verifier repairs are applied from
+their results. Canonical `archives/` paths remain untouched.
+
+Check out the branch the book belongs on, then build and verify the exact
+manifest. `stage` records that branch in the manifest (and refuses `main` /
+`master` without `--allow-default-branch`); `promote` refuses to commit on any
+other branch:
 
 ```bash
 python -m archive_ocr book claim <run-id> stage --worker coordinator

@@ -1,0 +1,339 @@
+{
+ "source": "E-Pustakalaya (pustakalaya.org), Nepali Literature collection, surveyed 2026-12-19",
+ "note": "Edited or anonymous old texts whose main text is public domain (or unresolved). Editors' introductions, notes and translations are never included.",
+ "items": [
+  {
+   "title": "जंगबहादुरको बेलाइत यात्रा",
+   "url": "https://pustakalaya.org/documents/detail/10e540ff-2ab0-4c45-927e-4bdf51cb2c06/",
+   "year": null,
+   "credited": "कमल दीक्षित",
+   "original_author": "Anonymous (member of Jang Bahadur's 1850 mission; Baburam Acharya suggested Subba Shiva Narsingh); ed. कमल दीक्षित",
+   "original_author_birth_ad": null,
+   "original_author_death_ad": null,
+   "original_author_death_bs": null,
+   "is_old_text": true,
+   "status": "public-domain",
+   "editorial_matter_note": "Main text is the anonymous c. 1850–51 Nepali account of Jang Bahadur's journey to Britain and France; author unidentified, written 175 years ago (any entourage member died long before 1976; and under the Act's anonymous-work rule — 50 years from first publication, 2014 BS/1957 — it expired by 2008). Kamal Mani Dixit (d. 2016) is in copyright to 2066: his introductions, प्राक्कथन, प्रकाशकीय, notes and annotations must be excluded. Dixit says later editions added material each time; use the text only.",
+   "evidence": [
+    {
+     "url": "https://ora.ox.ac.uk/objects/uuid:950b8ad7-1000-40e0-828e-a79d2705fef5/files/md5d3a036e105bc13cc39c7e8169cddc6",
+     "note": "Whelpton: the Nepali account of the 1850 mission is anonymous, by someone in Jang's entourage (Baburam Acharya suggested Subba Shiva Narsingh); first opened in Kamal Dixit's edition, 1957/8."
+    },
+    {
+     "url": "https://wikipedia.com/wiki/Visit_of_Jung_Bahadur_Rana_to_Europe",
+     "note": "Visit of 1850; contemporary Nepali account translated by John Whelpton (1983)."
+    },
+    {
+     "url": "https://pustakalaya.org/documents/detail/10e540ff-2ab0-4c45-927e-4bdf51cb2c06/",
+     "note": "E-Pustakalaya: Dixit says 2014 BS edition by Madan Puraskar Pustakalaya was his first edited work; Editor(s): कमल दीक्षित."
+    }
+   ],
+   "confidence": "high",
+   "list": "kamal_dixit_credited"
+  },
+  {
+   "title": "माध्यमिक नेपाली पद्य",
+   "url": "https://pustakalaya.org/documents/detail/69c5335c-fbf8-4d1b-9666-c779dd5876a9/",
+   "year": "वि. सं. २०४८",
+   "credited": "कमल दीक्षित",
+   "original_author": "8 poets of the माध्यमिक काल (selection from बुइँगल), ed. कमल दीक्षित",
+   "original_author_birth_ad": null,
+   "original_author_death_ad": null,
+   "original_author_death_bs": null,
+   "is_old_text": true,
+   "status": "unknown",
+   "editorial_matter_note": "Selection of 8 माध्यमिक-काल poets for TU MA course (first Sajha 2046 BS). Poet list not available without opening the book; likely mostly public domain. Kamal Mani Dixit (d. 2016) is in copyright to 2066: his introductions, प्राक्कथन, प्रकाशकीय, notes and annotations must be excluded.",
+   "evidence": [
+    {
+     "url": "https://pustakalaya.org/documents/detail/69c5335c-fbf8-4d1b-9666-c779dd5876a9/",
+     "note": "E-Pustakalaya description (Dixit): 8 poets of माध्यमिक काल, 'मानवमूल्यका कविता'."
+    }
+   ],
+   "confidence": "low",
+   "list": "kamal_dixit_credited"
+  },
+  {
+   "title": "जंगबहादुरको बेलाइती कापी",
+   "url": "https://pustakalaya.org/documents/detail/abcd95d6-faa1-4b17-af91-a0722125b73e/",
+   "year": "वि. सं. २०६४",
+   "credited": "कमल दीक्षित",
+   "original_author": "Jang Bahadur Rana's office (anonymous scribes; notebook compiled for Jang Bahadur, 1817–1877); commentary by कमल दीक्षित",
+   "original_author_birth_ad": null,
+   "original_author_death_ad": 1877,
+   "original_author_death_bs": 1934,
+   "is_old_text": true,
+   "status": "public-domain",
+   "editorial_matter_note": "Mixed book: 227 pages of facsimile of Jang Bahadur's handwritten notebook of statistics/notices (mid-19th c., public domain; Jang Bahadur d. 1877) plus 24 essays by Kamal Dixit and an introduction by Rajendra Dahal (both in copyright). Only the manuscript facsimile is usable.",
+   "evidence": [
+    {
+     "url": "https://pustakalaya.org/documents/detail/abcd95d6-faa1-4b17-af91-a0722125b73e/",
+     "note": "E-Pustakalaya description: 227 pp of scanned handwritten notebook; Dixit's own part is 24 commentary essays; intro by Rajendra Dahal."
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Jung_Bahadur_Rana",
+     "note": "Jang Bahadur Rana 1817–1877."
+    }
+   ],
+   "confidence": "medium",
+   "list": "kamal_dixit_credited"
+  },
+  {
+   "title": "सुन्दरानन्दको रामायण",
+   "url": "https://pustakalaya.org/documents/detail/d8aeb42b-6bed-45ad-972e-dda350b7e33e/",
+   "year": "वि. सं. २०२२",
+   "credited": "कमल दीक्षित",
+   "original_author": "सुन्दरानन्द बाँडा (Pandit Sundarananda Banda)",
+   "original_author_birth_ad": 1793,
+   "original_author_death_ad": 1833,
+   "original_author_death_bs": null,
+   "is_old_text": true,
+   "status": "public-domain",
+   "editorial_matter_note": "Main text: Ramayana manuscript written in Bhimsen Thapa's time (c. 1830s) by Sundarananda Banda, identified by Dixit. Exact dates uncertain ('circa 1793–1833'), but the text is ~190 years old: public domain in any case. Kamal Mani Dixit (d. 2016) is in copyright to 2066: his introductions, प्राक्कथन, प्रकाशकीय, notes and annotations must be excluded. Dixit's भूमिका explaining the attribution is his.",
+   "evidence": [
+    {
+     "url": "https://pustakalaya.org/documents/detail/d8aeb42b-6bed-45ad-972e-dda350b7e33e/",
+     "note": "E-Pustakalaya description (Dixit): written in Bhimsen Thapa's time; author identified as सुन्दरानन्द बाँडा; manuscript gifted to MPP 2015 BS."
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Newar_literature",
+     "note": "'Pundit Sundarananda (circa 1793–1833) is known for his epics.'"
+    },
+    {
+     "url": "https://nepalica.hadw-bw.de/nepal/books/viewitem/151",
+     "note": "Catalogue: 'Paṇḍita Sundarānandaviracita Triratna-Saundarya-Gāthā', ed. Dhanavajra Vajrācārya, 2019 VS — same early-19th-c. Pandit Sundarananda."
+    }
+   ],
+   "confidence": "high",
+   "list": "kamal_dixit_credited"
+  },
+  {
+   "title": "कथ्य कि तथ्य?",
+   "url": "https://pustakalaya.org/documents/detail/66c1626a-68ff-40a1-b4cd-4637f7427082/",
+   "year": "वि. सं. २०३८",
+   "credited": "कमल दीक्षित",
+   "original_author": "पहलमानसिंह स्वाँर (Pahalman Singh Swar), diary of 1974 BS theft investigation; intro by कमल दीक्षित",
+   "original_author_birth_ad": 1878,
+   "original_author_death_ad": 1934,
+   "original_author_death_bs": 1991,
+   "is_old_text": true,
+   "status": "public-domain",
+   "editorial_matter_note": "Main text: a 1974 BS (1917) diary-narrative of a theft case by Jangi Kotwali hakim and poet Pahalman Singh Swar, obtained from his son Taraman. Identified with dramatist Pahalman Singh Swar (1878–1934); identity probable but not confirmed (Wikipedia does not mention the Kotwali post). Kamal Mani Dixit (d. 2016) is in copyright to 2066: his introductions, प्राक्कथन, प्रकाशकीय, notes and annotations must be excluded. (his long भूमिका).",
+   "evidence": [
+    {
+     "url": "https://pustakalaya.org/documents/detail/66c1626a-68ff-40a1-b4cd-4637f7427082/",
+     "note": "E-Pustakalaya description (Dixit): diary by जङ्गी कोतवालीका हाकिम पहलमान सिंह स्वाँर, poet-writer; got it from son तारामान; Dixit wrote long भूमिका."
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Pahalman_Singh_Swar",
+     "note": "Pahalman Singh Swar, b. Nov 1878 Ridikot (Achham), d. May 1934 Kailali; dramatist (Atal Bahadur). Page does not mention a Jangi Kotwali post, so identity with the diarist is probable but unconfirmed."
+    }
+   ],
+   "confidence": "medium",
+   "list": "kamal_dixit_credited"
+  },
+  {
+   "title": "बत्तीस सालको रोजनाम्चा (जंगबहादुरको)",
+   "url": "https://pustakalaya.org/documents/detail/8e791ea6-abdb-46b2-b168-da66d6ca450e/",
+   "year": "वि. सं. २०२४",
+   "credited": "कमल दीक्षित",
+   "original_author": "Anonymous diarist of Jang Bahadur's 1875 (वि.सं. १९३२) journey to the Mahakali",
+   "original_author_birth_ad": null,
+   "original_author_death_ad": null,
+   "original_author_death_bs": null,
+   "is_old_text": true,
+   "status": "public-domain",
+   "editorial_matter_note": "Main text: day-by-day रोजनाम्चा of Jang Bahadur's 1932 BS (1875 AD) tour, written by an unnamed member of the party; ~150 years old, anonymous, first printed 2023 BS (1966) so also past 50 years from publication. Kamal Mani Dixit (d. 2016) is in copyright to 2066: his introductions, प्राक्कथन, प्रकाशकीय, notes and annotations must be excluded. (his प्रकाशकीय and प्राक्कथन).",
+   "evidence": [
+    {
+     "url": "https://pustakalaya.org/documents/detail/8e791ea6-abdb-46b2-b168-da66d6ca450e/",
+     "note": "E-Pustakalaya description (Dixit): a notebook of the 1932 BS journey came into his hands; serialised in नेपाली, then Jagadamba 2023 BS; he wrote a short प्रकाशकीय and प्राक्कथन."
+    }
+   ],
+   "confidence": "high",
+   "list": "kamal_dixit_credited"
+  },
+  {
+   "title": "मोतीराम भट्टको प्रियदर्शिका नाटिका",
+   "url": "https://pustakalaya.org/documents/detail/eae7cdaa-76bd-4201-bc85-34b59399d6ae/",
+   "year": "वि. सं. २०६३",
+   "credited": "कमल दीक्षित",
+   "original_author": "मोतीराम भट्ट (Motiram Bhatta)",
+   "original_author_birth_ad": 1866,
+   "original_author_death_ad": 1896,
+   "original_author_death_bs": 1953,
+   "is_old_text": true,
+   "status": "public-domain",
+   "editorial_matter_note": "Main text: Motiram Bhatta's Nepali नाटिका प्रियदर्शिका (after Harsha). Kamal Mani Dixit (d. 2016) is in copyright to 2066: his introductions, प्राक्कथन, प्रकाशकीय, notes and annotations must be excluded.",
+   "evidence": [
+    {
+     "url": "https://pustakalaya.org/documents/detail/eae7cdaa-76bd-4201-bc85-34b59399d6ae/",
+     "note": "E-Pustakalaya: title 'मोतीराम भट्टको प्रियदर्शिका नाटिका', Editor(s): कमल दीक्षित, 2063 BS."
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Motiram_Bhatta",
+     "note": "Motiram Bhatta 1866–1896 (वि.सं. १९२३–१९५३)."
+    },
+    {
+     "url": "file:archives/authors/motiram_bhatta (repo)",
+     "note": "Archive's settled rights basis: 'Author died 1896; long in the public domain'."
+    }
+   ],
+   "confidence": "high",
+   "list": "kamal_dixit_credited"
+  },
+  {
+   "title": "बुइँगल",
+   "url": "https://pustakalaya.org/documents/detail/c4e4498b-c829-40e2-bf06-0bdbe0561dc9/",
+   "year": "1971",
+   "credited": "कमल दीक्षित",
+   "original_author": "~190–310 poets of the माध्यमिक काल (anthology बुइँगल), ed. कमल दीक्षित",
+   "original_author_birth_ad": null,
+   "original_author_death_ad": null,
+   "original_author_death_bs": null,
+   "is_old_text": true,
+   "status": "unknown",
+   "editorial_matter_note": "Anthology of माध्यमिककालीन (pre-modern) poets; many poems are old and their authors long dead, but some later contributors may have died after 1975. Must be judged poem by poem. Kamal Mani Dixit (d. 2016) is in copyright to 2066: his introductions, प्राक्कथन, प्रकाशकीय, notes and annotations must be excluded. (the famous long भूमिका).",
+   "evidence": [
+    {
+     "url": "https://pustakalaya.org/documents/detail/c4e4498b-c829-40e2-bf06-0bdbe0561dc9/",
+     "note": "E-Pustakalaya description (Dixit): first ed. 2017 BS with ~190 poets, 4th ed. 2050 with 260."
+    }
+   ],
+   "confidence": "low",
+   "list": "kamal_dixit_credited"
+  },
+  {
+   "title": "डा. सूर्यप्रसाद (उपन्यास)",
+   "url": "https://pustakalaya.org/documents/detail/4ed1d330-6df3-401d-b506-d76ba4e610d5/",
+   "year": "वि. सं. २०३६",
+   "credited": "कमल दीक्षित",
+   "original_author": "पद्मनाभ सापकोटा (Padmanabh Sapkota), unfinished novel",
+   "original_author_birth_ad": null,
+   "original_author_death_ad": null,
+   "original_author_death_bs": null,
+   "is_old_text": true,
+   "status": "unknown",
+   "editorial_matter_note": "Main text: 'स्व. पद्मनाभ सापकोटाको अधूरो उपन्यास', sent to Dixit by Parasmani Pradhan with note dated 25-6-79 (so Sapkota was dead by c.1979). Death year not found; could be before or after 1976. Likely an early-20th-century Darjeeling-circle writer, but unverified.",
+   "evidence": [
+    {
+     "url": "https://pustakalaya.org/documents/detail/4ed1d330-6df3-401d-b506-d76ba4e610d5/",
+     "note": "E-Pustakalaya description (Dixit): 'स्व. पद्मनाभ सापकोटाको अधूरो उपन्यास … पारसमणि प्रधान २५-६-७९'."
+    },
+    {
+     "url": null,
+     "note": "web: searches for पद्मनाभ सापकोटा returned nothing relevant"
+    }
+   ],
+   "confidence": "low",
+   "list": "kamal_dixit_credited"
+  },
+  {
+   "title": "सूक्तिसिन्धु (फेरि)",
+   "url": "https://pustakalaya.org/documents/detail/07e279b9-bfb2-4abf-a7be-8b9ab57df7f4/",
+   "year": "वि. सं. २०२४",
+   "credited": "कमल दीक्षित",
+   "original_author": "सूक्तिसिन्धु — published c. वि.सं. १९७५ by श्यामजीप्रसाद अर्ज्याल (author/compiler; dates not found)",
+   "original_author_birth_ad": null,
+   "original_author_death_ad": null,
+   "original_author_death_bs": null,
+   "is_old_text": true,
+   "status": "unknown",
+   "editorial_matter_note": "Main text: the banned c. 1975 BS (1918) शृङ्गार-रस book सूक्तिसिन्धु, reissued by Dixit 2024 BS with two scholars' for/against essays and his long प्रकाशकीय (all in copyright). Whether Arjyal is author or compiler, and his death year, could not be found; an adult publisher in 1918 could have lived past 1975. Needs a look at the title page/contents and Arjyal's dates. If the verses are anonymous, the 50-years-from-publication rule would make them public domain.",
+   "evidence": [
+    {
+     "url": "https://pustakalaya.org/documents/detail/07e279b9-bfb2-4abf-a7be-8b9ab57df7f4/",
+     "note": "E-Pustakalaya description (Dixit): '१९७५ सालतिर छापिएर … प्रतिबन्धित … श्यामजीप्रसाद अर्ज्यालले प्रकाशित गरेको श्रृङ्गार रसको पुस्तक'."
+    },
+    {
+     "url": null,
+     "note": "web: searches for Arjyal / सूक्तिसिन्धु found nothing"
+    }
+   ],
+   "confidence": "low",
+   "list": "kamal_dixit_credited"
+  },
+  {
+   "title": "ध्रुव चरित",
+   "url": "https://pustakalaya.org/documents/detail/28e9de2e-bbff-40a7-93ef-15fdb542431b/",
+   "year": null,
+   "credited": "कमल दीक्षित",
+   "original_author": "कवि हरिदास (Haridas; born वि.सं. १९२८ per Dixit)",
+   "original_author_birth_ad": 1871,
+   "original_author_death_ad": null,
+   "original_author_death_bs": null,
+   "is_old_text": true,
+   "status": "public-domain",
+   "editorial_matter_note": "Main text: 42-śloka manuscript ध्रुवचरित्र by an otherwise unknown poet Haridas, whom Dixit says was born 1928 BS (1871 AD). Death year not found; to be in copyright he would have had to die after 1975 aged 104+, so treated as public domain (and if anonymous, first published 2015 BS → 50 years from publication expired 2008). Kamal Mani Dixit (d. 2016) is in copyright to 2066: his introductions, प्राक्कथन, प्रकाशकीय, notes and annotations must be excluded. (his long भूमिका).",
+   "evidence": [
+    {
+     "url": "https://pustakalaya.org/documents/detail/28e9de2e-bbff-40a7-93ef-15fdb542431b/",
+     "note": "E-Pustakalaya description (Dixit): 'कवि हरिदासको ध्रुवचरित्र'; 1928 BS-born Haridas; 42 श्लोक; published 2015 BS with long भूमिका."
+    },
+    {
+     "url": null,
+     "note": "web: searches for हरिदास ध्रुवचरित्र found no biography"
+    }
+   ],
+   "confidence": "medium",
+   "list": "kamal_dixit_credited"
+  },
+  {
+   "title": "लेखनाथका प्रमुख कविता",
+   "url": "https://pustakalaya.org/documents/detail/ebdf1baf-30e6-411f-b60d-23c4831d8eaa/",
+   "year": "वि. सं. २०६३",
+   "credited": "लेखनाथ पौड्‍याल | editors: वासुदेव त्रिपाठी",
+   "original_author": "लेखनाथ पौड्याल (Lekhnath Paudyal)",
+   "original_author_birth_ad": 1885,
+   "original_author_death_ad": 1966,
+   "original_author_death_bs": 2022,
+   "is_old_text": true,
+   "status": "public-domain",
+   "editorial_matter_note": "Main text: selected poems of Lekhnath Paudyal. Editor Basudev Tripathi's introduction and notes are in copyright and must be excluded.",
+   "evidence": [
+    {
+     "url": "https://pustakalaya.org/documents/detail/ebdf1baf-30e6-411f-b60d-23c4831d8eaa/",
+     "note": "E-Pustakalaya: Author लेखनाथ पौड्याल, Editor वासुदेव त्रिपाठी, Sajha 2063 BS."
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Lekhnath_Paudyal",
+     "note": "Lekhnath Paudyal 1885–1966 (वि.सं. १९४१–२०२२)."
+    },
+    {
+     "url": "file:archives/authors/lekhnath_paudyal (repo)",
+     "note": "Archive's settled basis: 'Author died 1966; public domain since 2016'."
+    }
+   ],
+   "confidence": "high",
+   "list": "edited_items"
+  },
+  {
+   "title": "शकुन्तला नाटक",
+   "url": "https://pustakalaya.org/documents/detail/6a344fda-7c02-4983-a6a6-033e4f811450/",
+   "year": "वि. सं. २०५०",
+   "credited": "शम्भुप्रसाद ढुंग्याल | editors: कमल दीक्षित",
+   "original_author": "शम्भुप्रसाद ढुङ्गेल / ढुंग्याल (Shambhu Prasad Dhungel)",
+   "original_author_birth_ad": 1885,
+   "original_author_death_ad": 1929,
+   "original_author_death_bs": 1986,
+   "is_old_text": true,
+   "status": "public-domain",
+   "editorial_matter_note": "Main text: Shambhu Prasad Dhungel's शकुन्तला नाटक. Kamal Mani Dixit (d. 2016) is in copyright to 2066: his introductions, प्राक्कथन, प्रकाशकीय, notes and annotations must be excluded. Dixit says his सम्पादकीय + प्रकाशकीय take ~30 of 300 pages. Source PDF already in repo at archives/authors/shambhuprasad_dhungyal/external_dump/pustakalaya/. Birth year conflicts (1885 vs 1892); death 1929 agrees.",
+   "evidence": [
+    {
+     "url": "https://pustakalaya.org/documents/detail/6a344fda-7c02-4983-a6a6-033e4f811450/",
+     "note": "E-Pustakalaya: Author शम्भुप्रसाद ढुंग्याल, Editor कमल दीक्षित, Sajha (2nd ed. 2023 BS; this copy 2050)."
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Shambhu_Prasad_Dhungel",
+     "note": "Shambhu Prasad Dhungel, born 1885 Kathmandu, died 1929; playwright."
+    },
+    {
+     "url": "https://istampgallery.com/shambhu-prasad/",
+     "note": "Stamp-gallery bio: born 1892 (sic, conflicting) Bhatbhateni, died 1929 — death year agrees."
+    }
+   ],
+   "confidence": "high",
+   "list": "edited_items"
+  }
+ ]
+}

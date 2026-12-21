@@ -55,11 +55,16 @@ def build_qa_report(
                 _artifact(workflow, run_id, footnote_id).read_bytes()
             )
             pages = section.source_pages
+            seen_on_page: dict[int, int] = {}
             for uncertainty in section.uncertainties:
                 if uncertainty.blocking:
+                    # Several blocking readings can share a page; each needs its
+                    # own ID so the verifier can give each its own verdict.
+                    count = seen_on_page[uncertainty.page] = seen_on_page.get(uncertainty.page, 0) + 1
+                    suffix = "" if count == 1 else f"_{count}"
                     issues.append(
                         QAIssue(
-                            id=f"uncertain_{section.section_id}_{uncertainty.page}",
+                            id=f"uncertain_{section.section_id}_{uncertainty.page}{suffix}",
                             category=(
                                 uncertainty.category
                                 if uncertainty.category in {

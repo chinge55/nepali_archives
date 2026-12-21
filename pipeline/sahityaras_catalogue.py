@@ -64,7 +64,7 @@ def included_files(work: dict, books: dict, cache: Path) -> dict[str, bytes]:
     if not sections:raise SourceError('Empty work source set')
     ns='{http://www.w3.org/1999/xhtml}'
     ET.register_namespace('',ns[1:-1])
-    capture=ET.Element(ns+'html',{'lang':'ne'})
+    capture=ET.Element(ns+'html',{'lang':work.get('language','ne') if work.get('script','Devanagari')!='Devanagari' else 'ne'})
     head=ET.SubElement(capture,ns+'head')
     ET.SubElement(head,ns+'meta',{'charset':'utf-8'})
     ET.SubElement(head,ns+'title').text=work['title']
@@ -83,13 +83,15 @@ def included_files(work: dict, books: dict, cache: Path) -> dict[str, bytes]:
     if work.get('description_note'):desc+=' '+work['description_note']
     metadata={
         'id':work['id'],'title':work['title'],'title_roman':work.get('title_roman') or romanize(work['title']).title(),
-        'subtitle':None,'author':work['author'],'language':work.get('language','ne'),'script':'Devanagari','genre':work['genre'],
+        'subtitle':None,'author':work['author'],'language':work.get('language','ne'),'script':work.get('script','Devanagari'),'genre':work['genre'],
         'first_published':{'bs':None,'ad':None},'edition':work.get('edition'),'publisher':work.get('publisher'),
         'description':desc,'rights':work['rights'],
         'source':{'name':'Sahitya Ras (sahityaras.com)','url':work['source_url'],'pdf':None,'html':'extracted/index.html'},
         'pages':None,'text':{'extraction_method':'html','ocr_status':'born-digital','proofread':False,'quality':None},
         'formats':{'pdf':None,'txt':'text.txt','html':'reader.html','epub':'reader.epub'},
         'added':work['prepared_date'],'updated':work['prepared_date']}
+    for key in ('summary','companion_of'):
+        if work.get(key):metadata[key]=work[key]
     for collection in work.get('collections',[]):metadata=add_collection(metadata,collection)
     return {'text.txt':text.encode(),'metadata.json':encoded(metadata),
         'extracted/index.html':sanitize(ET.tostring(capture,encoding='utf-8',xml_declaration=True).decode('utf-8')+'\n').encode('utf-8')}

@@ -40,6 +40,10 @@ Known OCR traps to look for: ब/व and श/ष/स swaps, dropped/garbled hala
 numerals misread as letters (२→र, ३→3), danda variants (।। vs ॥ — keep as printed),
 merged/split lines at page breaks, nukta and ँ/ं confusion.
 
+Gaps: an open `[…]` / `[?]` marker is damaged print, not an error — leave it unless
+another copy fills it, then follow [`docs/gaps.md`](../../docs/gaps.md) §3 (replace the
+marker, keep the record as `filled`). Never fill a gap from context.
+
 ## 3. Record + flip the flag
 
 Apply fixes to `text.txt`. Then in `metadata.json`: set `text.proofread: true` and

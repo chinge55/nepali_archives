@@ -2,7 +2,7 @@
 name: add-author
 description: >-
   Onboard a NEW author into the archive: author dir + registry entry in
-  build_site.py, rights-basis string, first works, and the stats stopword pass
+  the site config, rights-basis string, first works, and the stats stopword pass
   for their register. Use the first time works are added for an author that has
   no directory under archives/authors/ yet. Read AGENTS.md first.
 ---
@@ -17,9 +17,9 @@ A new author needs four things beyond their first works:
 (`devanagari_slug.py`), matches `author.id` in every work's metadata. The author
 block (id / name / name_roman) must be IDENTICAL across all their works.
 
-## 2. Registry entry (code — `pipeline/build_site.py`)
+## 2. Registry entry (code — `pipeline/sitegen/config.py`)
 
-The display registry near the top (`AUTHORS = {…}`, ~line 45) maps
+The display registry (`AUTHORS = {…}`, ~line 38) maps
 `author_id → (देवनागरी name, Roman name, "birth–death")`:
 
 ```python
@@ -28,6 +28,12 @@ The display registry near the top (`AUTHORS = {…}`, ~line 45) maps
 
 Unlisted authors fall back to metadata names (no life dates shown) — so the site
 won't break without it, but add it.
+
+**Add it before `process-book-archive`.** `book init` recognizes an author either
+from an existing work's `metadata.json` or from this registry — and a brand-new
+author has no works yet, so the registry entry is the only thing that resolves
+them. Without it the run halts at `blocked_reason: unknown_author`; add the entry
+and `book refresh-author <run-id>` releases it.
 
 ## 3. Rights-basis string (canonical per author)
 

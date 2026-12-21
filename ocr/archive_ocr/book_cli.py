@@ -45,6 +45,10 @@ def configure_parser(parser: argparse.ArgumentParser) -> None:
     claim.add_argument("node_id")
     claim.add_argument("--worker", required=True)
     claim.add_argument("--lease", type=int, default=3600)
+    claim.add_argument(
+        "--print-token", action="store_true",
+        help="print only the claim token (for scripts); the full claim is still recorded",
+    )
 
     renew = commands.add_parser("renew")
     renew.add_argument("run_id")
@@ -110,6 +114,20 @@ def configure_parser(parser: argparse.ArgumentParser) -> None:
     promote_command.add_argument("manifest", type=Path)
     promote_command.add_argument("--token", required=True)
 
+    crops = commands.add_parser(
+        "crops", help="align reconciled texts with Tesseract and write crop-check sheets"
+    )
+    crops.add_argument("run_id")
+    crops.add_argument("--scale", type=int, default=3)
+    crops.add_argument("--aligned-only", action="store_true",
+                       help="skip short unaligned runs with confusable letters")
+
+    materialize = commands.add_parser(
+        "materialize", help="write the staged source tree from reconciled texts and a decisions file"
+    )
+    materialize.add_argument("run_id")
+    materialize.add_argument("decisions", type=Path)
+
     stage = commands.add_parser(
         "stage", help="manifest and complete an isolated staged source tree"
     )
@@ -117,6 +135,10 @@ def configure_parser(parser: argparse.ArgumentParser) -> None:
     stage.add_argument("--token", required=True)
     stage.add_argument("--retained", required=True)
     stage.add_argument("--message", required=True)
+    stage.add_argument(
+        "--allow-default-branch", action="store_true",
+        help="permit staging (and so committing) on main/master",
+    )
 
     preflight = commands.add_parser(
         "preflight", help="execute the claimed deterministic preflight"
@@ -268,10 +290,20 @@ def run(args: argparse.Namespace) -> int:
             result = promote(
                 workflow, args.run_id, args.manifest, args.token,
             )
+        elif command == "crops":
+            from .book_crops import build_crops
+            result = build_crops(
+                workflow, args.run_id, scale=args.scale,
+                include_unaligned=not args.aligned_only,
+            )
+        elif command == "materialize":
+            from .book_materialize import materialize
+            result = materialize(workflow, args.run_id, args.decisions)
         elif command == "stage":
             from .book_stage import complete_stage
             result = complete_stage(
                 workflow, args.run_id, args.token, args.retained, args.message,
+                allow_default_branch=args.allow_default_branch,
             )
         elif command == "preflight":
             from .book_coordinator import complete_preflight
@@ -305,6 +337,9 @@ def run(args: argparse.Namespace) -> int:
         print(json.dumps({"error": str(exc)}, ensure_ascii=False), file=sys.stderr)
         return 2
 
+    if command == "claim" and args.print_token:
+        print(result.claim_token)
+        return 0
     _print_json(result)
     return 0
 

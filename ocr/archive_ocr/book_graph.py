@@ -93,12 +93,30 @@ class ApprovedStructurePlan(GraphModel):
     works: list[PlannedWork] = Field(min_length=1)
     sections: list[PlannedSection] = Field(min_length=1)
     retained_book_target: str
+    # PDF pages kept in the retained book scan. None keeps the pages of the
+    # included sections only: covers, modern editorial matter and other
+    # people's copyrighted pages never enter the archive.
+    retained_pages: list[int] | None = None
     notes: list[str] = Field(default_factory=list)
 
     @field_validator("run_id", "author_id")
     @classmethod
     def valid_id(cls, value: str) -> str:
         return safe_id(value)
+
+    @field_validator("retained_pages")
+    @classmethod
+    def valid_retained_pages(cls, value: list[int] | None) -> list[int] | None:
+        if value is None:
+            return None
+        if not value or any(page < 1 for page in value) or len(set(value)) != len(value):
+            raise ValueError("retained_pages must be distinct positive PDF page numbers")
+        return sorted(value)
+
+    def retained_page_list(self) -> list[int]:
+        if self.retained_pages is not None:
+            return list(self.retained_pages)
+        return sorted({page for section in self.sections if section.include for page in section.pages})
 
     @field_validator("retained_book_target")
     @classmethod

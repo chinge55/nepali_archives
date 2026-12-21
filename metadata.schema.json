@@ -32,7 +32,8 @@
       }
     },
     "language": { "type": "string", "description": "BCP-47 code, e.g. 'ne' for Nepali." },
-    "script": { "type": "string", "default": "Devanagari" },
+    "script": { "type": "string", "enum": ["Devanagari", "Latin"], "default": "Devanagari",
+      "description": "Script of text.txt. A Latin-script text must also declare its language (e.g. 'en')." },
     "genre": {
       "type": "array",
       "items": { "type": "string" },
@@ -52,6 +53,10 @@
     "summary": {
       "type": ["string", "null"], "minLength": 1, "maxLength": 280,
       "description": "Optional reviewed one-line reader introduction in Nepali. Separate from original text and source/collection notes; grounded in the work."
+    },
+    "companion_of": {
+      "type": "string", "pattern": "^[a-z0-9_-]+$",
+      "description": "Id of another work by the same author that this text accompanies, e.g. the author's own version of it in another language. The site lists it beneath that work and links the two pages instead of listing it as a separate work."
     },
     "prosody": {
       "type": "object",
@@ -190,7 +195,34 @@
           "description": "embedded-ocr: PDF already carries an OCR layer; needs-ocr: image-only, no usable text yet."
         },
         "proofread": { "type": "boolean", "default": false, "description": "Has the extracted text been human-corrected?" },
-        "quality": { "type": ["string", "null"], "enum": ["good", "fair", "poor", null] }
+        "quality": { "type": ["string", "null"], "enum": ["good", "fair", "poor", null] },
+        "gaps": {
+          "type": "array",
+          "description": "Damaged or missing print in the source (docs/gaps.md). Each open record matches one [?] or […] marker in text.txt.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "status", "marker", "context", "page", "cause", "extent", "checked_in", "checked_on"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^gap-[1-9][0-9]*$" },
+              "status": { "type": "string", "enum": ["open", "filled"], "description": "open: the marker is in text.txt; filled: resolved from another copy." },
+              "marker": { "type": "string", "enum": ["[…]", "[?]"], "description": "[…] missing text of unknown length; [?] one unidentifiable character." },
+              "context": { "type": "string", "minLength": 3, "description": "A run of text.txt containing the marker; must occur exactly once while open." },
+              "page": { "type": "integer", "minimum": 1, "description": "PDF page of the source scan." },
+              "folio": { "type": ["string", "null"], "description": "Printed page number, as printed." },
+              "cause": { "type": "string", "enum": ["ink-loss", "torn", "trimmed", "stain", "broken-type", "binding", "other"] },
+              "extent": { "type": "string", "minLength": 1, "description": "What is visible and roughly how much is missing." },
+              "conjecture": { "type": ["string", "null"], "description": "Probable reading and its basis; never copied into the text." },
+              "checked_in": { "type": "string", "minLength": 1, "description": "Which copy or scan was examined, and how." },
+              "checked_on": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+              "filled_text": { "type": "string" },
+              "filled_from": { "type": "string", "description": "Copy, library or URL, edition and page the gap was filled from." },
+              "filled_on": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+            },
+            "if": { "properties": { "status": { "const": "filled" } } },
+            "then": { "required": ["filled_text", "filled_from", "filled_on"] }
+          }
+        }
       }
     },
     "formats": {

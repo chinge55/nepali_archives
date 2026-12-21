@@ -2,7 +2,8 @@
 """
 validate.py — pre-merge checks for contributions (run in CI on every pull request,
 see .github/workflows/validate.yml). Catches the common mistakes BEFORE a human looks:
-malformed metadata, slug/id mismatches, empty/garbled text, and out-of-policy rights.
+malformed metadata, slug/id mismatches, empty/garbled text, out-of-policy rights, and
+gap markers ([…] / [?]) that disagree with metadata text.gaps (docs/gaps.md).
 
 Build artifacts (reader.html/epub, index.json, the font subset, site/) are NOT in the
 repo — CI regenerates them — so a contribution is just metadata.json + text.txt + source.
@@ -20,6 +21,7 @@ import argparse
 from pathlib import Path
 
 from prosody import validate_prosody
+from gaps import validate_gaps
 
 try:
     import jsonschema
@@ -32,6 +34,8 @@ SCHEMA = json.loads((ROOT / "metadata.schema.json").read_text(encoding="utf-8"))
 
 SLUG_RE = re.compile(r"^[a-z0-9_-]+$")
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
+LATIN = re.compile(r"[A-Za-z]")
+SCRIPT_TEXT = {"Devanagari": DEVANAGARI, "Latin": LATIN}
 PUBLISHABLE_RIGHTS = {"public-domain", "permission-granted"}
 
 
@@ -191,7 +195,8 @@ def validate_authors(authors: Path = AUTHORS) -> tuple[int, int, list[str]]:
             err(f"duplicate id '{slug}' within author '{author_dir}'")
         ids.add(slug)
 
-        # text.txt present, non-empty, actually Devanagari
+        # text.txt present, non-empty, actually in the declared script
+        script = m.get("script", "Devanagari")
         tp = work / "text.txt"
         if not tp.exists():
             err("missing text.txt")
@@ -199,8 +204,21 @@ def validate_authors(authors: Path = AUTHORS) -> tuple[int, int, list[str]]:
             t = tp.read_text(encoding="utf-8", errors="replace").strip()
             if not t:
                 err("text.txt is empty")
-            elif not DEVANAGARI.search(t):
-                err("text.txt contains no Devanagari — is this the right file?")
+            elif script not in SCRIPT_TEXT:
+                err(f"script '{script}' is not supported (Devanagari or Latin)")
+            elif not SCRIPT_TEXT[script].search(t):
+                err(f"text.txt contains no {script} text — is this the right file?")
+            elif script == "Latin" and m.get("language", "ne") == "ne":
+                err("a Latin-script text must declare its language (e.g. 'en')")
+
+        # companion_of: the author's own version of another work, listed beneath it
+        companion = m.get("companion_of")
+        if companion is not None:
+            host = work.parent / companion / "metadata.json"
+            if companion == slug or not host.exists():
+                err(f"companion_of '{companion}' must name another work of the same author")
+            elif json.loads(host.read_text(encoding="utf-8")).get("companion_of"):
+                err(f"companion_of '{companion}' must not itself be a companion")
 
         # rights gate: only public-domain / permission-granted works may be published
         status = m["rights"].get("status") if isinstance(m.get("rights"), dict) else None
@@ -212,6 +230,8 @@ def validate_authors(authors: Path = AUTHORS) -> tuple[int, int, list[str]]:
             err(pdf_error)
         for prosody_error in validate_prosody(work, m):
             err(prosody_error)
+        for gap_error in validate_gaps(work, m):
+            err(gap_error)
 
     return nworks, len(seen), errors
 

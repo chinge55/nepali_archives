@@ -9,8 +9,12 @@ def esc(value: str | None) -> str:
     return html.escape(value or "")
 
 
-def is_heading(block: str) -> bool:
-    """Recognize a printed section heading without inventing structure."""
+def is_heading(block: str, latin: bool = False) -> bool:
+    """Recognize a printed section heading without inventing structure.
+
+    Latin text counts only in a Latin-script work (``latin``), apart from an
+    all-capitals line such as "CANTO ONE", which is a heading anywhere.
+    """
     if "\n" in block or len(block) > 40:
         return False
     text = block.strip()
@@ -23,7 +27,9 @@ def is_heading(block: str) -> bool:
         return False
     if text[-1] in "।॥!?,.;:—–…‘’“”":
         return False
-    letters = len(re.findall(r"[ऀ-ॿ]", text))
+    if re.fullmatch(r"[A-Z]{2,}(?: [A-Z]{2,})+", text):
+        return True
+    letters = len(re.findall(r"[ऀ-ॿA-Za-z]" if latin else r"[ऀ-ॿ]", text))
     return letters >= 3 and (" " in text or letters >= 4)
 
 
@@ -31,7 +37,7 @@ _COLOPHON_RE = re.compile(r"^\s*(वि|बि)\.?\s*सं\.?\s*[०-९]")
 _NBSP_PUNCT = re.compile(r" ([।॥!?])")
 CHAPTER_RE = re.compile(
     r"काण्ड|सर्ग|सगैँ|अध्याय|विश्राम|विश्वाम|परिच्छेद|अङ्क|उल्लास|खण्ड|"
-    r"सोपान|परिशिष्ट|विचार|अघिल्लो आधा|पछिल्लो आधा"
+    r"सोपान|परिशिष्ट|विचार|अघिल्लो आधा|पछिल्लो आधा|CANTO|Canto"
 )
 DEVNUM = str.maketrans("0123456789", "०१२३४५६७८९")
 
@@ -61,7 +67,8 @@ def verse_line(line: str) -> str:
     return _no_break_punctuation(esc(line))
 
 
-def work_html(text: str, verse: bool, *, drama: bool = False, line_anchors: dict[str, str] | None = None) -> str:
+def work_html(text: str, verse: bool, *, drama: bool = False, line_anchors: dict[str, str] | None = None,
+              latin: bool = False) -> str:
     """Render source blocks without modernizing or filling missing text."""
     blocks = text_blocks(text)
     output = []
@@ -76,7 +83,7 @@ def work_html(text: str, verse: bool, *, drama: bool = False, line_anchors: dict
         if _COLOPHON_RE.match(block):
             line = re.sub(r"\s+", " ", block.replace("\n", " ")).strip()
             output.append(f'<p class="colophon">{esc(line)}</p>')
-        elif (is_heading(block) and not (
+        elif (is_heading(block, latin) and not (
             drama and re.match(r"^[^\n–—-]+\s*[–—-]", block)
         )) or (drama and re.fullmatch(r"[।॥\s]*दृश्य\s+[०-९0-9]+[।॥\s]*", block)):
             output.append(f'<h2 class="sec"{anchor_attribute(block)}>{esc(block)}</h2>')
@@ -112,7 +119,7 @@ def work_html(text: str, verse: bool, *, drama: bool = False, line_anchors: dict
 
 
 def _split_work(
-    text: str, balance: bool = False
+    text: str, balance: bool = False, latin: bool = False
 ) -> list[tuple[str, str]] | None:
     """Split a long work only at printed sections, or balance huge unsectioned text."""
     blocks = text_blocks(text)
@@ -134,7 +141,7 @@ def _split_work(
         if (
             front
             and len("\n\n".join(front)) > 400
-            and is_heading(front[0].split("\n", 1)[0].strip())
+            and is_heading(front[0].split("\n", 1)[0].strip(), latin)
         ):
             pages.append(
                 (front[0].replace("\n", " — "), "\n\n".join(front[1:]))
@@ -181,14 +188,14 @@ def _heading_key(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def paginate_sections(text: str, balance: bool = False) -> list[ReaderSection] | None:
+def paginate_sections(text: str, balance: bool = False, latin: bool = False) -> list[ReaderSection] | None:
     """Keep existing content routes while joining heading-only split boundaries.
 
     A short poem is not an empty chapter. Nonempty heading-only material is
     joined only when followed by the same chapter heading. Exact redundant
     heading labels are represented once; all intervening source text is kept.
     """
-    raw = _split_work(text, balance)
+    raw = _split_work(text, balance, latin)
     if not raw:
         return None
     pages = [ReaderSection(label, content, i) for i, (label, content)
@@ -199,7 +206,7 @@ def paginate_sections(text: str, balance: bool = False) -> list[ReaderSection] |
         blocks = text_blocks(section.content)
         following = pages[index + 1] if index + 1 < len(pages) else None
         same_heading = following and _heading_key(section.label) == _heading_key(following.label)
-        heading_only = bool(blocks) and all(is_heading(block) for block in blocks)
+        heading_only = bool(blocks) and all(is_heading(block, latin) for block in blocks)
         originally_empty = not text_blocks(raw[index][1])
         if following and (originally_empty or (heading_only and same_heading)):
             # Imports can prepend a composite navigation label, then repeat its
@@ -226,10 +233,10 @@ def paginate_sections(text: str, balance: bool = False) -> list[ReaderSection] |
     return result
 
 
-def reader_sections(text: str, rendered: str) -> list[ReaderSection] | None:
+def reader_sections(text: str, rendered: str, latin: bool = False) -> list[ReaderSection] | None:
     """Use the same chapter boundaries in the reader and its optional source bundle."""
     indent_size = rendered.count('<span class="indent">') * len('<span class="indent"></span>')
-    return paginate_sections(text, balance=len(rendered) - indent_size > 150000)
+    return paginate_sections(text, balance=len(rendered) - indent_size > 150000, latin=latin)
 
 
 def paginate_work(text: str, balance: bool = False) -> list[tuple[str, str]] | None:
