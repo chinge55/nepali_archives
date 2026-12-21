@@ -30,6 +30,9 @@ class PageRenderer:
             f'<link rel="stylesheet" href="{up}catalogue.css?v={self.assets.catalogue_version}">\n'
             if catalogue else ""
         )
+        # Single-page styles stay out of the shared stylesheet and need no extra request.
+        if canon in self.assets.page_styles:
+            surface_css += f"<style>{self.assets.page_styles[canon]}</style>\n"
         page_kind = surface or active or "information"
         classes = ["archive-page", f"page-{page_kind}"]
         if catalogue:

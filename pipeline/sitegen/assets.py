@@ -19,6 +19,7 @@ def asset_version(content: str) -> str:
 @dataclass(frozen=True)
 class AssetBundle:
     css: str
+    page_styles: dict[str, str]
     archive_css: str
     catalogue_css: str
     search_js: str
@@ -51,6 +52,7 @@ class AssetBundle:
         )
         return cls(
             css=read("style.css"),
+            page_styles={key + "/": read(key + ".css") for key in ("ocr", "stats")},
             archive_css=read("archive.css"),
             catalogue_css=read("catalogue.css"),
             search_js=search_js,
@@ -112,7 +114,8 @@ def install_common_assets(context: BuildContext, assets: AssetBundle) -> None:
     font_dir = site / "fonts"
     font_dir.mkdir(exist_ok=True)
     for source in sorted((root / "assets" / "fonts").glob("*.woff2")):
-        shutil.copy(source, font_dir / source.name)
+        if source.name == "nsd-devanagari-400.woff2" or f"fonts/{source.name}" in css:
+            shutil.copy(source, font_dir / source.name)
 
     copyright_act = root / "pratilipi_adhikar_ain(2059).pdf"
     if copyright_act.exists():

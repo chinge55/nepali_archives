@@ -47,7 +47,13 @@ def main():
     tmp.write_text(chars, encoding="utf-8")
     OUT.mkdir(parents=True, exist_ok=True)
     tb = ta = 0
-    for src in sorted(FULL.glob("*.woff2")):
+    # The 400 and 700 inputs are identical variable fonts. Only build URLs
+    # actually referenced by the shared CSS, once per script.
+    names = set(re.findall(r"url\(fonts/([\w-]+\.woff2)\)", (OUT / "fontface.css").read_text()))
+    if not names:
+        sys.exit("No font sources in fontface.css")
+    for name in sorted(names):
+        src = FULL / name
         dst = OUT / src.name
         subprocess.run(
             ["pyftsubset", str(src), f"--output-file={dst}", "--flavor=woff2",
