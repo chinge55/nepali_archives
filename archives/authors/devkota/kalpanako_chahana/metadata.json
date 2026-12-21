@@ -1,0 +1,48 @@
+{
+  "id": "kalpanako_chahana",
+  "title": "कल्पनाको चाहना",
+  "title_roman": "Kalpanako Chahana",
+  "subtitle": null,
+  "author": {
+    "id": "devkota",
+    "name": "लक्ष्मीप्रसाद देवकोटा",
+    "name_roman": "Laxmi Prasad Devkota"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "पहिलो; २०२४",
+  "publisher": "साझा प्रकाशन",
+  "description": "From the collection गाइने गीत. Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages. Blanks printed as “… … …” mark words the original copyist could not read in the manuscript (publisher’s printing note); they are retained, not filled.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/gaine-git/kalpanako-chahana/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}
