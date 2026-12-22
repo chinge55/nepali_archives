@@ -15,7 +15,7 @@ $('boot-retry').addEventListener('click', boot);
 
 async function start() {
   const attempt = bootstrapAttempt++;
-  const [{ createMetres, VOCABULARY }, { analyse, rebaseOverrides, splitPadas, suggestWords, digits, weightName }, { pendingWord, changedRange, transliterateEdit, inputScript }, { problemRanges, createUnderlines }, data] = await Promise.all([
+  const [{ createMetres, VOCABULARY, GANAS }, { analyse, rebaseOverrides, splitPadas, suggestWords, digits, weightName }, { pendingWord, changedRange, transliterateEdit, inputScript }, { problemRanges, createUnderlines }, data] = await Promise.all([
     import(`${versioned('./metres.js')}&attempt=${attempt}`), import(`${versioned('./engine.js')}&attempt=${attempt}`),
     import(`${versioned('./inline.js')}&attempt=${attempt}`),
     import(`${versioned('./underlines.js')}&attempt=${attempt}`),
@@ -33,6 +33,36 @@ async function start() {
   const romanEnabled = () => state.automatic || state.mode === 'roman';
   const clone = value => JSON.parse(JSON.stringify(value));
   const snapshot = () => ({ ...clone(state), selection: { ...selection } });
+
+  let updateDetector, detectorAttempt = 0;
+  const detector = $('identify-panel');
+  detector.addEventListener('toggle', async () => {
+    if (!detector.open) return;
+    try {
+      if (!updateDetector) {
+        const token = ++detectorAttempt;
+        const module = await import(versioned('./identify-panel.js') + '&attempt=' + token);
+        if (token !== detectorAttempt || !detector.open) return;
+        updateDetector = module.attachDetector({
+          metres: METRES, ganas: GANAS, digits, element, workerURL: versioned('./identify-worker.js'),
+          select(id) {
+            if (state.metre !== id) action(() => { state.metre = id; });
+            $('analysis-panel').open = true;
+            $('analysis-panel').scrollIntoView({block:'nearest'});
+          },
+          locate(start, end) {
+            selection = {start, end};
+            poem.focus();
+            poem.setSelectionRange(start, end);
+            render();
+          },
+        });
+      }
+      updateDetector(state);
+    } catch {
+      $('identify-status').textContent = 'छन्द पहिचान खुल्न सकेन। बन्द गरेर फेरि खोल्नुहोस्।';
+    }
+  });
 
   function validProject(value) {
     if (!value || ![1, 2].includes(value.version) || typeof value.text !== 'string' || value.text.length > 500000 ||
@@ -93,13 +123,13 @@ async function start() {
   function edited() {
     underlines.clear();
     let updated = poem.value, caret = poem.selectionStart;
-    const area = changedRange(state.text, updated);
+    const area = changedRange(state.text, updated, caret);
     const added = updated.slice(area.start, area.end);
     if (state.automatic) state.mode = inputScript(added) || state.mode;
     const needsTyping = romanEnabled() && (/[A-Za-z]/.test(added) || dirtyRoman || state.mode === 'roman');
     if (romanEnabled()) {
       if (typingEngine) {
-        const converted = transliterateEdit(state.text, updated, caret, word => typingEngine.candidates(word, 1)[0]?.d || word);
+        const converted = transliterateEdit(state.text, updated, caret, convertRoman);
         updated = converted.text; caret = converted.caret;
       } else if (needsTyping) dirtyRoman = { start: Math.min(dirtyRoman?.start ?? area.start, area.start),
         end: Math.max(area.end, dirtyRoman ? dirtyRoman.end + updated.length - state.text.length : area.end) };
@@ -107,6 +137,7 @@ async function start() {
     state.overrides = preserveReadings(state.text, updated); state.text = updated;
     if (poem.value !== updated) { poem.value = updated; poem.setSelectionRange(caret, caret); }
     selection = { start: caret, end: poem.selectionEnd };
+    updateDetector?.(state);
     clearTimeout(timer); timer = setTimeout(() => { render(); save(); }, 75);
     $('undo').disabled = !undo.length; $('redo').disabled = !redo.length;
     if (needsTyping && !typingEngine) loadTyping();
@@ -130,6 +161,7 @@ async function start() {
   const statusLabels = { match: '✓ लय मिल्यो', counted: 'गणना मिल्यो', guided: 'लेख्दै…', partial: 'अधुरो पाउ', mismatch: '△ लय जाँच्नुहोस्', uncertain: '? पाठ जाँच्नुहोस्', empty: '', typing: 'लेख्दै…' };
 
   function render() {
+    updateDetector?.(state);
     preview = null; $('word-preview').hidden = true;
     const metre = currentMetre();
     $('guide-heading').textContent = metre.name;
@@ -372,32 +404,39 @@ async function start() {
     event.target.value = '';
   });
 
-  async function fetchJSON(path) {
-    const response = await fetch(versioned(path)); if (!response.ok) throw new Error('Asset unavailable'); return response.json();
-  }
-  let lexicon;
-  // The same static core is shared with /type/. No draft text is sent with it.
-  fetchJSON('../type/lexicon-core.json').then(data => {
-    lexicon = data;
+  // Metre suggestions use only the core vocabulary. Defer the full typing
+  // engine and its predictor until the first Roman edit or explicit opt-in.
+  const typingVersion = document.querySelector('script[data-type-v]').dataset.typeV;
+  const core = fetch(`../type/lexicon-core.json?v=${typingVersion}`).then(response => {
+    if (!response.ok) throw new Error('Core vocabulary unavailable');
+    return response.json();
+  });
+  core.then(data => {
     vocabulary = [...new Set([...VOCABULARY, ...data.words.map(row => row[0])])];
-    typingEngine?.setLexicon(data); queueSuggestions(); renderRoman();
+    queueSuggestions();
   }).catch(() => { /* The bundled common vocabulary remains available. */ });
+
+  function convertRoman(word, prefix) {
+    return typingEngine.candidatesAt(word, prefix, prefix.length, 1)[0]?.d || word;
+  }
 
   async function loadTyping() {
     if (typingLoading || typingEngine) return;
     typingLoading = true; $('roman-retry').hidden = true;
     $('roman-status').textContent = state.automatic ? '' : 'टाइप गर्ने साधन तयार हुँदैछ…';
     try {
-      const [{ createEngine }, rules, autocorrect] = await Promise.all([
-        import(`${versioned('../type/engine.js')}&attempt=${typingAttempt++}`),
-        fetchJSON('../type/rules.json'), fetchJSON('../type/autocorrect.json').catch(() => ({})),
-      ]);
-      typingEngine = createEngine(rules, autocorrect); typingEngine.setEnglishFirst(false);
+      const url = `../type/loader.js?v=${typingVersion}&attempt=${typingAttempt++}`;
+      const {loadTypingEngine} = await import(url);
+      const loaded = await loadTypingEngine({core});
+      typingEngine = loaded.engine;
       $('chhanda-tool').dataset.typingReady = 'true';
-      if (lexicon) typingEngine.setLexicon(lexicon);
+      loaded.assets.spelling.then(ok => {
+        $('chhanda-tool').dataset.spelling = ok ? 'ready' : 'unavailable';
+      });
+      for (const asset of Object.values(loaded.assets)) asset.then(renderRoman);
       $('roman-status').textContent = '';
       if (dirtyRoman && romanEnabled()) {
-        const converted = transliterateEdit('', state.text, selection.start, word => typingEngine.candidates(word, 1)[0]?.d || word, { range: dirtyRoman });
+        const converted = transliterateEdit('', state.text, selection.start, convertRoman, { range: dirtyRoman });
         state.overrides = preserveReadings(state.text, converted.text); state.text = converted.text;
         selection = { start: converted.caret, end: converted.caret }; dirtyRoman = null;
         sync(); poem.setSelectionRange(selection.start, selection.end); render(); save();
@@ -408,7 +447,10 @@ async function start() {
     } finally { typingLoading = false; }
   }
   function currentRoman() { return romanEnabled() ? pendingWord(state.text, selection.start) : null; }
-  function romanCandidates() { const word = currentRoman(); return typingEngine && word ? typingEngine.candidates(word.text, 5) : []; }
+  function romanCandidates() {
+    const word = currentRoman();
+    return typingEngine && word ? typingEngine.candidatesAt(word.text, state.text, word.start) : [];
+  }
   function commitRoman(word) {
     const pending = currentRoman();
     if (!word || !pending) return;
@@ -419,7 +461,7 @@ async function start() {
     if (composing || !romanEnabled() || !typingEngine) return;
     const pending = currentRoman();
     if (!pending) return;
-    const converted = transliterateEdit(state.text, state.text, selection.start, word => typingEngine.candidates(word, 1)[0]?.d || word,
+    const converted = transliterateEdit(state.text, state.text, selection.start, convertRoman,
       { force: true, range: { start: pending.start, end: pending.end } });
     if (converted.text !== state.text) action(() => {
       state.overrides = preserveReadings(state.text, converted.text); state.text = converted.text;

@@ -40,6 +40,51 @@ const copy = async p => { await p.click('#copy'); await p.waitForFunction(() => 
     await input(p, 'vayo '); await p.keyboard.sendCharacter('vidyalayaharulai file ');
     assert.equal(await output(p), 'भयो विद्यालयहरूलाई file ');
   });
+  await test('spoken spellings and verbs commit the displayed first choice', async p => {
+    await input(p, 'aaja ma gharma ');
+    await input(p, 'aauchhu');
+    await p.waitForFunction(() => document.querySelector('.tcand.first')?.dataset.value === 'आउँछु');
+    await p.keyboard.press('Space');
+    assert.equal(await output(p), 'आज म घरमा आउँछु ');
+  });
+  await test('spelling predictor works on unfamiliar words and preserves the alternate', async p => {
+    await p.waitForSelector('#type-tool[data-spelling="ready"]');
+    await input(p, 'abhilekhalaya');
+    assert.equal(await p.$eval('.tcand.first', el => el.dataset.value), 'अभिलेखालय');
+    assert.ok(await p.$('.tcand[data-value="अभिलेखलय"]'));
+    await p.keyboard.press('Space');
+    await input(p, 'bhumandalikaran ');
+    assert.equal(await output(p), 'अभिलेखालय भूमण्डलीकरण ');
+  });
+  await test('subject agreement survives paste and resets after punctuation', async p => {
+    await p.waitForSelector('#type-tool[data-spelling="ready"]');
+    await p.focus('#inp');
+    await p.keyboard.sendCharacter('maile dherai kaam gare. kaam gare ');
+    assert.equal(await output(p), 'मैले धेरै काम गरेँ। काम गरे ');
+  });
+  await test('replacement uses the subject at the cursor, not the end of the draft', async p => {
+    await input(p, 'maile kaam ');
+    const start = (await output(p)).length;
+    await input(p, 'file. timi gharma ');
+    await p.$eval('#out', (el, pos) => { el.focus(); el.setSelectionRange(pos, pos + 4); }, start);
+    await input(p, 'gare');
+    assert.equal(await p.$eval('.tcand.first', el => el.dataset.value), 'गरेँ');
+    await p.keyboard.press('Space');
+    assert.equal(await output(p), 'मैले काम गरेँ। तिमी घरमा ');
+  });
+  await test('context distinguishes a head count from a destination', async p => {
+    await input(p, 'dui jana ghar jana ');
+    assert.equal(await output(p), 'दुई जना घर जान ');
+  });
+  await test('missing spelling weights leave dictionary and rules usable', async p => {
+    await p.waitForSelector('#type-tool[data-spelling="unavailable"]');
+    await p.waitForFunction(() => document.querySelector('#status').textContent === '');
+    await input(p, 'mero naam abhilekhalaya ');
+    assert.equal(await output(p), 'मेरो नाम अभिलेखलय ');
+  }, async p => {
+    await p.setRequestInterception(true);
+    p.on('request', r => r.url().includes('spelling.json') ? r.abort() : r.continue());
+  });
   await test('context follows the output cursor and resets at a new line', async p => {
     await input(p, 'ma office ma chhu');
     await p.keyboard.press('Enter');
@@ -109,23 +154,28 @@ const copy = async p => { await p.click('#copy'); await p.waitForFunction(() => 
     await p.setRequestInterception(true);
     p.on('request',r => r.url().includes('/rules.json') ? r.abort() : r.continue());
   });
-  let held;
+  let pendingRules;
   await test('typing during initial loading preserves word boundaries', async p => {
-    await input(p,'mero naam '); await held.continue();
+    await input(p,'mero naam '); await (await pendingRules).continue();
     await p.waitForFunction(() => document.querySelector('#out').value.includes(' '));
     assert.equal((await output(p)).trim().split(/\s+/).length,2);
   }, async p => {
     await p.setRequestInterception(true);
-    p.on('request',r => r.url().includes('/rules.json') ? held=r : r.continue());
+    const isRules = r => r.url().includes('/rules.json');
+    pendingRules = p.waitForRequest(isRules);
+    p.on('request',r => { if (!isRules(r)) return r.continue(); });
   });
+  let pendingEnglish;
   await test('late English dictionary refreshes displayed and committed candidate', async p => {
     await p.waitForFunction(() => document.querySelector('#status').textContent === '');
-    await input(p,'hello'); await held.continue();
+    await input(p,'hello'); await (await pendingEnglish).continue();
     await p.waitForFunction(() => document.querySelector('.tcand.first')?.textContent.includes('hello'));
     await p.keyboard.sendCharacter(' '); assert.equal(await output(p),'hello ');
   }, async p => {
     await p.setRequestInterception(true);
-    p.on('request',r => r.url().includes('/english.json') ? held=r : r.continue());
+    const isEnglish = r => r.url().includes('/english.json');
+    pendingEnglish = p.waitForRequest(isEnglish);
+    p.on('request',r => { if (!isEnglish(r)) return r.continue(); });
   });
   await test('refresh restores output, pending input, mode, and selection', async p => {
     await input(p, 'mero naam'); await p.click('#engmode');

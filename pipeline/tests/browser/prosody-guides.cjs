@@ -50,9 +50,9 @@ const base = (process.env.PROSODY_TEST_URL || 'http://localhost:8262/').replace(
           && (!target.hash || !!source.getElementById(decodeURIComponent(target.hash.slice(1))));
       }));
     }, base);
-    assert.equal(coverage.length, 32);
+    assert.equal(coverage.length, 36);
     assert.ok(coverage.every(Boolean));
-    console.log('PASS: all 32 guides start closed and link to existing source passages');
+    console.log('PASS: all 36 guides start closed and link to existing source passages');
 
     await page.setViewport({width:375,height:900});
     for (const id of ['shardul','giti','ramal_musamman_mahzuf','muktachhanda']) {

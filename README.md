@@ -6,11 +6,11 @@ See [`mission.MD`](./mission.MD) for the charter and [`CONTRIBUTING.md`](./CONTR
 Report credentials or personal-data exposure privately; see
 [`SECURITY.md`](./SECURITY.md).
 
-The [कविता लेखन assistant](https://www.nepaliarchives.org/kavita-lekhan/) helps writers
-compose in भुजङ्गप्रयात, वसन्ततिलका, and शार्दूलविक्रीडित with syllable-by-syllable
-feedback, pronunciation controls, and word suggestions. Drafts stay in the
-browser. Implementation rules and verification commands are in
-[`chhanda_writer/rules.md`](./chhanda_writer/rules.md).
+The [कविता लेखन assistant](https://www.nepaliarchives.org/kavita-lekhan/) offers
+syllable feedback, pronunciation controls and word suggestions. Open **छन्द
+पत्ता लगाउनुहोस्** to compare a draft with 31 named forms and inspect changes
+of metre across stanzas. Drafts stay in the browser. See the [writing
+rules](chhanda_writer/rules.md) and [identification benchmark](chhanda_writer/identification.md).
 
 This repository is **source-only**: it holds the texts, their metadata, and the
 digitization pipeline. The reader website — reading pages, downloads, full-text search,

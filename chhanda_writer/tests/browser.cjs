@@ -62,7 +62,7 @@ const status = page => page.$eval('#analysis-status', node => node.dataset.statu
     assert.equal(await page.$eval('link[rel=canonical]', n => n.href), 'https://www.nepaliarchives.org/kavita-lekhan/');
     assert.equal(await page.$eval('header nav a.on', n => n.textContent), 'कविता लेखन');
     assert.equal(await page.$$eval('textarea', nodes => nodes.length), 1);
-    assert.equal(await page.$$eval('#metre-select option', nodes => nodes.length), 32);
+    assert.equal(await page.$$eval('#metre-select option', nodes => nodes.length), 36);
     assert.equal(await page.$$eval('#roman', nodes => nodes.length), 0);
     assert.equal(await page.$eval('#example-dialog', node => node.open), false);
     for (const id of ['analysis-panel', 'word-panel', 'help-panel']) assert.equal(await page.$eval('#' + id, node => node.open), false);
@@ -70,6 +70,72 @@ const status = page => page.$eval('#analysis-status', node => node.dataset.statu
     assert.equal(await page.$eval('#example-dialog', node => node.open), false);
     await page.screenshot({ path: path.join(temporary, 'writer-empty.png'), fullPage: true });
   });
+  await test('identification is optional, local, reversible and follows the latest draft', async page => {
+    const totaka = 'सुनको भव भो सुनको जलले ।\nसुन तार बजाउँछ कल्कलले ॥';
+    const shardul = 'चिम्ली लोचन दीर्घकाल तपमा खोलेर वासन्तिका ।\nनाच्दी सुन्दर तालले पवनमा देखी फुलेकी लता ॥';
+    await write(page, totaka);
+    assert.equal(await page.$eval('#identify-panel', el => el.open), false);
+    assert.equal(await page.evaluate(() => performance.getEntriesByType('resource')
+      .some(r => r.name.includes('/identify'))), false);
+    const preset = await page.$eval('#metre-select', el => el.value);
+    await page.click('#identify-panel > summary');
+    await page.waitForSelector('#identify-results > [data-metre=totaka]');
+    assert.equal(await page.$eval('#metre-select', el => el.value), preset);
+    await page.click('#identify-results > [data-metre=totaka] button:last-child');
+    assert.equal(await page.$eval('#metre-select', el => el.value), 'totaka');
+    assert.equal(await text(page), totaka);
+    await page.click('#undo');
+    assert.equal(await page.$eval('#metre-select', el => el.value), preset);
+    assert.equal(await text(page), totaka);
+    await write(page, shardul);
+    const mixed = totaka + '\n\n' + shardul;
+    await write(page, mixed);
+    await page.waitForFunction(() => document.querySelector('#identify-status').textContent.includes('मिश्रित'));
+    await page.setViewport({width:360, height:800});
+    await page.evaluate(() => document.documentElement.setAttribute('data-theme','dark'));
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await page.click('.ch-stanza-list div button:nth-child(2)');
+    assert.match(await page.$eval('#poem', el => el.value.slice(el.selectionStart, el.selectionEnd)), /^चिम्ली/);
+    assert.equal(await text(page), mixed);
+    await write(page, 'अझै');
+    await page.waitForFunction(() => document.querySelector('#identify-status').textContent.includes('पर्याप्त'));
+    assert.equal(await page.$('.ch-identification'), null);
+    assert.equal(await text(page), 'अझै');
+  });
+  await test('folk and matra evidence preserves the source and shows the division', async page => {
+    const entries = await page.evaluate(async () => (await (await fetch('writer-data.json')).json()).metres);
+    const divisions = {jhyaure:'५+५+६', sawai:'४+४+४+२', arya:'१२+१८ / १२+१५', vir:'१६+१५', sar:'१६+१२'};
+    await page.click('#identify-panel > summary');
+    for (const {id,example} of entries.filter(m => divisions[m.id])) {
+      const draft = example + '\n' + example;
+      await write(page,draft);
+      const selector = '#identify-results > [data-metre="' + id + '"]';
+      await page.waitForSelector(selector);
+      assert((await page.$eval(selector, el => el.textContent)).includes(divisions[id]),id);
+      await page.click(selector + ' .ch-locate');
+      assert.equal(await text(page),draft);
+      const selected = await page.$eval('#poem', el => el.value.slice(el.selectionStart,el.selectionEnd));
+      assert(selected && draft.includes(selected));
+    }
+  });
+  await test('a failed detector leaves the draft and writer intact and can be retried', async page => {
+    const draft = 'सुन तार बजाउँछ कल्कलले ॥';
+    await write(page, draft);
+    await page.click('#identify-panel > summary');
+    await page.waitForFunction(() => document.querySelector('#identify-status').textContent.includes('खुल्न सकेन'));
+    assert.equal(await text(page), draft);
+    await page.click('#identify-panel > summary');
+    await page.waitForFunction(() => !document.querySelector('#identify-panel').open);
+    await page.click('#identify-panel > summary');
+    await page.waitForSelector('#identify-results > [data-metre=totaka]');
+    assert.equal(await text(page), draft);
+  }, page => page.evaluateOnNewDocument(() => {
+    const Worker = window.Worker;
+    window.Worker = function (...args) {
+      window.Worker = Worker;
+      throw new Error('Worker unavailable');
+    };
+  }));
   await test('old bookmarks preserve drafts, metre presets, fragments and undo at the new URL', async (page, metricLocations) => {
     // Live hosting metrics may record these intentional bookmark destinations.
     for (const relative of ['../chhanda/?metre=malini&from=bookmark#poem', '?metre=malini&from=bookmark#poem', '?from=bookmark#poem', '../chhanda/']) {
@@ -144,18 +210,21 @@ const status = page => page.$eval('#analysis-status', node => node.dataset.statu
     await page.focus('#poem'); await page.keyboard.press('End'); await page.keyboard.type('mero '); await pause(200);
     assert.equal(await text(page), 'hello world mero ');
   });
-  let autoRules;
+  const isRules = request => new URL(request.url()).pathname.endsWith('/type/rules.json');
+  async function holdRules(page) {
+    await page.setRequestInterception(true);
+    page.on('request', request => { if (!isRules(request)) return request.continue(); });
+  }
   await test('automatic detection waits for word completion while typing rules load', async page => {
-    await page.type('#poem', 'mero'); await pause(150);
+    const pending = page.waitForRequest(isRules);
+    await page.type('#poem', 'mero');
+    const rules = await pending;
     assert.equal(await text(page), 'mero');
-    await autoRules.continue(); await page.waitForSelector('#chhanda-tool[data-typing-ready=true]'); await pause(100);
+    await rules.continue(); await page.waitForSelector('#chhanda-tool[data-typing-ready=true]'); await pause(100);
     assert.equal(await text(page), 'mero');
     await page.keyboard.type(' '); await pause(200);
     assert.equal(await text(page), 'मेरो ');
-  }, async page => {
-    await page.setRequestInterception(true);
-    page.on('request', request => request.url().includes('/type/rules.json') ? autoRules = request : request.continue());
-  });
+  }, holdRules);
   await test('pasted mixed scripts convert without losing the Nepali text', async page => {
     await write(page, 'mero नाम ho कविता ');
     await page.waitForFunction(() => document.querySelector('#poem').value === 'मेरो नाम हो कविता ');
@@ -303,6 +372,70 @@ const status = page => page.$eval('#analysis-status', node => node.dataset.statu
     assert.equal(await page.evaluate(() => window.copied), 'नटी');
     assert.equal(await text(page), 'मेनका');
   });
+  const typingAssets = new Set();
+  await test('only Roman writing loads the full dictionaries and spelling predictor', async page => {
+    await write(page, 'कविता');
+    assert.equal(typingAssets.size, 0);
+    await page.click('#roman-mode');
+    await page.waitForSelector('#chhanda-tool[data-typing-ready=true][data-spelling=ready]');
+    assert.deepEqual([...typingAssets].sort(), ['lexicon-extra.json', 'lexicon-full.json', 'spelling.json']);
+    await write(page, 'abhilekhalaya ');
+    assert.equal(await text(page), 'अभिलेखालय ');
+    await write(page, 'maile dherai kaam gare. kaam gare.');
+    assert.equal(await text(page), 'मैले धेरै काम गरेँ। काम गरे।');
+  }, page => {
+    page.on('request', request => {
+      const match = new URL(request.url()).pathname.match(/\/type\/(lexicon-full|lexicon-extra|spelling)\.json$/);
+      if (match) typingAssets.add(match[1] + '.json');
+    });
+  });
+  await test('both editors rank and commit the same Roman suggestions with English preservation off', async page => {
+    const input = 'maile dherai kaam gare. hami ghar janchhau';
+    const version = await page.$eval('script[data-type-v]', node => node.dataset.typeV);
+    await page.click('#roman-mode');
+    await page.waitForSelector('#chhanda-tool[data-typing-ready=true][data-spelling=ready]');
+    await write(page, input);
+    await page.waitForSelector('#roman-choices button');
+    const choices = await page.$$eval('#roman-choices button', buttons => buttons.map(b => b.textContent));
+    assert.equal(choices[0], 'जान्छौँ');
+    await page.keyboard.press('Space');
+    const committed = await text(page);
+    assert.equal(committed, 'मैले धेरै काम गरेँ। हामी घर जान्छौँ ');
+
+    await page.goto(new URL('../type/', page.url()).href, {waitUntil: 'networkidle0'});
+    await page.waitForSelector('#type-tool[data-spelling=ready]');
+    assert.equal(await page.$eval('script[data-v]', node => node.dataset.v), version);
+    if (await page.$eval('#engmode', node => node.checked)) await page.click('#engmode');
+    await page.focus('#inp');
+    await page.keyboard.sendCharacter(input);
+    assert.deepEqual(await page.$$eval('.tcand:not(.lit)', buttons => buttons.map(b => b.dataset.value)), choices);
+    await page.keyboard.press('Space');
+    assert.equal(await page.$eval('#out', node => node.value), committed);
+  });
+  await test('inline choices and Copy use the subject before a selected word', async page => {
+    await write(page, 'हामी घर आउने\nतिमी घर जाने');
+    await page.click('#roman-mode');
+    await page.waitForSelector('#chhanda-tool[data-typing-ready=true][data-spelling=ready]');
+    await page.$eval('#poem', n => {
+      n.focus(); n.setSelectionRange(n.value.indexOf('आउने'), n.value.indexOf('\n'));
+      n.dispatchEvent(new Event('select'));
+    });
+    await page.keyboard.type('janchhau');
+    await page.waitForFunction(() => document.querySelector('#roman-choices button')?.textContent === 'जान्छौँ');
+    await page.click('#copy');
+    await page.waitForFunction(() => window.copied !== undefined);
+    assert.equal(await page.evaluate(() => window.copied), 'हामी घर जान्छौँ\nतिमी घर जाने');
+    assert.equal(await text(page), 'हामी घर जान्छौँ\nतिमी घर जाने');
+  });
+  await test('missing spelling weights leave Roman poetry typing usable', async page => {
+    await page.click('#roman-mode');
+    await page.waitForSelector('#chhanda-tool[data-typing-ready=true][data-spelling=unavailable]');
+    await write(page, 'mero naam ');
+    assert.equal(await text(page), 'मेरो नाम ');
+  }, async page => {
+    await page.setRequestInterception(true);
+    page.on('request', request => request.url().includes('/type/spelling.json') ? request.abort() : request.continue());
+  });
   await test('Roman writing stays in the main editor and pending words recover', async page => {
     await page.click('#roman-mode');
     await page.waitForSelector('#chhanda-tool[data-typing-ready=true]');
@@ -333,16 +466,14 @@ const status = page => page.$eval('#analysis-status', node => node.dataset.statu
     await page.$eval('#poem', n => n.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true })));
     await pause(200); assert.equal(await text(page), 'मेरो ');
   });
-  let heldRules;
   await test('words typed while Roman rules load convert without losing boundaries', async page => {
+    const pending = page.waitForRequest(isRules);
     await page.click('#roman-mode'); await page.type('#poem', 'mero naam ');
+    const rules = await pending;
     assert.equal(await text(page), 'mero naam ');
-    await heldRules.continue();
+    await rules.continue();
     await page.waitForFunction(() => document.querySelector('#poem').value === 'मेरो नाम ');
-  }, async page => {
-    await page.setRequestInterception(true);
-    page.on('request', request => request.url().includes('/type/rules.json') ? heldRules = request : request.continue());
-  });
+  }, holdRules);
   await test('the first release draft migrates its pending word into the main writer', async page => {
     assert.equal(await text(page), 'कविता mero');
     assert.equal(await page.$eval('#metre-select', n => n.value), 'vasanta');

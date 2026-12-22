@@ -13,11 +13,8 @@ def write_chhanda_page(context, page, catalogue):
     target = context.site / "kavita-lekhan"
     target.mkdir(exist_ok=True)
     files = sorted(p for p in source.iterdir() if p.is_file() and p.name != "package.json")
-    typing_dependencies = sorted(
-        p for p in (context.root / "assets" / "type").iterdir()
-        if p.suffix in {".js", ".json"} and p.name != "package.json"
-    )
-    version = asset_version("".join(p.read_text(encoding="utf-8") for p in files + typing_dependencies))
+    type_version = page.assets.typing_version
+    version = asset_version("".join(p.read_text(encoding="utf-8") for p in files) + type_version)
     for path in files:
         shutil.copy(path, target / path.name)
     guides = load_guides(context.root, catalogue.metres)
@@ -35,6 +32,11 @@ def write_chhanda_page(context, page, catalogue):
             # Keep the source quotation intact; the opt-in practice draft separates its two padas.
             definitions[-1]["draftExample"] = "\n".join(guide["example"]["reading"][0])
             definitions[-1]["exampleNote"] += " लेखन अभ्यासमा यी दुई पाउ अलग हरफमा राखिन्छन्।"
+        elif identifier == "arya" and example:
+            # Two printed halves, four practice padas. Keep the cited text unchanged.
+            parts = [part.strip() for row in guide["example"]["reading"] for part in row]
+            definitions[-1]["draftExample"] = "\n".join(parts)
+            definitions[-1]["exampleNote"] += " अभ्यासमा चारै पाउ छुट्टाछुट्टै हरफमा राखिन्छन्।"
     data = json.dumps({"metres": definitions}, ensure_ascii=False, separators=(",", ":"))
     (target / "writer-data.json").write_text(data, encoding="utf-8")
     version = asset_version(version + data)
@@ -67,6 +69,11 @@ def write_chhanda_page(context, page, catalogue):
 </section>
 <p id="boot-status" class="ch-caption" role="status">लेखन सहायक तयार हुँदैछ…</p>
 <button id="boot-retry" type="button" hidden>फेरि प्रयास गर्नुहोस्</button>
+<details id="identify-panel" class="ch-identify"><summary>छन्द पत्ता लगाउनुहोस्</summary>
+<div class="ch-detail-body">
+<p id="identify-status" role="status">मस्यौदा यही ब्राउजरमा जाँचिन्छ।</p>
+<div id="identify-results"></div>
+</div></details>
 <div class="ch-secondary-tools"><details id="analysis-panel" class="ch-analysis"><summary>लय जाँच्नुहोस्</summary>
 <div class="ch-detail-body"><div class="ch-section-top"><span id="active-label" class="ch-caption"></span><span id="counts" class="ch-caption"></span></div>
 <div id="pada-tabs" class="ch-pada-tabs" role="group" aria-label="पाउका नतिजा"></div>
@@ -98,7 +105,7 @@ def write_chhanda_page(context, page, catalogue):
 <p class="ch-caption">यसले लेखिरहेको पाठ फेर्छ। फर्काउने बटनबाट पुरानो पाठ फर्कन्छ।</p></dialog>
 </section><noscript><p>छन्द जाँच्न JavaScript चाहिन्छ। माथिको बाकसमा पाठ लेख्न र कपी गर्न सकिन्छ।</p></noscript>
 """
-    body += f'<script type="module" src="app.js?v={version}"></script>'
+    body += f'<script type="module" src="app.js?v={version}" data-type-v="{type_version}"></script>'
     (target / "index.html").write_text(
         page(
             "छन्दमा कविता लेखन — " + SITE_NAME,

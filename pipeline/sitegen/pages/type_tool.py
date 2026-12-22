@@ -2,8 +2,8 @@
 
 import shutil
 
-from ..assets import asset_version
 from ..config import SITE_NAME
+
 
 def write_type_page(context, page, assets):
     """Copy assets/type/ → SITE/type/ and write the /type/ page."""
@@ -13,9 +13,7 @@ def write_type_page(context, page, assets):
     for f in sorted(src.glob("*")):
         if f.is_file() and f.name != "package.json":   # node-ESM marker, not a site asset
             shutil.copy(f, tdir / f.name)
-    # Data and module changes share a cache version, including nested imports.
-    ver = asset_version("".join(f.read_text(encoding="utf-8") for f in sorted(src.glob("*"))
-                               if f.suffix in {".js", ".json"} and f.name != "package.json"))
+    ver = assets.typing_version
     body = f"""<h1>नेपालीमा टाइप गर्नुहोस्</h1>
 <p class="lead">रोमनबाट नेपाली · mero naam → मेरो नाम</p>
 <section id="type-tool" aria-label="नेपाली टाइप गर्ने साधन">

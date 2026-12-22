@@ -353,7 +353,7 @@ class FullBuildTests(unittest.TestCase):
         self.assertIn('href="chhanda.css?v=', chhanda)
         self.assertTrue((context.site / "kavita-lekhan/engine.js").is_file())
         definitions = json.loads((context.site / "kavita-lekhan/writer-data.json").read_text())["metres"]
-        self.assertEqual(len(definitions), 32)
+        self.assertEqual(len(definitions), 36)
         self.assertEqual({m["id"] for m in definitions}, {m["writer"] for m in definitions})
         self.assertTrue(all(m["description"] and m["structure"] for m in definitions))
         self.assertFalse((context.site / "kavita-lekhan/package.json").exists())
