@@ -89,7 +89,8 @@ export function createMetres(entries) {
     viyogini: ['LLGLLGLGLG', 'LLGGLLGLGLG'],
     pushpitagra: ['LLLLLLGLGLGG', 'LLLLGLLGLGLGG'],
   };
-  const counts = { anushtup: ['syllables', [8]], giti: ['matras', [12, 18]],
+  const counts = { arya: ['matras', [12, 18, 12, 15]], vir: ['matras', [31]], sar: ['matras', [28]],
+    anushtup: ['syllables', [8]], giti: ['matras', [12, 18]],
     aupachchhandasika: ['matras', [16, 18]], padakulak: ['matras', [16]] };
   const pauses = { prithvi: [8], vamshastha: [5], mattamayuri: [4] };
   return entries.map(entry => {
@@ -99,7 +100,7 @@ export function createMetres(entries) {
     return { ...entry, mode, sequence: sequences[entry.id], measure: counting?.[0], targets: counting?.[1],
       pauses: classical?.pauses || pauses[entry.id] || [],
       groups: entry.groups || [], pauseNote: (entry.tips || []).join(' '),
-      allowFinalFlexible: entry.kind !== 'bahr' && entry.kind !== 'folk' && entry.kind !== 'free-verse'
+      allowFinalFlexible: entry.id !== 'vir' && entry.kind !== 'bahr' && entry.kind !== 'folk' && entry.kind !== 'free-verse'
         && (!counting || counting[0] === 'matras'),
       extraFinalShort: entry.kind === 'bahr' && entry.id !== 'hazaj_musamman_salim',
       stanzaSize: entry.kind === 'bahr' ? 2 : entry.kind === 'free-verse' ? 0 : 4,

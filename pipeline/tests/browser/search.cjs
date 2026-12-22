@@ -144,5 +144,83 @@ const muna = '/authors/devkota/munamadan/';
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'horizontal overflow');
     if (dir) await p.screenshot({path:path.join(dir,'search-mobile.png'),fullPage:true});
   }, null, '?q=saag+ra+sisnu');
+  const typingRequests = [];
+  await test('scoped search loads the versioned typing engine only for Roman input', async p => {
+    await search(p, 'साग र सिस्नु');
+    assert.equal(await first(p), muna);
+    assert.equal(typingRequests.length, 0);
+    await search(p, 'saag ra sisnu');
+    assert.equal(await first(p), muna);
+    const loader = typingRequests.find(url => url.pathname === '/type/loader.js');
+    assert.ok(loader?.searchParams.get('v'), 'missing shared loader or cache version');
+    await p.goto(new URL('type/', base).href, {waitUntil:'domcontentloaded'});
+    assert.equal(loader.searchParams.get('v'), await p.$eval('script[data-v]', el => el.dataset.v));
+  }, p => {
+    p.on('request', r => {
+      const url = new URL(r.url());
+      if (url.pathname.startsWith('/type/')) typingRequests.push(url);
+    });
+  }, 'authors/devkota/');
+  let loaderFailed = false;
+  await test('the archive dictionary still finds a passage if typing fails to load', async p => {
+    await search(p, 'saag ra sisnu');
+    assert.ok(loaderFailed);
+    assert.equal(await first(p), muna);
+    assert.equal(await p.$eval('.ftlink mark', el => el.textContent), 'साग र सिस्नु');
+  }, async p => {
+    await p.setRequestInterception(true);
+    p.on('request', r => {
+      if (new URL(r.url()).pathname !== '/type/loader.js') return r.continue();
+      loaderFailed = true; return r.abort();
+    });
+  });
+  await test('a late Roman engine cannot replace a newer Nepali search', async p => {
+    await input(p, 'saag ra sisnu');
+    await heldRequest();
+    await settled(p);
+    assert.equal(await first(p), muna, 'dictionary results should not wait for the loader');
+    await search(p, 'कुन मन्दिरमा जान्छौ यात्री');
+    const late = p.waitForResponse(r => new URL(r.url()).pathname === '/type/spelling.json');
+    await held.continue();
+    await (await late).buffer();
+    await pause(250);
+    assert.equal(await first(p), '/authors/devkota/yatri/');
+  }, async p => {
+    held = null; await p.setRequestInterception(true);
+    p.on('request', r => new URL(r.url()).pathname === '/type/loader.js' ? held = r : r.continue());
+  });
+  async function enriched(p, value) {
+    await search(p, value);
+    await p.waitForFunction(() => !document.querySelector('#ft').hasAttribute('aria-busy'));
+    assert.equal(await p.$eval('#q', el => el.value), value);
+  }
+  await test('typed variants recover a printed quote and keep its spelling in the highlight link', async p => {
+    await enriched(p, '"jhan aago vayo"');
+    assert.equal(await first(p), '/authors/devkota/marsyangdi/');
+    assert.equal(await p.$eval('.ftlink mark', el => el.textContent), 'झन् आगो भयो');
+    assert.equal(await p.$eval('.ftlink', a => new URL(a.href).searchParams.get('pagefind-highlight')), 'झन् आगो भयो');
+    await enriched(p, 'maile sara sansar bhraman gare');
+    assert.equal(await p.$eval('.ftlink mark', el => el.textContent), 'मैले सारा संसार भ्रमण गरेँ');
+    await enriched(p, 'jarur sathi ma pagal');
+    assert.equal(await first(p), '/authors/devkota/pagal/');
+    assert.equal(await p.$eval('.ftlink mark', el => el.textContent), 'जरूर साथी म पागल');
+  });
+  await test('archive spellings and typing predictions coexist without duplicate pages', async p => {
+    await enriched(p, 'vayo');
+    const links = await p.$$eval('.ftlink', els => els.map(a => ({
+      url:new URL(a.href).pathname, text:a.querySelector('mark')?.textContent,
+    })));
+    assert.ok(links.some(r => r.text === 'भयो'));
+    assert.ok(links.some(r => ['बायो', 'वयो'].includes(r.text)));
+    assert.equal(new Set(links.map(r => r.url)).size, links.length);
+    await enriched(p, 'jiwan');
+    assert.equal(await p.$eval('#results a', a => new URL(a.href).pathname), '/authors/devkota/jiban/');
+  });
+  await test('shared predictions respect scoped titles and full-text filters', async p => {
+    await enriched(p, 'phool');
+    assert.ok(await p.$eval('a.row-link[href="phul/"]', a => !!a.offsetWidth));
+    await enriched(p, '"aile feri garna sake"');
+    assert.equal(await p.$$eval('.ftlink', es => es.length), 0);
+  }, null, 'authors/devkota/');
   console.log(`${count} search integration scenarios passed.`);
 })().catch(e => {console.error(e);process.exitCode=1;}).finally(async () => {if(browser)await browser.close();});

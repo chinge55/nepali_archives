@@ -12,9 +12,9 @@ const all = createMetres([...entries, {id:'muktachhanda',kind:'free-verse',name:
     example:guides[entry.id].example.lines.join('\n')})));
 const metre = id => all.find(m => m.id === id);
 
-test('all 31 named metres and free verse have an available writing mode', () => {
-  assert.equal(all.length, 32);
-  assert.equal(new Set(all.map(m => m.id)).size, 32);
+test('all 35 named metres and free verse have an available writing mode', () => {
+  assert.equal(all.length, 36);
+  assert.equal(new Set(all.map(m => m.id)).size, 36);
   for (const entry of all) {
     assert.equal(entry.writer, entry.id);
     assert.ok(['pattern','count','guided'].includes(entry.mode));
@@ -84,7 +84,7 @@ test('count assistance never declares complete metre correctness', () => {
 
 test('folk and free-verse writing have neutral counts and no false error underlines', () => {
   const text = 'मेरो आफ्नै लयको कविता';
-  for (const id of ['jhyaure','muktachhanda']) {
+  for (const id of ['jhyaure','sawai','muktachhanda']) {
     const result = analyse(text,metre(id));
     assert.equal(result.status,'guided');
     assert.equal(result.targetCount,null);
@@ -108,4 +108,18 @@ test('suggestions can start either permitted Upajati component', () => {
   const words=['कतै','सुत्न्या'];
   const response=suggestWords('',0,0,metre('upajati'),words);
   assert.deepEqual(response.results.map(r=>r.word),words);
+});
+
+test('folk and matra readings keep complete words and the documented divisions', () => {
+  const reading = id => guides[id].example.reading;
+  for (const row of reading('sawai')) {
+    assert.deepEqual(row.map(part => analyse(part,metre('sawai')).syllables.length),[4,4,4,2]);
+  }
+  for (const [id, counts] of [['vir',[16,15]],['sar',[16,12]],['arya',[12,18,12,15]]]) {
+    const parts = reading(id).flat();
+    assert.deepEqual(parts.map(part => analyse(part,metre(id)).matras), counts.length === 2 ? counts.concat(counts) : counts);
+    const draft = id === 'arya' ? parts : guides[id].example.lines;
+    draft.forEach((part,pada) => assert.equal(analyse(part,metre(id),{pada}).status,'counted',id));
+  }
+  assert.equal(analyse('क '.repeat(30),metre('vir')).status,'partial');
 });

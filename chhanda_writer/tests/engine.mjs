@@ -187,6 +187,22 @@ test('inline Roman conversion commits words at boundaries in the same editor', (
   assert.deepEqual(transliterateEdit('', 'mero naam ho\n', 13, convert), { text: 'मेरो नाम हो\n', caret: 12 });
   assert.equal(transliterateEdit('मेरो ', 'मेरो naam.', 10, convert).text, 'मेरो नाम।');
 });
+test('pasting over a trailing space supplies converted context through the last word', () => {
+  const prefixes = [];
+  const result = transliterateEdit('कविता ', 'mero naam ', 10, (word, prefix) => {
+    prefixes.push(prefix);
+    return convert(word);
+  });
+  assert.deepEqual(prefixes, ['', 'मेरो ']);
+  assert.deepEqual(result, {text: 'मेरो नाम ', caret: 'मेरो नाम '.length});
+  for (const ending of ['। ', '!', '. ']) {
+    const input = 'mero naam' + ending;
+    const expected = 'मेरो नाम' + ending.replace('.', '।');
+    assert.deepEqual(transliterateEdit('कविता' + ending, input, input.length, convert),
+      {text: expected, caret: expected.length});
+  }
+  assert.equal(transliterateEdit('कविता। ', 'naam। ', 4, convert).text, 'naam। ');
+});
 test('inline conversion preserves existing text, selected replacements and structured tokens', () => {
   assert.equal(transliterateEdit('hello मेरो ', 'hello मेरो naam ', 16, convert).text, 'hello मेरो नाम ');
   assert.equal(transliterateEdit('मेरो नाम छ', 'मेरो kabita छ', 11, convert).text, 'मेरो kabita छ');

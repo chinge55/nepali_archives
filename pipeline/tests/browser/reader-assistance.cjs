@@ -208,6 +208,7 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.deepEqual(await page.evaluate(() => window.calls || []), []);
     await tap('.ra-passage');
     await tap('.ra-passage');
+    await page.waitForSelector('[data-type="interpretation"]', {visible: true});
     await tap('[data-type="interpretation"]');
     await tap('[data-type="interpretation"]');
     await delay(650);

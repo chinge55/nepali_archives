@@ -1,0 +1,61 @@
+// Compare cold page loads on the same build server. Normalize text to gzip -9
+// so a local HTTP server and a compressing proxy give comparable byte counts.
+const assert = require('node:assert/strict');
+const {gzipSync} = require('node:zlib');
+const puppeteer = require('puppeteer');
+const base = process.env.ARCHIVE_TEST_URL || 'http://127.0.0.1:8262/';
+const pages = [
+  ['', 155000],
+  ['authors/devkota/', 195000],
+  ['authors/lekhnath_paudyal/chariko_bilap/', 145000],
+];
+
+async function measure(browser, path, limit) {
+  const page = await browser.newPage();
+  await page.setCacheEnabled(false);
+  await page.setViewport({width: 1366, height: 844});
+  const responses = [];
+  page.on('response', response => responses.push(response));
+  await page.goto(new URL(path, base).href, {waitUntil: 'networkidle0'});
+  await page.evaluate(() => document.fonts.ready);
+  let total = 0, fonts = 0, css = 0, js = 0;
+  for (const response of responses) {
+    const url = new URL(response.url());
+    assert.equal(url.origin, new URL(base).origin, url.href);
+    assert.ok(response.ok(), url.href);
+    const bytes = await response.buffer();
+    const type = response.request().resourceType();
+    const size = ['document', 'script', 'stylesheet'].includes(type) || url.pathname.endsWith('.svg')
+      ? gzipSync(bytes, {level: 9}).length : bytes.length;
+    total += size;
+    if (type === 'font') fonts++;
+    if (type === 'stylesheet') css += size;
+    if (type === 'script') js += size;
+    assert.doesNotMatch(url.pathname, /\/(dialog|worker-service|service)\.js$/);
+  }
+  console.log(path || '/', {total, fonts, css, js, requests: responses.length});
+  if (!process.env.REPORT_ONLY) {
+    assert.equal(fonts, 2, 'Expect one variable font per script');
+    assert.ok(total <= limit, path + ' exceeded initial byte budget');
+    assert.ok(css <= 9600, 'CSS byte budget exceeded');
+    const reader = path.includes('chariko_bilap');
+    assert.ok(js <= (reader ? 5200 : 11000), 'JS byte budget exceeded');
+    if (reader) {
+      await page.waitForSelector('.ra-whole', {visible: true, timeout: 3000});
+      assert.equal(await page.$('.ra-panel'), null);
+      await page.setJavaScriptEnabled(false);
+      await page.reload();
+      assert.equal(await page.$$eval('.work .ln', lines => lines.length), 20);
+    }
+  }
+  await page.close();
+}
+
+(async () => {
+  const browser = await puppeteer.launch({headless: 'new', args: ['--no-sandbox']});
+  try {
+    for (const [path, limit] of pages) await measure(browser, path, limit);
+  } finally {
+    await browser.close();
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });

@@ -19,9 +19,11 @@ def asset_version(content: str) -> str:
 @dataclass(frozen=True)
 class AssetBundle:
     css: str
+    page_styles: dict[str, str]
     archive_css: str
     catalogue_css: str
     search_js: str
+    typing_version: str
     ui_js: str
     type_css: str
     patro_css: str
@@ -36,7 +38,12 @@ class AssetBundle:
         def read(name: str) -> str:
             return (source / name).read_text(encoding="utf-8")
 
-        search_js = read("search.js").replace(
+        # Both editors and archive search share the same module and data URLs.
+        typing_version = asset_version("".join(
+            f.read_text(encoding="utf-8") for f in sorted((root / "assets" / "type").glob("*"))
+            if f.suffix in {".js", ".json"} and f.name != "package.json"
+        ))
+        search_js = read("search.js").replace("__TYPE_VERSION__", typing_version).replace(
             "__GENRE_MAP__",
             json.dumps(
                 {genre: labels[0] for genre, labels in GENRE.items()},
@@ -45,9 +52,11 @@ class AssetBundle:
         )
         return cls(
             css=read("style.css"),
+            page_styles={key + "/": read(key + ".css") for key in ("ocr", "stats")},
             archive_css=read("archive.css"),
             catalogue_css=read("catalogue.css"),
             search_js=search_js,
+            typing_version=typing_version,
             ui_js=read("ui.js"),
             type_css=read("type.css"),
             patro_css=read("patro.css"),
@@ -105,7 +114,8 @@ def install_common_assets(context: BuildContext, assets: AssetBundle) -> None:
     font_dir = site / "fonts"
     font_dir.mkdir(exist_ok=True)
     for source in sorted((root / "assets" / "fonts").glob("*.woff2")):
-        shutil.copy(source, font_dir / source.name)
+        if source.name == "nsd-devanagari-400.woff2" or f"fonts/{source.name}" in css:
+            shutil.copy(source, font_dir / source.name)
 
     copyright_act = root / "pratilipi_adhikar_ain(2059).pdf"
     if copyright_act.exists():
