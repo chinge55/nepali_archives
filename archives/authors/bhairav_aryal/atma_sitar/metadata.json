@@ -1,0 +1,49 @@
+{
+  "id": "atma_sitar",
+  "title": "आत्म-सितार",
+  "title_roman": "Atma Sitar",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita",
+    "poem"
+  ],
+  "first_published": {
+    "bs": 2022,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": null,
+  "description": "Re-typed web copy published by iNepal (inepal.org); the page names its source as: कविता वर्ष २, अङ्क २, २०२२. A serious lyric poem, not a satire. Not checked against print; only evident typing errors are corrected (युद्द, सौरम्ण्डल, ई्शको, सकछु, छाड्द्थेँ, आइछाड्द्छु, पाइछाड्द्छु). Kept as on the page: असँख्य, हुन, फुटून, सिन्दुर, न्युनमा.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "iNepal (inepal.org)",
+    "url": "https://inepal.org/nepalipoems/12351/bhairab-aryal-aatma-sitar/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-23",
+  "updated": "2026-12-23"
+}
