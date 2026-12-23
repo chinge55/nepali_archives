@@ -37,6 +37,12 @@
 .author-drawing img { display: block; width: 100%; height: 100%; }
 .page-head.drawn { display: grid; grid-template: auto 1fr / 220px minmax(0, 1fr); column-gap: 2.4rem; padding: 0; }
 .page-head > .author-drawing { grid-row: 1 / 3; align-self: end; }
+.page-head > .cover { grid-row: 1 / 3; align-self: start; margin-bottom: 1.6rem; }
+.page-head:has(> .cover) { grid-template-columns: 264px minmax(0, 1fr); }
+.own-words { margin: 1.1rem 0 .8rem; }
+.archive-page .own-words p { margin: 0; font-size: 1.15rem; line-height: 1.7; text-wrap: balance; }
+.own-words cite { display: block; margin-top: .4rem; font-style: normal; font-size: .85rem; color: var(--mut); }
+.archive-page .cover-note { margin: 1rem 0 0; font-size: .82rem; color: var(--mut); }
 .drawn > :is(.who, .about) { grid-column: 2; }
 .drawn > .about { padding-bottom: 1.6rem; }
 .page-head.book { grid-template: 1fr / 110px minmax(0, 1fr); column-gap: 1.6rem; }
@@ -93,7 +99,7 @@
 .catalogue-page .authors .tile { padding: .6rem .5rem .5rem; text-align: center; }
 .authors .author-drawing { align-self: stretch; aspect-ratio: 5 / 6; margin: 0 .2rem .4rem; border-bottom: 1px solid var(--fg); }
 .authors b { font-size: .92rem; }
-.quick .authors .author-drawing { content-visibility: hidden; }
+.quick .authors .author-drawing, .quick .tile .art picture { content-visibility: hidden; }
 /* A book: its cover set in type, in the colour of what it holds. */
 .books { --tile: 8rem; }
 .catalogue-page .books .tile.tile { padding: 0; border: 0; background: none; }
@@ -103,6 +109,12 @@
 /* In the dark the genre colours are light, so the cloth is a deep shade of them. */
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .cover { --cloth: color-mix(in srgb, var(--gc) 32%, var(--bg)); --ink: var(--fg); } }
 :root[data-theme=dark] .cover { --cloth: color-mix(in srgb, var(--gc) 32%, var(--bg)); --ink: var(--fg); }
+/* A drawn cover: the words stand on the drawing, sized by its width. Until the drawing comes, its ground colour. */
+.cover.art { display: block; position: relative; container-type: inline-size; padding: 0; outline: 0; border-radius: 3px; overflow: hidden; box-shadow: 0 1px 4px rgb(0 0 0 / .35); }
+.art picture { position: absolute; inset: 0; }
+.art img { display: block; width: 100%; height: 100%; }
+.art > :is(b, span) { position: absolute; line-height: 1.45; text-wrap: balance; }
+@supports (width: 1cqw) { .cover.art > :is(b, span) { font-size: calc(var(--s) * 1cqw); } }
 .tile:is(:hover, :focus-visible) .cover { transform: translateY(-4px); }
 @media (prefers-reduced-motion: reduce) { .cover { transition: none; } }
 
@@ -118,6 +130,8 @@
 @media (max-width: 760px) {
   .page-head.drawn { grid-template: auto / 124px minmax(0, 1fr); column-gap: 1.1rem; border: 0; }
   .page-head > .author-drawing { grid-row: 1; }
+  .page-head > .cover { grid-row: 1; margin-bottom: 1rem; }
+  .page-head:has(> .cover) { grid-template-columns: 150px minmax(0, 1fr); }
   .drawn > .who { align-self: end; padding-bottom: .6rem; }
   .archive-page .drawn h1 { font-size: 1.6rem; }
   .drawn > .about { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-bottom: .4rem; }

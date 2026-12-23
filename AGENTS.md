@@ -99,11 +99,16 @@ author dir == `author.id`; `text.txt` non-empty in its `script` (Devanagari, or 
 - **Listing pages** (home, authors, genres, collections, metres): all are built from the shared
   parts in `pipeline/sitegen/listing.py` (path, page head, rows, search field, index). Change a
   part there, never on one page alone; the design is described in `DESIGN.md`. A place to enter is
-  a tile, a work to read is a row. The works the home page suggests are `HOME_WORKS` in `config.py`.
+  a tile, a work to read is a row. The works and books the home page suggests are `HOME_WORKS` and
+  `HOME_BOOKS` in `config.py`.
 - **Collections** (published anthologies, e.g. सुनको बिहान, लक्ष्मी निबन्ध सङ्ग्रह)
   are NOT made into a work — each member is a standalone work whose description names
   the collection. Don't duplicate a work already in the archive; add the collection
   tag to its existing description instead.
+- **Covers** (`pipeline/sitegen/covers.py`): a collection may have a cover drawn by us in `assets/covers/`
+  (`<collection slug>.svg` and its record `.json`). Everything shown rests on a quoted line of the book, a
+  test compares each quote with `text.txt`, and the pages say it is not the original cover. A corrected
+  text may therefore need its quote corrected in the record. Use the `draw-cover` skill.
 - **text.txt rendering** (`pipeline/sitegen/text.py`):
   - verse vs prose is decided by `genre[0]`: prose = `{upanyas, katha, nibandha}`, everything
     else renders as verse. So an essay must have `genre[0]=="nibandha"`.
@@ -233,5 +238,6 @@ markdown and encode hard-won lessons you should not re-derive.
 - **`clean-work-text`** — strip editorial/front/back matter from a text.txt.
 - **`proofread-work`** — proofread against the source, flip `text.proofread`.
 - **`add-author`** — onboard a new author (registry, rights basis, STATS_STOP).
+- **`draw-cover`** — draw and check a cover for a collection.
 - **`verify-site-change`** — local build + headless-browser verification.
 - **`ship`** — verify → commit → push → confirm the live deploy.

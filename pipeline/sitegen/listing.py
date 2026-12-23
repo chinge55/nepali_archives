@@ -61,10 +61,10 @@ def tile(href, name, count, *, note="", figure="", kind=""):
             f'{f"""<span class="note">{note}</span>""" if note else ""}<span class="n">{devnum(count)} कृति</span></a></li>')
 
 
-def book_tile(href, name, count, *, author, genre):
-    """A collection as a book: a cover set in type, in the colour of its main genre."""
-    return (f'<li><a class="tile g-{genre}" href="{href}"><span class="cover"><b>{esc(name)}</b><span>{esc(author)}</span></span>'
-            f'<span class="n">{devnum(count)} कृति</span></a></li>')
+def book_tile(href, cover, count, *, genre, by=""):
+    """A collection as a book: its cover (see covers.py), and below it whose it is and its size."""
+    return (f'<li><a class="tile g-{genre}" href="{href}">{cover}'
+            f'<span class="n">{f"{esc(by)}<br>" if by else ""}{devnum(count)} कृति</span></a></li>')
 
 
 def tiles(items, kind):

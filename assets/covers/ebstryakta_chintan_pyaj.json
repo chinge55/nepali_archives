@@ -1,0 +1,75 @@
+{
+ "ground": "#21142f",
+ "title": {
+  "box": [28, 12, 300],
+  "size": 50,
+  "align": "left",
+  "color": "#f1eadb"
+ },
+ "author": {
+  "box": [28, 152, 200],
+  "size": 27,
+  "align": "left",
+  "color": "#c9bcc8"
+ },
+ "about": "शीर्षक रचनामा लेखक आफूलाई पत्रैपत्रले मोडिएको, दुर्गन्ध र गहिराइले भरिएको प्याज भन्छन्, र आजको मान्छे र समाजलाई पनि त्यस्तै देख्छन्। अरू रचनामा उनी जीवन, मृत्यु, सम्झना र लेखनका प्रश्नसँग जुध्छन्।",
+ "about_en": "In the title piece the author calls himself an onion, folded layer on layer, full of stench and depth, and he sees the people and society of today in the same way. In the other pieces he wrestles with questions of life, death, memory and writing.",
+ "line": "रियलिस्ट चित्रणमा त, म एउटा प्याज हुँ– रङ्गहीन, पत्रैपत्रले मोडिएको, अनन्त दुर्गन्ध र गहिर्‍याइ ।",
+ "from": "shankar_lamichhane/ebstryakta_chintan_pyaj",
+ "evidence": [
+  {
+   "shown": "The man whose head is an onion: pale, folded layer on layer",
+   "quote": "रियलिस्ट चित्रणमा त, म एउटा प्याज हुँ– रङ्गहीन, पत्रैपत्रले मोडिएको, अनन्त दुर्गन्ध र गहिर्‍याइ ।",
+   "from": "shankar_lamichhane/ebstryakta_chintan_pyaj"
+  },
+  {
+   "shown": "The onion itself as the subject of the picture: in the title essay he asks the painter Bangdel for a still life of an onion",
+   "quote": "त्यसकारण, बाङ्देलजी प्याजको एउटा स्टिल–लाइफ लेख्नुस् ।",
+   "from": "shankar_lamichhane/ebstryakta_chintan_pyaj"
+  },
+  {
+   "shown": "Layers right down to the core: the onion as today's person and society, without end",
+   "quote": "तपाईंहरूको त्यो कृति ऐतिहासिक हुनेछ– कारण त्यसमा आजको व्यक्तिको र आजको समाजको दुर्गन्ध अनन्त पत्रमा अनन्त कालसम्म सञ्चित रहनेछ ।",
+   "from": "shankar_lamichhane/ebstryakta_chintan_pyaj"
+  },
+  {
+   "shown": "The layers as coverings (he says this of himself, among others, in the letter to an editor)",
+   "quote": "शङ्कर लामिछानेलाई पति, पिता, व्यापारी शङ्कर लामिछानेले छोपिरहेछ ।",
+   "from": "shankar_lamichhane/ek_patr_sampadakalai"
+  },
+  {
+   "shown": "The hand pulling a skin aside. In the text the thing he pushes aside every day is his 'abstract life', not a peel; the peel is our picture for it",
+   "quote": "भन्ठान, ओ ‘व्यथित’हरू र बाङ्देलहरू, मेरो जीवन नै एउटा एब्स्ट्र्याक्ट जीवन हो, यसबाट त म रोज पन्छिरहेछु, रोज यसलाई पन्छाइरहेछु ।",
+   "from": "shankar_lamichhane/ebstryakta_chintan_pyaj"
+  },
+  {
+   "shown": "The unhurried, wry pose. No smile is drawn; the line gives the mood",
+   "quote": "यसकारण म हाँसिदिन्छु ।",
+   "from": "shankar_lamichhane/ebstryakta_chintan_pyaj"
+  },
+  {
+   "shown": "The red at the core: perhaps something still beats. The author himself says 'perhaps' and asks it as a question",
+   "quote": "कताकता केही धुकधुकी बाँकी छ सायद, यही छ ‘देउताको काम’ हो कि मभित्र शेष रहन गएको ?",
+   "from": "shankar_lamichhane/deutako_kam"
+  },
+  {
+   "shown": "The bare feet",
+   "quote": "ईश्वर असलमा हाम्रै बीच छ– हामीले पाइताला मात्र चिन्न सक्नुपर्छ, त्यो पाइताला, जसले नयाँ गोरेटो कोर्छ ।",
+   "from": "shankar_lamichhane/hami_paitala_haun_phagat_paitala"
+  },
+  {
+   "shown": "The night colour: he calls these writings bright stars of his dark night",
+   "quote": "नयाँ उखान भन्ने हो भने यी मेरा कालरात्रिका उज्ज्वल तारिका हुन् ।",
+   "from": "shankar_lamichhane/bhumika_abstract_chintan_pyaj"
+  }
+ ],
+ "choices": [
+  "The author says 'I am an onion'; giving that onion a seated human body is our invention. The head is all onion, with no face, so it is not a likeness of him.",
+  "The pose is invented: one hand draws off a skin and shows the next, the other holds the heavy head.",
+  "The shirt, rolled sleeves and trousers are invented. The layers of the neck run on into the shirt so that head and body are one thing.",
+  "The colours are invented, except that the onion is kept pale because the text calls it colourless. The red core and the red showing between the layers are ours; the red ends inside the onion.",
+  "The dry tip and the pattern of the layers come from how a real onion is built, not from the text.",
+  "The stench in the author's line is not shown.",
+  "Bangdel and Vyathit, who are named in the title piece, are not shown, and no painting by Bangdel was used."
+ ]
+}

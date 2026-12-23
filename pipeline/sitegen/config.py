@@ -96,6 +96,9 @@ HOME_WORKS = (
     ("lekhnath_paudyal", "pijarako_suga"),
 )
 
+# The books on the home page, as collection slugs: well-known ones whose cover is drawn, by several authors.
+HOME_BOOKS = ("putali", "naso", "ebstryakta_chintan_pyaj", "amako_sapana", "dadimako_rukhaner", "jay_bhundi")
+
 # Works that stand for an author on the authors page, as work ids. Authors not listed
 # here show the first works of their list.
 AUTHOR_WORKS = {

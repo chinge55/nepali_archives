@@ -24,7 +24,7 @@ if(a)scrollBy(0,a.getBoundingClientRect().top-t);
 addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){
 var t=document.querySelector('.authors');
 if(!t)return lift();
-new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();lift();}},{rootMargin:'100px'}).observe(t);
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();lift();}},{rootMargin:'99999px 0px 100px'}).observe(t);
 });});})()"""
 
 

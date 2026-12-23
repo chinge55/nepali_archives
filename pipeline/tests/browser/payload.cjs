@@ -40,12 +40,18 @@ async function measure(browser, path, limit) {
     assert.ok(total <= limit, path + ' exceeded initial byte budget');
     assert.ok(css <= 9600, 'CSS byte budget exceeded');
     if (!path) {
-      // A visitor who only searches does not pay for the portraits; they come when the reader nears them.
-      const drawings = () => responses.filter(r => r.url().includes('/drawings/')).length;
-      assert.equal(drawings(), 0, 'portraits load before they are near the screen');
+      // A visitor who only searches does not pay for the portraits and covers; they come when the reader nears them.
+      const drawings = () => responses.filter(r => /\/(drawings|covers)\//.test(r.url())).length;
+      assert.equal(drawings(), 0, 'portraits or covers load before they are near the screen');
       await page.evaluate(() => document.querySelector('.authors').scrollIntoView({behavior: 'instant'}));
       await page.waitForFunction(() => [...document.querySelectorAll('.authors img')].every(i => i.complete && i.naturalWidth), {timeout: 5000});
       assert.ok(drawings() > 0);
+      await page.evaluate(() => document.querySelector('.books').scrollIntoView({behavior: 'instant'}));
+      await page.waitForFunction(() => [...document.querySelectorAll('.art img')].every(i => i.complete && i.naturalWidth), {timeout: 5000});
+      // A reader who jumps to the end, past the portraits, still sees the covers.
+      await page.goto(new URL('?jump', base).href, {waitUntil: 'networkidle0'});
+      await page.evaluate(() => scrollTo({top: document.body.scrollHeight, behavior: 'instant'}));
+      await page.waitForFunction(() => [...document.querySelectorAll('.art img')].every(i => i.complete && i.naturalWidth), {timeout: 5000});
     }
     const reader = path.includes('chariko_bilap');
     assert.ok(js <= (reader ? 5200 : 11000), 'JS byte budget exceeded');
