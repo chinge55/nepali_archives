@@ -56,8 +56,8 @@ AUTHORS = {
     "tarini_prasad_koirala": ("तारिणीप्रसाद कोइराला", "Tarini Prasad Koirala", "1922–1974"),
     "shilaj_baral": ("शिलज बराल", "Shilaj Baral", ""),
     "shambhuprasad_dhungyal": ("शम्भुप्रसाद ढुंग्याल", "Shambhu Prasad Dhungyal", "1885–1929"),
-    "sundarananda_banda": ("सुन्दरानन्द बाँडा", "Sundarananda Banda", "c. 1793–1833"),
-    "haridas": ("कवि हरिदास", "Kavi Haridas", "1871–"),
+    "sundarananda_banda": ("सुन्दरानन्द बाँडा", "Sundarananda Banda", "c. 1783–after 1834"),
+    "haridas": ("कवि हरिदास", "Kavi Haridas", "born c. 1843–1853"),
     "pahalman_singh_swar": ("पहलमानसिंह स्वाँर", "Pahalman Singh Swar", "1878–1934"),
     "agyat": ("अज्ञात", "Anonymous", ""),
 }

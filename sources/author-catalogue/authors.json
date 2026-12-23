@@ -115,12 +115,9 @@
     "Sundarananda Bada"
    ],
    "archive_id": "sundarananda_banda",
-   "birth_ad": 1793,
-   "death_ad": 1833,
    "status": "public-domain",
-   "public_domain_from": 1884,
    "confidence": "medium",
-   "role_note": "Original author of सुन्दरानन्दको रामायण (Bhimsen Thapa era), identified and edited by कमल दीक्षित; dates 'circa' per Wikipedia (single source), but the text is certainly early 19th century.",
+   "role_note": "Original author of सुन्दरानन्दको रामायण, identified and edited by कमल दीक्षित (the manuscript is unsigned). Born about 1783 (one source), still alive in January 1834; death year unknown.",
    "evidence": [
     {
      "url": "https://pustakalaya.org/documents/detail/d8aeb42b-6bed-45ad-972e-dda350b7e33e/",
@@ -133,6 +130,14 @@
     {
      "url": "https://nepalica.hadw-bw.de/nepal/books/viewitem/151",
      "note": "Catalogue: 'Paṇḍita Sundarānandaviracita Triratna-Saundarya-Gāthā', ed. Dhanavajra Vajrācārya, 2019 VS — same early-19th-c. Pandit Sundarananda."
+    },
+    {
+     "url": "https://www.jstage.jst.go.jp/article/ibk/70/2/70_1025/_article/-char/en",
+     "note": "Yoshizaki 2022, p. 1025: birth Nepal Sambat 903 (about 1783); signed a manuscript in 1801. The 'circa 1793–1833' of Wikipedia does not fit."
+    },
+    {
+     "url": "https://archive.org/details/TriratnaSaundaryaGathaEditedByDhanavajraVajracharya",
+     "note": "p. 248: his गाथा describes an event of पौष शुक्ल ८, 1890 BS (January 1834)."
     }
    ],
    "pustakalaya_items": [
@@ -144,7 +149,7 @@
    "found_by": [
     "pustakalaya-survey-2026-12"
    ],
-   "checked_on": "2026-12-19"
+   "checked_on": "2026-12-23"
   },
   {
    "name": "भानुभक्त आचार्य",
@@ -1009,15 +1014,13 @@
     "कवि हरिदास"
    ],
    "archive_id": "haridas",
-   "birth_ad": 1871,
-   "birth_bs": 1928,
    "status": "public-domain",
    "confidence": "medium",
-   "role_note": "Author of ध्रुवचरित्र (42 श्लोक), ed. कमल दीक्षित 2015 BS. Death year not found; born 1928 BS per Dixit, so death after 1975 would mean age 104+.",
+   "role_note": "Author of ध्रुवचरित्र (42 श्लोक), ed. कमल दीक्षित 2015 BS. Dixit's introduction (p. ग) reports that he was born between 1900 and 1910 BS and lived to about 60; no exact year is known. 1928 BS is the date of the manuscript copy, not of his birth.",
    "evidence": [
     {
      "url": "https://pustakalaya.org/documents/detail/28e9de2e-bbff-40a7-93ef-15fdb542431b/",
-     "note": "E-Pustakalaya description (Dixit): 'कवि हरिदासको ध्रुवचरित्र'; 1928 BS-born Haridas; 42 श्लोक; published 2015 BS with long भूमिका."
+     "note": "2015 BS edition, introduction pp. ख–ग: composed before 1928 BS; born 1900–1910 BS; lived to about 60. The library description's '1928 BS-born' contradicts the book and is wrong."
     },
     {
      "url": null,
@@ -1033,7 +1036,7 @@
    "found_by": [
     "pustakalaya-survey-2026-12"
    ],
-   "checked_on": "2026-12-19"
+   "checked_on": "2026-12-23"
   },
   {
    "name": "गीता रेग्मी",
