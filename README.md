@@ -112,7 +112,7 @@ Key fields:
 - `summary` — optional, reviewed one-line Nepali introduction for readers, separate from the literary text.
   Describe only what the work supports; preserve collection/source notes in `description`.
   Without a summary, the site states the author, genre, and known collection.
-- `notice` — optional warning in Nepali about difficult content, shown above the text on every page of the work.
+- `notice` — optional quiet line in Nepali at the top of a work whose reading may feel uncomfortable; general, the same words for all, never naming what or where.
 - `adults_only` — `true` for a work only for readers of 18 and over; needs a `notice`. The site asks the age first and keeps the text out of pages, search, sitemap and downloads.
 - `adults_chapters` — for a long work that is open apart from single chapters, e.g. `[{"section": "सुन्दरकाण्ड", "chapter": "३"}]`. The question stands where the chapter begins; no list, contents page or search result mentions it. The site offers no files of such a work, and its scan is not kept in the repository: a downloaded file would no longer ask.
 

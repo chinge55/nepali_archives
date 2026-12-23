@@ -543,19 +543,18 @@ class FullBuildTests(unittest.TestCase):
         self.assertEqual(len(search["works"]), 5)
         self.assertEqual(find_broken_links(context.site), [])
 
-    def test_a_notice_stands_above_the_text_on_every_page_of_its_work_only(self):
+    def test_a_notice_is_one_quiet_line_at_the_top_of_its_work_only(self):
         path = self.root / "archives/authors/test_author/long_work/metadata.json"
         meta = json.loads(path.read_text(encoding="utf-8"))
         path.write_text(json.dumps({**meta, "notice": "केही दृश्य <असहज> छन्।"}, ensure_ascii=False), encoding="utf-8")
         context, _ = self.run_build("notice")
         parent = context.site / "authors/test_author/long_work"
-        mark = '<p class="notice" role="note"><b>सूचना</b>केही दृश्य &lt;असहज&gt; छन्।</p>'
-        for page, text in ((parent / "index.html", '<ol class="toc'), (parent / "1/index.html", 'class="work ')):
-            html = page.read_text(encoding="utf-8")
-            self.assertEqual(html.count(mark), 1)
-            self.assertLess(html.index(mark), html.index(text))
+        mark = '<p class="notice">केही दृश्य &lt;असहज&gt; छन्।</p>'
+        html = (parent / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(html.count(mark), 1)
+        self.assertLess(html.index(mark), html.index('<ol class="toc'))
         marked = [page for page in context.site.rglob("index.html") if 'class="notice"' in page.read_text(encoding="utf-8")]
-        self.assertTrue(all(parent in page.parents or page.parent == parent for page in marked))
+        self.assertEqual(marked, [parent / "index.html"])    # not repeated on its sections, nowhere else
         self.assertEqual((parent / "text.txt").read_text(encoding="utf-8"), (path.parent / "text.txt").read_text(encoding="utf-8"))
 
     def test_a_work_for_adults_is_asked_about_first_and_stands_open_nowhere(self):
@@ -578,7 +577,8 @@ class FullBuildTests(unittest.TestCase):
             self.assertNotIn("data-endpoint", html)
         self.assertFalse((parent / "text.txt").exists() or (parent / "reader.epub").exists())
         self.assertNotIn("long_work", (context.site / "sitemap.txt").read_text())
-        self.assertIn('class="adult"', (context.site / "authors/test_author/index.html").read_text(encoding="utf-8"))
+        for page in ("index.html", "authors/test_author/index.html", "search-index.json"):    # no list points at it
+            self.assertNotIn("१८", (context.site / page).read_text(encoding="utf-8"), page)
         self.assertEqual(audit_site(context.site)[0], [])
         self.assertEqual(audit_readers(context.site, context.archives)[0], [])
 
@@ -629,7 +629,7 @@ class FullBuildTests(unittest.TestCase):
         self.assertNotIn("noindex", page)
         self.assertIn('data-pagefind-ignore="all"', page)
         for quiet in (output / "index.html", output / "1/index.html", output.parent / "index.html", context.site / "search-index.json"):
-            for word in ("age-part", "age.js", "१८ वर्ष", 'class="adult"', '"x":'):
+            for word in ("age-part", "age.js", "१८ वर्ष"):
                 self.assertNotIn(word, quiet.read_text(encoding="utf-8"), quiet)
         for page_path in output.rglob("index.html"):
             for word in (".pdf", ".epub", "text.txt", "डाउनलोड"):

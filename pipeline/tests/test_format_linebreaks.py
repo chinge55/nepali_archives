@@ -18,7 +18,7 @@ class NoticeTests(unittest.TestCase):
                 (work / "metadata.json").write_text(json.dumps(meta), encoding="utf-8")
                 process_work(work)
                 page = (work / "reader.html").read_text(encoding="utf-8")
-                self.assertEqual("सूचना:" in page, bool(notice))
+                self.assertEqual('class="notice"' in page, bool(notice))
                 if notice:
                     self.assertLess(page.index(notice), page.index("पहिलो अनुच्छेद"))
 

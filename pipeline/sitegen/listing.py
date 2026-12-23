@@ -6,7 +6,6 @@ is a tile, a work to read is a row. A list longer
 than ``MANY_WORKS`` gets a search field and an index; a shorter one is simply read.
 """
 
-from .adults import MARK
 from .config import GENRE
 from .text import devnum, esc
 
@@ -50,7 +49,7 @@ def work_row(catalogue, work, meta, href, *, summary=False, author=False, extra=
     by = f'<span class="by">{esc(meta["author"]["name"])}</span>' if author else ""
     scan = '<span class="scan" title="PDF उपलब्ध">PDF</span> ' if facts["pdf"] else ""
     return (
-        f'<li><a class="row-link" href="{href}"><span class="wmeta">{by}{MARK if meta.get("adults_only") else ""}{scan}{reading_time(facts["min"])}</span>'
+        f'<li><a class="row-link" href="{href}"><span class="wmeta">{by}{scan}{reading_time(facts["min"])}</span>'
         f'{esc(meta["title"])}<span class="r">{esc(meta.get("title_roman") or "")}</span>'
         f'{f"""<span class="work-intro">{esc(about)}</span>""" if about else ""}</a>{extra}</li>'
     )

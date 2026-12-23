@@ -148,7 +148,7 @@ def write_work_pages(context, page, assets, catalogue):
             collections = work.get("collection") or []
             introduction = work_intro(meta, collections)
             summary = f'<p class="work-intro">{esc(meta["summary"].strip())}</p>' if (meta.get("summary") or "").strip() else ""
-            notice = f'<p class="notice" role="note"><b>सूचना</b>{esc(meta["notice"])}</p>\n' if meta.get("notice") and not adults else ""
+            notice = f'<p class="notice">{esc(meta["notice"])}</p>\n' if meta.get("notice") and not adults else ""
             annotation = catalogue.extras[work["path"]]["prosody"]
             metre_ids = published_metres(annotation)
 
@@ -466,7 +466,7 @@ def write_work_pages(context, page, assets, catalogue):
                         + page_head(label, facts=(f'<a href="../"{lang_attr}>{esc(meta["title"])}</a>',
                                                   f"{devnum(section_count)} मध्ये खण्ड {devnum(section_index + 1)}", local_badge),
                                     lang=language)
-                        + tools(*section_pdf_links(label)) + notice
+                        + tools(*section_pdf_links(label))
                         + (gate.question(meta, genre_name, section_up) + '<div class="after-age" hidden>\n' if adults else ""))
                     section_text = work_html(content, verse, drama=genre == "natak", line_anchors=annotation_anchors(annotation, content), latin=latin)
                     here = [chapter for _, _, chapter in closed if chapter in content]
@@ -537,7 +537,6 @@ def write_work_pages(context, page, assets, catalogue):
                     "m": catalogue.extras[work["path"]]["min"],
                     "f": 1 if catalogue.extras[work["path"]]["pdf"] else 0,
                     "p": str(relative) + "/",
-                    **({"x": 1} if adults else {}),
                     **({"ch": " ".join(f"{identifier} {catalogue.metres[identifier]['name']} {romanize(catalogue.metres[identifier]['name'])}" for identifier in metre_ids)} if metre_ids else {}),
                 }
             )

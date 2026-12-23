@@ -128,8 +128,10 @@ author dir == `author.id`; `text.txt` non-empty in its `script` (Devanagari, or 
     single/सूची page.
 - **Top of a work page**: title, one line of facts, the reviewed description, then one row of plain
   links (`.tools`: read the PDF, download it, and the explanation when enabled), then the text. Nothing else goes
-  above the text except a `notice` (optional metadata, Nepali): a warning about difficult content, shown on the
-  work page, on each of its sections and in the EPUB. The text itself is never changed for it.
+  above the text except a `notice` (optional metadata, Nepali): one general line that reading may feel
+  uncomfortable, the same words for all works, once at the top of the work and in the EPUB, never on its sections.
+  We do not emphasise what not to read: no list, contents page or search result marks a work, and the line never
+  says where or what. Which works carry it is the maintainer's decision. The text itself is never changed for it.
   The full download list (every edition, EPUB, TXT) and the metre passages stand below the text.
 - **Works for adults** (`adults_only: true` with a `notice`; `pipeline/sitegen/adults.py`, `assets/site/age.*`):
   every page of such a work asks first whether the reader is 18. The text is not in the page: it lies packed

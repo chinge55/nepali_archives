@@ -56,7 +56,7 @@
     },
     "notice": {
       "type": "string", "minLength": 1, "maxLength": 400,
-      "description": "Optional notice in Nepali for readers about difficult content. Shown at the top of the work, of each of its sections and of the EPUB; the text itself is never changed for it."
+      "description": "Optional general line in Nepali that reading may feel uncomfortable, the same words for all works; it never says where or what. Shown once at the top of the work and in the EPUB; the text itself is never changed for it."
     },
     "adults_only": {
       "type": "boolean",

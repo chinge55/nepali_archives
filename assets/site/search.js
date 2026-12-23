@@ -91,7 +91,6 @@
    var rows=list.slice(0,60).map(function(w){
      var sub=w.d&&w.d.indexOf(w.a)?w.a+'\u0964 '+w.d:w.d||w.a;
      var wm=(w.g&&G[w.g]?'<span class="chip g-'+w.g+'">'+G[w.g]+'</span>':'')+
-            (w.x?'<span class=adult>१८+</span> ':'')+
             (w.f?'<span class=scan title="PDF उपलब्ध">PDF</span> ':'')+
             (w.m>89?dev(Math.round(w.m/60))+' घण्टा':dev(w.m||1)+' मिनेट');
      return '<li><a class=row-link href="'+BASE+w.p+'"><span class=wmeta>'+wm+'</span>'+w.t+(w.r?' <span class=r>'+w.r+'</span>':'')+

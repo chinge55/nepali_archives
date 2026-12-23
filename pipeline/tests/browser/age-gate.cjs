@@ -4,10 +4,14 @@ ARCHIVE_TEST_URL=http://127.0.0.1:8262/ node pipeline/tests/browser/age-gate.cjs
 Pictures show the literary text blacked out. */
 const puppeteer = require('puppeteer');
 const assert = require('assert');
+const fs = require('fs'), path = require('path');
 const root = process.env.ARCHIVE_TEST_URL || 'http://127.0.0.1:8262/', shots = process.argv[2];
 
 (async () => {
-  const works = (await (await fetch(root + 'search-index.json')).json()).works.filter(work => work.x);
+  const authors = path.join(__dirname, '../../../archives/authors');
+  const works = fs.readdirSync(authors).flatMap(author => fs.readdirSync(path.join(authors, author))
+    .map(work => ({ p: `authors/${author}/${work}/`, meta: path.join(authors, author, work, 'metadata.json') })))
+    .filter(work => fs.existsSync(work.meta) && JSON.parse(fs.readFileSync(work.meta)).adults_only);
   if (!works.length) { console.log('no works for adults'); return; }
   const browser = await puppeteer.launch({ headless: 'new', args: ['--no-sandbox'] });
   const base = root + works[0].p;

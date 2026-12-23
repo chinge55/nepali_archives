@@ -18,7 +18,6 @@ from .assets import asset_version, without_comments
 from .text import esc
 
 SEALED = "patha.bin"
-MARK = '<span class="adult" title="१८ वर्ष पुगेका पाठकका लागि मात्र">१८+</span> '
 # Where a reader under 18 is sent: Devkota's own book for children, and poems for children.
 CHILDREN = ("collections/sunako_bihan_balasahitya/", "genres/balkavita/")
 
@@ -96,7 +95,7 @@ class AdultGate:
 <p>यो किताब १८ वर्ष पुगेपछि पढ्नुहोला। हतार छैन, किताब यहीँ रहन्छ। अहिले तपाईंकै लागि लेखिएका यी पढ्नुहोस्:</p>
 <ul><li><a href="{book}"><b>सुनको बिहान</b><span>लक्ष्मीप्रसाद देवकोटाका बालकविता</span></a></li><li><a href="{poems}"><b>बालकविता</b><span>सबै लेखकका बालकविता एकै ठाउँमा</span></a></li></ul>
 </div>
-<p class="age-bar" hidden><span><b>१८+</b> यो पाठ १८ वर्ष पुगेका पाठकका लागि मात्र हो।</span> <button type="button" data-age="close">पाठ बन्द गर्नुहोस्</button></p>
+<p class="age-bar" hidden><span><b>१८+</b> यो पाठ १८ वर्ष पुगेका पाठकका लागि मात्र हो। त्यसैले यसको व्याख्या, PDF र डाउनलोड बन्द गरिएका छन्।</span> <button type="button" data-age="close">पाठ बन्द गर्नुहोस्</button></p>
 </section>
 """
 
