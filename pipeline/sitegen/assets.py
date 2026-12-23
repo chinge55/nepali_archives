@@ -6,6 +6,7 @@ from dataclasses import dataclass
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 
 from .config import GENRE
@@ -14,6 +15,16 @@ from .context import BuildContext
 
 def asset_version(content: str) -> str:
     return hashlib.sha1(content.encode("utf-8")).hexdigest()[:8]
+
+
+def without_comments(name: str, source: str) -> str:
+    """Drop CSS comments, or whole-line JS comments: readers need not download them.
+
+    JS block comments stay: "/*" also occurs inside strings such as '/*/pdf/*'.
+    """
+    if name.endswith(".css"):
+        return re.sub(r"/\*.*?\*/\n?", "", source, flags=re.S)
+    return re.sub(r"^[ \t]*//.*\n", "", source, flags=re.M)
 
 
 @dataclass(frozen=True)
@@ -99,11 +110,12 @@ def install_common_assets(context: BuildContext, assets: AssetBundle) -> None:
         if font_face.exists()
         else assets.css
     )
-    (site / "style.css").write_text(css, encoding="utf-8")
-    (site / "archive.css").write_text(assets.archive_css, encoding="utf-8")
-    (site / "catalogue.css").write_text(assets.catalogue_css, encoding="utf-8")
-    (site / "search.js").write_text(assets.search_js, encoding="utf-8")
-    (site / "ui.js").write_text(assets.ui_js, encoding="utf-8")
+    for name, content in [
+        ("style.css", css), ("archive.css", assets.archive_css),
+        ("catalogue.css", assets.catalogue_css),
+        ("search.js", assets.search_js), ("ui.js", assets.ui_js),
+    ]:
+        (site / name).write_text(without_comments(name, content), encoding="utf-8")
     if context.reader_assistance:
         shutil.copytree(root / "assets" / "site" / "reader-assistance", site / "reader-assistance")
 
@@ -133,6 +145,7 @@ def install_common_assets(context: BuildContext, assets: AssetBundle) -> None:
         ("logo-pressed.png", "logo-pressed.png"),
         ("final-logo-dark.png", "logo-dark.png"),
         ("logo-pressed-dark.png", "logo-pressed-dark.png"),
+        ("still.svg", "logo-still.svg"),
         ("hover-mark.svg", "logo-hover-mark.svg"),
         ("hover-book.svg", "logo-hover-book.svg"),
     ]:

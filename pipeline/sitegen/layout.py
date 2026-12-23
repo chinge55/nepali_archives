@@ -6,6 +6,20 @@ from .assets import AssetBundle
 from .config import SITE_NAME, SITE_TAGLINE, SITE_TAGLINE_EN, SITE_URL
 from .text import esc
 
+# On a fresh visit a long list first lays out only what is on screen, and the rest once the page
+# is idle, so the place kept for Back or reload is measured on true heights. Back, reload and
+# section links need those heights from the start, so they (and no-script) skip the quick step.
+# Safari does not hold the reader's place while heights change, so the script does it there.
+QUICK_LIST = """(function(){var r=document.documentElement;
+if((performance.getEntriesByType('navigation')[0]||{}).type!=='navigate'||location.hash)return;
+r.classList.add('quick');
+addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){
+var a=scrollY&&!CSS.supports('overflow-anchor','auto')&&document.elementFromPoint(innerWidth/2,innerHeight/2),
+t=a&&a.getBoundingClientRect().top;
+r.classList.remove('quick');
+if(a)scrollBy(0,a.getBoundingClientRect().top-t);
+});});})()"""
+
 
 @dataclass(frozen=True)
 class PageRenderer:
@@ -27,6 +41,7 @@ class PageRenderer:
         up = "../" * css_depth
         catalogue = surface in {"catalogue", "home"}
         surface_css = (
+            f"<script>{QUICK_LIST}</script>\n"
             f'<link rel="stylesheet" href="{up}catalogue.css?v={self.assets.catalogue_version}">\n'
             if catalogue else ""
         )

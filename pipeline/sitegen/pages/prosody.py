@@ -79,7 +79,7 @@ def write_prosody_pages(context, page, assets, catalogue):
                     extra = f'<p class="prosody-passages">मिल्दा अंश: {links}</p>'
                 href = "../../" + (targets[0]["url"] if targets else base)
                 rows.append(catalogue.work_list_item(work, meta, esc(href), extra_html=extra))
-            groups.append(f'<section class="group" data-author="{esc(author)}"><h2>{esc(author)}</h2><ul class="works">{"".join(rows)}</ul></section>')
+            groups.append(f'<section class="group" data-author="{esc(author)}" style="--n:{len(rows)}"><h2>{esc(author)}</h2><ul class="works">{"".join(rows)}</ul></section>')
         options = "".join(f'<option value="{esc(author)}">{esc(author)}</option>' for author in authors)
         heading = "मुक्तछन्दका कविता" if identifier == FREE_VERSE["id"] else f"{name} छन्दका कविता"
         body = ('<nav class="crumb"><a href="../">← छन्दअनुसार कविता</a></nav>'

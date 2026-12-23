@@ -18,10 +18,15 @@ Needs locally and in CI: pip install fonttools brotli
 import re, subprocess, sys
 from pathlib import Path
 
+from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 FULL = ROOT / "assets" / "fonts-full"      # full source fonts
 OUT = ROOT / "assets" / "fonts"            # subset output (used by build_site)
+# fontface.css declares only 400 and 700, so browsers never draw outside this range.
+WEIGHTS = (400, 400, 700)                  # minimum, default, maximum
 
 
 def used_chars() -> set:
@@ -59,6 +64,9 @@ def main():
             ["pyftsubset", str(src), f"--output-file={dst}", "--flavor=woff2",
              f"--text-file={tmp}", "--layout-features=*", "--unicodes=U+200C-200D"],
             check=True)
+        font = instancer.instantiateVariableFont(TTFont(dst), {"wght": WEIGHTS})
+        font.flavor = "woff2"
+        font.save(dst)
         b, a = src.stat().st_size, dst.stat().st_size
         tb += b; ta += a
         print(f"  {src.name}: {b//1024} KB -> {a//1024} KB")

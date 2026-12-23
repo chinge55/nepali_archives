@@ -24,6 +24,8 @@ async function first(p) { return p.$eval('.ftlink', el => new URL(el.href).pathn
 async function test(name, run, configure, route = '') {
   const context = await (browser.createBrowserContext ? browser.createBrowserContext() : browser.createIncognitoBrowserContext());
   const p = await context.newPage(), errors = [];
+  // Puppeteer 21 loses a tab that switches to a prerendered page; follow links the ordinary way.
+  await (await p.createCDPSession()).send('Page.setPrerenderingAllowed', {isAllowed: false});
   p.on('pageerror', e => errors.push(e.message));
   try {
     if (configure) await configure(p);

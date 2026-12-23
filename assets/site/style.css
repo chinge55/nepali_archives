@@ -23,7 +23,9 @@ header.site,footer.site{max-width:44rem;margin:0 auto;padding:1rem 1.25rem;displ
  gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
 footer.site{display:block;border-top:1px solid var(--line);margin-top:3rem;color:var(--mut);font-size:.8rem}
 /* The supplied animation is a pair of cropped, 16-frame SVG masks. Only the
-   mark moves; the accessible site name stays live text. URLs are CSS-relative. */
+   mark moves; the accessible site name stays live text. Pages load only the first
+   frame (logo-still.svg: mark above, book below); ui.js fetches the sheets and adds
+   .brand-moving on the first hover. */
 .brand{display:flex;flex:none;align-items:center;gap:.5rem;
  font-size:1.15rem;font-weight:600;text-decoration:none;color:var(--fg)}
 .brand-mark{position:relative;flex:none;display:block;width:1.3rem;height:1.75rem;
@@ -37,19 +39,17 @@ footer.site{display:block;border-top:1px solid var(--line);margin-top:3rem;color
  /* Hide the fallback image even when a saved theme overrides its color. */
  .brand-mark,:root[data-theme] .brand-mark{background:none}
  .brand-mark::before,.brand-mark::after{content:"";position:absolute;inset:auto 0 0;height:1.6343rem;
+  -webkit-mask:url(logo-still.svg) no-repeat center top/100% 200%;mask:url(logo-still.svg) no-repeat center top/100% 200%}
+ .brand-mark::before{background:var(--fg)}
+ .brand-mark::after{background:#ad7d20;-webkit-mask-position:center bottom;mask-position:center bottom}
+ .brand-moving .brand-mark::before,.brand-moving .brand-mark::after{
   -webkit-mask-size:100% 1600%;mask-size:100% 1600%;
-  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   -webkit-mask-position:center var(--logo-position,0%);mask-position:center var(--logo-position,0%)}
- .brand-mark::before{background:var(--fg);
-  -webkit-mask-image:url(logo-hover-mark.svg);mask-image:url(logo-hover-mark.svg)}
- .brand-mark::after{background:#ad7d20;
-  -webkit-mask-image:url(logo-hover-book.svg);mask-image:url(logo-hover-book.svg)}
+ .brand-moving .brand-mark::before{-webkit-mask-image:url(logo-hover-mark.svg);mask-image:url(logo-hover-mark.svg)}
+ .brand-moving .brand-mark::after{-webkit-mask-image:url(logo-hover-book.svg);mask-image:url(logo-hover-book.svg)}
  @media(prefers-color-scheme:dark){.brand-mark::after{background:#d8b15f}}
  :root[data-theme=light] .brand-mark::after{background:#ad7d20}
  :root[data-theme=dark] .brand-mark::after{background:#d8b15f}
-}
-@media(prefers-reduced-motion:reduce){
- .brand-mark::before,.brand-mark::after{-webkit-mask-position:center top;mask-position:center top}
 }
 header.site nav{display:flex;flex-wrap:wrap;align-items:center;max-width:100%;row-gap:.2rem}
 nav a,.themebtn{color:var(--mut);text-decoration:none;font-size:.95rem;font-family:inherit;

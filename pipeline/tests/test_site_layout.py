@@ -43,6 +43,11 @@ class LayoutTests(unittest.TestCase):
         self.assertIn('<meta name="robots" content="noindex,follow">', rendered)
         self.assertIn("<meta name=test>", rendered)
 
+    def test_only_long_lists_start_with_the_quick_layout(self):
+        quick = "classList.add('quick')"
+        self.assertIn(quick, PAGE("सूची", "", surface="catalogue"))
+        self.assertNotIn(quick, PAGE("शीर्षक", "", canon="authors/example/work/"))
+
     def test_asset_version_changes_with_content(self):
         self.assertEqual(asset_version("same"), asset_version("same"))
         self.assertNotEqual(asset_version("one"), asset_version("two"))
