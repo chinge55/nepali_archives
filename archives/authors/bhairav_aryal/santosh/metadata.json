@@ -45,5 +45,22 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-19",
-  "updated": "2026-12-19"
+  "updated": "2026-12-19",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "4bf0d35c0787e01f0ad1f8a345a6902eff127a4a6ba9c80cfcdcc0b58d443e3e",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "santosh.pdf",
+        "sha256": "77eb4654e1e0ffe2d7b929327c243f9aebe583397c5a755bdfc4b7c6b815e4f5",
+        "locator": "सन्तोष ? · छापिएको पाठ",
+        "note": "१६ + १४ मात्राको चाल सुनिन्छ, तर पछिल्लो खण्ड स्थिर छैन।"
+      }
+    ],
+    "review_note": "१६ + १४ मात्राको चाल सुनिन्छ, तर पछिल्लो खण्ड स्थिर छैन।"
+  }
 }

@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "vasanta"
+    ],
+    "text_sha256": "02e57c6a4faec5c001206df1fc5add75596b478f4a8bbb3055f32750a61f7c98",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "7d78fd2d6db4aae17e52ff48fcd0e034de46abfb37c2fa41bd29f6dbd6f06ad5",
+        "locator": "साँखु · सुरक्षित HTML पाठ",
+        "note": "हरेक पाउको लघु–गुरु वसन्ततिलकाको ढाँचासँग मिल्छ।"
+      }
+    ]
+  }
 }

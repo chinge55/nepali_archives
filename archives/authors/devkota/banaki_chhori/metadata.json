@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "padakulak"
+    ],
+    "text_sha256": "283d34309c05e6a0c7babedb067103e4ab49acae95e89f5fd4539ddc504ad2f3",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "02e9137724f36abb905712bf9f0792fc57be70d1212cb41f9655a50bf94f2ec8",
+        "locator": "वनकी छोरी · सुरक्षित HTML पाठ",
+        "note": "पाउहरू चार–चार मात्राको तालमा १६ मात्राका छन्। केही पाउमा एक–दुई मात्रा घटबढ छन्।"
+      }
+    ]
+  }
 }

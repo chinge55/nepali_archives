@@ -30,9 +30,10 @@ def ways(up, current=""):
 
 def page_head(title, *, facts=(), about="", figure="", kind="plain", lang=""):
     """What the page is about: a title, a line of facts and a paragraph, above one rule."""
-    line = "".join(f"<span>{fact}</span>" for fact in facts if fact)
+    line = "".join(fact if fact.startswith("<details") else f"<span>{fact}</span>" for fact in facts if fact)
+    tag = "div" if "<details" in line else "p"    # a paragraph cannot hold a list that opens
     return (f'<header class="page-head {kind}">{figure}<div class="who"><h1{f' lang="{lang}"' if lang else ""}>{esc(title)}</h1>'
-            f'{f"""<p class="byline">{line}</p>""" if line else ""}</div>'
+            f'{f"""<{tag} class="byline">{line}</{tag}>""" if line else ""}</div>'
             f'{f"""<div class="about">{about}</div>""" if about else ""}</header>\n')
 
 
@@ -73,6 +74,11 @@ def tiles(items, kind):
 
 def rows(items):
     return f'<ul class="works two">{"".join(items)}</ul>'
+
+
+def line_rows(items):
+    """Rows that each show a line of verse beside the name, one below the other."""
+    return f'<ul class="works lines">{"".join(items)}</ul>'
 
 
 def books(items):

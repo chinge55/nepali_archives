@@ -44,5 +44,22 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "98ca30d7497b2b04b34a1eef434a553745cf2a28ee43693041a5af80d4729f10",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "8478149996afe10dd10fe405cbe7f676622e62e425034826116b45cea07e6375",
+        "locator": "बिहानकी… · सुरक्षित HTML पाठ",
+        "note": "सार नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+      }
+    ],
+    "review_note": "सार नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+  }
 }

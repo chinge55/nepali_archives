@@ -192,6 +192,7 @@ function evaluate(m, rows, i, flexible, patterns) {
   if (m.id === 'arya') return arya(rows,i,flexible,true);
   if (m.id === 'vir') return divided(a,16,15,false,'GL');
   if (m.id === 'sar') return divided(a,16,12,flexible,'GG');
+  if (m.id === 'sarasi') return divided(a,16,11,false,'GL');
   if (m.id === 'padakulak') return padakulak(a,flexible);
   if (m.id === 'giti') {
     if (matras(p) >= 28) return arya(rows,i,flexible,false);
@@ -274,7 +275,7 @@ function rank(groups, localVotes = new Map()) {
       if (complete < (phrases > 4 ? 3 : 2) || ratio < 0.34) continue;
     }
     if (m.id === 'arya' && total > 4 && hits.length < 2) continue;
-    if (['vir','sar'].includes(m.id) && (ratio < 0.4 || exact < Math.min(3,total))) continue;
+    if (['vir','sar','sarasi'].includes(m.id) && (ratio < 0.4 || exact < Math.min(3,total))) continue;
     if (m.id === 'giti' && total <= 4 && exact < total) continue;
     // Two independently scanned आर्या stanzas can be a minority in a
     // mixed work. Keep them available alongside the other local metre.
@@ -288,7 +289,9 @@ function rank(groups, localVotes = new Map()) {
       ? hits.filter(h => h.weight === 1 && h.target === m.patterns[1]).length : 0;
     // Vamshastha is a subset of twelve-syllable Upajati. Require evidence
     // for the second component before preferring the broader family.
-    const familyPenalty = m.id === 'upajati_12' && components < (exact > 10 ? 2 : 1) ? 0.8 : 1;
+    // A 16+12 line that needs its last light syllable held is a 16+11 सरसी line as printed.
+    const held = m.id === 'sar' && hits.filter(h => h.final).length * 2 > hits.length;
+    const familyPenalty = held || m.id === 'upajati_12' && components < (exact > 10 ? 2 : 1) ? 0.8 : 1;
     // In a mixed work favour direct evidence over near matches to other sections.
     const strength = localVotes.size ? (0.8 * exact + 0.2 * support) / total : ratio;
     // On a short paste a plausible count alone must not displace a fixed

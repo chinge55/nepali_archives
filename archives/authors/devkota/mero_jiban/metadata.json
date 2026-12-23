@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "vasanta"
+    ],
+    "text_sha256": "6f188cf66f7b81d1d8b625eb952b9c54d2c61410faf78c9ccd26a7cced3aa879",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "b7bb5fff265fe02ae44060682cb2a8963368b963fd6e462ab360d171a458b0d5",
+        "locator": "मेरो जीवन · सुरक्षित HTML पाठ",
+        "note": "पाउहरू वसन्ततिलकाको लघु–गुरु ढाँचामा चल्छन्; केही अक्षर कविले छन्दअनुसार ह्रस्व वा दीर्घ पढ्न छोडेका छन्। पुरानो हिज्जे र उच्चारणका छुट जस्ताको तस्तै राखिएका छन्।"
+      }
+    ]
+  }
 }

@@ -19,8 +19,8 @@ const pause = ms => new Promise(resolve => setTimeout(resolve,ms));
     await page.setViewport({width:1280,height:1000});
     await page.goto(url,{waitUntil:'networkidle2'}); await ready();
     const entries = await page.evaluate(async () => (await (await fetch('writer-data.json')).json()).metres);
-    assert.equal(entries.length,36);
-    assert.equal(await page.$$eval('#metre-select option',nodes => nodes.length),36);
+    assert.equal(entries.length,require('../../assets/chhanda/catalogue.json').metres.length + 1);   // and free verse
+    assert.equal(await page.$$eval('#metre-select option',nodes => nodes.length),entries.length);
     const draft = 'मेरो आफ्नै मस्यौदा';
     await write(draft);
     for (const entry of entries) {
@@ -34,8 +34,8 @@ const pause = ms => new Promise(resolve => setTimeout(resolve,ms));
       assert.equal(new URL(page.url()).searchParams.has('metre'),false);
       assert.equal(await page.$eval('#example-dialog',n=>n.open),false);
     }
-    console.log('PASS: all 36 browse pages open their own writing mode without losing the draft');
-    const counting = ['anushtup','giti','aupachchhandasika','padakulak','arya','vir','sar'];
+    console.log('PASS: all browse pages open their own writing mode without losing the draft');
+    const counting = ['anushtup','giti','aupachchhandasika','padakulak','arya','vir','sar','sarasi'];
     for (const entry of entries) {
       await page.select('#metre-select',entry.id);
       const example = entry.draftExample || entry.example;
@@ -44,12 +44,12 @@ const pause = ms => new Promise(resolve => setTimeout(resolve,ms));
       const statuses = await page.$$eval('.ch-pada',nodes => nodes.map(n=>n.dataset.status));
       assert.ok(statuses.every(status => status===expected),entry.id+': '+statuses.join(','));
       assert.doesNotMatch(await page.$eval('#editor-live-status',n=>n.textContent),/NaN|undefined/);
-      if (entry.kind === 'bahr' || ['jhyaure','sawai','muktachhanda','vir','anushtup'].includes(entry.id)) {
+      if (entry.kind === 'bahr' || ['jhyaure','sawai','muktachhanda','vir','sarasi','anushtup'].includes(entry.id)) {
         assert.equal(await page.$eval('#final-flexible',n=>getComputedStyle(n.closest('label')).display),'none');
       }
       assert.equal(await page.$eval('#analysis-panel > summary',n=>n.textContent),expected==='match'?'लय जाँच्नुहोस्':'गणना हेर्नुहोस्');
     }
-    console.log('PASS: all 36 examples get form-appropriate feedback without treating count assistance as full validation');
+    console.log('PASS: all examples get form-appropriate feedback without treating count assistance as full validation');
     await page.select('#metre-select','giti');
     const giti=entries.find(m=>m.id==='giti').example;
     await write(giti+'\n\n'+giti.split('\n')[0]);

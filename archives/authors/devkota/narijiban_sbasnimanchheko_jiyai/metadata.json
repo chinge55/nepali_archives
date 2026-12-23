@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "prithvi"
+    ],
+    "text_sha256": "5c8e1bb4a21a5ca543da9204c81930a25f183d65293e4dd3215f21700ec30865",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "6effdada9e4e30998537d03eb3adeb915731aa1d618044b3dedb2b4c6181f8e6",
+        "locator": "नारी-जीवन : स्वास्नीमान्छेको जियाइ · सुरक्षित HTML पाठ",
+        "note": "पाउहरू पृथ्वीको लघु–गुरु ढाँचामा चल्छन्; केही अक्षर कविले छन्दअनुसार ह्रस्व वा दीर्घ पढ्न छोडेका छन्। पुरानो हिज्जे र उच्चारणका छुट जस्ताको तस्तै राखिएका छन्।"
+      }
+    ]
+  }
 }

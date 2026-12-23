@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "swagata"
+    ],
+    "text_sha256": "23a89595e303f9232763dd36ea19c89c124d16cc21f02e2566b157d5670cd180",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "7a8a67471607cc20c102121d4b82f9fb7d6076006f5a3fbecb810674d6c6e605",
+        "locator": "भङेरी · सुरक्षित HTML पाठ",
+        "note": "पाउहरू स्वागताको लघु–गुरु ढाँचामा चल्छन्; केही अक्षर कविले छन्दअनुसार ह्रस्व वा दीर्घ पढ्न छोडेका छन्। पुरानो हिज्जे र उच्चारणका छुट जस्ताको तस्तै राखिएका छन्।"
+      }
+    ]
+  }
 }

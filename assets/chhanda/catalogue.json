@@ -274,6 +274,125 @@
       "kind": "matrika",
       "reference": "https://www.divyanarmada.in/2016/01/saar-chhand.html",
       "writer": "sar"
+    },
+    {
+      "id": "sarasi",
+      "name": "सरसी",
+      "kind": "matrika",
+      "reference": "https://www.divyanarmada.in/2016/03/sarasi-chhand.html",
+      "writer": "sarasi"
+    },
+    {
+      "id": "rathoddhata",
+      "name": "रथोद्धता",
+      "kind": "varnika",
+      "pattern": "GLGLLLGLGLG",
+      "reference": "https://sa.wikisource.org/wiki/पृष्ठम्:वृत्तरत्नाकरम्.pdf/६५",
+      "writer": "rathoddhata"
+    },
+    {
+      "id": "sragvini",
+      "name": "स्रग्विणी",
+      "kind": "varnika",
+      "pattern": "GLGGLGGLGGLG",
+      "reference": "https://sa.wikisource.org/wiki/पृष्ठम्:वृत्तरत्नाकरम्.pdf/७३",
+      "writer": "sragvini"
+    },
+    {
+      "id": "mallika",
+      "name": "मल्लिका",
+      "kind": "varnika",
+      "pattern": "GLGLGLGL",
+      "reference": "https://nepjol.info/index.php/dcj/article/view/63489",
+      "writer": "mallika"
+    },
+    {
+      "id": "samyuta",
+      "name": "संयुता",
+      "kind": "varnika",
+      "pattern": "LLGLGLLGLG",
+      "reference": "https://nepjol.info/index.php/dcj/article/view/63489",
+      "writer": "samyuta"
+    },
+    {
+      "id": "kanakamanjari",
+      "name": "कनकमञ्जरी",
+      "kind": "varnika",
+      "pattern": "LLLGLGGLGLG",
+      "reference": "https://list.indology.info/pipermail/indology/2020-June/052759.html",
+      "writer": "kanakamanjari"
+    },
+    {
+      "id": "dodhaka",
+      "name": "दोधक",
+      "kind": "varnika",
+      "pattern": "GLLGLLGLLGG",
+      "reference": "https://sa.wikisource.org/wiki/पृष्ठम्:वृत्तरत्नाकरम्.pdf/६१",
+      "writer": "dodhaka"
+    },
+    {
+      "id": "praharshini",
+      "name": "प्रहर्षिणी",
+      "kind": "varnika",
+      "pattern": "GGGLLLLGLGLGG",
+      "reference": "https://sa.wikisource.org/wiki/पृष्ठम्:वृत्तरत्नाकरम्.pdf/८०",
+      "writer": "praharshini"
+    },
+    {
+      "id": "bhujangasangata",
+      "name": "भुजङ्गसङ्गता",
+      "kind": "varnika",
+      "pattern": "LLGLGLGLG",
+      "reference": "https://nepjol.info/index.php/dcj/article/view/63489",
+      "writer": "bhujangasangata"
+    },
+    {
+      "id": "tamarasa",
+      "name": "तामरस",
+      "kind": "varnika",
+      "pattern": "LLLLGLLGLLGG",
+      "reference": "https://sa.wikisource.org/wiki/पृष्ठम्:वृत्तरत्नाकरम्.pdf/७९",
+      "writer": "tamarasa"
+    },
+    {
+      "id": "malati",
+      "name": "मालती",
+      "kind": "varnika",
+      "pattern": "LLLLGLLGLGLG",
+      "reference": "https://sa.wikisource.org/wiki/पृष्ठम्:वृत्तरत्नाकरम्.pdf/७९",
+      "writer": "malati"
+    },
+    {
+      "id": "manavaka",
+      "name": "माणवक",
+      "kind": "varnika",
+      "pattern": "GLLGGLLG",
+      "reference": "https://sa.wikisource.org/wiki/पृष्ठम्:वृत्तरत्नाकरम्.pdf/५१",
+      "writer": "manavaka"
+    },
+    {
+      "id": "chandravartma",
+      "name": "चन्द्रवर्त्म",
+      "kind": "varnika",
+      "pattern": "GLGLLLGLLLLG",
+      "reference": "https://sa.wikisource.org/wiki/पृष्ठम्:वृत्तरत्नाकरम्.pdf/६७",
+      "writer": "chandravartma"
+    },
+    {
+      "id": "muzare_musamman_akhrab",
+      "name": "मुजारे मुसम्मन अखरब",
+      "kind": "bahr",
+      "pattern": "GGLGLGGGGLGLGG",
+      "reference": "https://franpritchett.com/00ghalib/meterbk/06_meters.html",
+      "writer": "muzare_musamman_akhrab"
+    },
+    {
+      "id": "muzare_musamman_mahzuf",
+      "name": "मुजारे मुसम्मन महजूफ",
+      "kind": "bahr",
+      "pattern": "GGLGLGLLGGLGLG",
+      "reference": "https://franpritchett.com/00ghalib/meterbk/06_meters.html",
+      "writer": "muzare_musamman_mahzuf"
     }
   ]
 }

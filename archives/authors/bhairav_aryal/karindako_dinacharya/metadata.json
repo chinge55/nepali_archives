@@ -45,5 +45,21 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "free-verse",
+    "metres": [],
+    "text_sha256": "abb1651103fc5946f79105d251942ebabf5dbe3f2497b3d013ed52a6e24459e2",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "karindako_dinacharya.pdf",
+        "sha256": "c0b142568384ed1ccac68bb73879cb7426187fb4129b8434e608c3c84599cde1",
+        "locator": "कारिन्दाको दिनचर्या · छापिएको पाठ",
+        "note": "हरफको लम्बाइ भावअनुसार घटबढ हुन्छ; अक्षर, मात्रा वा तुकको कुनै स्थिर नाप भेटिँदैन।"
+      }
+    ]
+  }
 }

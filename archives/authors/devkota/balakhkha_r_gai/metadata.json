@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "aupachchhandasika"
+    ],
+    "text_sha256": "e3955d3c2c00f1a7d88864ceae795dbb08ae4b20e06ff2182e4e5d50febabbd7",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "fd1cd87c79e4ab2679b4094be9fe569e3ad2766d033901823f4f652508bb3d1f",
+        "locator": "बालख्ख र गाई · सुरक्षित HTML पाठ",
+        "note": "विषम र सम पाउ औपच्छन्दसिकको १६ र १८ मात्राका रूपमा पालैपालो आउँछन्। पुरानो हिज्जे र उच्चारणका छुट जस्ताको तस्तै राखिएका छन्।"
+      }
+    ]
+  }
 }

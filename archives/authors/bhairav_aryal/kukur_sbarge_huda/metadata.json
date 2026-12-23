@@ -45,5 +45,21 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "free-verse",
+    "metres": [],
+    "text_sha256": "36138ac05f4771ffd365b547b6c9e90b798180694ba289f88799c6114e7a55c5",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "4c7e1704d0a29d219cd2f8a880aa0519108279b7f2f718d2d2d379050a3eaa63",
+        "locator": "कुकुर स्वर्गे हुँदा · सुरक्षित HTML पाठ",
+        "note": "हरफको लम्बाइ भावअनुसार घटबढ हुन्छ; अक्षर, मात्रा वा तुकको कुनै स्थिर नाप भेटिँदैन।"
+      }
+    ]
+  }
 }

@@ -83,6 +83,12 @@
 .starts .wmeta { order: 1; font-weight: 400; }
 .starts .works .work-intro { order: 2; font-weight: 400; color: var(--fg); }
 
+/* Metres: the name, a line written in it, the number of works. The lines stand below each other and grow. */
+.browse-links + .listing:not(.aside) { margin-top: 2rem; }
+.lines .row-link { grid-template-columns: 12rem minmax(0, 1fr) auto; padding: .12rem 0; }
+.lines .row-link::after { display: none; }
+.lines .work-intro { order: 1; grid-column: auto; margin: 0; color: var(--fg); font-size: 1.05rem; }
+
 /* A place to enter: an author, a genre, a book or a metre. The whole tile is the link. */
 .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tile, 7rem), 1fr)); gap: .8rem; }
 .tiles li { display: flex; margin: 0; }
@@ -149,6 +155,8 @@
   .starts { order: 1; }
   .starts .works { display: block; }
   .starts .row-link { font-size: 1.25rem; }
+  .lines .row-link { grid-template-columns: minmax(0, 1fr) auto; padding: .3rem 0; }
+  .lines .work-intro { order: 3; grid-column: 1 / -1; }
   .tiles, .books { --tile: 6rem; gap: .6rem; }
   .genres { --tile: 9rem; }
   .metres { --tile: 9rem; }

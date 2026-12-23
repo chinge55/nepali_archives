@@ -73,5 +73,22 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-19",
-  "updated": "2026-12-19"
+  "updated": "2026-12-19",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "5ed4519a32d26fc74fb00e97ee621aaeee4ceed14b338d9f050df63f0249acb4",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "bam_bam_bam.pdf",
+        "sha256": "74eb12442f36c4793a19cbb28ccb4d4ce2d3fadbd34d063c93beec00ed0f1ee0",
+        "locator": "बम ! बस !! बम !!! · छापिएको पाठ",
+        "note": "पादाकुलक नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+      }
+    ],
+    "review_note": "पादाकुलक नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+  }
 }

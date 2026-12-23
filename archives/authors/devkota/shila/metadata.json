@@ -44,5 +44,22 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "58b7bd32724192944db036a76fd86298e3c9b4dc1fdf20c2afcb00f1a99a3e6b",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "83561898726b4b9fee3856cea1ce291666c884d6e245f0dcd13783a4e1cc1cb7",
+        "locator": "शिला · सुरक्षित HTML पाठ",
+        "note": "सार नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+      }
+    ],
+    "review_note": "सार नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+  }
 }

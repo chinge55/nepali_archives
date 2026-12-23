@@ -44,5 +44,22 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "0d9317b7f80a2c09fc985198c1ef15b55cd1822f38191ca99e8d5140bb808845",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "48c555077945692ef67019564b663720464ed9076e6e9b6e6b0753328a1ca065",
+        "locator": "दिन र निशाको नीलो ढकनी · सुरक्षित HTML पाठ",
+        "note": "१६ + १४ मात्राको चाल सुनिन्छ, तर पछिल्लो खण्ड स्थिर छैन।"
+      }
+    ],
+    "review_note": "१६ + १४ मात्राको चाल सुनिन्छ, तर पछिल्लो खण्ड स्थिर छैन।"
+  }
 }

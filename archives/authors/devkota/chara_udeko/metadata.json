@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "shikharini"
+    ],
+    "text_sha256": "c8a2c45364cfc1820523d42b562707f1b82d189ee64b071ca0f17ff8fa0d8e14",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "49c1d1527a6b14a367f25ee6388a82a84d3c36746e2b9afb9fd7f63238a6c35d",
+        "locator": "चरा उडेको · सुरक्षित HTML पाठ",
+        "note": "हरेक पाउको लघु–गुरु शिखरिणीको ढाँचासँग मिल्छ।"
+      }
+    ]
+  }
 }

@@ -44,5 +44,22 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "8377ebbbdce2306225f3785a1b0658716323dd120cfc253b0b0fa753f35f28bc",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "ee099201bad9b1435b4e371436148fbe2bab2b6a0ac14a1c25daa68e2e7f924b",
+        "locator": "कसरी सितार बजाऊँ ? · सुरक्षित HTML पाठ",
+        "note": "पादाकुलक नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+      }
+    ],
+    "review_note": "पादाकुलक नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+  }
 }

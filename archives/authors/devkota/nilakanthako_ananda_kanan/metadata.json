@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "padakulak"
+    ],
+    "text_sha256": "729db1923c240a8319d3c96b46354ac66c4dc57421a2fc927e3f158ae262ae8b",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "ec14c0dd2034a8f1db10dd95a6835d555c2610ea3fb5e91cf4f6b100980cd2e7",
+        "locator": "नीलकण्ठको आनन्द कानन · सुरक्षित HTML पाठ",
+        "note": "पाउहरू चार–चार मात्राको तालमा १६ मात्राका छन्। केही पाउमा एक–दुई मात्रा घटबढ छन्।"
+      }
+    ]
+  }
 }

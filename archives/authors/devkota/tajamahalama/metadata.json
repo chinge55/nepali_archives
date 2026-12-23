@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "mandakranta"
+    ],
+    "text_sha256": "a551d810afb30829c0bdc646cd018d5b9b050c626b1db3dceb6071952d376779",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "9bd3b60b9dd530dec05dc3a4dde6f6d2b00ceb83b3d21ea2eef6df200b928046",
+        "locator": "ताजमहलमा · सुरक्षित HTML पाठ",
+        "note": "हरेक पाउको लघु–गुरु मन्दाक्रान्ताको ढाँचासँग मिल्छ।"
+      }
+    ]
+  }
 }

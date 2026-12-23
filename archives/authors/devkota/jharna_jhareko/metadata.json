@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "padakulak"
+    ],
+    "text_sha256": "d07f57c0ca4d63dfa17d3be372afbcf709bc93353085e1ea0efd87d3ff9b33a0",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "01a290eca5d65f22cd6a31623dcbc9b3d8160db02fd057fc1049aabc34c36f72",
+        "locator": "झर्ना झरेको · सुरक्षित HTML पाठ",
+        "note": "१६ मात्राको पाउ प्रायः ८ + ८ गरी दुई हरफमा छापिएको छ। केही पाउमा एक–दुई मात्रा घटबढ छन्।"
+      }
+    ]
+  }
 }

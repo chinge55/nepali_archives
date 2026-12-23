@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "shardul"
+    ],
+    "text_sha256": "5ec5771ee6464b62be2faec11a03f9712490e0cc520898469a08be5763a2c5b7",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "39f120fe8ddef8845ab2a9ee3dae3ef4b26b178a67ddcfa31d7c2f2afc2669fd",
+        "locator": "रानीपोखरी · सुरक्षित HTML पाठ",
+        "note": "हरेक पाउको लघु–गुरु शार्दूलविक्रीडितको ढाँचासँग मिल्छ।"
+      }
+    ]
+  }
 }

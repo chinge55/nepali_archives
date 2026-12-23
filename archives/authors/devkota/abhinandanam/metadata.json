@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "sragdhara"
+    ],
+    "text_sha256": "067add90eec1a8527327312ab73b4b357a7b21806c7093eb2667023e5eed7e44",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "98bc3f9a81bd5f4d63b5d28c3f29e4a045fa380a6f99260bc924a72a20079c1d",
+        "locator": "अभिनन्दनम् · सुरक्षित HTML पाठ",
+        "note": "पाउहरू स्रग्धराको लघु–गुरु ढाँचामा चल्छन्; केही अक्षर कविले छन्दअनुसार ह्रस्व वा दीर्घ पढ्न छोडेका छन्। पुरानो हिज्जे र उच्चारणका छुट जस्ताको तस्तै राखिएका छन्।"
+      }
+    ]
+  }
 }

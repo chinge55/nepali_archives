@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "padakulak"
+    ],
+    "text_sha256": "acdb342ed9cbdf5c71d334a070ac99d22064c0d97b56277917694c800c7b84c3",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "be6c613a29f2b275ca50aa546ed9a265681b08fda2fc775b45083bcc794dec01",
+        "locator": "वनको गाना · सुरक्षित HTML पाठ",
+        "note": "१६ मात्राको पाउ प्रायः ८ + ८ गरी दुई हरफमा छापिएको छ। केही पाउमा एक–दुई मात्रा घटबढ छन्।"
+      }
+    ]
+  }
 }

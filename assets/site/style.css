@@ -63,7 +63,7 @@ blockquote.law{margin:1.2rem 0;padding:.7rem 0 .7rem 1.1rem;border-left:3px soli
 blockquote.law .cite{display:block;margin-top:.6rem;color:var(--mut);font-size:.85rem}
 a{color:var(--link)}
 h1{font-size:2.35rem;line-height:1.25;margin:.7rem 0 .3rem}
-.byline{color:var(--mut);margin:.1rem 0}
+.byline{position:relative;color:var(--mut);margin:.1rem 0}
 .meta{color:var(--mut);font-size:.85rem;margin:.4rem 0 0}
 .toc{margin:.3rem 0 0;padding-left:1.3rem;line-height:2.1;font-size:1.05rem}
 .toc a{color:var(--link);text-decoration:none}
@@ -205,7 +205,8 @@ body{transition:background-color .25s ease,color .25s ease}
  white-space:pre;vertical-align:bottom;text-indent:0}
 
 /* Reviewed metre tags and static discovery. */
-.prosody-details{font-size:.8rem;color:var(--mut);margin:.7rem 0}.prosody-details summary{cursor:pointer;min-height:36px;align-content:center}.prosody-details p{margin:.3rem 0}.prosody-details ul{padding-left:1.3rem}.prosody-passages{font-size:.8rem;color:var(--mut)}.prosody-passages{margin:.1rem 0 .8rem}.work [id^=chhanda-]{scroll-margin-top:5rem}
+.prosody-details summary{cursor:pointer}.prosody-details b{font-weight:400;color:var(--link)}.prosody-details ul{position:absolute;z-index:3;inset:100% 0 auto;margin:.3rem 0 0;padding:.5rem .9rem;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:4px;box-shadow:0 .5rem 1.2rem #0003}.prosody-details ul{max-height:70vh;overflow:auto;line-height:2}.prosody-details a:only-child{display:block}
+.prosody-passages{font-size:.8rem;color:var(--mut)}.prosody-passages{margin:.1rem 0 .8rem}.work [id^=chhanda-]{scroll-margin-top:5rem}
 .metre-guide{margin:1rem 0;border-block:1px solid var(--line);font-size:.9rem}
 .metre-guide>summary{cursor:pointer;min-height:44px;align-content:center;padding:.45rem 0;color:var(--link)}
 .metre-guide-body{padding:.2rem 0 1rem;line-height:1.8;overflow-wrap:anywhere}
@@ -221,4 +222,7 @@ body{transition:background-color .25s ease,color .25s ease}
 .metre-example blockquote{margin:.6rem 0;padding:.2rem 0 .2rem .85rem;border-left:2px solid var(--accent);white-space:pre-line}
 .metre-reading{font-size:.85rem}
 .reading-divider{color:var(--accent)}
+/* Where a metre is identified: its name, small and grey, in the space above the line. Not part of the text. */
+.work [data-note]{position:relative}.work .ln+[data-note]{margin-top:1rem}
+.work [data-note]::before{content:attr(data-note);position:absolute;bottom:calc(100% - .2rem);left:0;text-indent:0;font-size:.72rem;font-weight:400;line-height:1;color:var(--mut)}
 .work [id^=chhanda-]:target{background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:.15rem}

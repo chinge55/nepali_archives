@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "sarasi"
+    ],
+    "text_sha256": "4eadc4c3db71bfee31ec5c7076c2ab3876ead1de00cc82609c9c83f2a27d682d",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "b28bdcc4b92de40116873b2118b1b56a221d28291b79c5a48138dc89120a4097",
+        "locator": "साधु · सुरक्षित HTML पाठ",
+        "note": "१६ र ११ मात्राका खण्ड छुट्टाछुट्टै हरफमा छन् र पाउ प्रायः गुरु–लघुमा टुङ्गिन्छ। एक–दुई ठाउँमा एक मात्राको फरक छ।"
+      }
+    ]
+  }
 }

@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "upajati_12"
+    ],
+    "text_sha256": "607faf887745a121a580558e34e9b4e95fbbfb7e9f4344a340610d44687027ee",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "f4d4549a971b5ec06cd1aa68c537ff7687618434c306858eb39d9d1f3bc3b9b5",
+        "locator": "कविता · सुरक्षित HTML पाठ",
+        "note": "हरेक पाउको लघु–गुरु द्वादशाक्षरी उपजातिको ढाँचासँग मिल्छ।"
+      }
+    ]
+  }
 }

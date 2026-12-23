@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "upajati_12"
+    ],
+    "text_sha256": "db8e96d815add2727e5ae65754aacf7f3307bab3bc086664f75f12adde4738d9",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "bb54b81f9332053ada2803020993d7ea714e86fb8b0f8f9927d3906d7ac6dcc2",
+        "locator": "तिनी · सुरक्षित HTML पाठ",
+        "note": "बाह्र अक्षरका पाउका बीचमा केही एघार अक्षरका पाउ पनि छन्। पुरानो हिज्जे र उच्चारणका छुट जस्ताको तस्तै राखिएका छन्।"
+      }
+    ]
+  }
 }

@@ -44,5 +44,22 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "7b29bb0fde389ad03de1f98a1a68e09af6bb13885824486e19ebfd3b3f86f87e",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "dc10b3d528ccbaf89c674a8b41f4caeed2132de74f23a3007369aa820fb6b2a2",
+        "locator": "जागृतिजस्ती… · सुरक्षित HTML पाठ",
+        "note": "पादाकुलक नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+      }
+    ],
+    "review_note": "पादाकुलक नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+  }
 }

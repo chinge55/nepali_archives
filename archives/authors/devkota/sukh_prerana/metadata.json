@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "sawai"
+    ],
+    "text_sha256": "2559e90ec7719dbd9e5516046a8ff7b9108eeb9232389d5af18352beeaf521ed",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "a04bf0fb7a4ea15074feabec484cc663cad5b63bcd60ca9afb37da1164d99b94",
+        "locator": "सुख प्रेरणा · सुरक्षित HTML पाठ",
+        "note": "चार–चार अक्षरको तालमा ८ + ६ अक्षरको सवाई चाल चल्छ; छापामा कतै यी दुई खण्ड छुट्टै हरफमा छन्। केही हरफमा एक–दुई अक्षर घटबढ छन्।"
+      }
+    ]
+  }
 }

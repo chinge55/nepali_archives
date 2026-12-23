@@ -12,9 +12,9 @@ const all = createMetres([...entries, {id:'muktachhanda',kind:'free-verse',name:
     example:guides[entry.id].example.lines.join('\n')})));
 const metre = id => all.find(m => m.id === id);
 
-test('all 35 named metres and free verse have an available writing mode', () => {
-  assert.equal(all.length, 36);
-  assert.equal(new Set(all.map(m => m.id)).size, 36);
+test('every named metre and free verse have an available writing mode', () => {
+  assert.equal(all.length, entries.length + 1);
+  assert.equal(new Set(all.map(m => m.id)).size, all.length);
   for (const entry of all) {
     assert.equal(entry.writer, entry.id);
     assert.ok(['pattern','count','guided'].includes(entry.mode));
@@ -115,7 +115,7 @@ test('folk and matra readings keep complete words and the documented divisions',
   for (const row of reading('sawai')) {
     assert.deepEqual(row.map(part => analyse(part,metre('sawai')).syllables.length),[4,4,4,2]);
   }
-  for (const [id, counts] of [['vir',[16,15]],['sar',[16,12]],['arya',[12,18,12,15]]]) {
+  for (const [id, counts] of [['vir',[16,15]],['sar',[16,12]],['sarasi',[16,11]],['arya',[12,18,12,15]]]) {
     const parts = reading(id).flat();
     assert.deepEqual(parts.map(part => analyse(part,metre(id)).matras), counts.length === 2 ? counts.concat(counts) : counts);
     const draft = id === 'arya' ? parts : guides[id].example.lines;

@@ -45,5 +45,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-19",
-  "updated": "2026-12-19"
+  "updated": "2026-12-19",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "padakulak"
+    ],
+    "text_sha256": "e723808d74fa187e9dc9194b72c1e3bf70aa1119feb5db023622bce4575ea1b8",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "pani_kalyai_najurekai_hos.pdf",
+        "sha256": "fa5a0cfec59c7df58c26c2395bf1bed078aa1ac4ed6e30c47a8c1d33e2972dbb",
+        "locator": "पानी कंल्यै नजुरेकै होस् · छापिएको पाठ",
+        "note": "पाउहरू चार–चार मात्राको तालमा १६ मात्राका छन्। केही पाउमा एक–दुई मात्रा घटबढ छन्।"
+      }
+    ]
+  }
 }

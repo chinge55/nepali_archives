@@ -45,5 +45,21 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-19",
-  "updated": "2026-12-19"
+  "updated": "2026-12-19",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "free-verse",
+    "metres": [],
+    "text_sha256": "95705121562c8e0e77f4ceb36e3f1d37ecbf7f73f40d114d5fd246ed62382bab",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "masanako_ek_tukra_had.pdf",
+        "sha256": "d21c4685a82cbb643c6cf6dfa327f7ab6c822ca195b07ce5b1afb1d30a6132f6",
+        "locator": "मसानको एक टुक्रा हाड · छापिएको पाठ",
+        "note": "हरफको लम्बाइ भावअनुसार घटबढ हुन्छ; अक्षर, मात्रा वा तुकको कुनै स्थिर नाप भेटिँदैन।"
+      }
+    ]
+  }
 }

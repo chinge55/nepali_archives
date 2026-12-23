@@ -308,12 +308,15 @@ class FullBuildTests(unittest.TestCase):
         ])
         context, _ = self.run_build("site-metre-mixed")
         contents = (context.site / "authors/test_author/long_work/index.html").read_text()
-        self.assertIn('href="#chhanda-details">मिश्रित</a>', contents)
-        self.assertIn('id="chhanda-details"', contents)
+        start = contents.index("<h1")
+        header = contents[start:contents.index("</header>", start)]
+        self.assertIn('id="chhanda-details"', header)    # the list opens where it is pressed, not below the text
+        self.assertIn('long_work/1/#chhanda-first"', header)
+        self.assertNotIn('href="#chhanda-details"', contents)
         browse = (context.site / "chhandas/malini/index.html").read_text()
         self.assertIn("long_work/1/#chhanda-first", browse)
         section = (context.site / "authors/test_author/long_work/1/index.html").read_text()
-        self.assertIn('id="chhanda-first"', section)
+        self.assertIn('id="chhanda-first" data-note="छन्द: मालिनी"', section)
         self.assertIn('data-v="malini"', section)
         self.assertNotIn('data-v="shardul"', section)
         self.assertIn("प्रथम सर्ग", section)
@@ -353,7 +356,8 @@ class FullBuildTests(unittest.TestCase):
         self.assertIn('href="chhanda.css?v=', chhanda)
         self.assertTrue((context.site / "kavita-lekhan/engine.js").is_file())
         definitions = json.loads((context.site / "kavita-lekhan/writer-data.json").read_text())["metres"]
-        self.assertEqual(len(definitions), 36)
+        catalogue = json.loads((ROOT / "assets/chhanda/catalogue.json").read_text(encoding="utf-8"))["metres"]
+        self.assertEqual(len(definitions), len(catalogue) + 1)    # and free verse
         self.assertEqual({m["id"] for m in definitions}, {m["writer"] for m in definitions})
         self.assertTrue(all(m["description"] and m["structure"] for m in definitions))
         self.assertFalse((context.site / "kavita-lekhan/package.json").exists())

@@ -220,3 +220,29 @@ are marked separately. Each stanza gives a zero-based index, a half-open
 UTF-16 range into the unmodified source, and up to three suggestions.
 The script writes only its report. Source evidence and editorial review
 are still required to publish a tag.
+
+## Complete review of 24 December 2026
+
+All 826 poetic works were measured again with a tolerant reading: old
+spelling, a light last syllable, conjuncts counted either way and vowels the
+poet shortens or lengthens for the metre. A poem is no longer left without a
+name for one departing syllable. The text itself is never changed.
+
+- Fifteen metres were added to the catalogue because poems of the archive use
+  them: रथोद्धता, स्रग्विणी, मल्लिका, संयुता, कनकमञ्जरी, दोधक, प्रहर्षिणी,
+  भुजङ्गसङ्गता, तामरस, मालती, माणवक, चन्द्रवर्त्म, सरसी and two forms of मुजारे.
+- A mixed work now lists every stretch of every metre, not selected samples.
+  Stretches of up to four unnamed lines are joined to the metre around them.
+- A counted metre (सवाई, झ्याउरे, पादाकुलक, सार, सरसी, वीर) is named only when
+  a separate reading of the poem and the count agree. The readers did not see
+  the scores. Known poems hidden among the sheets checked the readers: 36 of
+  44 matched, and no free verse was given a metre.
+- Reviewed works rose from 360 to 533. 292 stay open, each with a reason.
+
+Run with the enlarged review, the detector's first choice is right for 267
+of 272 single works in a fixed pattern (98%) and 75 of 135 in a counted metre
+(56%). It finds 580 of 590 located passages. It offers nothing for the 84
+free-verse works. All 192 whole-work suggestions of high confidence are right.
+Counted metres are therefore the part to improve: it abstains or misreads
+where half lines are printed separately, a refrain has its own length, or a
+final अ is not spoken.

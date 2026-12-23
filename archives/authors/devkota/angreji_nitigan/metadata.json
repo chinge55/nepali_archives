@@ -44,5 +44,22 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "7c19f26e9edaf575144f4979a7beb7c0f5fd51584ac99fb55a395b7a363e2d12",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "99f89a68890a544b83b8a3792b7aa37f9f482bbc3a87390e36730d1538a4a756",
+        "locator": "अंग्रेजी नीति-गान · सुरक्षित HTML पाठ",
+        "note": "सवाई नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+      }
+    ],
+    "review_note": "सवाई नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+  }
 }

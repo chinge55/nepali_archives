@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "rathoddhata"
+    ],
+    "text_sha256": "0e34b665783f69759ea1414c8180481bdfe9a01de7422789cdc3017ad15bbc18",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "7f292a166bdc203c0839dcc4304613c21b52b1cb7082f6cdc76d9b73ea70f06f",
+        "locator": "आँसु · सुरक्षित HTML पाठ",
+        "note": "हरेक पाउको लघु–गुरु रथोद्धताको ढाँचासँग मिल्छ।"
+      }
+    ]
+  }
 }

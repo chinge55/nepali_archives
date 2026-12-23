@@ -10,6 +10,7 @@ ROOT = PIPELINE.parent
 sys.path.insert(0, str(PIPELINE))
 
 from prosody import FREE_VERSE, load_metres, published_metres, published_prosody
+from sitegen.pages.prosody import SYLLABLE, passage_notes, passage_places
 from sitegen.prosody_guides import load_guides, metre_guide
 
 
@@ -38,6 +39,33 @@ class ProsodyGuideTests(unittest.TestCase):
                 self.assertGreaterEqual(len(guide["reading"]), 2)
                 self.assertTrue(guide["description"])
                 self.assertTrue(guide["structure"])
+
+    def test_example_lines_have_the_syllables_of_their_metre(self):
+        # The metres page sorts these lines by length; a wrong count would put one on the wrong step.
+        for identifier, guide in self.guides.items():
+            metre = self.metres[identifier]
+            patterns = [metre["pattern"]] if "pattern" in metre else metre.get("patterns", [])
+            if patterns:
+                with self.subTest(identifier=identifier):
+                    count = len(SYLLABLE.findall(guide["example"]["lines"][0]))
+                    self.assertIn(count, {len(pattern) for pattern in patterns})
+
+    def test_a_metre_is_named_where_it_begins_and_only_once(self):
+        text = "पहिलो हरफ\nदोस्रो हरफ\n\nअर्को हरफ\n\n(मालिनी)\nछापिएको नाम\n\nफेरि उही\nअन्तिम हरफ"
+        named = lambda metre, start, end: {"metre": metre, "start": start, "end": end}
+        passages = [named("shardul", "पहिलो हरफ", "दोस्रो हरफ"), named("shardul", "अर्को हरफ", "अर्को हरफ"),
+                    named("malini", "छापिएको नाम", "छापिएको नाम"), named("shardul", "फेरि उही", "अन्तिम हरफ")]
+        self.assertEqual(passage_notes({"passages": passages}, self.metres, text),
+                         {"पहिलो हरफ": "छन्द: शार्दूलविक्रीडित", "फेरि उही": "छन्द: शार्दूलविक्रीडित"})
+
+    def test_a_repeated_first_line_still_carries_the_name(self):
+        text = "टेक हरफ\nपहिलो पद\n\nटेक हरफ"
+        passages = [{"metre": "shardul", "start": "पहिलो पद", "end": "पहिलो पद"}]
+        self.assertEqual(passage_notes({"passages": passages}, self.metres, text), {"टेक हरफ": "छन्द: शार्दूलविक्रीडित"})
+
+    def test_a_metre_is_listed_once_for_each_page(self):
+        targets = [{"metre": "malini", "url": url} for url in ("w/1/#a", "w/1/#b", "w/2/#c")]
+        self.assertEqual([t["url"] for t in passage_places(targets)["malini"]], ["w/1/#a", "w/2/#c"])
 
     def test_examples_preserve_reviewed_source_text_and_scope(self):
         for identifier, guide in self.guides.items():

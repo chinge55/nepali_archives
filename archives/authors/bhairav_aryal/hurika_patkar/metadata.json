@@ -45,5 +45,21 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-19",
-  "updated": "2026-12-19"
+  "updated": "2026-12-19",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "free-verse",
+    "metres": [],
+    "text_sha256": "580fc0a706721d09466f5e90163a1966a59ad9f29af64d22aec8e69b2c8ad4f0",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "hurika_patkar.pdf",
+        "sha256": "d96ef54118270a713b918709ea2fc5fadfcb133b17e30609a9f34f5767d00cbe",
+        "locator": "हुरीका पत्कर · छापिएको पाठ",
+        "note": "हरफको लम्बाइ भावअनुसार घटबढ हुन्छ; अक्षर, मात्रा वा तुकको कुनै स्थिर नाप भेटिँदैन।"
+      }
+    ]
+  }
 }

@@ -45,5 +45,21 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-19",
-  "updated": "2026-12-19"
+  "updated": "2026-12-19",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "free-verse",
+    "metres": [],
+    "text_sha256": "fbf9f9876a8879938430364d6b940ed2e028416c391ca0712d549b6eaf4df5e1",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "pasal.pdf",
+        "sha256": "ab3f5285379909c54e181860feecf0072f3cfa75e4de9915b5d6c6957a28b5df",
+        "locator": "पसल · छापिएको पाठ",
+        "note": "हरफको लम्बाइ भावअनुसार घटबढ हुन्छ; अक्षर, मात्रा वा तुकको कुनै स्थिर नाप भेटिँदैन।"
+      }
+    ]
+  }
 }

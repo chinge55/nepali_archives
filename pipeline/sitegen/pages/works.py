@@ -13,7 +13,7 @@ from ..listing import page_head, reading_time, trail
 from ..text import devnum, esc, reader_sections, work_html
 from .pdf_reader import write_pdf_reader
 from .pdf_choices import edition_display_label, pdf_editions
-from .prosody import passage_details, prosody_badge
+from .prosody import passage_notes, prosody_badge
 from prosody import annotation_anchors, published_metres, text_digest
 from devanagari_slug import romanize
 
@@ -187,7 +187,8 @@ def write_work_pages(context, page, assets, catalogue):
                 facts.append(f'<a href="{up}genres/{genre}/">{esc(genre_name)}</a>')
             for collection in collections:
                 facts.append(f'सङ्ग्रह: <a href="{up}collections/{catalogue.collection_slugs[collection]}/">{esc(collection)}</a>')
-            facts.append(prosody_badge(annotation, catalogue.metres, up))
+            chhanda_fact = len(facts)
+            facts.append("")    # the metre, once its passages are located
             if lang_attr and meta.get("language") in LANGUAGE_NAMES:
                 facts.append(LANGUAGE_NAMES[meta["language"]][1])
             language = meta.get("language") or "" if lang_attr else ""
@@ -359,9 +360,10 @@ def write_work_pages(context, page, assets, catalogue):
                     path += f"{matched[0].number}/"
                 targets.append({**passage, "url": path + "#chhanda-" + passage["id"]})
             catalogue.extras[work["path"]]["prosody_targets"] = targets
-            prosody_details = passage_details(annotation, targets, catalogue.metres, up)
+            facts[chhanda_fact] = prosody_badge(annotation, targets, catalogue.metres, up)
             if annotation and annotation.get("passages"):
-                rendered_text = work_html(text, verse, drama=genre == "natak", line_anchors=annotation_anchors(annotation, text), latin=latin)
+                rendered_text = work_html(text, verse, drama=genre == "natak", line_anchors=annotation_anchors(annotation, text),
+                                          line_notes=passage_notes(annotation, catalogue.metres, text), latin=latin)
 
             head = (trail((up, "गृह"), (f"{up}authors/{author_slug}/", author_name)) + "<article>\n"
                     + page_head(meta["title"], facts=facts, about=summary + companion_html, lang=language)
@@ -379,7 +381,6 @@ def write_work_pages(context, page, assets, catalogue):
             if not sections:
                 page_filters = filters + (metre_filters(metre_ids) if annotation and annotation["kind"] == "mixed" else "")
                 body = f"""{head}{reading_body(output, rendered_text, page_filters)}
-  {prosody_details}
   {related_works}
   {downloads}
 {after}</article>
@@ -408,7 +409,6 @@ def write_work_pages(context, page, assets, catalogue):
                 )
                 contents_body = f"""{head}  <h2 class="tochint">{devnum(section_count)} खण्ड</h2>
   <ol class="toc works">{contents}</ol>
-  {prosody_details}
   {related_works}
   {downloads}
 {after}</article>
@@ -438,9 +438,8 @@ def write_work_pages(context, page, assets, catalogue):
                     local_ids = list(dict.fromkeys(target["metre"] for target in local_targets)) if annotation and annotation["kind"] == "mixed" else metre_ids
                     local_badge = ""
                     if local_ids:
-                        badge_label = "यस खण्डका अंश" if annotation["kind"] == "mixed" else "छन्द"
                         links = ", ".join(f'<a href="{section_up}chhandas/{identifier}/">{esc(catalogue.metres[identifier]["name"])}</a>' for identifier in local_ids)
-                        local_badge = f'<span class="prosody-section">{badge_label}: {links}</span>'
+                        local_badge = f'<span class="prosody-section">छन्द: {links}</span>'
                     local_filters = filters + (metre_filters(local_ids) if annotation and annotation["kind"] == "mixed" else "")
                     section_nav = [
                         (
@@ -468,7 +467,8 @@ def write_work_pages(context, page, assets, catalogue):
                                     lang=language)
                         + tools(*section_pdf_links(label))
                         + (gate.question(meta, genre_name, section_up) + '<div class="after-age" hidden>\n' if adults else ""))
-                    section_text = work_html(content, verse, drama=genre == "natak", line_anchors=annotation_anchors(annotation, content), latin=latin)
+                    section_text = work_html(content, verse, drama=genre == "natak", line_anchors=annotation_anchors(annotation, content),
+                                             line_notes=passage_notes(annotation, catalogue.metres, content), latin=latin)
                     here = [chapter for _, _, chapter in closed if chapter in content]
                     for chapter in here:
                         section_text = gate.close_chapter(section_dir, section_text, work_html(chapter, verse, latin=latin), "verse" if verse else "prose")

@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "mandakranta"
+    ],
+    "text_sha256": "8cc8a49584f55c42890ec98f1e3306ad278129e9ee3ccd2b578de5b97b559981",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "bc0c0b7a600b8b44325c98b002efe20f0691e9e8f06c371c25ffa8110245431e",
+        "locator": "जुनेली रात · सुरक्षित HTML पाठ",
+        "note": "हरेक पाउको लघु–गुरु मन्दाक्रान्ताको ढाँचासँग मिल्छ।"
+      }
+    ]
+  }
 }

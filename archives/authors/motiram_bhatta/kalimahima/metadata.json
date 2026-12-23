@@ -44,5 +44,55 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "mixed",
+    "metres": [
+      "upajati",
+      "bhujanga",
+      "shardul"
+    ],
+    "text_sha256": "d478d70fa7dad6265a5cb0d99e7b62a5e96dda57494259727c65068ce1fde003",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "dc09538befa33408c978107bb2dee1818290ef749c922aebdcf425a088e0947d",
+        "locator": "कलिमहिमा · सुरक्षित HTML पाठ",
+        "note": "कृतिका पद क्रमैले नापेर हरेक छन्दको सुरु र अन्त्य तोकिएको छ। पुरानो हिज्जे र उच्चारणका छुट जस्ताको तस्तै राखिएका छन्।"
+      }
+    ],
+    "passages": [
+      {
+        "id": "upajati-1",
+        "metre": "upajati",
+        "label": "सुरुदेखि",
+        "start": "एक् दन्तधारी अब विघ्न टारी ।",
+        "end": "क्यै छैन अर्को चिज भक्तलाई ॥"
+      },
+      {
+        "id": "bhujanga-1",
+        "metre": "bhujanga",
+        "label": "श्लोक २",
+        "start": "यवन्‌ले जसै आर्यका देश ढाक्या ।",
+        "end": "हरे धर्मलाई सबैले बगाया ॥"
+      },
+      {
+        "id": "shardul-1",
+        "metre": "shardul",
+        "label": "श्लोक २४",
+        "start": "जीत्या ई पृथिवी जसै यबनले नास् भो भरत् खण्डको ।",
+        "end": "जुन् हो बिल्कुल शास्त्र सार कलिमा निच् जातिमाहा गयो ॥"
+      },
+      {
+        "id": "upajati-2",
+        "metre": "upajati",
+        "label": "श्लोक ३४",
+        "start": "म मोतिराम् भट्ट भनेर नाऊँ ।",
+        "end": "सुद्धै पढुन् सज्जन चित्त लाई ॥"
+      }
+    ]
+  }
 }

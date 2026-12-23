@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "swagata"
+    ],
+    "text_sha256": "31c42fbebde12255070e74fa0cb8db4a3da031ec9350c373590c8ec7313051d8",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "8409d87bdd877cd2f1564bc554fbdb6a4fbe6b72d4c2fd198075db392f4aa202",
+        "locator": "टुँडिखेलमा · सुरक्षित HTML पाठ",
+        "note": "हरेक पाउको लघु–गुरु स्वागताको ढाँचासँग मिल्छ।"
+      }
+    ]
+  }
 }

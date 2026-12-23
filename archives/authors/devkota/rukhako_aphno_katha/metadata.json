@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "drutavilambita"
+    ],
+    "text_sha256": "c0493e9f7f5851369a197d9f59bcbd69273d164447be663bcf03d99a4af08354",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "eb4a431af8a337d2135d4065cafe95d023c60070329ae130ea76bab75243d306",
+        "locator": "रूखको आफ्नो कथा · सुरक्षित HTML पाठ",
+        "note": "पाउहरू द्रुतविलम्बितको लघु–गुरु ढाँचामा चल्छन्; केही अक्षर कविले छन्दअनुसार ह्रस्व वा दीर्घ पढ्न छोडेका छन्। पुरानो हिज्जे र उच्चारणका छुट जस्ताको तस्तै राखिएका छन्।"
+      }
+    ]
+  }
 }

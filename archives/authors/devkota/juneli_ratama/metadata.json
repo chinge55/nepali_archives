@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "swagata"
+    ],
+    "text_sha256": "eb86662889753587d8abe3060d30f192a8cd5ac6fe32b4037b0c5ec7a8267aa0",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "8ae3d8756b5bf2b17bb052d7d6300a84235c315aa22033603079f62a8a26b55f",
+        "locator": "जुनेली रातमा · सुरक्षित HTML पाठ",
+        "note": "हरेक पाउको लघु–गुरु स्वागताको ढाँचासँग मिल्छ।"
+      }
+    ]
+  }
 }

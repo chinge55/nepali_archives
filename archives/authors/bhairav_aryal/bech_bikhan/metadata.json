@@ -45,5 +45,22 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-19",
-  "updated": "2026-12-19"
+  "updated": "2026-12-19",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "b7ab23a31cbe737bb1dc4f16bac5b88d02d2f9b129ed97b5f9f24ec726153575",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "bech_bikhan.pdf",
+        "sha256": "d824f763dc006d30808894fa6d2691334ebe5bb8d5a1c90f19f4a0c0b4e50839",
+        "locator": "बेच बिखन · छापिएको पाठ",
+        "note": "पादाकुलक नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+      }
+    ],
+    "review_note": "पादाकुलक नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+  }
 }

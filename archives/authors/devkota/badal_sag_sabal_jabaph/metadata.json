@@ -44,5 +44,22 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "732c36a8c51b50cd13687098ef8b61803fd2c728a28f5492758f389baf3e237c",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "551b4bbc3a580ebd7ccf7d0a27c6812ad7e6b428dd0dd594ddd9737f79c6caed",
+        "locator": "बादल सँग सवाल जवाफ · सुरक्षित HTML पाठ",
+        "note": "सरसी नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+      }
+    ],
+    "review_note": "सरसी नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+  }
 }

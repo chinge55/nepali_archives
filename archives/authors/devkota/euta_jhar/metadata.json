@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "malini"
+    ],
+    "text_sha256": "f21c7333cfa3b93cc1cd069dc59b8bada16b02315f6b617d0edfa4638ad67156",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "9b5134174abe71024203f8e142b380e9eb1f7792b381dc1cf03b9ea86f0b1677",
+        "locator": "एउटा झार · सुरक्षित HTML पाठ",
+        "note": "पाउहरू मालिनीको लघु–गुरु ढाँचामा चल्छन्; केही अक्षर कविले छन्दअनुसार ह्रस्व वा दीर्घ पढ्न छोडेका छन्। पुरानो हिज्जे र उच्चारणका छुट जस्ताको तस्तै राखिएका छन्।"
+      }
+    ]
+  }
 }

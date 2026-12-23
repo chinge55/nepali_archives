@@ -44,5 +44,54 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "mixed",
+    "metres": [
+      "sarasi",
+      "sar"
+    ],
+    "text_sha256": "5e5053860c9460bfd4421bd2a549aab3e8e61b97026f1ff64e94173c4924c2cd",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "d93b0a87af738b9fdbcd2aba53de1cf965e0d133ac44060231683f84819baae1",
+        "locator": "रजनी · सुरक्षित HTML पाठ",
+        "note": "१६ मात्राको खण्डपछि कुनै श्लोकमा ११ मात्रा र लघु अन्त्य (सरसी), कुनैमा १२ मात्रा र गुरु अन्त्य (सार) छ। केही खण्डमा एक–दुई मात्रा घटबढ छन्।"
+      }
+    ],
+    "passages": [
+      {
+        "id": "sarasi-1",
+        "metre": "sarasi",
+        "label": "सुरुदेखि",
+        "start": "केको झल्का ! केको झाँकी !",
+        "end": "गर्दछ प्रश्न, विशाल !"
+      },
+      {
+        "id": "sar-1",
+        "metre": "sar",
+        "label": "“ताराबुट्टे सारी निलोमा”",
+        "start": "ताराबुट्टे सारी निलोमा",
+        "end": "सपना सपना छायो ।"
+      },
+      {
+        "id": "sarasi-2",
+        "metre": "sarasi",
+        "label": "“कल्पनाले शृङ्गार लिई”",
+        "start": "कल्पनाले शृङ्गार लिई",
+        "end": "आयो सुन्दर उद्गार ।"
+      },
+      {
+        "id": "sar-2",
+        "metre": "sar",
+        "label": "“एक जुरेली उपवनमा”",
+        "start": "एक जुरेली उपवनमा मस्त,",
+        "end": "सफा, सुरिला स्वर साना ।"
+      }
+    ]
+  }
 }

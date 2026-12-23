@@ -68,20 +68,21 @@
   "updated": "2026-09-09",
   "summary": "देश असुन्दर भयो भन्दै युवाहरूलाई जागेर अन्धकार र आडम्बरसँग लड्न र नयाँ दुनियाँ बनाउन बोलाउने क्रान्तिको गीत।",
   "prosody": {
-    "status": "uncertain",
-    "kind": "unresolved",
-    "metres": [],
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "sawai"
+    ],
     "text_sha256": "ddc339d483ad5d6bd4c2d2836fa95cd9f6c2135eb34dcb412bcdb68a942fba8b",
-    "reviewed": "2026-10-31",
+    "reviewed": "2026-12-24",
     "evidence": [
       {
-        "basis": "editorial-reading",
+        "basis": "metrical-reading",
         "file": "extracted/index.html",
         "sha256": "172c70fd576a6365ceffb235761acf8cecf21ba7da0319b8360ea7266400cdcd",
         "locator": "जाग · सुरक्षित HTML पाठ",
-        "note": "तीन खण्डमा सुन्दर/मन्दिर टेक र तुकान्त प्रेरक युग्म छन्; लोक/मात्रिक चरणको उपभेद अनिर्णीत।"
+        "note": "चार–चार अक्षरको तालमा ८ + ६ अक्षरको सवाई चाल चल्छ; छापामा कतै यी दुई खण्ड छुट्टै हरफमा छन्। केही हरफमा एक–दुई अक्षर घटबढ छन्।"
       }
-    ],
-    "review_note": "तीन खण्डमा सुन्दर/मन्दिर टेक र तुकान्त प्रेरक युग्म छन्; लोक/मात्रिक चरणको उपभेद अनिर्णीत।"
+    ]
   }
 }

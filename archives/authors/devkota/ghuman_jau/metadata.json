@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "drutavilambita"
+    ],
+    "text_sha256": "efcec3d0a6c48ccfcd96dc7a7e2b41b64eccbbfcae6d9e4b2ef0210d8c58c23d",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "18ba7533fb9e6b7ac38e2b60952197bfa5445143672a9e344fd8da96aa2b73d9",
+        "locator": "घुमन जाउँ… · सुरक्षित HTML पाठ",
+        "note": "हरेक पाउको लघु–गुरु द्रुतविलम्बितको ढाँचासँग मिल्छ।"
+      }
+    ]
+  }
 }

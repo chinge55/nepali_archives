@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "sragdhara"
+    ],
+    "text_sha256": "beb3e5e07c945a47132cbfe15bfefcda958be21e44921b3738c2ad8c7c8748a8",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "76c2767b5f164710badb9ac52fc3620cbd558b499d588e70b2f48afd04877e3b",
+        "locator": "एक दृश्य · सुरक्षित HTML पाठ",
+        "note": "हरेक पाउको लघु–गुरु स्रग्धराको ढाँचासँग मिल्छ।"
+      }
+    ]
+  }
 }

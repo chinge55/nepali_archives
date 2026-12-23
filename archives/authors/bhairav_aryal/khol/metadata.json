@@ -73,5 +73,22 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-19",
-  "updated": "2026-12-19"
+  "updated": "2026-12-19",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "b6b2b5d4e019160b068d6dd8cd1d2bbd3b08f0ed807f5a4b63139b2acf541659",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "khol.pdf",
+        "sha256": "1a920ee1715274158e5e37a4e3f715c21ab67503f39049e5b2b46e35d66abdc9",
+        "locator": "खोल · छापिएको पाठ",
+        "note": "पादाकुलक नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+      }
+    ],
+    "review_note": "पादाकुलक नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+  }
 }

@@ -44,5 +44,48 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "mixed",
+    "metres": [
+      "shikharini",
+      "drutavilambita",
+      "malini"
+    ],
+    "text_sha256": "74c7a9db13c79828a44ca91114adbc973d51b975153ac8ea587affc0f8ed0bff",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "1012dd4c165fa2ec5683cba13901beecf10eae241e29887cf81a539f233df2f7",
+        "locator": "वैराग्य-लहरी · सुरक्षित HTML पाठ",
+        "note": "कृतिका पद क्रमैले नापेर हरेक छन्दको सुरु र अन्त्य तोकिएको छ। पुरानो हिज्जे र उच्चारणका छुट जस्ताको तस्तै राखिएका छन्।"
+      }
+    ],
+    "passages": [
+      {
+        "id": "shikharini-1",
+        "metre": "shikharini",
+        "label": "सुरुदेखि",
+        "start": "सबै देखें मैले झिलिमिलि जगत्‌को सबतिर ।",
+        "end": "सधैं टोकी रोकी दुखित खितका पार्दैछ मति ॥"
+      },
+      {
+        "id": "drutavilambita-1",
+        "metre": "drutavilambita",
+        "label": "श्लोक ३४७",
+        "start": "प्रकृतिका कृतिका गतिमा जति ।",
+        "end": "रुठदछन् उठछन् रिसले किन ? ॥"
+      },
+      {
+        "id": "malini-1",
+        "metre": "malini",
+        "label": "श्लोक ३८७",
+        "start": "अलिकति यति लेखें बाढ वैराग्यको यो ।",
+        "end": "तदपि हृदय केही शान्त पार्‍यो मलाई ।"
+      }
+    ]
+  }
 }

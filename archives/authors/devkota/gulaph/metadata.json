@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "upajati"
+    ],
+    "text_sha256": "887d31ef14c8df01b44c9125e7ad10b07a13095a0d75d4b0303b1c3d66207607",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "5b028c4bf8d045e18ef9f130164a28972edb006bc580369afd5849fb7c01e4d3",
+        "locator": "गुलाफ · सुरक्षित HTML पाठ",
+        "note": "पाउहरू उपजातिको लघु–गुरु ढाँचामा चल्छन्; केही अक्षर कविले छन्दअनुसार ह्रस्व वा दीर्घ पढ्न छोडेका छन्। पुरानो हिज्जे र उच्चारणका छुट जस्ताको तस्तै राखिएका छन्।"
+      }
+    ]
+  }
 }

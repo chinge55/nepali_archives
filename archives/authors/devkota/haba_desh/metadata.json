@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "shardul"
+    ],
+    "text_sha256": "ce197afd091e472eaed1375ac8dd09db4aee9b3950ff97bab2549cf7410d535d",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "15ba96f21265c7ec1d22afb9ebdbe4dabf7ac5dae5ea13bcad35f905d5617b88",
+        "locator": "हावा देश · सुरक्षित HTML पाठ",
+        "note": "पाउहरू शार्दूलविक्रीडितको लघु–गुरु ढाँचामा चल्छन्; केही अक्षर कविले छन्दअनुसार ह्रस्व वा दीर्घ पढ्न छोडेका छन्। पुरानो हिज्जे र उच्चारणका छुट जस्ताको तस्तै राखिएका छन्।"
+      }
+    ]
+  }
 }

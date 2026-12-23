@@ -44,5 +44,22 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "633c212878ca7968855deb97b02a557a8cff24139beb1f0f1e3f3b48034e9414",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "e94727d895c569d21772f0c38ecada6701bee65b892195a3e57d66717680b7f9",
+        "locator": "सूर्यको प्रति · सुरक्षित HTML पाठ",
+        "note": "१६ + १४ मात्राको चाल सुनिन्छ, तर पछिल्लो खण्ड स्थिर छैन।"
+      }
+    ],
+    "review_note": "१६ + १४ मात्राको चाल सुनिन्छ, तर पछिल्लो खण्ड स्थिर छैन।"
+  }
 }

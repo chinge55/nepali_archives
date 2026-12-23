@@ -44,5 +44,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "bhujanga"
+    ],
+    "text_sha256": "1cde629ab8ceeab63843a652a8a44f3c9659b4bd96a862bf7447cd587724c58e",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "6a399478384bc05cb3843f92c6be94f041097fc5de6eac894d7a1d9e31131e48",
+        "locator": "मकै · सुरक्षित HTML पाठ",
+        "note": "हरेक पाउको लघु–गुरु भुजङ्गप्रयातको ढाँचासँग मिल्छ।"
+      }
+    ]
+  }
 }

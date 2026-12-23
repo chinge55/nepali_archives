@@ -76,14 +76,19 @@ def verse_line(line: str) -> str:
 
 
 def work_html(text: str, verse: bool, *, drama: bool = False, line_anchors: dict[str, str] | None = None,
-              latin: bool = False) -> str:
-    """Render source blocks without modernizing or filling missing text."""
+              line_notes: dict[str, str] | None = None, latin: bool = False) -> str:
+    """Render source blocks without modernizing or filling missing text.
+
+    A note on a line is an attribute that CSS shows; it is never part of the text.
+    """
     blocks = text_blocks(text)
+    notes = dict(line_notes or {})
     output = []
 
     def anchor_attribute(line):
         anchor = (line_anchors or {}).get(line)
-        return f' id="{esc(anchor)}"' if anchor else ""
+        note = notes.pop(line, None)    # a refrain is named once
+        return (f' id="{esc(anchor)}"' if anchor else "") + (f' data-note="{esc(note)}"' if note else "")
 
     for block in blocks:
         if not block.strip():

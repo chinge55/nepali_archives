@@ -45,5 +45,23 @@
     "epub": "reader.epub"
   },
   "added": "2026-12-23",
-  "updated": "2026-12-23"
+  "updated": "2026-12-23",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "panchachamara"
+    ],
+    "text_sha256": "e7d7540d4f44fc52e9c78ae7ff11b310c9443b6d690ec3962761630da55a969b",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "88a98a866fd08b16ec24bfd0bdee37aefc616a0769aa11097e331e094c3aa3a2",
+        "locator": "आत्म-सितार · सुरक्षित HTML पाठ",
+        "note": "पाउहरू पञ्चचामरको लघु–गुरु ढाँचामा चल्छन्; केही अक्षर कविले छन्दअनुसार ह्रस्व वा दीर्घ पढ्न छोडेका छन्। पुरानो हिज्जे र उच्चारणका छुट जस्ताको तस्तै राखिएका छन्।"
+      }
+    ]
+  }
 }
