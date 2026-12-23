@@ -165,7 +165,7 @@ def write_catalogue_pages(context, page, assets, catalogue):
                 for work, meta in author_items
             )
             groups.append(
-                f'<div class="group"><h2><a href="../../authors/{author}/">'
+                f'<div class="group" style="--n:{len(author_items)}"><h2><a href="../../authors/{author}/">'
                 f"{esc(author_name)}</a> "
                 f'<span class="count">{len(author_items)}</span></h2>'
                 f'<ul class="works">{list_items}</ul></div>'
@@ -274,7 +274,7 @@ def write_catalogue_pages(context, page, assets, catalogue):
                 for work, meta in items
             )
             groups.append(
-                f'<div class="group" id="{genre}"><h2>'
+                f'<div class="group" id="{genre}" style="--n:{len(items)}"><h2>'
                 f'<a href="../../genres/{genre}/">{esc(genre_name)}</a> '
                 f'<span class="count">{genre_english} · {len(items)}</span></h2>'
                 f'<ul class="works">{list_items}</ul></div>'

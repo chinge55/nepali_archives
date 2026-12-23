@@ -88,7 +88,19 @@
 .catalogue-page .collection-index { margin-top: .6rem; font-size: .85rem; }
 .catalogue-page .collection-index summary { cursor: pointer; padding-block: .5rem; min-height: 44px; color: var(--link); }
 .catalogue-page .collection-index p { margin: .3rem 0 1rem; line-height: 2; }
-.catalogue-page .group { scroll-margin-top: 1rem; }
+.catalogue-page .group {
+  scroll-margin-top: 1rem;
+  margin: 2.5rem -.6rem 1rem;   /* the heading's own margin no longer reaches outside */
+  padding-inline: .6rem;        /* room for focus outlines, which containment would clip */
+}
+.catalogue-page .group > h2 { margin-top: 0; }
+.catalogue-page .group > ul.works, .catalogue-page .group > ul.works > li:last-child { margin-bottom: 0; }
+/* First view of a fresh visit: lay out only the groups near the screen (the longest author page
+   has almost 500 works). --n, the works in a group, keeps the reserved height close to true, and
+   jumps are instant since a smooth scroll would aim at estimates. An inline script lifts this when idle. */
+.quick .catalogue-page .group { content-visibility: auto; contain-intrinsic-size: auto calc(4rem + var(--n, 10) * 6.5rem); }
+.quick:has(.catalogue-page .section-index) { scroll-behavior: auto; }
+@media (min-width: 761px) { .quick .catalogue-page .group { contain-intrinsic-size: auto calc(4rem + var(--n, 10) * 5.4rem); } }
 
 .catalogue-home #results:empty, .catalogue-home #ft:empty { display: none; }
 

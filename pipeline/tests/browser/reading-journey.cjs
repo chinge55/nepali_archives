@@ -10,6 +10,8 @@ const capture = process.env.JOURNEY_SCREENSHOTS;
   try {
     const page = await browser.newPage();
     const errors = [];
+    // Puppeteer 21 loses a tab that switches to a prerendered page; follow links the ordinary way.
+    await (await page.createCDPSession()).send('Page.setPrerenderingAllowed', {isAllowed: false});
     page.on('pageerror', error => errors.push(error.message));
     const visit = async route => {
       const response = await page.goto(new URL(route, base).href, {waitUntil: 'networkidle2'});

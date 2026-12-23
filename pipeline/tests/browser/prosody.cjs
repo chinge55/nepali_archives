@@ -9,6 +9,8 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
   const context = await browser.createIncognitoBrowserContext();
   const page = await context.newPage(), errors = [], requests = [];
   page.on('pageerror', error => errors.push(error.message));
+  // Puppeteer 21 loses a tab that switches to a prerendered page; follow links the ordinary way.
+  await (await page.createCDPSession()).send('Page.setPrerenderingAllowed', {isAllowed: false});
   page.on('request', request => requests.push(request.url()));
   async function go(route) { await page.goto(base + route, { waitUntil: 'networkidle0' }); }
   async function waitForPassage() {

@@ -1,5 +1,5 @@
 (function(){
- var root=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');
+ var here=document.currentScript.src,root=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');
  function eff(){return root.getAttribute('data-theme')||(mq.matches?'dark':'light');}
  var b=document.getElementById('themed');
  if(b){
@@ -18,11 +18,32 @@
      try{localStorage.setItem('theme',n);}catch(e){}
      sync();});
    if(mq.addEventListener) mq.addEventListener('change',function(){if(!root.getAttribute('data-theme'))sync();});
+   // A page prepared ahead, or kept for Back, may hold an older theme choice.
+   var reread=function(){
+     var t=null;try{t=localStorage.getItem('theme');}catch(e){}
+     if(t==='dark'||t==='light')root.setAttribute('data-theme',t);
+     sync();
+   };
+   document.addEventListener('prerenderingchange',reread);
+   addEventListener('pageshow',function(e){if(e.persisted)reread();});
  }
  // Play the 16 original frames. Rest on the still mark between hover replays.
  var brand=document.querySelector('.brand'),motion=matchMedia('(prefers-reduced-motion:reduce)');
  if(brand && window.CSS && (CSS.supports('mask-image','url("")') || CSS.supports('-webkit-mask-image','url("")'))){
-   var mark=brand.querySelector('.brand-mark'),logoTick=0,replayTimer=0,mouseOver=false;
+   var mark=brand.querySelector('.brand-mark'),logoTick=0,replayTimer=0,mouseOver=false,sheets=null,sheetsReady=false;
+   // Most visits never hover, so the frames are fetched only when first needed.
+   var loadLogo=function(){
+     if(sheets)return;
+     sheets=Promise.all(['mark','book'].map(function(name){
+       var image=new Image();
+       image.crossOrigin='anonymous';   // the request mode CSS masks use, so the fetch is shared
+       image.src=new URL('logo-hover-'+name+'.svg',here).href;
+       return image.decode();
+     })).then(function(){
+       sheetsReady=true;brand.classList.add('brand-moving');
+       if(mouseOver || brand.matches(':focus-visible'))playLogo();
+     }).catch(function(){sheets=null;});
+   };
    var replayPauseMs=900;
    var stopLogo=function(){
      cancelAnimationFrame(logoTick);logoTick=0;
@@ -31,6 +52,7 @@
    };
    var playLogo=function(){
      if(!mark || motion.matches || logoTick || replayTimer || document.hidden)return;
+     if(!sheetsReady){loadLogo();return;}
      var started=null,last=-1;
      var frame=function(now){
        if(started===null)started=now;
@@ -54,7 +76,6 @@
    var endHover=function(e){
      if(e.pointerType==='mouse'){mouseOver=false;stopLogo();}
    };
-   brand.addEventListener('pointerleave',endHover);
    brand.addEventListener('pointercancel',endHover);
    brand.addEventListener('focus',function(){if(brand.matches(':focus-visible'))playLogo();});
    brand.addEventListener('blur',function(){if(!mouseOver)stopLogo();});
@@ -65,6 +86,35 @@
    if(motion.addEventListener)motion.addEventListener('change',syncLogo);
    document.addEventListener('visibilitychange',syncLogo);
    addEventListener('pagehide',stopLogo);
+ }
+ // With a mouse, prepare the page behind a link while the pointer rests on it, so it opens at
+ // once. Touch screens are left out: there a browser would have to guess. So are the writing
+ // tools (large word lists), scans, downloads and search links, which would run a search.
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+   var link=document.createElement('link'),rules=document.createElement('script');
+   if(HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')){
+     rules.type='speculationrules';
+     rules.textContent=JSON.stringify({prerender:[{source:'document',eagerness:'moderate',where:{and:[
+       {href_matches:'/*'},
+       {not:{href_matches:['/type/*','/kavita-lekhan/*','/chhanda/*','/kundali/*','/docs/*',
+         '/*/pdf/*','/*.pdf','/*.epub','/*.txt']}},
+       {not:{selector_matches:'[href^="#"],[href*="?"],[download],[target=_blank]'}}
+     ]}}]});
+     document.head.appendChild(rules);
+   }else if(link.relList.supports('prefetch')){   // Firefox
+     var resting=0,asked={};
+     document.addEventListener('pointerover',function(e){
+       clearTimeout(resting);
+       var a=e.pointerType==='mouse' && e.target.closest('a[href]');
+       if(!a || a.origin!==location.origin || a.search || a.pathname===location.pathname || asked[a.pathname] ||
+          !/(\/|\.html)$/.test(a.pathname))return;
+       resting=setTimeout(function(){
+         link=document.createElement('link');
+         link.rel='prefetch';link.href=a.href.split('#')[0];
+         asked[a.pathname]=true;document.head.appendChild(link);
+       },100);
+     },{passive:true});
+   }
  }
  // Keep reading and download links on the chosen edition; navigation is explicit.
  document.querySelectorAll('.pdf-choice').forEach(function(picker){

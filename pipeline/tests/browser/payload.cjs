@@ -5,9 +5,9 @@ const {gzipSync} = require('node:zlib');
 const puppeteer = require('puppeteer');
 const base = process.env.ARCHIVE_TEST_URL || 'http://127.0.0.1:8262/';
 const pages = [
-  ['', 155000],
-  ['authors/devkota/', 195000],
-  ['authors/lekhnath_paudyal/chariko_bilap/', 145000],
+  ['', 110000],
+  ['authors/devkota/', 150000],
+  ['authors/lekhnath_paudyal/chariko_bilap/', 100000],
 ];
 
 async function measure(browser, path, limit) {
@@ -32,6 +32,7 @@ async function measure(browser, path, limit) {
     if (type === 'stylesheet') css += size;
     if (type === 'script') js += size;
     assert.doesNotMatch(url.pathname, /\/(dialog|worker-service|service)\.js$/);
+    assert.doesNotMatch(url.pathname, /logo-hover/, 'Animation frames wait for a hover');
   }
   console.log(path || '/', {total, fonts, css, js, requests: responses.length});
   if (!process.env.REPORT_ONLY) {

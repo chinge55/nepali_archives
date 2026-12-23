@@ -62,6 +62,7 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node pipeline/tests/browser/search.cjs
           NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node pipeline/tests/browser/reader-assistance.cjs
           NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node pipeline/tests/browser/payload.cjs
+          NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node pipeline/tests/browser/list-return.cjs
           CHHANDA_TEST_URL=http://localhost:8262/kavita-lekhan/ NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node chhanda_writer/tests/browser.cjs
           CHHANDA_TEST_URL=http://localhost:8262/kavita-lekhan/ NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node chhanda_writer/tests/coverage.cjs
           NODE_PATH="$RUNNER_TEMP/search-test/node_modules" node pipeline/tests/browser/patro.cjs
