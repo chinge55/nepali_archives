@@ -31,7 +31,7 @@
     "pdf": "banamali_nirakaralai_patr.pdf",
     "html": null
   },
-  "pages": null,
+  "pages": 3,
   "text": {
     "extraction_method": "ocr",
     "ocr_status": "ocr-done",
