@@ -20,7 +20,7 @@
   },
   "edition": null,
   "publisher": null,
-  "description": "Bhanubhakta Acharya's Nepali Ramayana — the foundational epic of modern Nepali literature — in all seven काण्ड (बाल, अयोध्या, अरण्य, किष्किन्धा, सुन्दर, युद्ध, उत्तर; 1,319 श्लोक). Text from Wikisource's born-digital edition (1887), assembled with काण्ड headings and Devanagari श्लोक numbers; spot-checked against the Internet Archive scan, which is bundled here as a downloadable PDF (a Nepali–Hindi bilingual edition). Replaces the earlier garbled IA auto-OCR.",
+  "description": "Bhanubhakta Acharya's Nepali Ramayana — the foundational epic of modern Nepali literature — in all seven काण्ड (बाल, अयोध्या, अरण्य, किष्किन्धा, सुन्दर, युद्ध, उत्तर; 1,319 श्लोक). Text from Wikisource's born-digital edition (1887), assembled with काण्ड headings and Devanagari श्लोक numbers; spot-checked against the Internet Archive scan, which is bundled here as a downloadable PDF (a Nepali–Hindi bilingual edition).",
   "rights": {
     "status": "public-domain",
     "basis": "Author died 1868; long in the public domain (Nepal's Copyright Act 2059: life + 50 years)."
@@ -130,7 +130,7 @@
       "vasanta",
       "malini"
     ],
-    "text_sha256": "7d5023b47308d8733f7d815d05529e0e48236f8c5c02641ac1684a511e47904f",
+    "text_sha256": "f0f13a9f1ee3b6ce844c500a4742dae86c0cdaca68f318a1b9723ca00c8df985",
     "reviewed": "2026-10-30",
     "evidence": [
       {

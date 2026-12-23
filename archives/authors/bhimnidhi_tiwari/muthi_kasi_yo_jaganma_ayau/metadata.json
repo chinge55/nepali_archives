@@ -1,7 +1,7 @@
 {
   "id": "muthi_kasi_yo_jaganma_ayau",
-  "title": "मूठी कसी यो जगंमा आयौ",
-  "title_roman": "Muthi Kasi Yo Jaganma Ayau",
+  "title": "मूठी कसी यो जगमा आयौ",
+  "title_roman": "Muthi Kasi Yo Jagama Ayau",
   "subtitle": null,
   "author": {
     "id": "bhimnidhi_tiwari",
@@ -44,7 +44,7 @@
         },
         "sections": [
           {
-            "label": "मूठी कसी यो जगंमा आयौ",
+            "label": "मूठी कसी यो जगमा आयौ",
             "page_start": 1,
             "page_end": 1
           }
@@ -72,14 +72,14 @@
     "status": "uncertain",
     "kind": "unresolved",
     "metres": [],
-    "text_sha256": "51ed24d55950bf3797b6cd1637b24521a7416954a985c69cfecb04efd27e8b25",
+    "text_sha256": "15ea950d29c9ff1fd464ffa9c3d59701def44391dc41ae5ef30c2a00adc8190e",
     "reviewed": "2026-10-31",
     "evidence": [
       {
         "basis": "editorial-reading",
         "file": "muthi_kasi_yo_jaganma_ayau.pdf",
         "sha256": "cb3908349333bda3979c1076c877750f947b6f10e71c3945a2d4b87e5ce24249",
-        "locator": "मूठी कसी यो जगंमा आयौ · सुरक्षित PDF मा यस शीर्षकको काव्यपाठ",
+        "locator": "मूठी कसी यो जगमा आयौ · सुरक्षित PDF मा यस शीर्षकको काव्यपाठ",
         "note": "बयासी भजनको मूल पृष्ठमा “मूठी कसी यो जगमा आयौ” बाट उठ्ने गेय पद, ध्रुवपद/तुकान्त र अन्तराको विन्यास पढिएको। अन्त्यको “शयन शोला सानु” सहित गीतमा फर्किने चाल छ। निश्चित छन्द/तालको नाम र मात्रिक उपभेद स्रोतले नखुलाएकाले अनिश्चित राखिएको; शास्त्रीय मिलान नपाएको भरमा मुक्तछन्द भनिएको छैन।"
       }
     ],

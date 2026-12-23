@@ -69,7 +69,7 @@ Each marker has one entry in `text.gaps`, in reading order:
 | `status` | `open` (marker in the text) or `filled` (resolved from another copy). |
 | `marker` | `[…]` or `[?]`, the marker used in the text. |
 | `context` | A short run of `text.txt`, including the marker, that occurs **exactly once** in the text. This is how the gap is found. |
-| `page` | PDF page number of the scan (integer). |
+| `page` | Page number in the PDF kept with the work (`source.pdf`), as an integer; not the page of the whole-book download. Where no PDF is kept (a work with `adults_chapters`), the page of the copy it was read from; go by `folio`. |
 | `folio` | The printed page number as printed, or `null`. |
 | `cause` | `ink-loss`, `torn`, `trimmed`, `stain`, `broken-type`, `binding` or `other`. |
 | `extent` | Plain words: what is visible and roughly how much is missing. |

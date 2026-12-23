@@ -207,10 +207,10 @@ def work_intro(meta, collections=()):
 # copied exactly from the archive's text: the work it comes from, then the words.
 AUTHOR_LINES = {
     "sundarananda_banda": ("adhyatma_ramayan", "मैले अनेक ज्ञान कथाहा सुनिसक्याँ र पनि मेरो मन तृप्ति भयेन ।"),
-    "gyandil_das": ("udayalahari", "घुस्याहा बिचारी जगतमा फिर्छन ।\nधनभन्नया साधु जानि जानि गिर्छन्॥"),
+    "gyandil_das": ("udayalahari", "घुस्याहा बिचारी जगतमा फिर्छन ।\nधनभन्न्या साधु जानि जानि गिर्छन्॥"),
     "haridas": ("dhrub_charit", "सृष्टिकाल हरिको जव आयो\nजीव छं ता हरिका पेटमा भरि ।"),
     "motiram_bhatta": ("yata_herya_yatai", "यता हेर्‍यो यतै मेरा नजर्‌मा राम प्यारा छन्,"),
-    "jagannath_upadhyay_guraganyin": ("pashchattap_pachhuto", "गरौँला गरौँला नि भन्दैँ म आएँ,\nबिना कामले आयु मैले गुमाएँ ॥"),
-    "agyat": ("jangabahadurako_belait_yatra", "लन्डन् सहर कस्तो रहेछ, ताहाका भारादार दूनिआ गैह्रको मीजाज कस्तो रहेछ"),
+    "jagannath_upadhyay_guraganyin": ("pashchattap_pachhuto", "गरौँला गरौँला नि भन्दै म आएँ,\nबिना कामले आयु मैले गुमाएँ ॥"),
+    "agyat": ("jangabahadurako_belait_yatra", "लन्डन् सहर कस्तो रहेछ, ताहाका भारादार दूनिञा गैह्रको मीजाज कस्तो रहेछ"),
     "shilaj_baral": ("rabi", "यो कबिलाई जानदेउ\nतिमी भन्दा पनि टाढा"),
 }

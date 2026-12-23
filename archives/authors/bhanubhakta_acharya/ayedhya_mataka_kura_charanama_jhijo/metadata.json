@@ -1,7 +1,7 @@
 {
   "id": "ayedhya_mataka_kura_charanama_jhijo",
-  "title": "आयेध्या मतका कुरा चरणमा झीजो गरम्‌ क्वै भनी",
-  "title_roman": "Ayedhya Mataka Kura Charanama Jhijo Garam Kbai Bhani",
+  "title": "आयेथ्याँ मनका कुरा चरणमा झीजो गरम्‌ क्वै भनी",
+  "title_roman": "Ayethya Manaka Kura Charanama Jhijo Garam Kbai Bhani",
   "subtitle": null,
   "author": {
     "id": "bhanubhakta_acharya",
@@ -44,7 +44,7 @@
         },
         "sections": [
           {
-            "label": "आयेध्या मतका कुरा चरणमा झीजो गरम्‌ क्वै भनी",
+            "label": "आयेथ्याँ मनका कुरा चरणमा झीजो गरम्‌ क्वै भनी",
             "page_start": 1,
             "page_end": 1
           }
@@ -67,14 +67,14 @@
   },
   "added": "2026-09-08",
   "updated": "2026-09-09",
-  "summary": "अयोध्या मतका कुरा सुनाउन आएको वक्ता दर्शन नपाई हाजिर जनाएर घर फर्किन्छ र फेरि आएर मनका सबै कुरा चरणमा बिन्ती गर्ने बताउँछ।",
+  "summary": "आफ्ना मनका कुरा सुनाउन आएको वक्ता दर्शन नपाई हाजिर जनाएर घर फर्किन्छ र फेरि आएर मनका सबै कुरा चरणमा बिन्ती गर्ने बताउँछ।",
   "prosody": {
     "status": "reviewed",
     "kind": "single",
     "metres": [
       "shardul"
     ],
-    "text_sha256": "79ee77f91266d9fe2b14c606af6ad1317b9d3c0a5bd464a39dbacc8fa54002bb",
+    "text_sha256": "cd897d5c957124acc8b02f349b60e4e19be32ca4e55045c07ef59e9bf7dea01f",
     "reviewed": "2026-10-30",
     "evidence": [
       {

@@ -20,7 +20,7 @@
   },
   "edition": null,
   "publisher": null,
-  "description": "Lekhnath Paudyal's poem of questions on existence (from बुद्धिविनोद). Title inferred — verify.",
+  "description": "Lekhnath Paudyal's poem of questions on existence (from बुद्धिविनोद).",
   "rights": {
     "status": "public-domain",
     "basis": "Author died 1966; public domain since 2016 (Nepal's Copyright Act 2059: life + 50 years)."
@@ -53,12 +53,12 @@
     "metres": [
       "vamshastha"
     ],
-    "text_sha256": "afcf4d134761866efca5e477748c4157fed7bc77747ab1ff8289999b154362af",
+    "text_sha256": "978598485471e3cff51af7d3b704a2e1a12c4fce52100cc73c953cc93e88550e",
     "reviewed": "2026-12-20",
     "evidence": [
       {
         "file": "text.txt",
-        "sha256": "afcf4d134761866efca5e477748c4157fed7bc77747ab1ff8289999b154362af",
+        "sha256": "978598485471e3cff51af7d3b704a2e1a12c4fce52100cc73c953cc93e88550e",
         "basis": "metrical-reading",
         "locator": "प्रश्नका एघार श्लोक र बुद्धि-विनोद (buddhibinod) को सुरक्षित HTML, श्लोक १, ४, ८, १८, ३९, ४५, ५०, ५२, ५३, ५४, ६७",
         "note": "हस्तप्रविष्ट पाठका सबै श्लोक छुट्टै सुरक्षित बुद्धि-विनोदका ती श्लोकसँग क्रमशः दाँजिए। ४४ पाउमध्ये ८ मा बाह्र अक्षरको ज–त–ज–र क्रम सोझै मिल्छ। पदान्तको लघुलाई गुरु मान्दा थप २६ पाउ मिल्छन्। «भन» र «मन» को फरक, अवग्रह तथा जोडाइका भेद जस्ताका तस्तै छन्। अन्तिम श्लोक मनको उत्तर हो। https://sahityaras.com/book/buddhi-binod/"

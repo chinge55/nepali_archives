@@ -74,7 +74,7 @@
       "shikharini",
       "shardul"
     ],
-    "text_sha256": "04775c347692a6aab912620261bd90f2914b0ec36c569fff56227422ff297591",
+    "text_sha256": "acf8af362a95a3532a3ae6070461b1c6dd0c7c5159bb823ffe2efbd085c8acb7",
     "reviewed": "2026-10-30",
     "evidence": [
       {
@@ -90,7 +90,7 @@
         "id": "shikharini-example",
         "metre": "shikharini",
         "label": "गृहस्थीसम्बन्धी अंश",
-        "start": "गृहस्थी भै बस्ता पनि अधिक आसक्त नहनु,",
+        "start": "गृहस्थी भै बस्ता पनि अधिक आसक्त नहुनु,",
         "end": "प्रभूको हो खेला भनिकन उदासीन रहनू ! !"
       },
       {

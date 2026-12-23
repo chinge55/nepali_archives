@@ -1,7 +1,7 @@
 {
   "id": "yata_herya_yatai",
-  "title": "यता हेर्‍या यतै…",
-  "title_roman": "Yata Herya Yatai",
+  "title": "यता हेर्‍यो यतै…",
+  "title_roman": "Yata Heryo Yatai",
   "subtitle": null,
   "author": {
     "id": "motiram_bhatta",
@@ -43,7 +43,7 @@
         },
         "sections": [
           {
-            "label": "यता हेर्‍या यतै…",
+            "label": "यता हेर्‍यो यतै…",
             "page_start": 1,
             "page_end": 1
           }
@@ -80,7 +80,7 @@
         "basis": "editorial-reading",
         "file": "extracted/index.html",
         "sha256": "2c5c364b0e0e7a5c534b370c94c2a85f513cea7caed39c1e0db70967cb7a8354",
-        "locator": "यता हेर्‍या यतै… · सुरक्षित HTML पाठ",
+        "locator": "यता हेर्‍यो यतै… · सुरक्षित HTML पाठ",
         "note": "राम प्यारा छन् रदीफमा हजज/मफाईलुनको आधार पहिचान हुन्छ; अधिकांश मिसरामा नजर्‌मा र प्यारा शब्दका लिखित वजन फरक छन्। शास्त्रीय सालिम उपभेदको निश्चित पठन बाँकी छ; भक्तिगीतलाई मुक्तछन्द भनिएको छैन।"
       }
     ],

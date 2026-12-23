@@ -20,7 +20,7 @@
   },
   "edition": null,
   "publisher": "साझा प्रकाशन",
-  "description": "Lekhnath Paudyal's नव्यकाव्य (narrative poem) in nineteen विश्राम (cantos), first published 2010 BS, opening with the invocation श्री गौरीशङ्कराभ्यां नमः and closing at समाप्त. OCR'd from the साझा प्रकाशन scan and cleaned to the poem itself — the front-matter cataloguing, the editorial भूमिका (by बालकृष्ण सम), running footers, and the back-cover catalogue were removed. Reconciled against every preserved scan page with Sahitya Ras as a secondary witness. Third-party भूमिका excluded. Printed variants including विगह, झुकांयी and नशकने retained; all 19 विश्राम and both original notes are included.",
+  "description": "Lekhnath Paudyal's नव्यकाव्य (narrative poem) in nineteen विश्राम (cantos), first published 2010 BS, opening with the invocation श्री गौरीशङ्कराभ्यां नमः and closing at समाप्त. OCR'd from the साझा प्रकाशन scan and cleaned to the poem itself — the front-matter cataloguing, the editorial भूमिका (by बालकृष्ण सम), running footers, and the back-cover catalogue were removed. Reconciled against every preserved scan page with Sahitya Ras as a secondary witness. Third-party भूमिका excluded. Printed variants including विगह and झुकांयी retained; all 19 विश्राम and both original notes are included.",
   "rights": {
     "status": "public-domain",
     "basis": "Author died 1966; public domain since 2016 (Nepal's Copyright Act 2059: life + 50 years)."
@@ -202,7 +202,7 @@
       "viyogini",
       "malini"
     ],
-    "text_sha256": "7978cf63f5dfa8a0348899858ce301df00ad72e4925dc81d679d738e0027929a",
+    "text_sha256": "90d8e33f44279522b88a14dce4c04d748fdedd70669a54aed8e4ce0e8cb28683",
     "reviewed": "2026-10-31",
     "evidence": [
       {

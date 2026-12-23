@@ -1,7 +1,7 @@
 {
   "id": "mas_bhringgi_bel_dubho_bayar",
-  "title": "मास्‌ भृङ्गी बेल दूभो बयर धतुरो तूलसीका अपाङ्‌का",
-  "title_roman": "Mas Bhringgi Bel Dubho Bayar Dhaturo Tulasika Apangka",
+  "title": "मास्‌ भृङ्गी बेल दूभो बयर र धतुरो तूलसीका अपाङ्‌का",
+  "title_roman": "Mas Bhringgi Bel Dubho Bayar Ra Dhaturo Tulasika Apangka",
   "subtitle": null,
   "author": {
     "id": "bhanubhakta_acharya",
@@ -44,7 +44,7 @@
         },
         "sections": [
           {
-            "label": "मास्‌ भृङ्गी बेल दूभो बयर धतुरो तूलसीका अपाङ्‌का",
+            "label": "मास्‌ भृङ्गी बेल दूभो बयर र धतुरो तूलसीका अपाङ्‌का",
             "page_start": 1,
             "page_end": 2
           }
@@ -74,14 +74,14 @@
     "metres": [
       "sragdhara"
     ],
-    "text_sha256": "61c09ae6ebcdb86c90f0e944f0b509941cce89463c9c25d25a63847f3e2f230f",
+    "text_sha256": "e828ba162c6bfda000fa7afc5457be21486ec65ec51f42486ec2286ce46b376b",
     "reviewed": "2026-10-31",
     "evidence": [
       {
         "basis": "editorial-reading",
         "file": "extracted/index.html",
         "sha256": "2e828a4289d3062a82beb24813caa113b5607bed873bccf901dc009b8d67fcd4",
-        "locator": "मास्‌ भृङ्गी बेल दूभो बयर धतुरो तूलसीका अपाङ्‌का · सुरक्षित HTML पाठ",
+        "locator": "मास्‌ भृङ्गी बेल दूभो बयर र धतुरो तूलसीका अपाङ्‌का · सुरक्षित HTML पाठ",
         "note": "गणेशचौथीको वनस्पति-सूचीमा स्रग्धराका दुई पाउ मिल्छन्। वनस्पति नाम र अन्तिम दिनमा साथ् पाउको अक्षरक्रम स्पष्ट नभएकाले निश्चित गरिएको छैन।"
       }
     ],

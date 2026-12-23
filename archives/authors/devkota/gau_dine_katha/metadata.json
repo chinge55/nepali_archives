@@ -20,7 +20,7 @@
   },
   "edition": null,
   "publisher": null,
-  "description": "From the collection सुनको बिहान (बालसाहित्य).",
+  "description": "From the collection सुनको बिहान (बालसाहित्य). Riddles १–२ stand in the Kavita Kosh copy; riddles ३–८ and the numbers are from the Sahitya Ras edition.",
   "rights": {
     "status": "public-domain",
     "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
@@ -67,21 +67,21 @@
   },
   "added": "2026-06-05",
   "updated": "2026-09-09",
-  "summary": "घोडामाथि हौदा, हौदामाथि हात्ती र दुई काला ओडारभित्रका दुई ताराको कुरा गरेर ‘त्यो हो के त प्यारा’ भनी सोध्ने, गाउँखाने कथा भएको बालकविता।",
+  "summary": "घोडामाथिको हौदा, काला ओडारका दुई तारा, दलिनको सानो बादल र कहिल्यै नपुरिने खाल्डोजस्ता आठ गाउँखाने कथा राखेर उत्तर सोध्ने बालकविता।",
   "prosody": {
     "status": "reviewed",
     "kind": "single",
     "metres": [
       "sawai"
     ],
-    "text_sha256": "24b0b7d54de86d43c1bf2f0ce4f8741e4b8c67f32fd0acb22728638b61c87255",
+    "text_sha256": "9f53fe6297b7fe995731da7fd6b6ac6e2e65ad2629762f7a625f19e9ba89c482",
     "reviewed": "2026-12-20",
     "evidence": [
       {
         "basis": "metrical-reading",
         "file": "extracted/index.html",
         "sha256": "faf94eca2e87a9ad9b95a6682e40cd60369a6064e5eb920000df56962124f60b",
-        "locator": "गाउँ दिने कथा · दुवै पहेली, चार जोडी हरफ",
+        "locator": "गाउँ दिने कथा · पहिलो र दोस्रो पहेली, चार जोडी हरफ",
         "note": "पहिलो पहेलीमा हौदा चढ्यो / घोडामाथि / हौदामाथि / हात्ती र चञ्चलेको / राजालाई / यस्तो भयो / पात्ती गरी ४+४ र ४+२ को सवाई चाल छ। अर्को पहेलीमा उही लामो–छोटो पालोमा बोल्दा अक्षर खुम्चिन्छन्।"
       }
     ]

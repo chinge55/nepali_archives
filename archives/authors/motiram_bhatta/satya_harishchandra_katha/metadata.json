@@ -17,7 +17,7 @@
   "first_published": null,
   "edition": null,
   "publisher": "रत्न पुस्तक भण्डार",
-  "description": "मोतीराम भट्टको पद्यकृति; सत्यनिष्ठ राजा हरिश्चन्द्रको कथा। Reconciled stanza by stanza against the primary scan, retaining original notes, the complete ending and printed variants including दिश्वामित्र and एक्‌ता.",
+  "description": "मोतीराम भट्टको पद्यकृति; सत्यनिष्ठ राजा हरिश्चन्द्रको कथा।",
   "rights": {
     "status": "public-domain",
     "basis": "Author died 1896; long in the public domain (Nepal's Copyright Act 2059: life + 50 years)."
@@ -76,7 +76,7 @@
       "malini",
       "drutavilambita"
     ],
-    "text_sha256": "194b2a4aadc77af7848e8fc939cdc73464da3bc3cdc47808a6b5e73a9d1ac6f8",
+    "text_sha256": "73c52fefb3326e34bdf616e7471e388a32396dee8bb128a5250d2b0f56594fd6",
     "reviewed": "2026-10-31",
     "evidence": [
       {
@@ -107,7 +107,7 @@
         "metre": "shardul",
         "label": "सत्यकथाको शार्दूल",
         "start": "हे राजन्! सुनिलेउ सत्य महिमा विस्तार गर्छू यहाँ।",
-        "end": "सन्तान् क्वै नहुँदासँधै ति रहने अत्यन्त दिक्दार पनी॥"
+        "end": "सन्तान् क्वै नहुँदासँधै ति रहने अत्यन्त दिक्दार् पनी॥"
       },
       {
         "id": "upajati-4",

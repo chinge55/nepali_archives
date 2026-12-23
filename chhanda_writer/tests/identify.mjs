@@ -171,7 +171,7 @@ test('वीर and सार need the caesura and ending, including the final-w
 
 test('आर्या distinguishes ordered halves and quarters from गीति and accidental totals', () => {
   const parts = ['अक्षर अक्षर भाँची,','कनि कृथि गरि खालि छन्दमा नाची',
-    'प्रतिभा नभये कसरी ?', 'लेखन् कन्था अगाडि सरी ।'];
+    'प्रतिभा नभये कसरी ?', 'लेखनु कन्था अगाडि सरी ।'];
   const first = parts.slice(0,2).join(' '), second = parts.slice(2).join(' ');
   const pair = first + '\n' + second;
   assert.equal(detected('arya',pair).examples[0].units,2);

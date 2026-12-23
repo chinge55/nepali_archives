@@ -42,66 +42,14 @@
         "status": "open",
         "checked_in": "jaya_bhudi.pdf (sha256 da8e1ec4…, OLE Nepal digitized copy), 300 dpi render, 2–4× crop; coordinator and independent verifier",
         "checked_on": "2026-12-18",
-        "id": "gap-1",
-        "marker": "[…]",
-        "context": "पशुको जा[…], जा",
-        "page": 46,
-        "folio": "१०६",
-        "cause": "ink-loss",
-        "extent": "जा is legible; the rest of the word before the comma is faded to specks.",
-        "conjecture": null
-      },
-      {
-        "status": "open",
-        "checked_in": "jaya_bhudi.pdf (sha256 da8e1ec4…, OLE Nepal digitized copy), 300 dpi render, 2–4× crop; coordinator and independent verifier",
-        "checked_on": "2026-12-18",
-        "id": "gap-2",
-        "marker": "[…]",
-        "context": ", जा[…] पनि",
-        "page": 46,
-        "folio": "१०६",
-        "cause": "ink-loss",
-        "extent": "A faint जा survives; the rest of the word is faded to specks.",
-        "conjecture": null
-      },
-      {
-        "status": "open",
-        "checked_in": "jaya_bhudi.pdf (sha256 da8e1ec4…, OLE Nepal digitized copy), 300 dpi render, 2–4× crop; coordinator and independent verifier",
-        "checked_on": "2026-12-18",
-        "id": "gap-3",
-        "marker": "[…]",
-        "context": "यसको जि[…] पशुलाई",
-        "page": 47,
-        "folio": "१०७",
-        "cause": "ink-loss",
-        "extent": "After जि a faint broken म-like shape and specks; not certain enough to transcribe.",
-        "conjecture": "Possibly जिम्मा; not confirmed by the ink."
-      },
-      {
-        "status": "open",
-        "checked_in": "jaya_bhudi.pdf (sha256 da8e1ec4…, OLE Nepal digitized copy), 300 dpi render, 2–4× crop; coordinator and independent verifier",
-        "checked_on": "2026-12-18",
         "id": "gap-4",
         "marker": "[…]",
         "context": "बथान […] बिराला",
-        "page": 48,
+        "page": 3,
         "folio": "१०८",
         "cause": "ink-loss",
         "extent": "A faded word about 2–3 aksharas wide; no letter is identifiable.",
-        "conjecture": null
-      },
-      {
-        "status": "open",
-        "checked_in": "jaya_bhudi.pdf (sha256 da8e1ec4…, OLE Nepal digitized copy), 300 dpi render, 2–4× crop; coordinator and independent verifier",
-        "checked_on": "2026-12-18",
-        "id": "gap-5",
-        "marker": "[…]",
-        "context": "थुप्[…]ए–",
-        "page": 48,
-        "folio": "१०८",
-        "cause": "ink-loss",
-        "extent": "Between थुप् and ए the ink is broken; a ्र stroke may show but the conjunct is not certain.",
-        "conjecture": "Probably थुप्र्याए; not confirmed by the ink."
+        "conjecture": "Probably कुकुर by the upper halves of three letters; not confirmed by the ink."
       }
     ]
   },
