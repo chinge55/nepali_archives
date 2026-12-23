@@ -44,12 +44,20 @@ class Catalogue:
         author = sample_meta["author"]
         return (author["name"], author.get("name_roman") or "", "")
 
+    @staticmethod
+    def author_group(author):
+        group = AUTHOR_GROUPS.get(author, "other")
+        return group if group in AUTHOR_SECTIONS else "other"
+
+    def author_rank(self, author):
+        """The writers of the heritage come before everybody else in every list, however many works each has."""
+        return list(AUTHOR_SECTIONS).index(self.author_group(author))
+
     def author_sections(self):
         """Partition authors once, retaining unclassified authors without guessing."""
         groups = {key: [] for key in AUTHOR_SECTIONS}
         for author in self.author_order:
-            group = AUTHOR_GROUPS.get(author, "other")
-            groups[group if group in groups else "other"].append(author)
+            groups[self.author_group(author)].append(author)
         return [(key, *AUTHOR_SECTIONS[key], authors)
                 for key, authors in groups.items() if authors]
 

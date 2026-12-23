@@ -529,6 +529,13 @@ class FullBuildTests(unittest.TestCase):
                                     + r'".*?</section>', html, re.S).group()
                 self.assertIn(link, section)
                 self.assertEqual(html.count(link), 1)
+        # The gathering at the top of the authors page is of the heritage alone, and in every list it comes first.
+        top = (context.site / "authors/index.html").read_text().split('<section class="author-section"')[0]
+        self.assertIn('href="#heritage_fixture"', top)
+        self.assertNotIn("contributor_fixture", top)
+        self.assertNotIn("test_author", top)
+        poems = (context.site / "genres/kavita/index.html").read_text()
+        self.assertLess(poems.index("authors/heritage_fixture/"), poems.index("authors/contributor_fixture/"))
         contributed = (context.site / "authors/contributor_fixture/sample/index.html").read_text()
         inherited = (context.site / "authors/heritage_fixture/sample/index.html").read_text()
         self.assertIn("लेखकद्वारा सार्वजनिक डोमेनमा समर्पित", contributed)

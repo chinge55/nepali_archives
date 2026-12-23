@@ -1,4 +1,6 @@
-"""The authors page: everyone together in order of birth, then one author at a time."""
+"""The authors page: the writers of the heritage together in order of birth, then one author at a time.
+
+Whoever gave their own works to the archive stands apart, in a section after them."""
 
 import re
 import shutil
@@ -118,6 +120,10 @@ def write_authors_page(context, page, assets, catalogue):
 
     groups = [(key, title, intro, by_birth(catalogue, authors)) for key, title, intro, authors in catalogue.author_sections()]
     everyone = [author for *_, authors in groups for author in authors]
+    heritage = [author for key, *_, authors in groups if key == "heritage" for author in authors]
+    counted = heritage or everyone
+    gathering = (f'<nav class="gathering" aria-label="लेखक छान्नुहोस्">\n<ul class="faces">{"".join(map(face, heritage))}</ul></nav>\n'
+                 if heritage else "")
     sections = "".join(
         f'<section class="author-section" id="authors-{key}" aria-labelledby="authors-{key}-title">'
         f'<header><h2 id="authors-{key}-title">{esc(title)}</h2><p>{esc(intro)}</p></header>'
@@ -125,9 +131,7 @@ def write_authors_page(context, page, assets, catalogue):
         for key, title, intro, authors in groups
     )
     origins = [note for author, note in DRAWING_ORIGINS.items() if author in everyone and drawings.is_portrait(author)]
-    body = f"""{trail(("../", "गृह"))}{page_head("लेखकहरू", facts=(f"{devnum(len(everyone))} लेखक, जन्मका क्रममा", f"{devnum(len(catalogue.records))} कृति"))}{ways("../", "authors")}<nav class="gathering" aria-label="लेखक छान्नुहोस्">
-<ul class="faces">{"".join(map(face, everyone))}</ul></nav>
-{sections}
+    body = f"""{trail(("../", "गृह"))}{page_head("लेखकहरू", facts=(f"{devnum(len(counted))} लेखक, जन्मका क्रममा", f"{devnum(sum(len(catalogue.by_author[author]) for author in counted))} कृति"))}{ways("../", "authors")}{gathering}{sections}
 <p class="drawing-note">{esc(" ".join([DRAWING_NOTE, *origins]))}</p>"""
     output = context.site / "authors"
     output.mkdir(parents=True, exist_ok=True)

@@ -33,11 +33,12 @@ def author_name(catalogue, author):
 
 
 def by_author(catalogue, items):
-    """(author, their items) with the most works first."""
+    """(author, their items): the heritage first, then the most works."""
     held = {}
     for item in items:
         held.setdefault(catalogue.author_slug(item[0]), []).append(item)
-    return sorted(held.items(), key=lambda entry: (-len(entry[1]), catalogue.author_order.index(entry[0])))
+    return sorted(held.items(), key=lambda entry: (
+        catalogue.author_rank(entry[0]), -len(entry[1]), catalogue.author_order.index(entry[0])))
 
 
 def written_by(held):
@@ -84,7 +85,8 @@ def write_collections(site, page, assets, catalogue, drawings, covers):
     for name, items in sorted(catalogue.collections.items()):
         for author in dict.fromkeys(catalogue.author_slug(work) for work, _ in items):
             shelf.setdefault(author, []).append(name)
-    order = sorted(shelf, key=lambda author: (-len(shelf[author]), catalogue.author_order.index(author)))
+    order = sorted(shelf, key=lambda author: (
+        catalogue.author_rank(author), -len(shelf[author]), catalogue.author_order.index(author)))
     count = len(catalogue.collections)
     save(folder, page(
         "सङ्ग्रह — " + SITE_NAME,
@@ -237,7 +239,7 @@ def write_home(site, page, assets, catalogue, drawings, covers):
         catalogue.collections, key=lambda name: (-len(catalogue.collections[name]), name))[:6]
     metres = sorted(catalogue.by_metre, key=lambda metre: (-len(catalogue.by_metre[metre]), metre))[:6]
     library = starts + section(
-        "authors", "लेखक", people, f"सबै {devnum(len(catalogue.by_author))} लेखकको परिचय"
+        "authors", "लेखक", people, "सबै लेखकको परिचय"
     ) + section("genres", "विधा", genre_tiles(catalogue, "genres/"))
     if books:
         library += section("collections", "सङ्ग्रह", book_tiles(catalogue, covers, books, "", by=True),
