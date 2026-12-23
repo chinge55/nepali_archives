@@ -88,6 +88,18 @@
 .catalogue-page .collection-index { margin-top: .6rem; font-size: .85rem; }
 .catalogue-page .collection-index summary { cursor: pointer; padding-block: .5rem; min-height: 44px; color: var(--link); }
 .catalogue-page .collection-index p { margin: .3rem 0 1rem; line-height: 2; }
+/* An author's line portrait stands on the rule; its size is fixed, so nothing moves when it arrives. */
+.catalogue-page .author-note { max-width: 65ch; margin: .8rem 0; text-wrap: pretty; }
+.catalogue-page .with-drawing { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 2.2rem; padding-bottom: 0; }
+.catalogue-page .with-drawing > * { grid-column: 2; }
+.catalogue-page .with-drawing .author-drawing { grid-column: 1; grid-row: 1 / span 6; align-self: end; aspect-ratio: 5 / 6; }
+.catalogue-page .author-drawing img { display: block; width: 100%; height: 100%; }
+@media (max-width: 600px) {
+  .catalogue-page .with-drawing { grid-template-columns: 116px minmax(0, 1fr); column-gap: 1rem; }
+  .catalogue-page .with-drawing .author-drawing { grid-row: 1 / span 2; }
+  .catalogue-page .with-drawing > h1 { align-self: end; font-size: 1.6rem; }
+  .catalogue-page .with-drawing > :nth-child(n+4) { grid-column: 1 / -1; }
+}
 .catalogue-page .group {
   scroll-margin-top: 1rem;
   margin: 2.5rem -.6rem 1rem;   /* the heading's own margin no longer reaches outside */

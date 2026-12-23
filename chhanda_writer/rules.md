@@ -284,7 +284,7 @@ catalogue. A `pattern` is one fixed sequence; `patterns` lists the alternative
 pada sequences of a family, never a simultaneous fixed template. Its writer
 entries must agree with `metres.js`; पृथ्वी, स्वागता, वंशस्थ and उपजाति
 are also checked against Apte's appendix, and झ्याउरे is source-labelled in
-the author's own introduction to मुना मदन. Reader pages fetch no scansion
+the author's own introduction to मुनामदन. Reader pages fetch no scansion
 engine. `/chhandas/` and its metre pages are generated from reviewed metadata;
 mixed-work links go to the identified passage, and search filters describe
 metres present on the indexed reader page. A match elsewhere in a mixed page

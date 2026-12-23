@@ -10,6 +10,7 @@ from .text import esc
 # is idle, so the place kept for Back or reload is measured on true heights. Back, reload and
 # section links need those heights from the start, so they (and no-script) skip the quick step.
 # Safari does not hold the reader's place while heights change, so the script does it there.
+# The authors page uses the same step to let its letters arrive before its drawings.
 QUICK_LIST = """(function(){var r=document.documentElement;
 if((performance.getEntriesByType('navigation')[0]||{}).type!=='navigate'||location.hash)return;
 r.classList.add('quick');
@@ -41,10 +42,11 @@ class PageRenderer:
         up = "../" * css_depth
         catalogue = surface in {"catalogue", "home"}
         surface_css = (
-            f"<script>{QUICK_LIST}</script>\n"
             f'<link rel="stylesheet" href="{up}catalogue.css?v={self.assets.catalogue_version}">\n'
             if catalogue else ""
         )
+        if catalogue or surface == "authors":
+            surface_css = f"<script>{QUICK_LIST}</script>\n{surface_css}"
         # Single-page styles stay out of the shared stylesheet and need no extra request.
         if canon in self.assets.page_styles:
             surface_css += f"<style>{self.assets.page_styles[canon]}</style>\n"

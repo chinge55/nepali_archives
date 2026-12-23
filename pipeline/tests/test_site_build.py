@@ -421,7 +421,7 @@ class FullBuildTests(unittest.TestCase):
         ).read_text(encoding="utf-8")
         home_browse = (context.site / "index.html").read_text(encoding="utf-8")
         # Every page shares navigation/accessibility; compact lists stay catalogue-only.
-        for route in ("index.html", "authors/index.html", "authors/test_author/index.html",
+        for route in ("index.html", "authors/test_author/index.html",
                       "genres/index.html", "collections/index.html", "chhandas/index.html"):
             html = (context.site / route).read_text(encoding="utf-8")
             self.assertIn('archive.css?v=', html, route)
@@ -523,12 +523,12 @@ class FullBuildTests(unittest.TestCase):
             for group, slug in [("heritage", "heritage_fixture"),
                                 ("contributions", "contributor_fixture"),
                                 ("other", "test_author")]:
+                link = (f'<h3><a href="{slug}/">' if path.startswith("authors/")
+                        else f'class="row-link" href="authors/{slug}/"')
                 section = re.search(r'<section[^>]+id="authors-' + group
                                     + r'".*?</section>', html, re.S).group()
-                self.assertIn("authors/" + slug + "/", section)
-                self.assertEqual(html.count('class="row-link" href="'
-                                            + ("../" if path.startswith("authors/") else "")
-                                            + "authors/" + slug + '/"'), 1)
+                self.assertIn(link, section)
+                self.assertEqual(html.count(link), 1)
         contributed = (context.site / "authors/contributor_fixture/sample/index.html").read_text()
         inherited = (context.site / "authors/heritage_fixture/sample/index.html").read_text()
         self.assertIn("लेखकद्वारा सार्वजनिक डोमेनमा समर्पित", contributed)

@@ -4,9 +4,9 @@ from functools import partial
 from pathlib import Path
 
 from ..config import AUTHOR_GROUPS, GENRE, GENRE_ORDER, SITE_NAME
-from ..introductions import GENRE_INTROS
+from ..introductions import AUTHOR_NOTES, DRAWING_ORIGINS, GENRE_INTROS
 from ..text import devnum, esc
-
+from .authors import Drawings
 
 
 def split_companions(items):
@@ -41,6 +41,7 @@ def companion_rows(hosted, work, href_for):
 def write_catalogue_pages(context, page, assets, catalogue):
     page = partial(page, surface="catalogue")
     site = context.site
+    drawings = Drawings(context.root)
 
     collection_dir = site / "collections"
     collection_dir.mkdir(parents=True, exist_ok=True)
@@ -300,11 +301,11 @@ def write_catalogue_pages(context, page, assets, catalogue):
             if links:
                 selected_works = f'<nav class="hint" aria-label="चयनित कृति">चयनित कृति: {links}</nav>'
         body = f"""<nav class="crumb" aria-label="पढाइको बाटो"><a href="../../">गृह</a><span aria-hidden="true">/</span><a href="../">लेखकहरू</a></nav>
-<header class="page-heading">
-<h1>{esc(author_name)}</h1>
+<header class="page-heading{' with-drawing' if drawings.is_portrait(author) else ''}">
+{drawings.html(author, "../../") if drawings.is_portrait(author) else ''}<h1>{esc(author_name)}</h1>
 <p class="byline">{esc(author_roman)}{' · ' + author_dates if author_dates else ''}</p>
-<p class="lead">{devnum(len(author_records))} कृति</p>
-{contribution_note}
+{f'<p class="author-note">{esc(AUTHOR_NOTES[author])}</p>' if author in AUTHOR_NOTES else ''}<p class="lead">{devnum(len(author_records))} कृति</p>
+{f'<p class="hint">{esc(DRAWING_ORIGINS[author])}</p>' if author in DRAWING_ORIGINS and drawings.is_portrait(author) else ''}{contribution_note}
 </header>
 <div class="catalogue-search"><label for="q">{esc(author_name)}का कृतिभित्र खोज्नुहोस्</label><input id="q" type="search" placeholder="शीर्षक वा पाठ (रोमनमा पनि)" autocomplete="off" aria-describedby="hint"></div>
 <p class="hint" id="hint"></p>
@@ -350,30 +351,8 @@ def write_catalogue_pages(context, page, assets, catalogue):
             for key, title, intro, authors in catalogue.author_sections()
         )
 
-    authors_body = (
-        f'<nav class="crumb"><a href="../">← {esc(SITE_NAME)}</a></nav>'
-        f'<h1>लेखकहरू</h1><p class="lead">{len(catalogue.by_author)} लेखक · '
-        f'{len(catalogue.records)} कृति।</p>'
-        + author_sections("../")
-    )
-    (site / "authors").mkdir(parents=True, exist_ok=True)
-    (site / "authors" / "index.html").write_text(
-        page(
-            "लेखकहरू — " + SITE_NAME,
-            authors_body,
-            css_depth=1,
-            active="works",
-            desc=(
-                f"{devnum(len(catalogue.by_author))} लेखकका {devnum(len(catalogue.records))} नेपाली साहित्यिक कृति खोज्नुहोस्। "
-                "लेखक छानेर रचनाको सूची, छोटो परिचय, मूल पाठ र उपलब्ध डाउनलोड हेर्नुहोस्।"
-            ),
-            canon="authors/",
-        ),
-        encoding="utf-8",
-    )
-
     muna_reader = (
-        '<a href="authors/devkota/munamadan/">मुना मदन पढ्नुहोस्</a>'
+        '<a href="authors/devkota/munamadan/">मुनामदन पढ्नुहोस्</a>'
         if "munamadan" in devkota_titles else ""
     )
     home_body = f"""<section class="home-hero" aria-labelledby="home-title">

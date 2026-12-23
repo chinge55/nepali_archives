@@ -147,7 +147,8 @@ corners; small genre chips use 2px corners. Focus outlines remain conspicuous.
 - Header: original logo and dark ink on paper, muted navigation, amber active links; the shared masthead and footer retain their outer frame while the theme control remains easy to reach on phones.
 - Search: visible label, paper background, at least 48px height, amber focus outline. The homepage field uses a 64px minimum height, .95rem vertical padding and a 2px amber-muted border for slightly greater prominence.
 - Catalogue entries: wrapping titles, original genre colors, short descriptions and counts.
-- Author indexes: Nepali name, Roman name and count in compact rows.
+- Authors page: the line portraits stand shoulder to shoulder on one rule, each a link to its entry below; authors without a drawing are named beneath. An entry is a portrait standing on the rule (220px, 124px on phones), the name, years marked सन्, one paragraph and links to a few works. An author without a proven likeness is shown by a line of their own writing instead of a face, never by a placeholder.
+- Portraits: our own ink drawings in `assets/authors/`, about 2 KB each, black on a cream cut-out so that they work on both themes. No photographs.
 - Theme toggle: SVG sun/moon within a 44px target on every page; respects saved and system preferences.
 - Navigation: skip-to-content link and active-page indication on every generated page.
 - Reader actions: matching inline SVG book/download icons and at least 44px targets for chapter navigation, downloads and PDF zoom. Enlarged scans pan within their viewer without widening the page; zoom controls indicate their limits.

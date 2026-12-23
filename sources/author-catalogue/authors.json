@@ -212,13 +212,17 @@
     {
      "url": "https://en.wikipedia.org/wiki/Gyandil_Das",
      "note": "Sahitya Ras author research"
+    },
+    {
+     "url": "https://archive.org/details/gvsa_sahityakar-kalakar-parichay-kosh-edited-by",
+     "note": "p. 672: born वि.सं. १८७९, रुम्जाटार, ओखलढुङ्गा. Others: १८७८ (stamp), १८८०; इलाम."
     }
    ],
    "found_by": [
     "archive",
     "sahityaras-research"
    ],
-   "checked_on": "2026-12-19"
+   "checked_on": "2026-12-23"
   },
   {
    "name": "मोतीराम भट्ट",
@@ -325,13 +329,13 @@
     "शम्भुप्रसाद ढुङ्ग्याल"
    ],
    "archive_id": "shambhuprasad_dhungyal",
-   "birth_ad": 1885,
+   "birth_ad": 1890,
    "death_ad": 1929,
    "death_bs": 1986,
    "status": "public-domain",
    "public_domain_from": 1980,
-   "confidence": "medium",
-   "role_note": "Only one source (Wikipedia) for the dates so far; confirm with a second source before publishing. Kamal Dixit's ~30-page editorial is NOT PD (exclude it). Strong archive candidate.",
+   "confidence": "high",
+   "role_note": "Born 1946 BS (चैत, about March 1890) by Nepali sources and the 1962 stamp; English Wikipedia's 1885 has no source. Died 1986 BS (the stamp prints 1987). Kamal Dixit's ~30-page editorial is NOT PD (exclude it).",
    "evidence": [
     {
      "url": "https://en.wikipedia.org/wiki/Shambhu_Prasad_Dhungel",
@@ -352,6 +356,18 @@
     {
      "url": "https://istampgallery.com/shambhu-prasad/",
      "note": "Stamp-gallery bio: born 1892 (sic, conflicting) Bhatbhateni, died 1929 — death year agrees."
+    },
+    {
+     "url": "https://ne.wikipedia.org/wiki/शम्भुप्रसाद_ढुङ्गेल",
+     "note": "Born 1946 BS, died 1986 BS."
+    },
+    {
+     "url": "https://commons.wikimedia.org/wiki/File:Shambhu_Prasad_Dhungel_stamp.jpg",
+     "note": "Government of Nepal stamp of 1962: वि.सं. १९४६–१९८७."
+    },
+    {
+     "url": "https://archive.org/details/gvsa_sahityakar-kalakar-parichay-kosh-edited-by",
+     "note": "p. 567: born वि.सं. १९४५ चैत्र, टेबहाल, काठमाडौँ; died वि.सं. १९८६."
     }
    ],
    "pustakalaya_author_url": "https://pustakalaya.org/en/authors/%E0%A4%B6%E0%A4%AE%E0%A4%AD%E0%A4%AA%E0%A4%B0%E0%A4%B8%E0%A4%A6-%E0%A4%A2%E0%A4%97%E0%A4%AF%E0%A4%B2/1f896ee3-5f25-4588-8fdd-7efb95f0d04d/",
@@ -364,7 +380,7 @@
    "found_by": [
     "pustakalaya-survey-2026-12"
    ],
-   "checked_on": "2026-12-19"
+   "checked_on": "2026-12-23"
   },
   {
    "name": "पहलमानसिंह स्वाँर",
@@ -380,7 +396,7 @@
    "status": "public-domain",
    "public_domain_from": 1985,
    "confidence": "medium",
-   "role_note": "Author of the 1974 BS diary printed in कथ्य कि तथ्य? (credited to कमल दीक्षित, who wrote the long intro). Identification of the Kotwali-hakim diarist with dramatist Pahalman Singh Swar is probable but unconfirmed; single source for the dates.",
+   "role_note": "Playwright of अटलबहादुर, and also the writer of the 1974 BS diary एक लाख रूपैयाँको चोरी: Baburam Acharya's note, quoted in कथ्य कि तथ्य? p. 16, says he was hakim of the Jangi Kotwali in १९७४ when he handled the theft; कमल दीक्षित calls him डिट्ठा. कमल दीक्षित's long introduction is not public domain (exclude it).",
    "evidence": [
     {
      "url": "https://pustakalaya.org/documents/detail/66c1626a-68ff-40a1-b4cd-4637f7427082/",
@@ -400,7 +416,7 @@
    "found_by": [
     "pustakalaya-survey-2026-12"
    ],
-   "checked_on": "2026-12-19"
+   "checked_on": "2026-12-23"
   },
   {
    "name": "गिजुभाई",
@@ -560,13 +576,28 @@
     {
      "url": "https://martinchautari.org.np/public/blogs/gumnam-guragain",
      "note": "Sahitya Ras author research"
+    },
+    {
+     "url": "https://ekantipur.com/koseli/2021/10/23/16349590191913593.html",
+     "note": "Writers do not agree on the year or place of his death."
+    },
+    {
+     "url": "https://archive.org/details/gunaratnamala-pdf",
+     "note": "Publisher's note: born १९५९, died २०२२."
+    },
+    {
+     "url": "https://archive.org/details/gvsa_sahityakar-kalakar-parichay-kosh-edited-by",
+     "note": "p. 173: born वि.सं. १९५७ असार २३, हाङ्देवा, ताप्लेजुङ; died २०२३ कात्तिक २६, बनारस."
     }
    ],
    "found_by": [
     "archive",
     "sahityaras-research"
    ],
-   "checked_on": "2026-12-19"
+   "checked_on": "2026-12-23",
+   "confidence": "medium",
+   "role_note": "Death: २०२३ कात्तिक २६, Banaras (11 November 1966) in Nepal Academy's साहित्यकार-कलाकार परिचय कोश (2070 BS) p. 173 and by the foundation in his name; २०२२ (1965/66) in the मञ्जरी edition of गुणरत्नमाला. No dated source is later than २०२३. Kantipur (2021) says writers disagree and speaks loosely of 'the 2020s or 2030s BS', and dates his मन्त्रीको गुणदोष २०२६, which the dictionary dates २०२३. A death after २०३३ would change his status. Still to consult: Ghataraj Bhattarai's नेपाली लेखक कोश; Mahesh Raj Pant's essay. Birth: १९५७ (dictionary, foundation) or १९५९ (Kantipur, मञ्जरी).",
+   "birth_ad": 1900
   },
   {
    "name": "लेखनाथ पौड्याल",
@@ -576,7 +607,7 @@
     "Lekhnath Paudel"
    ],
    "archive_id": "lekhnath_paudyal",
-   "birth_ad": 1885,
+   "birth_ad": 1884,
    "birth_bs": 1941,
    "death_ad": 1966,
    "death_bs": 2022,
@@ -585,7 +616,7 @@
    "rights_basis": "Author died 1966; public domain since 2016 (Nepal's Copyright Act 2059: life + 50 years).",
    "role_note": "Author; Sajha reprints (2063-2066 BS) - exclude modern editorial matter. लेखनाथका प्रमुख कविता is a selection, possibly with an editor.",
    "conflicts": [
-    "birth_ad: 1885 vs 1884 (pustakalaya-survey-2026-12)"
+    "birth_ad: most English pages print 1885, but पुस १५, १९४१ (पौष शुक्ल एकादशी) is 28 December 1884 by both the solar date and the lunar day (settled 2026-12-23)"
    ],
    "evidence": [
     {
@@ -637,7 +668,7 @@
     "sahityaras-research",
     "pustakalaya-survey-2026-12"
    ],
-   "checked_on": "2026-12-19"
+   "checked_on": "2026-12-23"
   },
   {
    "name": "ऋद्धिबहादुर मल्ल",
@@ -883,7 +914,7 @@
    "name": "गोपालप्रसाद रिमाल",
    "name_roman": "Gopal Prasad Rimal",
    "archive_id": "gopalaprasad_rimal",
-   "birth_ad": 1917,
+   "birth_ad": 1918,
    "death_ad": 1973,
    "status": "public-domain",
    "public_domain_from": 2024,
@@ -898,7 +929,11 @@
     "archive",
     "sahityaras-research"
    ],
-   "checked_on": "2026-12-19"
+   "checked_on": "2026-12-23",
+   "birth_bs": 1975,
+   "conflicts": [
+    "birth: १९७५ जेठ (1918) by Hutt, a 2021 journal article citing two books on him, Kantipur and the Library of Congress; १९७४ (1917) by Gorkhapatra and Janamat. The recorded lunar day, कृष्ण सप्तमी, fits जेठ १८ of १९७५ and not of १९७४ (settled for 1918 on 2026-12-23)"
+   ]
   },
   {
    "name": "भीमनिधि तिवारी",
@@ -907,7 +942,7 @@
     "Bhim Nidhi Tiwari"
    ],
    "archive_id": "bhimnidhi_tiwari",
-   "birth_ad": 1911,
+   "birth_ad": 1912,
    "birth_bs": 1968,
    "death_ad": 1973,
    "death_bs": 2030,
@@ -916,7 +951,7 @@
    "rights_basis": "Author died 1973; Nepal's Copyright Act 2059 grants life + 50 years.",
    "role_note": "चाडबाड (कौवा प्रकाशन 2027 BS, 13 pp, poems) and अमर पुत्र (कथा; 2011 supplementary-reader upload). Repo already holds PDFs of both under archives/authors/bhimnidhi_tiwari/.",
    "conflicts": [
-    "birth_ad: 1911 vs 1912 (pustakalaya-survey-2026-12)"
+    "birth_ad: English Wikipedia says 1911, but फागुन मसान्त १९६८ falls in March 1912 (settled 2026-12-23)"
    ],
    "evidence": [
     {
@@ -948,7 +983,7 @@
     "sahityaras-research",
     "pustakalaya-survey-2026-12"
    ],
-   "checked_on": "2026-12-19"
+   "checked_on": "2026-12-23"
   },
   {
    "name": "तारिणीप्रसाद कोइराला",
@@ -958,7 +993,7 @@
    "death_ad": 1974,
    "status": "public-domain",
    "public_domain_from": 2025,
-   "rights_basis": "Author died 1974 (वि.सं. २०३१; per Nepali and English Wikipedia, uncited); Nepal's Copyright Act 2059 grants life + 50 years.",
+   "rights_basis": "Author died 1974 (वि.सं. २०३१; Hutt, Himalayan Voices, 1991; Nepal Academy, साहित्यकार-कलाकार परिचय कोश, 2013); Nepal's Copyright Act 2059 grants life + 50 years.",
    "evidence": [
     {
      "url": "https://ne.wikipedia.org/wiki/तारिणीप्रसाद_कोइराला",
@@ -967,13 +1002,22 @@
     {
      "url": "https://en.wikipedia.org/wiki/Tarini_Prasad_Koirala",
      "note": "Sahitya Ras author research"
+    },
+    {
+     "url": "https://publishing.cdlib.org/ucpressebooks/public/book/himalayan-voices-an-introduction-to-modern-nepali-literature.html",
+     "note": "Printed 1991: 'Tarini Prasad Koirala (1922-1974)'."
+    },
+    {
+     "url": "https://archive.org/details/gvsa_sahityakar-kalakar-parichay-kosh-edited-by",
+     "note": "p. 212: born वि.सं. १९७९, died वि.सं. २०३१, both at बनारस."
     }
    ],
    "found_by": [
     "archive",
     "sahityaras-research"
    ],
-   "checked_on": "2026-12-19"
+   "checked_on": "2026-12-23",
+   "confidence": "high"
   },
   {
    "name": "नागेश भट्ट",

@@ -52,7 +52,7 @@ const capture = process.env.JOURNEY_SCREENSHOTS;
       await page.$eval('#q', el => {el.value = ''; el.dispatchEvent(new Event('input', {bubbles: true}));});
       assert.notEqual(await page.$eval('.home-browse', el => getComputedStyle(el).display), 'none');
       await follow('.browse-links a[href="authors/"]');
-      await follow('a.row-link[href="../authors/devkota/"]');
+      await follow('#devkota h3 a[href="devkota/"]');
       await page.type('#q', 'yatri');
       await follow('a.row-link[href="yatri/"]');
       assert.ok(page.url().endsWith('/authors/devkota/yatri/'));

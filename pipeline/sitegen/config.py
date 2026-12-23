@@ -42,20 +42,20 @@ AUTHORS = {
         "Bhanubhakta Acharya",
         "1814–1868",
     ),
-    "lekhnath_paudyal": ("लेखनाथ पौड्याल", "Lekhnath Paudyal", "1885–1966"),
-    "bhimnidhi_tiwari": ("भीमनिधि तिवारी", "Bhimnidhi Tiwari", "1911–1973"),
+    "lekhnath_paudyal": ("लेखनाथ पौड्याल", "Lekhnath Paudyal", "1884–1966"),
+    "bhimnidhi_tiwari": ("भीमनिधि तिवारी", "Bhimnidhi Tiwari", "1912–1973"),
     "motiram_bhatta": ("मोतीराम भट्ट", "Motiram Bhatta", "1866–1896"),
-    "gopalaprasad_rimal": ("गोपालप्रसाद रिमाल", "Gopal Prasad Rimal", "1917–1973"),
+    "gopalaprasad_rimal": ("गोपालप्रसाद रिमाल", "Gopal Prasad Rimal", "1918–1973"),
     "hriday_chandra_sinh_pradhan": ("हृदयचन्द्रसिंह प्रधान", "Hridaya Chandra Singh Pradhan", "1916–1960"),
     "baburam_acharya": ("बाबुराम आचार्य", "Baburam Acharya", "1888–1972"),
     "guruprasad_mainali": ("गुरुप्रसाद मैनाली", "Guru Prasad Mainali", "1900–1971"),
-    "jagannath_upadhyay_guraganyin": ("जगन्नाथ उपाध्याय गुरागाञीं", "Jagannath Upadhyaya Guragāñī", "1900–1966"),
+    "jagannath_upadhyay_guraganyin": ("जगन्नाथ उपाध्याय गुरागाञीं", "Jagannath Upadhyaya Guragāñī", "c. 1900–c. 1966"),
     "bhairav_aryal": ("भैरव अर्याल", "Bhairav Aryal", "1936–1976"),
     "shankar_lamichhane": ("शङ्कर लामिछाने", "Shankar Lamichhane", "1928–1976"),
-    "gyandil_das": ("ज्ञानदिल दास", "Gyandil Das", "1821–1883"),
+    "gyandil_das": ("ज्ञानदिल दास", "Gyandil Das", "c. 1821–1883"),
     "tarini_prasad_koirala": ("तारिणीप्रसाद कोइराला", "Tarini Prasad Koirala", "1922–1974"),
     "shilaj_baral": ("शिलज बराल", "Shilaj Baral", ""),
-    "shambhuprasad_dhungyal": ("शम्भुप्रसाद ढुंग्याल", "Shambhu Prasad Dhungyal", "1885–1929"),
+    "shambhuprasad_dhungyal": ("शम्भुप्रसाद ढुंग्याल", "Shambhu Prasad Dhungyal", "c. 1890–c. 1929"),
     "sundarananda_banda": ("सुन्दरानन्द बाँडा", "Sundarananda Banda", "c. 1783–after 1834"),
     "haridas": ("कवि हरिदास", "Kavi Haridas", "born c. 1843–1853"),
     "pahalman_singh_swar": ("पहलमानसिंह स्वाँर", "Pahalman Singh Swar", "1878–1934"),
@@ -87,6 +87,40 @@ AUTHOR_GROUPS = {
     "haridas": "heritage",
     "pahalman_singh_swar": "heritage",
     "agyat": "heritage",
+}
+
+# Works that stand for an author on the authors page, as work ids. Authors not listed
+# here show the first works of their list.
+AUTHOR_WORKS = {
+    "devkota": ("munamadan", "pagal", "shakuntala"),
+    "bhanubhakta_acharya": ("ramayana", "badhushiksha", "ghasi"),
+    "lekhnath_paudyal": ("tarun_tapasi", "ritu_bichar", "pijarako_suga"),
+    "motiram_bhatta": ("kabi_bhanubhaktako_jibanacharitr", "pikadut", "yata_herya_yatai"),
+    "gopalaprasad_rimal": ("masan", "amako_sapana"),
+    "hriday_chandra_sinh_pradhan": ("swasnimanchhe", "ek_chihan", "tis_rupiya_not"),
+    "guruprasad_mainali": ("naso", "paralako_ago", "chhimeki"),
+    "bhairav_aryal": ("jay_bhudi", "galabandi"),
+    "shankar_lamichhane": ("ebstryakta_chintan_pyaj", "gaunthaliko_gud"),
+    "bhimnidhi_tiwari": ("amar_putra", "sadhaiko_lagi_aune_bhae", "akhir_sab_ho_mato"),
+    "jagannath_upadhyay_guraganyin": ("charpat_manyjari", "satpurushaka_gun", "pashchattap_pachhuto"),
+    "shilaj_baral": ("rabi", "sundarata", "ma"),
+}
+
+# The name an author is commonly known by, for the row of faces on the authors page.
+AUTHOR_SHORT = {
+    "devkota": "देवकोटा",
+    "bhanubhakta_acharya": "भानुभक्त",
+    "lekhnath_paudyal": "लेखनाथ",
+    "bhimnidhi_tiwari": "तिवारी",
+    "gopalaprasad_rimal": "रिमाल",
+    "hriday_chandra_sinh_pradhan": "हृदयचन्द्र",
+    "baburam_acharya": "बाबुराम",
+    "guruprasad_mainali": "मैनाली",
+    "bhairav_aryal": "अर्याल",
+    "shankar_lamichhane": "लामिछाने",
+    "tarini_prasad_koirala": "कोइराला",
+    "shambhuprasad_dhungyal": "ढुंग्याल",
+    "pahalman_singh_swar": "पहलमान",
 }
 
 AUTHOR_SECTIONS = {
