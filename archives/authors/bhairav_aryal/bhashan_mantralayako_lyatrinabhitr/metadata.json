@@ -1,0 +1,49 @@
+{
+  "id": "bhashan_mantralayako_lyatrinabhitr",
+  "title": "भाषण मन्त्रालयको ल्याट्रिनभित्र",
+  "title_roman": "Bhashan Mantralayako Lyatrinabhitr",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": null,
+  "description": "Re-typed web copy published by फित्कौली (fitkauli.com); the page names its source as: ‘छहरो’ सामयिक सङ्कलन्, वर्ष १, अङ्क २, २०२७. The text opens with an ellipsis (…मेरो टेबिलमाथि), so the beginning may be missing from this copy; the printed issue has not been seen. Not checked against print; only evident typing and font-conversion errors are corrected.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "फित्कौली (fitkauli.com)",
+    "url": "https://www.fitkauli.com/post/2721/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-23",
+  "updated": "2026-12-23"
+}
