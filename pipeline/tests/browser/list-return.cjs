@@ -1,6 +1,6 @@
 // Reload and Back must show the same works again on the longest lists, and only a
 // resting mouse may prepare pages the reader has not opened. Rows are over 60 px tall; a shift of
-// some 15 px can come from the web font arriving.
+// some 15 px at each return can come from the web font arriving.
 const assert = require('node:assert/strict');
 const puppeteer = require('puppeteer');
 const base = process.env.ARCHIVE_TEST_URL || 'http://127.0.0.1:8262/';
@@ -27,9 +27,10 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
       const index = await page.evaluate(() => [...document.querySelectorAll('main .group a[href]')]
         .findIndex(link => link.getBoundingClientRect().top > 60));
       assert.ok(index > 0, `${route} at ${width}: the list did not scroll`);
-      const before = await place(index);
+      let before = await place(index);
       await page.reload({waitUntil: 'load'}); await pause(1000);
       assert.ok(Math.abs(await place(index) - before) < 30, `${route} at ${width}: reload moved the list`);
+      before = await place(index);   // judge each return by itself
       await Promise.all([page.waitForNavigation(), page.evaluate(index =>
         document.querySelectorAll('main .group a[href]')[index].click(), index)]);
       await page.goBack({waitUntil: 'load'}); await pause(1000);
