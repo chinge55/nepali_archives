@@ -128,7 +128,20 @@ author dir == `author.id`; `text.txt` non-empty in its `script` (Devanagari, or 
     single/सूची page.
 - **Top of a work page**: title, one line of facts, the reviewed description, then one row of plain
   links (`.tools`: read the PDF, download it, and the explanation when enabled), then the text. Nothing else goes
-  above the text; the full download list (every edition, EPUB, TXT) and the metre passages stand below it.
+  above the text except a `notice` (optional metadata, Nepali): a warning about difficult content, shown on the
+  work page, on each of its sections and in the EPUB. The text itself is never changed for it.
+  The full download list (every edition, EPUB, TXT) and the metre passages stand below the text.
+- **Works for adults** (`adults_only: true` with a `notice`; `pipeline/sitegen/adults.py`, `assets/site/age.*`):
+  every page of such a work asks first whether the reader is 18. The text is not in the page: it lies packed
+  beside it (`patha.bin`) and is fetched only after consent. It stays out of the search, the sitemap and the
+  explanation button, and has no downloads; a PDF kept with the work stays in the repository but is not put on the site. The answer lasts for one tab. `check_reader_content.py` fails if a
+  line of the text stands open; `pipeline/tests/browser/age-gate.cjs` tries the question itself.
+  **One chapter only** (`adults_chapters`): the rest of the work stays open and indexed; the question stands in the
+  place of the chapter, inside its section's page, and nothing announces it anywhere else (no mark in rows, contents
+  or search: that would only draw the curious). No PDF, EPUB or TXT is offered. Test: `age-chapter.cjs`.
+  **Never a file of a text we ask about.** On the site the reader is asked every time; a file, once downloaded,
+  never asks again and can be passed on to a child. So the site offers no file of such a work, and the scan of a
+  work with `adults_chapters` is kept outside the repository (`validate.py` refuses it).
 - **PDF reader** (`write_pdf_reader`): any work with `formats.pdf` gets a "PDF हेर्नुहोस्" link
   above the text to a dedicated `<work>/pdf/` page — a **pdf.js** viewer that
   renders pages on demand (IntersectionObserver) and fetches only the byte ranges for the

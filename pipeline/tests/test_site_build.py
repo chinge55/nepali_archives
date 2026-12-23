@@ -1,4 +1,5 @@
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -541,6 +542,118 @@ class FullBuildTests(unittest.TestCase):
         search = json.loads((context.site / "search-index.json").read_text())
         self.assertEqual(len(search["works"]), 5)
         self.assertEqual(find_broken_links(context.site), [])
+
+    def test_a_notice_stands_above_the_text_on_every_page_of_its_work_only(self):
+        path = self.root / "archives/authors/test_author/long_work/metadata.json"
+        meta = json.loads(path.read_text(encoding="utf-8"))
+        path.write_text(json.dumps({**meta, "notice": "केही दृश्य <असहज> छन्।"}, ensure_ascii=False), encoding="utf-8")
+        context, _ = self.run_build("notice")
+        parent = context.site / "authors/test_author/long_work"
+        mark = '<p class="notice" role="note"><b>सूचना</b>केही दृश्य &lt;असहज&gt; छन्।</p>'
+        for page, text in ((parent / "index.html", '<ol class="toc'), (parent / "1/index.html", 'class="work ')):
+            html = page.read_text(encoding="utf-8")
+            self.assertEqual(html.count(mark), 1)
+            self.assertLess(html.index(mark), html.index(text))
+        marked = [page for page in context.site.rglob("index.html") if 'class="notice"' in page.read_text(encoding="utf-8")]
+        self.assertTrue(all(parent in page.parents or page.parent == parent for page in marked))
+        self.assertEqual((parent / "text.txt").read_text(encoding="utf-8"), (path.parent / "text.txt").read_text(encoding="utf-8"))
+
+    def test_a_work_for_adults_is_asked_about_first_and_stands_open_nowhere(self):
+        from check_reader_content import audit_readers
+        from sitegen.adults import SEALED, unseal
+        path = self.root / "archives/authors/test_author/long_work/metadata.json"
+        meta = json.loads(path.read_text(encoding="utf-8"))
+        path.write_text(json.dumps({**meta, "adults_only": True, "notice": "केही दृश्य असहज छन्।"}, ensure_ascii=False), encoding="utf-8")
+        context, _ = self.run_build("adults", reader_endpoint="http://127.0.0.1:8787/api/explain")
+        parent = context.site / "authors/test_author/long_work"
+        line = max(re.split(r"\n+", (path.parent / "text.txt").read_text(encoding="utf-8")), key=len)[:60]
+        for place in context.site.rglob("*"):
+            if place.is_file() and place.suffix in {".html", ".json", ".txt", ".xml", ".js"}:
+                self.assertNotIn(line, place.read_text(encoding="utf-8"), place)
+        holder = next(place for place in parent.rglob(SEALED) if line in unseal(place)).with_name("index.html")
+        for page in (parent / "index.html", parent / "1/index.html"):
+            html = page.read_text(encoding="utf-8")
+            self.assertIn('<meta name="robots" content="noindex', html)
+            self.assertIn('data-age="no"', html)
+            self.assertNotIn("data-endpoint", html)
+        self.assertFalse((parent / "text.txt").exists() or (parent / "reader.epub").exists())
+        self.assertNotIn("long_work", (context.site / "sitemap.txt").read_text())
+        self.assertIn('class="adult"', (context.site / "authors/test_author/index.html").read_text(encoding="utf-8"))
+        self.assertEqual(audit_site(context.site)[0], [])
+        self.assertEqual(audit_readers(context.site, context.archives)[0], [])
+
+        holder.write_text(holder.read_text(encoding="utf-8").replace("</main>", line + "</main>"), encoding="utf-8")
+        self.assertTrue(any("stands open" in error for error in audit_readers(context.site, context.archives)[0]))
+
+    def test_the_pdf_of_a_work_for_adults_does_not_reach_the_site(self):
+        folder = self.root / "archives/authors/test_author/long_work"
+        meta = json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
+        for name in ("scan.pdf", "second.pdf"):
+            (folder / name).write_bytes(b"%PDF-1.4 fixture")
+        meta.update(adults_only=True, notice="केही दृश्य असहज छन्।", formats={**meta["formats"], "pdf": "scan.pdf"})
+        meta["source"] = {**meta["source"], "pdf": "scan.pdf", "pdf_editions": [{"id": "second", "file": "second.pdf", "label": "दोस्रो", "kind": "typeset"}]}
+        (folder / "metadata.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+        context, _ = self.run_build("adults-pdf")
+        output = context.site / "authors/test_author/long_work"
+        self.assertEqual([p.name for p in output.rglob("*.pdf")] + [p.name for p in output.glob("pdf")], [])
+        for page in output.rglob("index.html"):
+            self.assertNotIn(".pdf", page.read_text(encoding="utf-8"))
+        row = re.search(r'<a class="row-link" href="long_work/">.*?</a>', (context.site / "authors/test_author/index.html").read_text(encoding="utf-8")).group()
+        self.assertNotIn("PDF उपलब्ध", row)
+
+    def test_one_chapter_for_adults_is_closed_in_its_place_and_announced_nowhere(self):
+        from check_reader_content import audit_readers
+        from sitegen.adults import SEALED, unseal
+        folder = self.root / "archives/authors/test_author/long_work"
+        meta = json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
+        chapters = {number: f"अध्याय {word}को कथा यहाँ सुरु हुन्छ र लामो समयसम्म चल्छ। " * 40 for number, word in
+                    (("१", "पहिलो"), ("२", "दोस्रो"), ("३", "तेस्रो"))}
+        kanda = "\n\n".join(f"{number}\n\n{chapter.strip()}" for number, chapter in chapters.items())
+        (folder / "text.txt").write_text(f"बालकाण्ड\n\n{kanda}\n\nसुन्दरकाण्ड\n\n{kanda.replace('कथा', 'वर्णन')}\n", encoding="utf-8")
+        (folder / "scan.pdf").write_bytes(b"%PDF-1.4 fixture")
+        meta.update(genre=["katha"], formats={**meta["formats"], "pdf": "scan.pdf", "epub": "reader.epub"},
+                    adults_chapters=[{"section": "सुन्दरकाण्ड", "chapter": "२"}])
+        (folder / "metadata.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+        (folder / "reader.epub").write_bytes(b"fixture")
+        context, _ = self.run_build("adults-chapter", reader_endpoint="http://127.0.0.1:8787/api/explain")
+        output = context.site / "authors/test_author/long_work"
+        sealed, = output.rglob(SEALED)
+        self.assertEqual(sealed.parent.name, "2")
+        self.assertIn("अध्याय दोस्रोको वर्णन", unseal(sealed))
+        for place in context.site.rglob("*"):
+            if place.is_file() and place.suffix in {".html", ".json", ".txt", ".xml", ".js"}:
+                self.assertNotIn("अध्याय दोस्रोको वर्णन", place.read_text(encoding="utf-8"), place)
+        page = (output / "2/index.html").read_text(encoding="utf-8")
+        before, question, after = (page.index(part) for part in ("अध्याय पहिलोको वर्णन", 'class="age age-part"', "अध्याय तेस्रोको वर्णन"))
+        self.assertTrue(before < question < after)
+        self.assertNotIn("noindex", page)
+        self.assertIn('data-pagefind-ignore="all"', page)
+        for quiet in (output / "index.html", output / "1/index.html", output.parent / "index.html", context.site / "search-index.json"):
+            for word in ("age-part", "age.js", "१८ वर्ष", 'class="adult"', '"x":'):
+                self.assertNotIn(word, quiet.read_text(encoding="utf-8"), quiet)
+        for page_path in output.rglob("index.html"):
+            for word in (".pdf", ".epub", "text.txt", "डाउनलोड"):
+                self.assertNotIn(word, page_path.read_text(encoding="utf-8"))
+        self.assertEqual([p.name for p in output.rglob("*") if p.is_file() and p.name not in ("index.html", SEALED)], [])
+        self.assertEqual(audit_site(context.site)[0], [])
+        self.assertEqual(audit_readers(context.site, context.archives)[0], [])
+
+        (output / "2/index.html").write_text(page.replace("</main>", unseal(sealed) + "</main>"), encoding="utf-8")
+        self.assertTrue(any("stands open" in error for error in audit_readers(context.site, context.archives)[0]))
+        (output / "2/index.html").write_text(page, encoding="utf-8")
+        (output / "scan.pdf").write_bytes(b"%PDF-1.4 fixture")
+        self.assertTrue(any("as a file" in error for error in audit_readers(context.site, context.archives)[0]))
+
+        (folder / "metadata.json").write_text(json.dumps({**meta, "adults_chapters": [{"section": "सुन्दरकाण्ड", "chapter": "९"}]}, ensure_ascii=False), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            self.run_build("adults-chapter-missing")
+
+    def test_a_work_for_adults_must_say_why(self):
+        path = self.root / "archives/authors/test_author/long_work/metadata.json"
+        meta = json.loads(path.read_text(encoding="utf-8"))
+        path.write_text(json.dumps({**meta, "adults_only": True}, ensure_ascii=False), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            self.run_build("adults-without-reason")
 
     def test_duplicate_chapter_heading_has_redirect_and_one_contents_entry(self):
         from check_reader_content import audit_readers

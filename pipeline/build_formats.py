@@ -65,7 +65,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
   <p class="meta">{meta_line}</p>
   <p class="downloads">{downloads}</p>
 </header>
-<main class="work">
+{notice}<main class="work">
 {body}
 </main>
 <footer>
@@ -142,6 +142,7 @@ def process_work(work_dir: Path) -> dict:
             ", ".join(meta.get("genre", [])) or None, meta_year(meta) or None,
         ]))),
         downloads=" ".join(downloads),
+        notice=f'<p><strong>सूचना:</strong> {html.escape(meta["notice"])}</p>\n' if meta.get("notice") else "",
         body=text_to_html_body(text),
         rights_line=html.escape(
             f"Rights: {rights.get('status', 'unknown')}"

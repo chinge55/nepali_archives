@@ -21,6 +21,8 @@ from pathlib import Path
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
+from sitegen.adults import SEALED, unseal
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 FULL = ROOT / "assets" / "fonts-full"      # full source fonts
@@ -34,8 +36,9 @@ def used_chars() -> set:
     if not files:
         sys.exit("site/ has no HTML — run `python3 pipeline/build_site.py` first.")
     chars = set()
-    for f in files:
-        t = f.read_text(encoding="utf-8")
+    # The text of a work for adults is packed beside its page (sitegen/adults.py).
+    texts = [f.read_text(encoding="utf-8") for f in files] + [unseal(f) for f in SITE.glob("**/" + SEALED)]
+    for t in texts:
         t = re.sub(r"<script.*?</script>|<style.*?</style>", "", t, flags=re.S)
         t = re.sub(r"<[^>]+>", " ", t)              # strip tags
         t = re.sub(r"&[a-z]+;|&#\d+;", " ", t)      # strip entities

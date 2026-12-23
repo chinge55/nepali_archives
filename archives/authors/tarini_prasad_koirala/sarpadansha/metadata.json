@@ -20,6 +20,8 @@
   "edition": "प्रथम; २०७६",
   "publisher": "लिपि बुक्स",
   "description": "Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "notice": "यस उपन्यासका केही प्रसङ्ग कलिला पाठकका लागि उपयुक्त छैनन्। यो लेखकको कृति भएकाले पाठ नबदली राखिएको हो; यसको अर्थ यस अभिलेखले त्यसको समर्थन गर्छ भन्ने होइन।",
+  "adults_only": true,
   "rights": {
     "status": "public-domain",
     "basis": "Author died 1974 (वि.सं. २०३१; Hutt, Himalayan Voices, 1991; Nepal Academy, साहित्यकार-कलाकार परिचय कोश, 2013); Nepal's Copyright Act 2059 grants life + 50 years."

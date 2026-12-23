@@ -54,6 +54,25 @@
       "type": ["string", "null"], "minLength": 1, "maxLength": 280,
       "description": "Optional reviewed one-line reader introduction in Nepali. Separate from original text and source/collection notes; grounded in the work."
     },
+    "notice": {
+      "type": "string", "minLength": 1, "maxLength": 400,
+      "description": "Optional notice in Nepali for readers about difficult content. Shown at the top of the work, of each of its sections and of the EPUB; the text itself is never changed for it."
+    },
+    "adults_only": {
+      "type": "boolean",
+      "description": "True for a work only for readers of 18 and over; it needs a `notice` saying why. The site asks for the reader's age first, keeps the text out of the page, the search and the sitemap, and offers no downloads."
+    },
+    "adults_chapters": {
+      "type": "array", "minItems": 1,
+      "description": "Single chapters only for readers of 18 and over inside a long work that is otherwise open. The question stands where the chapter begins and nothing announces it elsewhere. The site offers no files (PDF, EPUB, TXT) of such a work; they stay in the repository.",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["section", "chapter"],
+        "properties": {
+          "section": { "type": "string", "minLength": 1, "description": "Heading of the section, exactly as in text.txt." },
+          "chapter": { "type": "string", "pattern": "^[०-९]+$", "description": "Number of the chapter, exactly as on its own line in text.txt." }
+        }
+      }
+    },
     "companion_of": {
       "type": "string", "pattern": "^[a-z0-9_-]+$",
       "description": "Id of another work by the same author that this text accompanies, e.g. the author's own version of it in another language. The site lists it beneath that work and links the two pages instead of listing it as a separate work."

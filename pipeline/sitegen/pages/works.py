@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import shutil
 
+from ..adults import AdultGate, closed_chapters, offers_files, without_files
 from ..config import GENRE, PROSE_GENRES, SITE_URL
 from ..introductions import work_intro
 from ..listing import page_head, reading_time, trail
@@ -113,6 +114,8 @@ def related_navigation(author_slug, author_records):
 def write_work_pages(context, page, assets, catalogue):
     search_rows = []
     word_counts = Counter()
+    gate = AdultGate(context.root)
+    gate.install(context.site)
     for author_slug, author_records in catalogue.by_author.items():
         author_name = catalogue.author_info(
             author_slug, author_records[0][1]
@@ -125,7 +128,18 @@ def write_work_pages(context, page, assets, catalogue):
                 companions.setdefault(meta["companion_of"], []).append(work["id"])
                 companions.setdefault(work["id"], []).append(meta["companion_of"])
         for index, (work, meta, text) in enumerate(author_records):
-            word_counts.update(DEVANAGARI_WORD.findall(text))
+            adults = bool(meta.get("adults_only"))
+            if adults and not meta.get("notice"):
+                raise ValueError(f"{work['path']}: a work for adults needs a notice")
+            closed = closed_chapters(meta, text)
+            files_offered = offers_files(meta)
+            if not files_offered:
+                meta = without_files(meta)
+            if not adults:
+                counted = text
+                for _, _, chapter in closed:
+                    counted = counted.replace(chapter, "")
+                word_counts.update(DEVANAGARI_WORD.findall(counted))
             relative = Path(work["path"]).relative_to("archives")
             output = context.site / relative
             output.mkdir(parents=True, exist_ok=True)
@@ -134,6 +148,7 @@ def write_work_pages(context, page, assets, catalogue):
             collections = work.get("collection") or []
             introduction = work_intro(meta, collections)
             summary = f'<p class="work-intro">{esc(meta["summary"].strip())}</p>' if (meta.get("summary") or "").strip() else ""
+            notice = f'<p class="notice" role="note"><b>सूचना</b>{esc(meta["notice"])}</p>\n' if meta.get("notice") and not adults else ""
             annotation = catalogue.extras[work["path"]]["prosody"]
             metre_ids = published_metres(annotation)
 
@@ -187,7 +202,7 @@ def write_work_pages(context, page, assets, catalogue):
                 None,
             )
             format_links = {}
-            for kind in ("pdf", "epub", "txt"):
+            for kind in ("pdf", "epub", "txt") if files_offered else ():
                 filename = formats.get(kind)
                 if not filename:
                     continue
@@ -290,6 +305,7 @@ def write_work_pages(context, page, assets, catalogue):
                     "inLanguage": meta.get("language") or "ne",
                     "description": introduction,
                     "isAccessibleForFree": True,
+                    **({"isFamilyFriendly": False, "typicalAgeRange": "18-"} if adults else {}),
                     **({"license": "https://creativecommons.org/publicdomain/mark/1.0/"}
                        if meta.get("rights", {}).get("status") == "public-domain" else {}),
                     "url": SITE_URL + str(relative) + "/",
@@ -303,8 +319,8 @@ def write_work_pages(context, page, assets, catalogue):
                 rights_label = "लेखकद्वारा सार्वजनिक डोमेनमा समर्पित"
             text_status = "प्रुफरिड गरिएको" if meta.get("text", {}).get("proofread") else "प्रुफरिड गर्न बाँकी"
             downloads = (
-                '<p class="downloads">डाउनलोड: '
-                f'{" ".join(download_links) if download_links else "—"}<br>'
+                '<p class="downloads">'
+                + (f'डाउनलोड: {" ".join(download_links) if download_links else "—"}<br>' if files_offered else "") +
                 '<span style="font-size:.78rem">स्रोत: '
                 f"{source_html} · {rights_label} · {text_status}</span></p>"
             )
@@ -317,6 +333,8 @@ def write_work_pages(context, page, assets, catalogue):
             revision = text_digest(text) if context.reader_endpoint else ""
 
             def reader_assets(prefix, section=""):
+                if adults:
+                    return gate.head(prefix)
                 if not context.reader_assistance:
                     return ""
                 base = prefix + "reader-assistance/"
@@ -329,6 +347,8 @@ def write_work_pages(context, page, assets, catalogue):
 
             rendered_text = work_html(text, verse, drama=genre == "natak", latin=latin)
             sections = reader_sections(text, rendered_text, latin=latin)
+            if closed and not sections:
+                raise ValueError(f"{work['path']}: adults_chapters needs a work that is split into sections")
             targets = []
             for passage in (annotation or {}).get("passages", []):
                 path = str(relative) + "/"
@@ -345,16 +365,24 @@ def write_work_pages(context, page, assets, catalogue):
 
             head = (trail((up, "गृह"), (f"{up}authors/{author_slug}/", author_name)) + "<article>\n"
                     + page_head(meta["title"], facts=facts, about=summary + companion_html, lang=language)
-                    + tools(*([("pdf/", "PDF हेर्नुहोस्")] if pdf_filename else []), download=format_links.get("pdf", "")))
+                    + tools(*([("pdf/", "PDF हेर्नुहोस्")] if pdf_filename else []), download=format_links.get("pdf", "")) + notice
+                    + (gate.question(meta, genre_name, up) + '<div class="after-age" hidden>\n' if adults else ""))
+            after = "</div>\n" if adults else ""
+
+            def reading_body(folder, html, filters):
+                """The text on its page; that of a work for adults is packed beside it instead."""
+                kind = "verse" if verse else "prose"
+                if adults:
+                    return f'  <div class="work {kind}"{lang_attr} {gate.seal(folder, html)}></div>'
+                return f'  <div class="work {kind}"{lang_attr} data-pagefind-body>{filters}\n{html}\n  </div>'
+
             if not sections:
                 page_filters = filters + (metre_filters(metre_ids) if annotation and annotation["kind"] == "mixed" else "")
-                body = f"""{head}  <div class="work {'verse' if verse else 'prose'}"{lang_attr} data-pagefind-body>{page_filters}
-{rendered_text}
-  </div>
+                body = f"""{head}{reading_body(output, rendered_text, page_filters)}
   {prosody_details}
   {related_works}
   {downloads}
-</article>
+{after}</article>
 {sequence_nav}"""
                 (output / "index.html").write_text(
                     page(
@@ -363,7 +391,7 @@ def write_work_pages(context, page, assets, catalogue):
                         desc=f"{full_title} — {introduction}",
                         css_depth=depth,
                         active="works",
-                        canon=str(relative) + "/",
+                        canon=str(relative) + "/", noindex=adults,
                         extra_head=(
                             '<script type="application/ld+json">'
                             f"{linked_data}</script>\n" + reader_assets(up)
@@ -383,7 +411,7 @@ def write_work_pages(context, page, assets, catalogue):
   {prosody_details}
   {related_works}
   {downloads}
-</article>
+{after}</article>
 {sequence_nav}"""
                 (output / "index.html").write_text(
                     page(
@@ -392,7 +420,7 @@ def write_work_pages(context, page, assets, catalogue):
                         desc=f"{full_title} — {introduction}",
                         css_depth=depth,
                         active="works",
-                        canon=str(relative) + "/",
+                        canon=str(relative) + "/", noindex=adults,
                         extra_head=(
                             '<script type="application/ld+json">'
                             f"{linked_data}</script>\n" + reader_assets(up)
@@ -438,12 +466,16 @@ def write_work_pages(context, page, assets, catalogue):
                         + page_head(label, facts=(f'<a href="../"{lang_attr}>{esc(meta["title"])}</a>',
                                                   f"{devnum(section_count)} मध्ये खण्ड {devnum(section_index + 1)}", local_badge),
                                     lang=language)
-                        + tools(*section_pdf_links(label)))
-                    section_body = f"""{section_head}  <div class="work {'verse' if verse else 'prose'}"{lang_attr} data-pagefind-body>{local_filters}
-{work_html(content, verse, drama=genre == "natak", line_anchors=annotation_anchors(annotation, content), latin=latin)}
-  </div>
-</article>
-<nav class="seqnav">{''.join(section_nav)}</nav>"""
+                        + tools(*section_pdf_links(label)) + notice
+                        + (gate.question(meta, genre_name, section_up) + '<div class="after-age" hidden>\n' if adults else ""))
+                    section_text = work_html(content, verse, drama=genre == "natak", line_anchors=annotation_anchors(annotation, content), latin=latin)
+                    here = [chapter for _, _, chapter in closed if chapter in content]
+                    for chapter in here:
+                        section_text = gate.close_chapter(section_dir, section_text, work_html(chapter, verse, latin=latin), "verse" if verse else "prose")
+                    section_nav = f'<nav class="seqnav">{"".join(section_nav)}</nav>'
+                    section_body = f"""{section_head}{reading_body(section_dir, section_text, local_filters)}
+{section_nav + after if adults else ""}</article>
+{"" if adults else section_nav}"""
                     (section_dir / "index.html").write_text(
                         page(
                             f"{label} — {full_title}",
@@ -451,7 +483,7 @@ def write_work_pages(context, page, assets, catalogue):
                             desc=f"{full_title}को ‘{label}’ खण्ड। {introduction}",
                             css_depth=section_depth,
                             active="works",
-                            extra_head=reader_assets(section_up, section.number),
+                            noindex=adults, extra_head=reader_assets(section_up, section.number) + (gate.files(section_up) if here else ""),
                             canon=(
                                 str(relative)
                                 + f"/{section.number}/"
@@ -505,6 +537,7 @@ def write_work_pages(context, page, assets, catalogue):
                     "m": catalogue.extras[work["path"]]["min"],
                     "f": 1 if catalogue.extras[work["path"]]["pdf"] else 0,
                     "p": str(relative) + "/",
+                    **({"x": 1} if adults else {}),
                     **({"ch": " ".join(f"{identifier} {catalogue.metres[identifier]['name']} {romanize(catalogue.metres[identifier]['name'])}" for identifier in metre_ids)} if metre_ids else {}),
                 }
             )

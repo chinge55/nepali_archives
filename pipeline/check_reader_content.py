@@ -14,6 +14,7 @@ import re
 import unicodedata
 from urllib.parse import unquote, urljoin, urlsplit
 
+from sitegen.adults import SEALED, unseal
 from sitegen.seo import page_url, read_head, valid_chapter_redirect
 from sitegen.text import CHAPTER_RE, is_heading, text_blocks
 
@@ -87,10 +88,57 @@ class ReaderPage(HTMLParser):
             self.headings[-1].append(data)
 
 
+def offers_a_file(folder):
+    return any((folder / name).exists() for name in ('text.txt', 'reader.epub', 'pdf')) or any(folder.glob('*.pdf'))
+
+
+def audit_adult_page(path, page, head, is_chapter):
+    """A work for adults: the question stands on the page, and its text only in the packed file."""
+    sealed, problems = path.with_name(SEALED), []
+    if not head.noindex:
+        problems.append('work for adults must be noindex')
+    if 'data-pagefind-body' in page:
+        problems.append('work for adults must stay out of the search')
+    if page.count('<section class="age"') != 1 or page.count('<div class="after-age" hidden>') != 1:
+        problems.append('work for adults needs the question about age before a closed text')
+    if offers_a_file(path.parent):
+        problems.append('work for adults must not offer its text as a file')
+    if sealed.exists():
+        lines = [line.strip()[:60] for line in re.split(r'<[^>]+>', unseal(sealed)) if len(line.split()) > 5]
+        if not lines:
+            problems.append('packed text is empty')
+        if any(line in page for line in lines):
+            problems.append('text of a work for adults stands open on its page')
+    elif is_chapter or 'data-sealed' in page:
+        problems.append('packed text is missing')
+    return problems
+
+
+def audit_closed_chapter(path, page):
+    """One chapter for adults in an open work: the question in its place, the chapter only in the packed file."""
+    sealed, problems = path.with_name(SEALED), []
+    if not sealed.exists():
+        return ['packed chapter is missing']
+    if page.count('<section class="age age-part"') != 1 or not re.search(r'<div class="after-age"[^>]* hidden>', page):
+        problems.append('a chapter for adults needs the question about age before a closed text')
+    lines = [line.strip()[:60] for line in re.split(r'<[^>]+>', unseal(sealed)) if len(line.split()) > 5]
+    if not lines:
+        problems.append('packed chapter is empty')
+    work = path.parents[1]
+    if offers_a_file(work):
+        problems.append('a work with a chapter for adults must not offer its text as a file')
+    if any(line in page for line in lines):
+        problems.append('text of a chapter for adults stands open')
+    contents = (work / 'index.html').read_text(encoding='utf-8')
+    if 'class="age' in contents or '१८ वर्ष' in contents:
+        problems.append('the contents page announces a chapter for adults')
+    return problems
+
+
 def audit_readers(site, sources=None):
     site = Path(site)
     errors, review = [], []
-    documents, chapters, redirects = {}, {}, []
+    documents, chapters, redirects, closed_pages = {}, {}, [], set()
     fingerprints = defaultdict(list)
     reader_count = 0
     for path in sorted((site / 'authors').rglob('index.html')):
@@ -104,12 +152,23 @@ def audit_readers(site, sources=None):
                 errors.append(f'{rel}: invalid chapter redirect')
             redirects.append(rel)
             continue
-        if head.noindex:
+        page = path.read_text(encoding='utf-8')
+        if head.adults_only:
+            errors += [f'{rel}: {problem}' for problem in audit_adult_page(path, page, head, is_chapter)]
+            # What the reader sees after the question gets the same checks as any other work.
+            if path.with_name(SEALED).exists():
+                page = page.replace(f'data-sealed="{SEALED}">', 'data-pagefind-body>' + unseal(path.with_name(SEALED)))
+        elif 'data-sealed' in page:
+            errors += [f'{rel}: {problem}' for problem in audit_closed_chapter(path, page)]
+            closed_pages.add(path.parents[1])
+            if path.with_name(SEALED).exists():
+                page = page.replace(f'data-sealed="{SEALED}">', '>' + unseal(path.with_name(SEALED)))
+        elif head.noindex:
             if is_work or is_chapter:
                 errors.append(f'{rel}: literary reader unexpectedly marked noindex')
             continue
         doc = ReaderPage()
-        doc.feed(path.read_text(encoding='utf-8'))
+        doc.feed(page)
         documents[path] = doc
         if is_chapter:
             chapters[path] = doc
@@ -179,6 +238,10 @@ def audit_readers(site, sources=None):
         review.append('Duplicate literary body (review, do not auto-delete): ' + ', '.join(paths))
     source_counts = {'source_works': 0, 'source_body_blocks': 0}
     if sources is not None:
+        for meta in (Path(sources) / 'authors').glob('*/*/metadata.json'):
+            record = json.loads(meta.read_text(encoding='utf-8'))
+            if record.get('adults_chapters') and site / meta.parent.relative_to(sources) not in closed_pages:
+                errors.append(f'{meta.parent.relative_to(sources)}: its chapter for adults is not closed')
         source_errors, source_counts = audit_source_text(site, Path(sources), documents)
         errors.extend(source_errors)
     return errors, {

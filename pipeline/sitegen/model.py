@@ -10,6 +10,7 @@ from pathlib import Path
 from devanagari_slug import slugify
 from prosody import FREE_VERSE, load_metres, published_metres, published_prosody, validate_prosody
 
+from .adults import offers_files
 from .config import AUTHORS, AUTHOR_GROUPS, AUTHOR_SECTIONS, GENRE_ORDER
 from .context import BuildContext
 
@@ -99,7 +100,7 @@ def load_catalogue(context: BuildContext) -> Catalogue:
         records.append((work, meta, text))
         extras[work["path"]] = {
             "min": round(len(text.split()) / 200),
-            "pdf": bool(meta.get("formats", {}).get("pdf")),
+            "pdf": bool(meta.get("formats", {}).get("pdf")) and offers_files(meta),
             "prosody": published_prosody(meta, text),
         }
 

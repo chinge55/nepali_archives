@@ -145,7 +145,9 @@ export function createDialog({
       return;
     }
     const range = selection.getRangeAt(0);
-    if (!work?.contains(range.startContainer) || !work.contains(range.endContainer) || !range.toString().trim()) {
+    // A chapter for adults is never sent out for an explanation.
+    const closed = [...(work?.querySelectorAll('.age, .after-age') || [])].some(part => range.intersectsNode(part));
+    if (closed || !work?.contains(range.startContainer) || !work.contains(range.endContainer) || !range.toString().trim()) {
       if (!current) { selectionRange = null; action.hidden = true; }
       return;
     }

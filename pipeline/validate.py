@@ -22,6 +22,7 @@ from pathlib import Path
 
 from prosody import validate_prosody
 from gaps import validate_gaps
+from sitegen.adults import closed_chapters
 
 try:
     import jsonschema
@@ -211,6 +212,17 @@ def validate_authors(authors: Path = AUTHORS) -> tuple[int, int, list[str]]:
             elif script == "Latin" and m.get("language", "ne") == "ne":
                 err("a Latin-script text must declare its language (e.g. 'en')")
 
+        # adults_only: the page asks the reader's age and says why
+        if m.get("adults_only") and not (m.get("notice") or "").strip():
+            err("a work for adults (adults_only) must say why in 'notice'")
+        if m.get("adults_chapters") and tp.exists():
+            if m.get("adults_only"):
+                err("adults_chapters has no meaning in a work that is adults_only")
+            try:
+                closed_chapters(m, tp.read_text(encoding="utf-8"))
+            except ValueError as error:
+                err(str(error))
+
         # companion_of: the author's own version of another work, listed beneath it
         companion = m.get("companion_of")
         if companion is not None:
@@ -225,6 +237,10 @@ def validate_authors(authors: Path = AUTHORS) -> tuple[int, int, list[str]]:
         if status not in PUBLISHABLE_RIGHTS:
             err(f"rights.status '{status}' is not publishable — must be one of "
                 f"{sorted(PUBLISHABLE_RIGHTS)} (see Rights.md / CONTRIBUTING.md)")
+
+        # the scan would show the closed chapter to anybody: it is kept outside the public repository
+        if m.get("adults_chapters") and (any(work.rglob("*.pdf")) or m["formats"].get("pdf") or m["source"].get("pdf")):
+            err("a work with adults_chapters must have no PDF in the repository")
 
         for pdf_error in validate_pdf_editions(work, m):
             err(pdf_error)

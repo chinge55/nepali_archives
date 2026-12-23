@@ -125,6 +125,7 @@ const muna = '/authors/devkota/munamadan/';
     await test(`failed ${asset} is visible and retry recovers`, async p => {
       await search(p, 'saag ra sisnu');
       await p.waitForSelector('.search-retry'); fail = false; await p.click('.search-retry');
+      await p.waitForFunction(() => !document.querySelector('.search-retry'), {timeout:30000});
       await settled(p); assert.equal(await first(p), muna);
     }, async p => {
       await p.setRequestInterception(true);

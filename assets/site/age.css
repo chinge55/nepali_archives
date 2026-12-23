@@ -1,0 +1,36 @@
+/* The question before a work for adults. On catalogue and reading pages red is used for this and for the notice alone. */
+.age { --red: #c62828; --red-ink: color-mix(in srgb, #d3302f 70%, var(--fg)); margin: 1.6rem 0 2.4rem; line-height: 1.75; }
+.age [hidden], .after-age[hidden] { display: none; }
+.age-ask { position: relative; padding: 1.6rem 1.8rem 1.8rem; border: 2px solid #d3302f; border-radius: 4px; background: color-mix(in srgb, #d3302f 12%, var(--bg)); overflow: hidden; }
+.age p { max-width: 58ch; margin: .8rem 0 0; }
+.archive-page .age h2 { margin: 0; padding: 0; border: 0; font-size: 1.45rem; line-height: 1.5; text-wrap: balance; }
+.archive-page .age-ask h2 { color: var(--red-ink); }
+.age-top { display: flex; align-items: center; gap: 1.4rem; }
+.age .age-mark { flex: none; margin: 0; color: var(--red-ink); font-size: 4rem; font-weight: 700; line-height: 1; }
+.age .age-back { margin-top: 1rem; font-size: 1.1rem; font-weight: 700; }
+.age-answers { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.5rem; }
+.age button { min-height: 48px; padding: .5rem 1.3rem; border: 2px solid var(--red); border-radius: 4px; background: none; color: var(--red-ink); font: inherit; font-weight: 600; cursor: pointer; }
+.age button[data-age=no] { background: var(--red); color: #fff; }
+.age button:hover { text-decoration: underline; text-underline-offset: .3em; }
+.age button:disabled { opacity: .55; cursor: default; }
+.age button:focus-visible, .age a:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+.age-trouble:empty { display: none; }
+/* For a reader under 18: friendly, and somewhere better to go. */
+.age-no { padding: 1.6rem 1.8rem 1.8rem; border: 1px solid var(--line); border-radius: 4px; background: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
+.age-no h2:focus { outline: 0; }
+.age-no ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .9rem; margin: 1.3rem 0 0; padding: 0; list-style: none; }
+.age-no li { margin: 0; }
+.age-no a { display: block; padding: .9rem 1.1rem; border: 1px solid var(--accent); border-radius: 4px; background: var(--bg); color: var(--link); text-decoration: none; }
+.age-no a:hover { background: color-mix(in srgb, var(--accent) 14%, var(--bg)); }
+.age-no b { display: block; font-size: 1.15rem; }
+.age-no span { color: var(--mut); font-size: .92rem; }
+.age-bar:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1.2rem; max-width: none; padding: .5rem .5rem .5rem 1.1rem; border-left: 4px solid #d3302f; background: color-mix(in srgb, #d3302f 10%, var(--bg)); font-size: .95rem; }
+.age-bar b { color: var(--red-ink); }
+.age-bar button { min-height: 44px; padding: .3rem 1rem; border-width: 1px; font-size: .92rem; }
+@media (max-width: 520px) { .age-ask, .age-no { padding: 1.1rem 1.1rem 1.3rem; } .age-top { gap: .9rem; } .age .age-mark { font-size: 2.6rem; } .archive-page .age h2 { font-size: 1.15rem; } .age .age-back { font-size: 1rem; } .age-answers { flex-direction: column; } }
+/* One chapter inside a longer work: the same question in the reading column, without the large mark. */
+.age-part { max-width: 62ch; font-size: 1rem; }
+.age-part .age-ask, .age-part .age-no { padding: 1.2rem 1.4rem 1.4rem; border-width: 1px; }
+.archive-page .age-part h2 { font-size: 1.2rem; }
+.age-part .age-no a { margin-top: .9rem; }
+#age-next { scroll-margin-top: 1.5rem; }
