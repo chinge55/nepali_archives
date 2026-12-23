@@ -10,7 +10,9 @@ to be disputed.
   Under section 14(5) of the Copyright Act 2059 a photograph is protected for 25 years from the
   year it was made; all of these are older.
 - One drawing, of Bhanubhakta, follows a traditional sketch. The page says so.
-- An author without a proven likeness is shown by a line of their own writing (`AUTHOR_LINES`).
+- An author without a proven likeness is shown by `default.svg`, a reader whose face is behind an
+  open book. It is drawn from imagination, stands for no one, and the pages say so. The author's own
+  page also carries a line of their writing (`AUTHOR_LINES`).
 - How to add one: `skills/add-author/SKILL.md`, step 5.
 
 ## devkota

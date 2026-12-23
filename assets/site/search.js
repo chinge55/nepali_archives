@@ -4,7 +4,7 @@
      BASE=(R&&R.getAttribute('data-base'))||(FT&&FT.getAttribute('data-base'))||'';
  // Scoped mode (author/collection/genre pages): tier-1 filters the on-page works
  // list, tier-2 passes a Pagefind filter. Home (no scope attrs) keeps the global behavior.
- var SCOPE=null,authorSelect=document.getElementById('metre-author');
+ var SCOPE=null;
  if(FT){var sa=FT.getAttribute('data-scope-author'),sc=FT.getAttribute('data-scope-collection'),
    sg=FT.getAttribute('data-scope-genre'),sm=FT.getAttribute('data-scope-metre');
    if(sa||sc||sg||sm){SCOPE={};if(sa)SCOPE.author=sa;if(sc)SCOPE.collection=sc;if(sg)SCOPE.genre=sg;if(sm)SCOPE.metre=sm;}}
@@ -89,34 +89,35 @@
  var renderedRows;
  function renderWorks(list){
    var rows=list.slice(0,60).map(function(w){
-     var sub=w.d||[w.a,w.c].filter(Boolean).join(' \u00b7 ');
+     var sub=w.d&&w.d.indexOf(w.a)?w.a+'\u0964 '+w.d:w.d||w.a;
      var wm=(w.g&&G[w.g]?'<span class="chip g-'+w.g+'">'+G[w.g]+'</span>':'')+
-            '<span class=rt>'+(w.m?'~'+dev(w.m)+' \u092e\u093f\u0928\u0947\u091f':'\u091b\u094b\u091f\u094b')+'</span>'+
-            (w.f?'<span class=scan title="PDF उपलब्ध">PDF</span>':'');
+            (w.f?'<span class=scan title="PDF उपलब्ध">PDF</span> ':'')+
+            (w.m>89?dev(Math.round(w.m/60))+' घण्टा':dev(w.m||1)+' मिनेट');
      return '<li><a class=row-link href="'+BASE+w.p+'"><span class=wmeta>'+wm+'</span>'+w.t+(w.r?' <span class=r>'+w.r+'</span>':'')+
             (sub?'<span class=snip>'+sub.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];})+'</span>':'')+'</a></li>';}).join('');
    // Late suggestions should not reset focus in the existing title list.
    if(R.contains(document.activeElement))return;
    if(renderedRows!==rows){R.innerHTML=rows;renderedRows=rows;}
-   H.textContent=list.length+' शीर्षक';
+   H.textContent=dev(list.length)+' शीर्षक';
  }
 
  // ---- scoped tier-1: live-filter the works list already on the page ----
  var LIS=null;
  function domFilter(qn,qraw,pattern){
-   if(!LIS) LIS=[].map.call(document.querySelectorAll('ul.works li'),function(li){
-     var group=li.closest('[data-author]');
+   if(!LIS) LIS=[].map.call(document.querySelectorAll('.lists .works li'),function(li){
      var title=li.querySelector('.wmeta')?.nextSibling?.textContent||'';
-     return {li:li,title:title,t:li.textContent||'',n:norm(li.textContent||''),author:group&&group.getAttribute('data-author')};});
+     return {li:li,title:title,t:li.textContent||'',n:norm(li.textContent||'')};});
    var shown=0;
    LIS.forEach(function(o){
-     var hit=(!qn||(qraw&&o.t.indexOf(qraw)>=0)||scoreField(qn,o.n)>0||(pattern&&pattern.test(o.title)))&&(!authorSelect||!authorSelect.value||authorSelect.value===o.author);
+     var hit=!qn||(qraw&&o.t.indexOf(qraw)>=0)||scoreField(qn,o.n)>0||(pattern&&pattern.test(o.title));
      o.li.style.display=hit?'':'none'; if(hit)shown++;
    });
-   [].forEach.call(document.querySelectorAll('.group'),function(g){   // hide emptied genre groups
-     g.style.display=g.querySelector('ul.works li:not([style*="none"])')?'':'none';
+   [].forEach.call(document.querySelectorAll('.group,.book'),function(g){   // hide emptied genres and books
+     g.style.display=g.querySelector('.works li:not([style*="none"])')?'':'none';
    });
-   H.textContent=qn?(shown+' कृति मिल्यो'):'';
+   H.textContent=qn?(dev(shown)+' कृति मिल्यो'):'';
+   // Typed far down a list, the matches are above the reader: go to the first.
+   var top=(document.querySelector('.lists')||FT).getBoundingClientRect().top; if(qn&&top<0&&document.activeElement===q)scrollBy({top:top-120,behavior:'instant'});
  }
 
  // ---- tier-2: full-text via Pagefind, bridged from roman when needed ----
@@ -378,20 +379,18 @@
  function search(){
    var my=++ftSeq,qraw=q.value.trim(),qn=norm(qraw);
    document.body.classList.toggle('search-active',Boolean(qn));
-   if(authorSelect&&SCOPE){if(authorSelect.value)SCOPE.author=authorSelect.value;else delete SCOPE.author;}
    if(ftTimer)clearTimeout(ftTimer);
    FT.removeAttribute('aria-busy');
    FT.innerHTML=qn?'<p class=ftmsg>पाठभित्र खोज्दै…</p>':'';
    if(!qn){
-     if(SCOPE){domFilter('','');}else{renderedRows='';R.innerHTML='';H.textContent=idx?(idx.length+' कृति'):'';}
+     if(SCOPE){domFilter('','');}else{renderedRows='';R.innerHTML='';H.textContent=idx?(dev(idx.length)+' कृति'):'';}
      FT.innerHTML=''; return;
    }
    titles(qn,qraw,my);
    ftTimer=setTimeout(function(){fullText(qraw,my);},250);
  }
  q.addEventListener('input',search);
- if(authorSelect)authorSelect.addEventListener('change',search);
- q.addEventListener('focus',function(){if(SCOPE)return;load(function(){if(!q.value)H.textContent=idx.length+' कृति';}).catch(function(){H.textContent='शीर्षक लोड भएन — फेरि खोज्नुहोस्।';});});
+ q.addEventListener('focus',function(){if(SCOPE)return;load(function(){if(!q.value)H.textContent=dev(idx.length)+' कृति';}).catch(function(){H.textContent='शीर्षक लोड भएन — फेरि खोज्नुहोस्।';});});
  // deep link: /?q=term (e.g. a word clicked on the stats page) runs the search on load
  var dl=location.search.match(/[?&]q=([^&]*)/);
  if(dl){ try{q.value=decodeURIComponent(dl[1].replace(/\+/g,' '));}catch(e){} q.focus(); search(); }

@@ -1,7 +1,5 @@
 /* /kundali/ — चिना. Uses the archive's colour variables only, so light and dark both follow the site. */
 main{max-width:48rem}
-.k-crumb{margin:0 0 .4rem;font-size:.9rem}
-.k-crumb a{color:var(--mut);text-decoration:none}
 h1.k-h{margin:.2rem 0 1rem}
 .k-nojs{color:var(--mut)}
 #kundali:not(.ready) form{opacity:.55;pointer-events:none}

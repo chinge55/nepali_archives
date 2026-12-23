@@ -63,7 +63,7 @@ class AssetBundle:
         )
         return cls(
             css=read("style.css"),
-            page_styles={key + "/": read(key + ".css") for key in ("authors", "ocr", "stats")},
+            page_styles={key + "/": read(key + ".css") for key in ("author", "authors", "ocr", "stats")},
             archive_css=read("archive.css"),
             catalogue_css=read("catalogue.css"),
             search_js=search_js,
@@ -91,6 +91,9 @@ class AssetBundle:
     @property
     def search_version(self) -> str:
         return asset_version(self.search_js)
+
+    def search_script(self, up: str) -> str:
+        return f'<script src="{up}search.js?v={self.search_version}" defer></script>\n'
 
     @property
     def ui_version(self) -> str:

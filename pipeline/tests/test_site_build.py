@@ -252,14 +252,13 @@ class FullBuildTests(unittest.TestCase):
         self.assertNotIn("kavita-lekhan/engine.js", reader)
         browse = (context.site / "chhandas/malini/index.html").read_text()
         self.assertIn("मालिनी छन्दका कविता", browse)
-        self.assertIn('data-scope-metre="malini"', browse)
-        self.assertIn('id="metre-author"', browse)
+        self.assertIn('<li><a class="row-link" href="../../authors/test_author/verse_work/">', browse)
         self.assertIn("../../kavita-lekhan/?metre=malini", browse)
         guide = browse.split('<details class="metre-guide" id="chhanda-parichaya">', 1)[1].split('</details>', 1)[0]
         self.assertIn("यस छन्दबारे र पढ्ने तरिका", guide)
         self.assertIn("आठौँ अक्षरपछि यति", guide)
         self.assertIn("../../kavita-lekhan/?metre=malini", guide)
-        self.assertLess(browse.index('id="chhanda-parichaya"'), browse.index('class="prosody-filters"'))
+        self.assertLess(browse.index('id="chhanda-parichaya"'), browse.index('class="listing"'))
         search = json.loads((context.site / "search-index.json").read_text())
         self.assertIn("मालिनी", next(w for w in search["works"] if w["t"] == "परीक्षण कविता")["ch"])
         self.assertEqual(find_broken_links(context.site), [])
@@ -434,7 +433,7 @@ class FullBuildTests(unittest.TestCase):
             self.assertIn('archive.css?v=', html, route)
             self.assertIn('id="main-content"', html, route)
         self.assertIn('<label for="q">', home_browse)
-        self.assertLess(home_browse.index('id="q"'), home_browse.index('class="browse-links"'))
+        self.assertLess(home_browse.index('id="q"'), home_browse.index('class="home-browse"'))
         search_source = (context.site / "search.js").read_text(encoding="utf-8")
         self.assertEqual(author_browse.count('<li><a class="row-link"'), 3)
         self.assertIn(
@@ -443,7 +442,7 @@ class FullBuildTests(unittest.TestCase):
             author_browse,
         )
         self.assertIn(
-            '<li><a class="row-link" href="authors/test_author/">',
+            '<li><a class="tile" href="authors/test_author/">',
             home_browse,
         )
         self.assertIn("<li><a class=row-link", search_source)
@@ -472,9 +471,9 @@ class FullBuildTests(unittest.TestCase):
         collections_page = (context.site / "collections/index.html").read_text()
         self.assertIn("सङ्ग्रह", collections_page)
         self.assertIn('href="collections/"', home_browse)
-        self.assertIn('class="card-intro"', home_browse)
-        self.assertIn('class="work-intro"', contents)
-        self.assertIn('class="work-intro"', author_browse)
+        # Pages describe a work only when a reviewed summary exists, never with filler.
+        self.assertNotIn('class="work-intro"', contents)
+        self.assertNotIn('class="work-intro"', author_browse)
         self.assertNotIn('मूल पृष्ठ स्क्यान उपलब्ध', author_browse)
         self.assertIn('PDF उपलब्ध', author_browse)
         for row in search["works"]:
@@ -524,7 +523,7 @@ class FullBuildTests(unittest.TestCase):
                                 ("contributions", "contributor_fixture"),
                                 ("other", "test_author")]:
                 link = (f'<h3><a href="{slug}/">' if path.startswith("authors/")
-                        else f'class="row-link" href="authors/{slug}/"')
+                        else f'class="tile" href="authors/{slug}/"')
                 section = re.search(r'<section[^>]+id="authors-' + group
                                     + r'".*?</section>', html, re.S).group()
                 self.assertIn(link, section)
@@ -535,6 +534,9 @@ class FullBuildTests(unittest.TestCase):
         self.assertNotIn("लेखकद्वारा सार्वजनिक डोमेनमा समर्पित", inherited)
         author = (context.site / "authors/contributor_fixture/index.html").read_text()
         self.assertIn("कृति लेखकले सार्वजनिक डोमेनमा समर्पित", author)
+        # One short work needs neither a search box nor the script behind it.
+        self.assertNotIn('id="q"', author)
+        self.assertNotIn("search.js", author)
         # All groups remain in the common search index and retain valid routes.
         search = json.loads((context.site / "search-index.json").read_text())
         self.assertEqual(len(search["works"]), 5)

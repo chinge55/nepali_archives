@@ -10,9 +10,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "pipeline"))
 from sitegen.config import AUTHOR_WORKS, AUTHORS
 from sitegen.introductions import AUTHOR_LINES, AUTHOR_NOTES
-from sitegen.pages.authors import birth_year, life_years
+from sitegen.pages.authors import Drawings, birth_year, life_years
 
-DRAWINGS = sorted((ROOT / "assets/authors").glob("*.svg"))
+DEFAULT = ROOT / "assets/authors" / f"{Drawings.DEFAULT}.svg"
+DRAWINGS = sorted(set((ROOT / "assets/authors").glob("*.svg")) - {DEFAULT})
 
 
 class AuthorDrawingTests(unittest.TestCase):
@@ -46,8 +47,16 @@ class AuthorDrawingTests(unittest.TestCase):
             with self.subTest(author):
                 self.assertIn(words, "\n".join(line.strip() for line in text.splitlines()))
 
+    def test_an_author_without_a_portrait_has_the_default_drawing(self):
+        drawings = Drawings(ROOT)
+        self.assertNotIn(Drawings.DEFAULT, AUTHORS)
+        for author in AUTHORS:
+            with self.subTest(author):
+                name = author if author not in AUTHOR_LINES else Drawings.DEFAULT
+                self.assertIn(f'src="../drawings/{name}.svg?v=', drawings.html(author, "../"))
+
     def test_drawings_are_small_and_only_lines(self):
-        for path in DRAWINGS:
+        for path in [*DRAWINGS, DEFAULT]:
             with self.subTest(path.stem):
                 data = path.read_bytes()
                 self.assertLessEqual(len(gzip.compress(data, 9)), 2400)

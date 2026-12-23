@@ -8,9 +8,10 @@ import shutil
 
 from ..config import GENRE, PROSE_GENRES, SITE_URL
 from ..introductions import work_intro
+from ..listing import page_head, reading_time, trail
 from ..text import devnum, esc, reader_sections, work_html
 from .pdf_reader import write_pdf_reader
-from .pdf_choices import BOOK_ICON, DOWNLOAD_ICON, edition_display_label, pdf_edition_picker
+from .pdf_choices import edition_display_label, pdf_editions
 from .prosody import passage_details, prosody_badge
 from prosody import annotation_anchors, published_metres, text_digest
 from devanagari_slug import romanize
@@ -62,10 +63,10 @@ def companion_note(meta, other, other_slug, genre_name):
     href = f'../{esc(other_slug)}/'
     if meta.get("companion_of"):
         return (f'<p class="companion">नेपाली {esc(genre_name)}: '
-                f'<a href="{href}">{esc(other["title"])}</a> →</p>')
+                f'<a href="{href}">{esc(other["title"])}</a></p>')
     language = LANGUAGE_NAMES.get(other.get("language"), ("अर्को भाषा", ""))[0]
     return (f'<p class="companion">{esc(meta["author"]["name"])}को {language} {esc(genre_name)}: '
-            f'<a href="{href}"{language_attribute(other)}>{esc(other["title"])}</a> →</p>')
+            f'<a href="{href}"{language_attribute(other)}>{esc(other["title"])}</a></p>')
 
 
 def related_work_link(slug, meta, text, excerpt):
@@ -132,6 +133,7 @@ def write_work_pages(context, page, assets, catalogue):
             up = "../" * depth
             collections = work.get("collection") or []
             introduction = work_intro(meta, collections)
+            summary = f'<p class="work-intro">{esc(meta["summary"].strip())}</p>' if (meta.get("summary") or "").strip() else ""
             annotation = catalogue.extras[work["path"]]["prosody"]
             metre_ids = published_metres(annotation)
 
@@ -164,23 +166,16 @@ def write_work_pages(context, page, assets, catalogue):
                 companion_note(meta, by_id[other], other, genre_name)
                 for other in companions.get(work["id"], [])
             )
-            meta_bits = [
-                (
-                    f'<a href="{up}authors/{author_slug}/#{genre}">'
-                    f"{esc(genre_name)}</a>"
-                    if genre_name
-                    else ""
-                )
-            ]
+            author_link = f'<a href="{up}authors/{author_slug}/">{esc(meta["author"]["name"])}</a>'
+            facts = [author_link]
+            if genre_name:
+                facts.append(f'<a href="{up}genres/{genre}/">{esc(genre_name)}</a>')
             for collection in collections:
-                meta_bits.append(
-                    f'सङ्ग्रह: <a href="{up}collections/'
-                    f'{catalogue.collection_slugs[collection]}/">'
-                    f"{esc(collection)}</a>"
-                )
-            meta_bits.append(prosody_badge(annotation, catalogue.metres, up))
+                facts.append(f'सङ्ग्रह: <a href="{up}collections/{catalogue.collection_slugs[collection]}/">{esc(collection)}</a>')
+            facts.append(prosody_badge(annotation, catalogue.metres, up))
             if lang_attr and meta.get("language") in LANGUAGE_NAMES:
-                meta_bits.append(f'<span class="lang-tag">{LANGUAGE_NAMES[meta["language"]][1]}</span>')
+                facts.append(LANGUAGE_NAMES[meta["language"]][1])
+            language = meta.get("language") or "" if lang_attr else ""
 
             formats = meta.get("formats", {})
             source_info = meta.get("source", {})
@@ -220,63 +215,41 @@ def write_work_pages(context, page, assets, catalogue):
                     continue
                 edition_links.append((edition, direct))
 
-            download_links = [
-                f'<a href="{format_links[kind]}">{label}</a>'
-                for kind, label in [
-                    ("epub", "EPUB"),
-                    ("txt", "मूल पाठ (TXT)"),
-                ]
-                if kind in format_links
-            ]
-            pdf_button = ""
-            if pdf_filename:
-                direct_download = (
-                    f' <a class="pdfread" href="{format_links["pdf"]}" download>{DOWNLOAD_ICON} PDF डाउनलोड</a>'
-                    if "pdf" in format_links else ""
-                )
-                primary_label = edition_display_label(primary_edition) if primary_edition else "मूल पृष्ठ"
-                primary_href = "pdf/"
-                links = [
-                    f'<a class="pdfread" href="{primary_href}">{BOOK_ICON} {esc(primary_label)} हेर्नुहोस्</a>'
-                ]
-                for edition, direct in edition_links:
-                    if edition.get("file") == pdf_filename:
-                        continue
-                    eid = edition["id"]
-                    links.append(
-                        f'<a class="pdfread" href="pdf/{esc(eid)}/">{BOOK_ICON} {esc(edition_display_label(edition))} हेर्नुहोस्</a>'
-                        f' <a href="{direct}" download>{DOWNLOAD_ICON} PDF</a>'
-                    )
-                pdf_button = '\n  <p class="pdfacts">' + " ".join(links) + direct_download + "</p>"
-                file_base = (f'{context.archive_base.rstrip("/")}/{relative}/'
-                             if context.archive_base else "")
-                picker = pdf_edition_picker(meta, file_base=file_base)
-                if picker:
-                    pdf_button = "\n  " + picker
+            files = [(format_links["pdf"], "PDF")] if "pdf" in format_links else []
+            choices = pdf_editions(meta)
+            if len(choices) > 1:
+                direct_links = {edition["file"]: direct for edition, direct in edition_links}
+                files = [(direct_links.get(file) or format_links.get("pdf"), f"PDF: {esc(label)}")
+                         for file, _, label in choices if file in direct_links or file == pdf_filename and files]
+            files += [(format_links[kind], label) for kind, label in (("epub", "EPUB"), ("txt", "मूल पाठ (TXT)"))
+                      if kind in format_links]
+            download_links = [f'<a href="{href}"{" download" if label.startswith("PDF") else ""}>{label}</a>'
+                              for href, label in files]
 
-            def section_pdf_link(section_label):
+            def tools(*links, download=""):
+                """One quiet row between the head and the text; reader.js adds the explanation to it."""
+                links = "".join(f'<a href="{href}">{label}</a>' for href, label in links)
+                if download:
+                    links += f'<a href="{download}" download>PDF डाउनलोड</a>'
+                return f'<div class="browse-links tools">{links}</div>\n'
+
+            def section_pdf_links(section_label):
                 # The reader joins a printed heading/subtitle with an em dash.
                 # Compare that layout form without changing the source label.
                 def label_key(value):
                     return re.sub(r"\s+", " ", value.replace("\n", " — ")).strip()
-                links = []
-                seen = set()
-                for edition in editions:
+                found = {}    # viewer -> its link to the page where this section begins
+                for edition in sorted(editions, key=lambda edition: edition.get("file") != pdf_filename):
                     for section in edition.get("sections") or []:
                         labels = [section.get("label", "")] + section.get("aliases", [])
                         if not any(label_key(label) == label_key(section_label) for label in labels):
                             continue
-                        eid = edition.get("id") if edition.get("file") != pdf_filename else None
-                        href = "../pdf/" if not eid else f"../pdf/{esc(eid)}/"
-                        href += f'?page={int(section["page_start"])}'
-                        if href in seen:
-                            continue
-                        seen.add(href)
-                        links.append(
-                            f'<a class="pdfread" href="{href}">'
-                            f'{BOOK_ICON} {esc(edition_display_label(edition))} · {esc(section_label)}</a>'
-                        )
-                return '<p class="pdf-section">' + " ".join(links) + '</p>' if links else ""
+                        viewer = "../pdf/" if edition.get("file") == pdf_filename else f'../pdf/{esc(edition["id"])}/'
+                        found.setdefault(viewer, (f'{viewer}?page={int(section["page_start"])}',
+                                                  f"PDF: {esc(edition_display_label(edition))}"))
+                if len(found) == 1:
+                    return [(href, "PDF हेर्नुहोस्") for href, _ in found.values()]
+                return list(found.values())
 
             source_name = meta["source"].get("name") or ""
             source_url = meta["source"].get("url") or ""
@@ -370,20 +343,15 @@ def write_work_pages(context, page, assets, catalogue):
             if annotation and annotation.get("passages"):
                 rendered_text = work_html(text, verse, drama=genre == "natak", line_anchors=annotation_anchors(annotation, text), latin=latin)
 
+            head = (trail((up, "गृह"), (f"{up}authors/{author_slug}/", author_name)) + "<article>\n"
+                    + page_head(meta["title"], facts=facts, about=summary + companion_html, lang=language)
+                    + tools(*([("pdf/", "PDF हेर्नुहोस्")] if pdf_filename else []), download=format_links.get("pdf", "")))
             if not sections:
                 page_filters = filters + (metre_filters(metre_ids) if annotation and annotation["kind"] == "mixed" else "")
-                body = f"""<nav class="crumb" aria-label="पढाइको बाटो"><a href="{up}">गृह</a><span aria-hidden="true">/</span><a href="{up}authors/{author_slug}/">{esc(author_name)}</a></nav>
-<article>
-  <header class="page-heading">
-  <h1{lang_attr}>{esc(meta['title'])}</h1>
-  <p class="byline"><a href="{up}authors/{author_slug}/">{esc(meta['author']['name'])}</a></p>
-  <p class="meta">{" · ".join(bit for bit in meta_bits if bit)}</p>
-  <p class="work-intro">{esc(introduction)}</p>
-  {companion_html}
-  </header>{pdf_button}{prosody_details}
-  <div class="work {'verse' if verse else 'prose'}"{lang_attr} data-pagefind-body>{page_filters}
+                body = f"""{head}  <div class="work {'verse' if verse else 'prose'}"{lang_attr} data-pagefind-body>{page_filters}
 {rendered_text}
   </div>
+  {prosody_details}
   {related_works}
   {downloads}
 </article>
@@ -406,20 +374,13 @@ def write_work_pages(context, page, assets, catalogue):
             else:
                 section_count = len(sections)
                 contents = "".join(
-                    f'<li><a href="{section.number}/"{lang_attr}>{esc(section.label)}</a></li>'
+                    f'<li><a href="{section.number}/"{lang_attr}>{esc(section.label)}</a>'
+                    f'<span class="wmeta">{reading_time(round(len(section.content.split()) / 200))}</span></li>'
                     for section in sections
                 )
-                contents_body = f"""<nav class="crumb" aria-label="पढाइको बाटो"><a href="{up}">गृह</a><span aria-hidden="true">/</span><a href="{up}authors/{author_slug}/">{esc(author_name)}</a></nav>
-<article>
-  <header class="page-heading">
-  <h1{lang_attr}>{esc(meta['title'])}</h1>
-  <p class="byline"><a href="{up}authors/{author_slug}/">{esc(meta['author']['name'])}</a></p>
-  <p class="meta">{" · ".join(bit for bit in meta_bits if bit)}</p>
-  <p class="work-intro">{esc(introduction)}</p>
-  {companion_html}
-  </header>{pdf_button}{prosody_details}
-  <p class="tochint">{devnum(section_count)} खण्डमा विभाजित — कुनै पनि खण्ड छानेर पढ्नुहोस् :</p>
-  <ol class="toc">{contents}</ol>
+                contents_body = f"""{head}  <h2 class="tochint">{devnum(section_count)} खण्ड</h2>
+  <ol class="toc works">{contents}</ol>
+  {prosody_details}
   {related_works}
   {downloads}
 </article>
@@ -450,8 +411,8 @@ def write_work_pages(context, page, assets, catalogue):
                     local_badge = ""
                     if local_ids:
                         badge_label = "यस खण्डका अंश" if annotation["kind"] == "mixed" else "छन्द"
-                        links = " · ".join(f'<a href="{section_up}chhandas/{identifier}/">{esc(catalogue.metres[identifier]["name"])}</a>' for identifier in local_ids)
-                        local_badge = f'<p class="meta prosody-section" data-pagefind-ignore>{badge_label}: {links}</p>'
+                        links = ", ".join(f'<a href="{section_up}chhandas/{identifier}/">{esc(catalogue.metres[identifier]["name"])}</a>' for identifier in local_ids)
+                        local_badge = f'<span class="prosody-section">{badge_label}: {links}</span>'
                     local_filters = filters + (metre_filters(local_ids) if annotation and annotation["kind"] == "mixed" else "")
                     section_nav = [
                         (
@@ -471,15 +432,14 @@ def write_work_pages(context, page, assets, catalogue):
                             '<span class="lbl">अर्को</span>'
                             f"{esc(sections[section_index + 1].label)} →</a>"
                         )
-                    section_body = f"""<nav class="crumb" aria-label="पढाइको बाटो"><a href="{section_up}authors/{author_slug}/">{esc(author_name)}</a><span aria-hidden="true">/</span><a href="../">{esc(meta['title'])} (सूची)</a></nav>
-<article>
-  <header class="page-heading">
-  <h1{lang_attr}>{esc(label)}</h1>
-  <p class="byline"><a href="../"{lang_attr}>{esc(meta['title'])}</a> · {esc(meta['author']['name'])} · {devnum(section_index + 1)}/{devnum(section_count)}</p>
-  {local_badge}
-  </header>
-  {section_pdf_link(label)}
-  <div class="work {'verse' if verse else 'prose'}"{lang_attr} data-pagefind-body>{local_filters}
+                    section_head = (
+                        trail((section_up, "गृह"), (f"{section_up}authors/{author_slug}/", author_name), ("../", meta["title"]))
+                        + "<article>\n"
+                        + page_head(label, facts=(f'<a href="../"{lang_attr}>{esc(meta["title"])}</a>',
+                                                  f"{devnum(section_count)} मध्ये खण्ड {devnum(section_index + 1)}", local_badge),
+                                    lang=language)
+                        + tools(*section_pdf_links(label)))
+                    section_body = f"""{section_head}  <div class="work {'verse' if verse else 'prose'}"{lang_attr} data-pagefind-body>{local_filters}
 {work_html(content, verse, drama=genre == "natak", line_anchors=annotation_anchors(annotation, content), latin=latin)}
   </div>
 </article>

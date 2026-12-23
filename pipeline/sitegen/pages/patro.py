@@ -4,6 +4,7 @@ import json
 from datetime import date, timedelta
 
 from ..config import SITE_NAME
+from ..listing import trail
 from ..text import DEVNUM, devnum, esc
 from .kundali import kundali_available
 
@@ -79,7 +80,7 @@ def write_patro_page(context, page, assets):
         china_link = (f'<p class="pt-china"><a href="{up}../kundali/">आफ्नो चिना हेर्नुहोस् →</a> '
                       '<span>जन्म मिति, समय र ठाउँबाट कुण्डली र गुण मिलन</span></p>\n\n'
                       if china else "")
-        crumb = ('<nav class="crumb"><a href="../">← आजको पात्रो</a></nav>\n'
+        crumb = (trail(("../../", "गृह"), ("../", "आजको पात्रो"))
                  if dated else "")
         body = f"""{crumb}<h1 class="pt">पात्रो</h1>
 {status}

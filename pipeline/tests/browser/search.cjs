@@ -135,6 +135,17 @@ const muna = '/authors/devkota/munamadan/';
     await search(p, 'saag ra sisnu'); assert.equal(await first(p), muna);
     assert.ok((await p.$$eval('.ftlink', es => es.map(e => new URL(e.href).pathname))).every(u => u.startsWith('/authors/devkota/')));
   }, null, 'authors/devkota/');
+  await test('an author search starts above the works and lists titles before hits in the texts', async p => {
+    const top = s => p.$eval(s, el => el.getBoundingClientRect().top);
+    assert.ok(await top('#q') < await top('.starts'));
+    await p.evaluate(() => scrollTo({top:9000, behavior:'instant'}));
+    assert.ok(await top('#q') >= 0 && await top('#q') < 60, 'the field leaves the screen');
+    await p.focus('#q');   // as a reader who types does; the list then moves to the first match
+    await search(p, 'yatri');
+    assert.ok(await top('.lists a.row-link[href="yatri/"]') < await top('.ftlink'));
+    const seen = await p.$$eval('.lists a.row-link', els => els.find(el => el.offsetHeight).getBoundingClientRect().top);
+    assert.ok(seen > 0 && seen < 800, 'the first match is off the screen');
+  }, null, 'authors/devkota/');
   await test('another author scope excludes the work', async p => {
     await search(p, '"saag ra sisnu"'); assert.equal(await p.$$eval('.ftlink', es => es.length), 0);
   }, null, 'authors/lekhnath_paudyal/');

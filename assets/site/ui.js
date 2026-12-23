@@ -116,20 +116,12 @@
      },{passive:true});
    }
  }
- // Keep reading and download links on the chosen edition; navigation is explicit.
- document.querySelectorAll('.pdf-choice').forEach(function(picker){
-   var select=picker.querySelector('select'),controls=picker.querySelector('.pdf-choice-controls');
-   var syncEdition=function(){
-     var option=select.options[select.selectedIndex];
-     picker.querySelector('.pdf-choice-view').href=option.value;
-     picker.querySelector('.pdf-choice-download').href=option.getAttribute('data-download');
-   };
-   select.addEventListener('change',syncEdition);
-   addEventListener('pageshow',syncEdition);
-   syncEdition();
-   controls.hidden=false;
-   picker.querySelector('.pdf-choice-fallback').hidden=true;
- });
+ // A link to a closed list opens it.
+ var openTarget=function(){
+   var target=document.getElementById(location.hash.slice(1));
+   if(target && target.tagName==='DETAILS')target.open=true;
+ };
+ addEventListener('hashchange',openTarget); openTarget();
  var bar=document.getElementById('prog');
  if(bar){
    var pend=false,upd=function(){pend=false;

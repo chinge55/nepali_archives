@@ -1,14 +1,14 @@
 """Public description and execution graph for scanned-book OCR."""
 
 from ..config import SITE_NAME
+from ..listing import trail
 
 def write_ocr_page(context, page):
     """Write the provider-neutral account of the scanned-book DAG in Nepali."""
     out = context.site / "ocr"
     out.mkdir(parents=True, exist_ok=True)
     arrow = '<div class="flow-arrow" aria-hidden="true">↓</div>'
-    body = f"""<nav class="crumb"><a href="../about.html">← बारेमा</a></nav>
-<article class="ocr-page">
+    body = f"""{trail(("../", "गृह"), ("../about.html", "बारेमा"))}<article class="ocr-page">
 <header class="ocr-hero">
   <h1>स्क्यानदेखि पाठसम्म</h1>
   <p class="ocr-dek">एउटा पुरानो पुस्तक, धेरै सावधान पढाइ—र एउटै नियम: मूलप्रति इमानदार।</p>

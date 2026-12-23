@@ -7,17 +7,17 @@ SITE_URL = "https://www.nepaliarchives.org/"
 REPO_URL = "https://github.com/chinge55/nepali_archives"
 
 GENRE = {
-    "mahakavya": ("महाकाव्य", "epic"),
-    "khandakavya": ("खण्डकाव्य", "narrative poem"),
-    "upanyas": ("उपन्यास", "novel"),
-    "natak": ("नाटक", "drama"),
-    "katha": ("कथा", "story"),
-    "nibandha": ("निबन्ध", "essay"),
-    "kavita": ("कविता", "poems"),
-    "balkavita": ("बालकविता", "children's poems"),
-    "git": ("गीत", "song"),
-    "bhajan": ("भजन", "devotional song"),
-    "gazal": ("गजल", "ghazal"),
+    "mahakavya": ("महाकाव्य", "Epics"),
+    "khandakavya": ("खण्डकाव्य", "Narrative poems"),
+    "upanyas": ("उपन्यास", "Novels"),
+    "natak": ("नाटक", "Plays"),
+    "katha": ("कथा", "Stories"),
+    "nibandha": ("निबन्ध", "Essays"),
+    "kavita": ("कविता", "Poems"),
+    "balkavita": ("बालकविता", "Children's poems"),
+    "git": ("गीत", "Songs"),
+    "bhajan": ("भजन", "Devotional songs"),
+    "gazal": ("गजल", "Ghazals"),
 }
 
 GENRE_ORDER = [
@@ -89,6 +89,13 @@ AUTHOR_GROUPS = {
     "agyat": "heritage",
 }
 
+# The works the home page suggests first: a narrative poem, a story and a poem, by three authors.
+HOME_WORKS = (
+    ("devkota", "munamadan"),
+    ("guruprasad_mainali", "naso"),
+    ("lekhnath_paudyal", "pijarako_suga"),
+)
+
 # Works that stand for an author on the authors page, as work ids. Authors not listed
 # here show the first works of their list.
 AUTHOR_WORKS = {
@@ -121,6 +128,13 @@ AUTHOR_SHORT = {
     "tarini_prasad_koirala": "कोइराला",
     "shambhuprasad_dhungyal": "ढुंग्याल",
     "pahalman_singh_swar": "पहलमान",
+    "sundarananda_banda": "सुन्दरानन्द",
+    "gyandil_das": "ज्ञानदिल",
+    "haridas": "हरिदास",
+    "motiram_bhatta": "मोतीराम",
+    "jagannath_upadhyay_guraganyin": "जगन्नाथ",
+    "agyat": "अज्ञात",
+    "shilaj_baral": "शिलज",
 }
 
 AUTHOR_SECTIONS = {

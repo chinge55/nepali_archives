@@ -203,8 +203,8 @@ def work_intro(meta, collections=()):
         return f"{author}को {label}; {names} सङ्ग्रहमा समावेश।"
     return f"{author}को {label}।"
 
-# An author of whom no true likeness is known is shown by a line of their own, copied
-# exactly from the archive's text: the work it comes from, then the words.
+# An author of whom no true likeness is known has a line of their own writing on their page,
+# copied exactly from the archive's text: the work it comes from, then the words.
 AUTHOR_LINES = {
     "sundarananda_banda": ("adhyatma_ramayan", "मैले अनेक ज्ञान कथाहा सुनिसक्याँ र पनि मेरो मन तृप्ति भयेन ।"),
     "gyandil_das": ("udayalahari", "घुस्याहा बिचारी जगतमा फिर्छन ।\nधनभन्नया साधु जानि जानि गिर्छन्॥"),

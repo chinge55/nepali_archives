@@ -6,14 +6,13 @@ import shutil
 from ..assets import asset_version
 from ..config import AUTHOR_SHORT, AUTHOR_WORKS, SITE_NAME
 from ..introductions import AUTHOR_LINES, AUTHOR_NOTES, DRAWING_ORIGINS
+from ..listing import page_head, trail, ways
 from ..text import devnum, esc
 
 DRAWING_NOTE = (
     "रेखाचित्रहरू लेखकका पुराना तस्बिर हेरेर यसै अभिलेखका लागि बनाइएका हुन्। "
-    "चित्र नभएका लेखकको ठाउँमा उनकै रचनाका शब्द राखिएका छन्।"
+    "किताबले मुख छोपेको चित्र प्रतीक मात्र हो; ती लेखकको प्रमाणित चित्र हामीसँग छैन।"
 )
-
-NO_DRAWING = "चित्र नभएका:"
 
 
 def birth_year(dates):
@@ -37,7 +36,10 @@ def life_years(dates):
 
 
 class Drawings:
-    """The line portraits in assets/authors/, one small SVG per author with a known likeness."""
+    """The line portraits in assets/authors/, one small SVG per author with a known likeness.
+    Every other author is shown by the same drawing, a reader whose face is behind a book."""
+
+    DEFAULT = "default"
 
     def __init__(self, root):
         self.folder = root / "assets" / "authors"
@@ -48,9 +50,13 @@ class Drawings:
     def html(self, author, base, *, wait=False):
         """Size and place are fixed in advance, so the text never moves. With wait, the
         drawing loads after the page's letters (see .quick in authors.css)."""
-        version = asset_version((self.folder / f"{author}.svg").read_text(encoding="utf-8"))
+        name = author if self.is_portrait(author) else self.DEFAULT
+        drawing = self.folder / f"{name}.svg"
+        if not drawing.exists():
+            return ""
+        version = asset_version(drawing.read_text(encoding="utf-8"))
         return (
-            f'<picture class="author-drawing"><img src="{base}drawings/{author}.svg?v={version}" alt="" '
+            f'<picture class="author-drawing"><img src="{base}drawings/{name}.svg?v={version}" alt="" '
             f'width="100" height="120"{" loading=lazy" if wait else ""} decoding="async"></picture>'
         )
 
@@ -66,6 +72,22 @@ def known_works(author, records):
     return chosen or dict(list(titles.items())[:3])
 
 
+def own_words(catalogue, author):
+    """A line of the author's own writing, for an author whose face is not known."""
+    slug, words = AUTHOR_LINES.get(author, (None, ""))
+    title = next((meta["title"] for work, meta, _ in catalogue.by_author[author] if work["id"] == slug), None)
+    if not title:
+        return ""
+    words = re.sub(" (?=[।॥])", "\N{NO-BREAK SPACE}", esc(words)).replace("\n", "<br>")
+    return (f'<blockquote class="own-words"><p>{words}</p>'
+            f'<cite>‘{esc(title)}’ बाट</cite></blockquote>')
+
+
+def by_birth(catalogue, authors):
+    return sorted(authors, key=lambda a: birth_year(
+        catalogue.author_info(a, catalogue.by_author[a][0][1])[2]))
+
+
 def write_authors_page(context, page, assets, catalogue):
     drawings = Drawings(context.root)
     drawings.install(context.site)
@@ -77,38 +99,24 @@ def write_authors_page(context, page, assets, catalogue):
         return (f'<li><a href="#{author}">{drawings.html(author, "../", wait=True)}'
                 f'<span>{esc(AUTHOR_SHORT.get(author) or full_name(author))}</span></a></li>')
 
-    def own_words(author):
-        slug, words = AUTHOR_LINES.get(author, (None, ""))
-        title = next((meta["title"] for work, meta, _ in catalogue.by_author[author] if work["id"] == slug), None)
-        if not title:
-            return ""
-        words = re.sub(" (?=[।॥])", "\N{NO-BREAK SPACE}", esc(words)).replace("\n", "<br>")
-        return (f'<blockquote class="own-words"><p>{words}</p>'
-                f'<cite>‘{esc(title)}’ बाट</cite></blockquote>')
-
     def entry(author):
         records = catalogue.by_author[author]
         name, _, dates = catalogue.author_info(author, records[0][1])
-        portrait = drawings.is_portrait(author)
         works = known_works(author, records)
         links = [f'<li><a href="{author}/{slug}/">{esc(title)}</a></li>' for slug, title in works.items()]
         if len(records) > len(works):
             links.append(f'<li class="all"><a href="{author}/">सबै {devnum(len(records))} कृति</a></li>')
         note = AUTHOR_NOTES.get(author)
         return (
-            f'<article class="author{"" if portrait else " wordly"}" id="{author}">'
-            f'{drawings.html(author, "../", wait=True) if portrait else own_words(author)}'
+            f'<article class="author" id="{author}">'
+            f'{drawings.html(author, "../", wait=True)}'
             f'<header><h3><a href="{author}/">{esc(name)}</a></h3>'
             f'{f"<p>{esc(life_years(dates))}</p>" if dates else ""}</header>'
             f'{f"""<p class="author-note">{esc(note)}</p>""" if note else ""}'
             f'<ul class="author-works">{"".join(links)}</ul></article>'
         )
 
-    def by_birth(authors):
-        return sorted(authors, key=lambda a: birth_year(
-            catalogue.author_info(a, catalogue.by_author[a][0][1])[2]))
-
-    groups = [(key, title, intro, by_birth(authors)) for key, title, intro, authors in catalogue.author_sections()]
+    groups = [(key, title, intro, by_birth(catalogue, authors)) for key, title, intro, authors in catalogue.author_sections()]
     everyone = [author for *_, authors in groups for author in authors]
     sections = "".join(
         f'<section class="author-section" id="authors-{key}" aria-labelledby="authors-{key}-title">'
@@ -117,11 +125,8 @@ def write_authors_page(context, page, assets, catalogue):
         for key, title, intro, authors in groups
     )
     origins = [note for author, note in DRAWING_ORIGINS.items() if author in everyone and drawings.is_portrait(author)]
-    body = f"""<nav class="crumb" aria-label="पढाइको बाटो"><a href="../">गृह</a></nav>
-<header class="page-heading"><h1>लेखकहरू</h1><p class="lead">{devnum(len(everyone))} लेखकका {devnum(len(catalogue.records))} कृति, लेखकको जन्मका क्रममा।</p></header>
-<nav class="gathering" aria-label="लेखक छान्नुहोस्">
-<ul class="faces">{"".join(face(a) for a in everyone if drawings.is_portrait(a))}</ul>
-<p>{NO_DRAWING} {", ".join(f'<a href="#{a}">{esc(full_name(a))}</a>' for a in everyone if not drawings.is_portrait(a))}</p></nav>
+    body = f"""{trail(("../", "गृह"))}{page_head("लेखकहरू", facts=(f"{devnum(len(everyone))} लेखक, जन्मका क्रममा", f"{devnum(len(catalogue.records))} कृति"))}{ways("../", "authors")}<nav class="gathering" aria-label="लेखक छान्नुहोस्">
+<ul class="faces">{"".join(map(face, everyone))}</ul></nav>
 {sections}
 <p class="drawing-note">{esc(" ".join([DRAWING_NOTE, *origins]))}</p>"""
     output = context.site / "authors"

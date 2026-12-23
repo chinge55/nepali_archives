@@ -13,106 +13,139 @@
 .catalogue-page #q:focus { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 3px; box-shadow: none; }
 .catalogue-page .hint { font-size: .8rem; margin-top: .2rem; }
 .catalogue-page .hint a { display: inline-block; padding-block: .35rem; }
-.catalogue-page .browse-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .15rem 1.4rem;
-  margin: .65rem 0 0;
-  padding: .5rem 0;
-  border-top: 1px solid var(--line);
-}
-.catalogue-page .browse-links a {
-  color: var(--link);
-  font-size: .9rem;
-  padding: .35rem 0;
-  margin: 0;
-  min-height: 44px;
-  border: 0;
-  border-radius: 0;
-  text-decoration: underline;
-}
 .catalogue-page .home-browse { margin-top: 1.6rem; }
-.catalogue-page .home-browse .home-sec + .home-sec { margin-top: 2.7rem; }
-.catalogue-page .home-browse .home-sec h2 { margin: 0 0 .35rem; }
-.catalogue-page .shelf {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 2.4rem;
-  margin: .5rem 0 1rem;
-}
-.catalogue-page .card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-content: start;
-  column-gap: 1rem;
-  padding: 1rem 0;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  background: none;
-  color: var(--fg);
-  min-height: 0;
-  text-decoration: none;
-}
-.catalogue-page .card b { color: var(--gc, var(--fg)); grid-column: 1; font-size: 1.2rem; line-height: 1.6; overflow: visible; overflow-wrap: anywhere; }
-.catalogue-page .card .en { grid-column: 1; white-space: normal; overflow: visible; line-height: 1.65; }
-.catalogue-page .card .n { grid-column: 2; grid-row: 1; margin: .2rem 0 0; font-size: .8rem; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--mut); }
-.catalogue-page .card .card-intro { grid-column: 1 / -1; color: var(--fg); font-size: .85rem; line-height: 1.8; margin-top: .4rem; }
-.catalogue-page .card:hover { background: var(--wash); border-color: var(--accent); }
-.catalogue-page .card:hover b { text-decoration: underline; text-underline-offset: .22em; }
-.catalogue-page ul.works li .row-link { padding: .65rem 0; overflow-wrap: anywhere; }
-.catalogue-page .author-section ul.works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.4rem; }
-.catalogue-page .author-section .row-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .8rem; }
-.catalogue-page .author-name { grid-column: 1; }
-.catalogue-page .author-section .r { grid-column: 1; margin: 0; font-size: .78rem; }
-.catalogue-page .author-count { grid-column: 2; grid-row: 1; font-size: .8rem; color: var(--mut); padding-top: .25rem; font-variant-numeric: tabular-nums; }
-.catalogue-page .wmeta .chip { border-left-width: 1px; border-radius: 2px; }
-.catalogue-page .statlink { border-top: 1px solid var(--line); padding-top: 1rem; }
-@media (max-width: 760px) {
-  .catalogue-page .shelf, .catalogue-page .author-section ul.works { grid-template-columns: minmax(0, 1fr); }
-  .catalogue-page .browse-links { column-gap: 1rem; }
-}
-@media (max-width: 480px) {
-  .catalogue-page .browse-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .8rem; padding-block: .25rem; }
-  .catalogue-page .browse-links a { font-size: .85rem; }
-  .catalogue-page .card { padding-block: .8rem; }
-  .catalogue-page .home-browse { margin-top: 1.2rem; }
-  .catalogue-page .home-browse .home-sec + .home-sec { margin-top: 2.3rem; }
-}
-
+/* The parts of the home page: a heading, the way to all of it, and tiles. */
+.home-sec { margin-top: 3.4rem; }
+.home-sec > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1.4rem; margin-bottom: .9rem; }
+.archive-page .home-sec h2 { margin: 0; border: 0; padding: 0; font-size: 1.65rem; }
+.home-sec > header > a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); font-size: .95rem; text-underline-offset: .25em; }
+/* Works given by living writers stand apart from the heritage, with a word on what they are. */
+.given { display: flex; align-items: center; gap: 1.4rem; margin-top: 1.6rem; }
+.given .tiles { display: flex; flex-wrap: wrap; flex: none; max-width: 70%; }
+.given li { width: 7.2rem; }
+.given h3 { margin: 0; font-size: 1.1rem; }
+.given p { margin: 0; font-size: .9rem; color: var(--mut); }
+.home-sec .genre-intro { margin: 0 0 .7rem; font-size: .9rem; color: var(--mut); }
+.wmeta .by { margin-right: .8rem; }
+.catalogue-page .statlink { margin-top: 3.4rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.home-sec h2 a { color: inherit; text-decoration: none; }
+.home-sec h2 a:hover { text-decoration: underline; }
 .catalogue-home.search-active .home-browse { display: none; }
-.catalogue-page .catalogue-search { margin-top: 1.4rem; max-width: 44rem; }
-.catalogue-page .section-index { display: flex; flex-wrap: wrap; gap: .2rem 1rem; border-bottom: 1px solid var(--line); padding-bottom: .6rem; margin-top: 1rem; }
-.catalogue-page .section-index a { margin: 0; padding: .4rem 0; min-height: 44px; color: var(--link); font-size: .9rem; border-radius: 0; }
-.catalogue-page .section-index .count { color: var(--mut); font-size: .75rem; margin-left: .2rem; }
-.catalogue-page .collection-index { margin-top: .6rem; font-size: .85rem; }
-.catalogue-page .collection-index summary { cursor: pointer; padding-block: .5rem; min-height: 44px; color: var(--link); }
-.catalogue-page .collection-index p { margin: .3rem 0 1rem; line-height: 2; }
-/* An author's line portrait stands on the rule; its size is fixed, so nothing moves when it arrives. */
-.catalogue-page .author-note { max-width: 65ch; margin: .8rem 0; text-wrap: pretty; }
-.catalogue-page .with-drawing { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 2.2rem; padding-bottom: 0; }
-.catalogue-page .with-drawing > * { grid-column: 2; }
-.catalogue-page .with-drawing .author-drawing { grid-column: 1; grid-row: 1 / span 6; align-self: end; aspect-ratio: 5 / 6; }
-.catalogue-page .author-drawing img { display: block; width: 100%; height: 100%; }
-@media (max-width: 600px) {
-  .catalogue-page .with-drawing { grid-template-columns: 116px minmax(0, 1fr); column-gap: 1rem; }
-  .catalogue-page .with-drawing .author-drawing { grid-row: 1 / span 2; }
-  .catalogue-page .with-drawing > h1 { align-self: end; font-size: 1.6rem; }
-  .catalogue-page .with-drawing > :nth-child(n+4) { grid-column: 1 / -1; }
+
+/* A portrait stands on the rule of the page head; its size is fixed, so nothing moves when it arrives. */
+.author-drawing { display: block; aspect-ratio: 5 / 6; }
+.author-drawing img { display: block; width: 100%; height: 100%; }
+.page-head.drawn { display: grid; grid-template: auto 1fr / 220px minmax(0, 1fr); column-gap: 2.4rem; padding: 0; }
+.page-head > .author-drawing { grid-row: 1 / 3; align-self: end; }
+.drawn > :is(.who, .about) { grid-column: 2; }
+.drawn > .about { padding-bottom: 1.6rem; }
+.page-head.book { grid-template: 1fr / 110px minmax(0, 1fr); column-gap: 1.6rem; }
+.book > .author-drawing { grid-row: 1; }
+.book > .who { align-self: end; padding-bottom: 1rem; }
+
+/* A list, with an index beside it when it is long. */
+.listing { padding-top: 1.6rem; }
+.browse-links + .listing { padding-top: .8rem; }
+.aside { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 2.4rem; }
+.aside > .contents { grid-column: 2; min-width: 0; }
+/* The field stands on top of the works it searches and stays there down a long list; its label scrolls away. */
+.contents > .catalogue-search { position: sticky; top: -1.6rem; z-index: 6; margin: 0 0 1.4rem; padding: 0 0 .6rem; background: var(--bg); }
+.catalogue-search .hint { margin: .3rem 0 0; }
+.catalogue-search .hint:empty { display: none; }
+.section-index { grid-column: 1; align-self: start; position: sticky; top: 1.2rem; max-height: calc(100vh - 2.4rem); overflow-y: auto; scrollbar-width: thin; }
+.catalogue-page .section-index a { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-height: 40px; margin: 0; padding: 0; color: var(--link); font-size: 1rem; line-height: 1.4; }
+.catalogue-page .section-index a:hover { background: none; text-decoration: underline; }
+.catalogue-page .section-index .to-search { display: none; }
+.group { margin-top: 3rem; scroll-margin-top: 6rem; }
+.contents > .lists > .group:first-child { margin-top: 0; }
+.starts + .lists > .group:first-child { margin-top: 3rem; }
+.archive-page :is(.group, .more-books) > h2 { margin: 0 0 .6rem; border-bottom: 1px solid var(--line); padding-bottom: .35rem; font-size: 1.5rem; color: var(--fg); }
+.group .count { margin-left: .3rem; font-size: .85rem; font-weight: 400; color: var(--mut); }
+.group h3 { margin: 1.7rem 0 .3rem; font-size: 1.1rem; line-height: 1.6; }
+.group h2 + .book h3 { margin-top: 1.1rem; }
+.group :is(h2, h3) a { color: inherit; text-decoration: none; }
+.group :is(h2, h3) a:hover { text-decoration: underline; }
+.about .metre-guide { margin: .3rem 0 0; border: 0; }
+.more-books { margin-top: 3.5rem; }
+.closing { margin-top: 2.5rem; }
+
+/* A few works to begin with: larger, side by side, each with what it is about. */
+.archive-page .starts h2 { margin: 0; }
+.starts .works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; }
+.starts .row-link { grid-template-columns: minmax(0, 1fr); padding: .6rem 0; font-size: 1.35rem; font-weight: 600; }
+.starts .row-link::after { display: none; }
+.starts .wmeta { order: 1; font-weight: 400; }
+.starts .works .work-intro { order: 2; font-weight: 400; color: var(--fg); }
+
+/* A place to enter: an author, a genre, a book or a metre. The whole tile is the link. */
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tile, 7rem), 1fr)); gap: .8rem; }
+.tiles li { display: flex; margin: 0; }
+.catalogue-page .tile { flex: 1; min-width: 0; display: flex; flex-direction: column; margin: 0; padding: .7rem .9rem; font-size: 1rem; line-height: 1.5; overflow-wrap: break-word; }
+.tile b { font-weight: 600; }
+.tile .note { color: var(--fg); font-size: .85rem; line-height: 1.6; }
+.tile .n { margin-top: auto; padding-top: .3rem; color: var(--mut); font-size: .82rem; }
+.tile:is(:hover, :focus-visible) b { text-decoration: underline; text-underline-offset: .2em; }
+.genres { --tile: 13rem; }
+.genres b { font-size: 1.2rem; }
+.metres { --tile: 8rem; }
+.metres .note { color: var(--mut); font-size: .78rem; overflow-wrap: anywhere; }
+/* The portrait stands on the rule above the name. */
+.catalogue-page .authors .tile { padding: .6rem .5rem .5rem; text-align: center; }
+.authors .author-drawing { align-self: stretch; aspect-ratio: 5 / 6; margin: 0 .2rem .4rem; border-bottom: 1px solid var(--fg); }
+.authors b { font-size: .92rem; }
+.quick .authors .author-drawing { content-visibility: hidden; }
+/* A book: its cover set in type, in the colour of what it holds. */
+.books { --tile: 8rem; }
+.catalogue-page .books .tile.tile { padding: 0; border: 0; background: none; }
+.cover { display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 5 / 7; padding: 1.4rem 1rem 1.1rem 1.3rem; background: var(--cloth, var(--gc)); color: var(--ink, var(--bg)); border-radius: 2px 4px 4px 2px; box-shadow: inset 6px 0 0 rgb(0 0 0 / .16); text-align: center; outline: 1px solid color-mix(in srgb, currentColor 55%, transparent); outline-offset: -9px; transition: transform .15s ease; }
+.cover b { font-size: 1.05rem; line-height: 1.55; text-wrap: balance; }
+.cover span { font-size: .78rem; line-height: 1.5; }
+/* In the dark the genre colours are light, so the cloth is a deep shade of them. */
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .cover { --cloth: color-mix(in srgb, var(--gc) 32%, var(--bg)); --ink: var(--fg); } }
+:root[data-theme=dark] .cover { --cloth: color-mix(in srgb, var(--gc) 32%, var(--bg)); --ink: var(--fg); }
+.tile:is(:hover, :focus-visible) .cover { transform: translateY(-4px); }
+@media (prefers-reduced-motion: reduce) { .cover { transition: none; } }
+
+/* While a reader searches, the results take the place of the suggestions and the index. */
+.listing:has(#q:not(:placeholder-shown)) :is(.starts, .section-index) { display: none; }
+
+/* First view of a fresh visit: lay out only the groups near the screen (the longest list has
+   over 600 works). Each group reserves its likely height, and jumps are instant since a smooth
+   scroll would aim at estimates. An inline script lifts this when the page is idle. */
+.quick .group { content-visibility: auto; contain-intrinsic-size: auto var(--wide); }
+.quick:has(.section-index) { scroll-behavior: auto; }
+
+@media (max-width: 760px) {
+  .page-head.drawn { grid-template: auto / 124px minmax(0, 1fr); column-gap: 1.1rem; border: 0; }
+  .page-head > .author-drawing { grid-row: 1; }
+  .drawn > .who { align-self: end; padding-bottom: .6rem; }
+  .archive-page .drawn h1 { font-size: 1.6rem; }
+  .drawn > .about { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-bottom: .4rem; }
+  .page-head.book { grid-template-columns: 84px minmax(0, 1fr); border-bottom: 1px solid var(--line); }
+  .page-head:not(.book) .byline span { display: block; }
+  .listing { padding-top: 1.2rem; }
+  .aside { display: flex; flex-direction: column; }
+  .aside > .contents { display: contents; }
+  .contents > .catalogue-search { position: static; margin-bottom: 1.6rem; }
+  .contents #q { scroll-margin-top: 2.6rem; }
+  /* The index, and the way back to the field, stay at the top of a long list. */
+  .section-index { align-self: stretch; top: 0; z-index: 5; display: flex; gap: 0 1.3rem; overflow-x: auto; scrollbar-width: none; margin: 0 -.9rem 1.2rem; padding: 0 .9rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .catalogue-page .section-index a, .catalogue-page .section-index .to-search { flex: none; display: flex; gap: .3rem; min-height: 44px; font-size: .95rem; }
+  .section-index .to-search { font-weight: 600; }
+  .starts { order: 1; }
+  .starts .works { display: block; }
+  .starts .row-link { font-size: 1.25rem; }
+  .tiles, .books { --tile: 6rem; gap: .6rem; }
+  .genres { --tile: 9rem; }
+  .metres { --tile: 9rem; }
+  .cover { padding: 1.1rem .5rem .9rem .75rem; outline-offset: -6px; }
+  .cover b { font-size: .86rem; }
+  .cover span { font-size: .7rem; }
+  .section-index { order: 2; }
+  .starts ~ .lists, .aside .lists { order: 3; }
+  .group { margin-top: 2.2rem; scroll-margin-top: 3.4rem; }
+  .quick .group { contain-intrinsic-size: auto var(--phone); }
 }
-.catalogue-page .group {
-  scroll-margin-top: 1rem;
-  margin: 2.5rem -.6rem 1rem;   /* the heading's own margin no longer reaches outside */
-  padding-inline: .6rem;        /* room for focus outlines, which containment would clip */
-}
-.catalogue-page .group > h2 { margin-top: 0; }
-.catalogue-page .group > ul.works, .catalogue-page .group > ul.works > li:last-child { margin-bottom: 0; }
-/* First view of a fresh visit: lay out only the groups near the screen (the longest author page
-   has almost 500 works). --n, the works in a group, keeps the reserved height close to true, and
-   jumps are instant since a smooth scroll would aim at estimates. An inline script lifts this when idle. */
-.quick .catalogue-page .group { content-visibility: auto; contain-intrinsic-size: auto calc(4rem + var(--n, 10) * 6.5rem); }
-.quick:has(.catalogue-page .section-index) { scroll-behavior: auto; }
-@media (min-width: 761px) { .quick .catalogue-page .group { contain-intrinsic-size: auto calc(4rem + var(--n, 10) * 5.4rem); } }
 
 .catalogue-home #results:empty, .catalogue-home #ft:empty { display: none; }
 
@@ -142,11 +175,6 @@
 .catalogue-home .library-link:hover { text-decoration: underline; }
 .catalogue-home.search-active .library-link { display: none; }
 .catalogue-home .home-browse { margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem; scroll-margin-top: 1rem; }
-.catalogue-home .library-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 1rem; }
-.catalogue-home .library-heading h2 { font-size: 1.65rem; margin: 0; }
-.catalogue-home .library-heading p { color: var(--mut); font-size: .85rem; margin: 0; }
-.catalogue-home .browse-links { border: 0; margin: .3rem 0 1.8rem; padding: 0; }
-.catalogue-home .author-section h3 { font-size: 1.15rem; font-weight: 600; line-height: 1.6; border-bottom: 1px solid var(--line); margin: 0 0 .35rem; padding-bottom: .35rem; }
 @media (max-width: 760px) {
   .catalogue-home .home-hero { min-height: calc(100svh - 13rem); padding-top: 2.6rem; }
   .catalogue-home .home-title { font-size: clamp(2.45rem, 9vw, 3.6rem); }

@@ -1,9 +1,13 @@
 main{max-width:64rem}
-.pdftop{margin:.2rem 0 1rem}
-.pdfh1{font-size:1.3rem;margin:.3rem 0}
-.pdfbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;color:var(--mut);font-size:.9rem;margin:.5rem 0 0}
-.pdfback{text-decoration:none}
-.pdfstat{margin-left:auto}
+.archive-page .page-head h1{font-size:1.6rem}
+/* One toolbar, in view all the way down the book. */
+.pdfbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:0 1.6rem;background:var(--bg);color:var(--mut);font-size:.95rem;padding:.3rem 0;margin-bottom:.6rem}
+.pdfbar a{display:inline-flex;align-items:center;min-height:44px;color:var(--link);text-decoration:none}
+.pdfbar a:hover{text-decoration:underline}
+.pdfpage{scroll-margin-top:60px}
+@media(max-width:480px){.pdfbar{gap:0 .9rem;font-size:.85rem}}
+.pdfstat{margin-left:auto;white-space:nowrap}
+.pdfzoom{display:flex}
 .pdfzoom button{font-family:inherit;font-size:1rem;line-height:1;min-width:44px;min-height:44px;border:1px solid var(--line);background:none;color:var(--accent);border-radius:6px;cursor:pointer;margin-left:.3rem}
 .pdfzoom button:hover{border-color:var(--accent);background:var(--accent);color:var(--bg)}
 .pdfviewport{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}

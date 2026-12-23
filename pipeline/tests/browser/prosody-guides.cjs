@@ -38,7 +38,7 @@ const base = (process.env.PROSODY_TEST_URL || 'http://localhost:8262/').replace(
     const coverage = await page.evaluate(async base => {
       const parse = text => new DOMParser().parseFromString(text, 'text/html');
       const index = parse(await (await fetch(base + 'chhandas/')).text());
-      const links = Array.from(index.querySelectorAll('.shelf > a'), a => new URL(a.getAttribute('href'), base + 'chhandas/').href);
+      const links = Array.from(index.querySelectorAll('.lists .tile'), a => new URL(a.getAttribute('href'), base + 'chhandas/').href);
       return Promise.all(links.map(async url => {
         const doc = parse(await (await fetch(url)).text());
         const panel = doc.querySelector('details.metre-guide'), example = panel.querySelector('.metre-example a');
@@ -46,7 +46,7 @@ const base = (process.env.PROSODY_TEST_URL || 'http://localhost:8262/').replace(
         const response = await fetch(target.href);
         const source = parse(await response.text());
         return !panel.open && panel.querySelector('summary').textContent === 'यस छन्दबारे र पढ्ने तरिका'
-          && !!doc.querySelector('.prosody-filters') && response.ok
+          && !!doc.querySelector('.listing .row-link') && response.ok
           && (!target.hash || !!source.getElementById(decodeURIComponent(target.hash.slice(1))));
       }));
     }, base);

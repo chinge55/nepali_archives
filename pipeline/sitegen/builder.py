@@ -10,6 +10,7 @@ from .context import BuildContext, BuildStats
 from .layout import PageRenderer
 from .model import load_catalogue
 from .pages.about import write_about_page
+from .pages.author import write_author_pages
 from .pages.authors import write_authors_page
 from .pages.catalogue import write_catalogue_pages
 from .pages.chhanda_tool import write_chhanda_page
@@ -57,6 +58,7 @@ def build(
     )
     write_catalogue_pages(context, page, assets, catalogue)
     write_authors_page(context, page, assets, catalogue)
+    write_author_pages(context, page, assets, catalogue)
     write_prosody_pages(context, page, assets, catalogue)
     write_about_page(context, page, catalogue)
     write_ocr_page(context, page)

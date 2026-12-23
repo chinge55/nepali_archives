@@ -93,8 +93,13 @@ author dir == `author.id`; `text.txt` non-empty in its `script` (Devanagari, or 
   literary text `lang="en"` (site chrome stays Nepali), and treats all-capitals lines such as
   `CANTO ONE` as chapter headings. It is the author's own text — never a translation by others.
 - **Reader introductions**: optional `summary` is reviewed Nepali context, separate from the
-  original text. Without it, the site derives a factual author/genre/collection line.
+  original text. Without it, the page shows no introduction; a factual author/genre/collection
+  line is derived only for the page description and the search index.
   Genre introductions live in `pipeline/sitegen/introductions.py`.
+- **Listing pages** (home, authors, genres, collections, metres): all are built from the shared
+  parts in `pipeline/sitegen/listing.py` (path, page head, rows, search field, index). Change a
+  part there, never on one page alone; the design is described in `DESIGN.md`. A place to enter is
+  a tile, a work to read is a row. The works the home page suggests are `HOME_WORKS` in `config.py`.
 - **Collections** (published anthologies, e.g. सुनको बिहान, लक्ष्मी निबन्ध सङ्ग्रह)
   are NOT made into a work — each member is a standalone work whose description names
   the collection. Don't duplicate a work already in the archive; add the collection
@@ -116,8 +121,11 @@ author dir == `author.id`; `text.txt` non-empty in its `script` (Devanagari, or 
     titles in text.txt should use those keywords to paginate cleanly (a bare ordinal like
     "प्रथम" won't trigger it). Downloads (PDF · EPUB · TXT) live at the bottom of the
     single/सूची page.
-- **PDF reader** (`write_pdf_reader`): any work with `formats.pdf` gets a top "📖 मूल पृष्ठ
-  हेर्नुहोस्" button linking to a dedicated `<work>/pdf/` page — a **pdf.js** viewer that
+- **Top of a work page**: title, one line of facts, the reviewed description, then one row of plain
+  links (`.tools`: read the PDF, download it, and the explanation when enabled), then the text. Nothing else goes
+  above the text; the full download list (every edition, EPUB, TXT) and the metre passages stand below it.
+- **PDF reader** (`write_pdf_reader`): any work with `formats.pdf` gets a "PDF हेर्नुहोस्" link
+  above the text to a dedicated `<work>/pdf/` page — a **pdf.js** viewer that
   renders pages on demand (IntersectionObserver) and fetches only the byte ranges for the
   pages in view (verified: an 11 MB / 378-pp scan paints page 1 after ~1% downloaded). The
   ~1.5 MB library is **vendored** at `assets/pdfjs/` (pinned v3.11.174 legacy UMD; tracked

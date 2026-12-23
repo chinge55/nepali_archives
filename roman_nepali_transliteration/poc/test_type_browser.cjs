@@ -218,7 +218,7 @@ const copy = async p => { await p.click('#copy'); await p.waitForFunction(() => 
     await p.click('#undo'); assert.equal(await output(p),'मेरो ');
   });
   await test('unavailable storage does not prevent typing or copying', async p => {
-    await input(p,'mero naam'); await pause(350);
+    await input(p,'mero naam'); await p.waitForFunction(() => document.querySelector('#out').value); await pause(350);
     assert.match(await p.$eval('#draftstatus',el=>el.textContent),/unavailable/);
     assert.equal(await copy(p),'मेरो नाम ');
   }, async p => {
@@ -227,7 +227,9 @@ const copy = async p => { await p.click('#copy'); await p.waitForFunction(() => 
     });
   });
   await test('malformed saved draft does not crash the tool', async p => {
-    await input(p,'mero '); assert.equal(await output(p),'मेरो ');
+    await input(p,'mero ');
+    await p.waitForFunction(() => document.querySelector('#out').value);  // the rules may still be loading
+    assert.equal(await output(p),'मेरो ');
   }, async p => {
     await p.evaluateOnNewDocument(() => localStorage.setItem('nepaliarchives:type:draft:v1','{bad'));
   });

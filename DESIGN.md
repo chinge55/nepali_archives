@@ -139,19 +139,29 @@ Use whitespace and subtle neutral rules. Keep the page flat and calm.
 
 ## Shapes
 
-Catalogue entries have no enclosing box. Search uses the archive's familiar 9px
+Tiles have 4px corners and a hairline border; rows of works have no enclosing box. Search uses the archive's familiar 9px
 corners; small genre chips use 2px corners. Focus outlines remain conspicuous.
 
 ## Components
 
 - Header: original logo and dark ink on paper, muted navigation, amber active links; the shared masthead and footer retain their outer frame while the theme control remains easy to reach on phones.
 - Search: visible label, paper background, at least 48px height, amber focus outline. The homepage field uses a 64px minimum height, .95rem vertical padding and a 2px amber-muted border for slightly greater prominence.
-- Catalogue entries: wrapping titles, original genre colors, short descriptions and counts.
-- Authors page: the line portraits stand shoulder to shoulder on one rule, each a link to its entry below; authors without a drawing are named beneath. An entry is a portrait standing on the rule (220px, 124px on phones), the name, years marked सन्, one paragraph and links to a few works. An author without a proven likeness is shown by a line of their own writing instead of a face, never by a placeholder.
+- Listing pages (home, authors, genres, collections, metres and each of their members) share one design, built from `pipeline/sitegen/listing.py`:
+  - Head: the path from गृह, the title, one line of facts, a paragraph where there is something to say, then one rule. A collection carries its author's portrait, small.
+  - Two kinds of things to press. A place to enter (author, genre, collection, metre) is a tile: the whole surface is the link, faintly tinted, with the name in link colour and the number of works; it darkens under the pointer or finger. A work to read is a row. The previous and next work, chapter or author use the tile surface too. Tools and paths are plain links.
+  - Author tiles carry the portrait standing on a rule. Genre tiles take their genre colour. A collection is a book: a cover set in type in the colour of its main genre, no image. A metre shows its beat (ऽ long, । short).
+  - Rows: the contents page of a book. Title, dotted leader, then the reading time. Two columns on wide screens, at least 40px high on phones. Search results and the chapters of a long work are the same rows. Every list of works is set this way whatever the genre, titles alone; the reviewed description of a work stands on its own page, in search results and under the few works suggested first.
+  - Tools: a list longer than twenty works has a full-width search field on top of the works it searches and an index of its groups beside it (along the top on phones, where its first item leads back to the field). A shorter list has neither.
+  - The four ways in (लेखक, विधा, सङ्ग्रह, छन्द) link to one another from each of their index pages; on the home page each has its own part.
+  - Numbers in the interface are Devanagari. Reading time is written ३ मिनेट, from ninety minutes in घण्टा.
+- Authors page: the line portraits stand shoulder to shoulder on one rule, each a link to its entry below. An entry is a portrait standing on the rule (220px, 124px on phones), the name, years marked सन्, one paragraph and links to a few works. An author without a proven likeness is shown everywhere by the same drawing, `default.svg`: a reader whose face is behind an open book. The page says that it is a symbol, and the author's own page adds a line of their writing. Never draw an invented face.
+- An author's own page: the shared listing with more at the top. The portrait stands beside the name, years and paragraph; then up to three works to start with, side by side and larger, each with its time and description beneath the title; then genres, and inside each genre the books the works were printed in. The search field stands before the suggestions and stays in view down the list, and matching titles come before hits inside the texts. The genre index stands under the portrait. An author with one to three works shows just those. The authors born before and after close the page.
 - Portraits: our own ink drawings in `assets/authors/`, about 2 KB each, black on a cream cut-out so that they work on both themes. No photographs.
 - Theme toggle: SVG sun/moon within a 44px target on every page; respects saved and system preferences.
 - Navigation: skip-to-content link and active-page indication on every generated page.
-- Reader actions: matching inline SVG book/download icons and at least 44px targets for chapter navigation, downloads and PDF zoom. Enlarged scans pan within their viewer without widening the page; zoom controls indicate their limits.
+- Top of a work or chapter: the shared page head (title; author, genre, collection and metre on one line; the reviewed description), the rule, then one row of plain links on one line: read the PDF, download it, and the explanation. No boxes, icons or menus stand before the text. The full list of downloads, and the passages of a work in several metres, come after it.
+- PDF viewer: the same head, the editions as plain links where there are several, and one toolbar (back to the text, download, page, zoom) that stays in view.
+- Reader actions: at least 44px targets for chapter navigation, downloads and PDF zoom. Enlarged scans pan within their viewer without widening the page; zoom controls indicate their limits.
 - Printing: omit shared navigation, theme and skip controls.
 
 ## Do's and Don'ts
@@ -161,6 +171,6 @@ corners; small genre chips use 2px corners. Focus outlines remain conspicuous.
 - Inherit shared palette tokens so catalogue and reading pages remain coherent.
 - Keep literary source text, routes, downloads and search behavior intact.
 - Keep author → work → chapter ancestry visible in linked breadcrumbs and introductions.
-- On the homepage, keep the hero uncluttered: large heading, factual introduction, prominent search and quiet downward archive link. Put authors, genres and collections below, with counts alongside their sections.
+- On the homepage, keep the hero uncluttered: large heading, factual introduction, prominent search and quiet downward archive link. Below it come three works to start with, then authors, genres, collections and metres as tiles, each part with a link to all of it. The portraits load only when the reader comes near them.
 - Keep the public-domain heritage catalogue distinct from author contributions.
 - Do not replace the archive identity with a different brand palette or masthead.

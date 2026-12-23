@@ -47,14 +47,19 @@ const base = (process.env.PDF_TEST_URL || 'http://localhost:8262/').replace(/\/?
       assert.equal(await page.$eval('#pdfminus', e => e.disabled), true);
     }
     await page.goto(base + 'authors/devkota/munamadan/', { waitUntil: 'networkidle0' });
-    const options = await page.$$eval('.pdf-edition option', nodes => nodes.map(e => e.value));
-    assert.ok(options.length >= 2);
-    assert.equal(await page.$$eval('.pdfacts .action-icon', nodes => nodes.length), 2);
-    assert.doesNotMatch(await page.$eval('.pdfacts', node => node.textContent), /📖|⬇/);
-    const originalDownload = await page.$eval('.pdf-choice-download', e => e.href);
-    await page.select('.pdf-edition', options[1]);
-    assert.equal(await page.$eval('.pdf-choice-view', e => e.getAttribute('href')), options[1]);
-    assert.notEqual(await page.$eval('.pdf-choice-download', e => e.href), originalDownload);
+    assert.match(await page.$eval('.tools a[download]', e => e.href), /\.pdf$/, 'the PDF can be downloaded without opening it');
+    for (const width of [320, 360, 390]) {
+      await page.setViewport({ width, height: 800 });
+      assert.ok(await page.$eval('.tools', e => e.clientHeight) < 60, 'the links above the text stay on one line');
+    }
+    assert.ok(await page.$$eval('.downloads a[download]', nodes => nodes.length) >= 2, 'every edition can be downloaded');
+    await Promise.all([page.waitForNavigation(), page.click('.tools a[href="pdf/"]')]);
+    const editions = 'nav[aria-label="PDF संस्करण"] a', download = '.pdfbar a[download]';
+    const first = await page.$eval(download, e => e.href);
+    assert.equal(await page.$$eval(editions, nodes => nodes.findIndex(e => e.hasAttribute('aria-current'))), 0);
+    await Promise.all([page.waitForNavigation(), page.click(editions + ':not([aria-current])')]);
+    assert.equal(await page.$$eval(editions, nodes => nodes.findIndex(e => e.hasAttribute('aria-current'))), 1);
+    assert.notEqual(await page.$eval(download, e => e.href), first);
     assert.deepEqual(errors, []);
     console.log('PASS: painted scans, desktop/mobile zoom, horizontal pan, zoom limits and edition links');
   } finally {

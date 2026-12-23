@@ -5,8 +5,8 @@ const {gzipSync} = require('node:zlib');
 const puppeteer = require('puppeteer');
 const base = process.env.ARCHIVE_TEST_URL || 'http://127.0.0.1:8262/';
 const pages = [
-  ['', 110000],
-  ['authors/devkota/', 150000],
+  ['', 105000],
+  ['authors/devkota/', 130000],
   ['authors/lekhnath_paudyal/chariko_bilap/', 100000],
 ];
 
@@ -39,6 +39,14 @@ async function measure(browser, path, limit) {
     assert.equal(fonts, 2, 'Expect one variable font per script');
     assert.ok(total <= limit, path + ' exceeded initial byte budget');
     assert.ok(css <= 9600, 'CSS byte budget exceeded');
+    if (!path) {
+      // A visitor who only searches does not pay for the portraits; they come when the reader nears them.
+      const drawings = () => responses.filter(r => r.url().includes('/drawings/')).length;
+      assert.equal(drawings(), 0, 'portraits load before they are near the screen');
+      await page.evaluate(() => document.querySelector('.authors').scrollIntoView({behavior: 'instant'}));
+      await page.waitForFunction(() => [...document.querySelectorAll('.authors img')].every(i => i.complete && i.naturalWidth), {timeout: 5000});
+      assert.ok(drawings() > 0);
+    }
     const reader = path.includes('chariko_bilap');
     assert.ok(js <= (reader ? 5200 : 11000), 'JS byte budget exceeded');
     if (reader) {

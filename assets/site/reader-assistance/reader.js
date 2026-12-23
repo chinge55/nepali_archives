@@ -15,7 +15,7 @@ function button(className, text, label = text) {
 }
 
 const whole = button('ra-whole', wholeLabel);
-document.querySelector('article .page-heading').append(whole);
+document.querySelector('article > .tools').append(whole);
 const passageButtons = [];
 const visibleMargins = new Set();
 function viewport() {

@@ -65,19 +65,6 @@ a{color:var(--link)}
 h1{font-size:2.35rem;line-height:1.25;margin:.7rem 0 .3rem}
 .byline{color:var(--mut);margin:.1rem 0}
 .meta{color:var(--mut);font-size:.85rem;margin:.4rem 0 0}
-.pdfread{display:inline-block;margin:.7rem 0 .1rem;font-size:.9rem;padding:.34rem .85rem;border:1px solid var(--line);border-radius:6px;color:var(--accent);text-decoration:none;transition:background .15s,color .15s,border-color .15s}
-.pdfacts{display:flex;gap:.6rem;flex-wrap:wrap}
-.pdfacts .pdfread{margin:.7rem 0 .1rem}
-.pdf-choice{margin:.8rem 0 1rem;max-width:100%}
-.pdf-choice-controls label{display:block;font-size:.85rem;color:var(--mut)}
-.pdf-edition{display:block;width:100%;max-width:30rem;min-width:0;margin-top:.25rem;
- padding:.45rem .6rem;border:1px solid var(--line);border-radius:6px;
- background:var(--bg);color:var(--fg);font:inherit;font-size:.95rem}
-.pdf-edition:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.pdf-choice-controls[hidden],.pdf-choice-fallback[hidden]{display:none}
-.pdf-choice-fallback{padding-left:1.2rem;font-size:.9rem}
-.pdfread:hover{border-color:var(--accent);background:var(--accent);color:#fff}
-.tochint{color:var(--mut);font-size:.9rem;margin:1.6rem 0 .4rem}
 .toc{margin:.3rem 0 0;padding-left:1.3rem;line-height:2.1;font-size:1.05rem}
 .toc a{color:var(--link);text-decoration:none}
 .toc a:hover{text-decoration:underline}
@@ -102,7 +89,6 @@ h1{font-size:2.35rem;line-height:1.25;margin:.7rem 0 .3rem}
  main,header.site{padding-left:.9rem;padding-right:.9rem}
  .work{line-height:1.85}
  .work.verse .ln{padding-left:1.25em;text-indent:-1.25em}
- .wmeta .chip{display:none}   /* keep list rows one line on phones */
 }
 .work h2.sec{font-size:1.05rem;font-weight:600;color:var(--accent);margin:2.4rem 0 1rem}
 .work .colophon{font-size:.82rem;font-style:italic;color:var(--mut);margin:1.8rem 0 0;opacity:.9}
@@ -119,59 +105,50 @@ h1{font-size:2.35rem;line-height:1.25;margin:.7rem 0 .3rem}
 .toc a{text-decoration:none;margin-right:1rem;white-space:nowrap;display:inline-block}
 /* Book chapter titles can span several lines on narrow screens. */
 ol.toc a{white-space:normal;overflow-wrap:anywhere}
-.home-sec{margin:2.7rem 0}
-.home-sec h2{font-size:1.05rem;color:var(--fg);font-weight:600;border-bottom:2px solid var(--line);padding-bottom:.2rem}
-ul.works{list-style:none;padding:0;margin:1rem 0}
-ul.works li{margin:.15rem 0;padding:0;border-bottom:1px solid var(--line)}
-ul.works li .row-link{display:block;padding:.35rem 0;text-decoration:none;font-size:1.1rem}
-ul.works li .row-link:hover,ul.works li .row-link:focus-visible{background:color-mix(in srgb,var(--accent) 7%,transparent)}
-ul.works li .row-link:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
-ul.works li .r{color:var(--mut);font-size:.82rem;margin-left:.5rem}
-ul.works li .companion-row{display:block;padding:0 0 .45rem 1.4rem;text-decoration:none;font-size:.98rem}
-ul.works li .companion-row::before{content:"↳";color:var(--mut);margin-left:-1.1rem;margin-right:.35rem}
-ul.works li .companion-row:hover,ul.works li .companion-row:focus-visible{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+/* A list of works, or of authors, genres and books, set like the contents page of a book:
+   title, dots, and the reading time or the number of works where the page number would be. */
+.works{list-style:none;margin:0;padding:0}
+.works li{margin:0;padding:0;break-inside:avoid}
+.works .row-link,.toc.works li{display:grid;grid-template-columns:minmax(0,max-content) minmax(1.2rem,1fr) auto;
+ align-items:baseline;column-gap:.5rem;padding:.55rem 0;font-size:1.05rem;line-height:1.6;overflow-wrap:anywhere}
+.works .row-link{color:var(--gc,var(--link));text-decoration:none}
+.works .row-link::after,.toc.works li::after{content:"";order:1;border-bottom:1px dotted var(--mut);opacity:.7}
+.works .row-link:hover,.works .row-link:focus-visible,.companion-row:hover,.companion-row:focus-visible{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.works .row-link:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
+.works .r{display:none}   /* the roman title is there for searching */
+.wmeta{order:2;color:var(--mut);font-size:.82rem;line-height:1.6;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wmeta .scan{margin-right:.5rem;font-size:.72rem}
+.wmeta .chip{color:var(--gc,var(--mut));margin-right:.5rem}
+.works .work-intro,.works .snip{order:3;grid-column:1/-1;max-width:62ch;margin:.1rem 0 .3rem;color:var(--mut);font-size:.9rem;line-height:1.65;text-wrap:pretty}
+.works.two{columns:2;column-gap:2.4rem}
+.two .row-link{padding:.3rem 0;font-size:1rem}
+.companion-row{display:block;padding:0 0 .45rem 1.4rem;text-decoration:none;font-size:.98rem}
+.companion-row::before{content:"↳";color:var(--mut);margin-left:-1.1rem;margin-right:.35rem}
+@media(max-width:760px){.works.two{columns:auto}.two .row-link{padding:.5rem 0}}
+/* The chapters of a long work are its own contents page, numbered. */
+ol.toc{list-style:devanagari}
+.toc.works{list-style:none;counter-reset:c;margin:.4rem 0 1.5rem;font-size:1rem}
+.toc.works li{counter-increment:c;position:relative;grid-template-columns:1.8rem minmax(0,max-content) minmax(1.2rem,1fr) auto;padding:.4rem 0}
+.toc.works li::before{content:counter(c,devanagari);color:var(--mut);font-size:.9rem}
+.toc.works a{margin:0;color:var(--link)}
+.toc.works a::after{content:"";position:absolute;inset:0}
+.toc.works a:hover{text-decoration:underline}
 .lang-tag{display:inline-block;font-size:.74rem;line-height:1.5;padding:0 .45rem;border:1px solid var(--line);border-radius:999px;color:var(--mut);vertical-align:.1em}
 .companion{font-size:.95rem;margin:.4rem 0 0}
 .group h2{font-size:1rem;color:var(--mut);font-weight:600;margin:2rem 0 .25rem;
  text-transform:none;border-bottom:2px solid var(--line);padding-bottom:.2rem}
-.group h2 a,.home-sec h2 a{color:inherit;text-decoration:none}
-.group h2 a:hover,.home-sec h2 a:hover{color:var(--accent)}
+.group h2 a{color:inherit;text-decoration:none}
+.group h2 a:hover{color:var(--accent)}
 .count{color:var(--mut);font-weight:400;font-size:.85rem}
-/* right-floated catalogue bits on work list items: genre chip · reading time · 📖 scan */
-.wmeta{float:right;color:var(--mut);font-size:.72rem;white-space:nowrap;margin-left:.6rem;line-height:2.1}
-.wmeta .chip{border:1px solid var(--line);border-left:3px solid var(--gc,var(--accent));
- border-radius:.3rem;padding:0 .35rem;margin-right:.5rem}
-.wmeta .rt{margin-right:.35rem}
-/* shelves: typographic cover cards (home विधा/सङ्ग्रह sections, /genres/) */
-.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.7rem;margin:1rem 0}
-.card{display:block;text-decoration:none;color:var(--fg);border:1px solid var(--line);
- border-left:4px solid var(--gc,var(--accent));border-radius:.45rem;padding:1rem 1.1rem;
- background:color-mix(in srgb,var(--gc,var(--accent)) 5%,var(--bg))}
-.card b{display:block;font-weight:600;font-size:1.22rem;line-height:1.4;overflow:hidden;text-overflow:ellipsis}
-.card .en{color:var(--mut);font-size:.8rem;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card .n{display:block;color:var(--gc,var(--accent));font-weight:600;font-size:.82rem;margin-top:.35rem}
-.card:hover{border-color:var(--gc,var(--accent));
- background:color-mix(in srgb,var(--gc,var(--accent)) 11%,var(--bg))}
-.home-hero{margin:1.5rem 0 0}
 .home-title{margin:0}
-.tagline-en{color:var(--mut);font-size:.95rem;line-height:1.45;margin:.1rem 0 0}
 .home-discovery{margin-top:2.4rem}
-.home-summary{margin:0 0 .35rem}
 .home-search{margin:0}
 .home-discovery #results:empty,.home-discovery #ft:empty{margin:0}
-.home-browse{margin-top:4rem}
-.home-browse .home-sec{margin:0}
-.home-browse .home-sec+.home-sec{margin-top:4.5rem}
-.home-browse .home-sec h2{margin:0 0 1.2rem}
-.home-browse .shelf,.home-browse ul.works{margin-top:0;margin-bottom:0}
-.home-browse .statlink{margin:3.25rem 0 0}
 .foot-en{margin:.2rem 0 0}
 #q{width:100%;font:inherit;font-size:1.05rem;padding:.75rem .9rem;border:1.5px solid var(--line);
  border-radius:9px;background:var(--bg);color:var(--fg);transition:border-color .15s}
 #q:focus{border-color:var(--accent);outline:none;
  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
-#results li .snip{display:block;color:var(--mut);font-size:.8rem;white-space:nowrap;
- overflow:hidden;text-overflow:ellipsis}
 .hint{color:var(--mut);font-size:.85rem;margin:.4rem 0 0}
 .hint a{color:var(--accent);text-decoration:none;margin-right:.8rem}
 /* full-text (in-poem) search results */
@@ -196,8 +173,7 @@ body{transition:background-color .25s ease,color .25s ease}
  a{transition:color .15s ease}
  nav a,.themebtn{transition:color .15s ease,background-color .15s ease,transform .06s ease}
  nav a:active,.themebtn:active{transform:translateY(1px)}
- ul.works li .row-link,ul.ftlist li .ftlink{transition:background-color .15s ease}
- .card{transition:background-color .15s ease,border-color .15s ease}
+ .works .row-link,ul.ftlist li .ftlink{transition:background-color .15s ease}
  main{animation:fade .35s ease both}
  .prog{transition:width .12s linear}
  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -211,7 +187,7 @@ body{transition:background-color .25s ease,color .25s ease}
 .aboutcall a{font-weight:600;text-decoration:none}
 .aboutcall a:hover{text-decoration:underline}
 @media print{
- header.site,footer.site,.crumb,.seqnav,.downloads,.toc{display:none}
+ header.site,footer.site,.crumb,.tools,.seqnav,.downloads,.toc{display:none}
  body{font-size:12pt;color:#000;background:#fff}
  main{max-width:none}
  a{color:#000;text-decoration:none}
@@ -220,19 +196,14 @@ body{transition:background-color .25s ease,color .25s ease}
 
 /* Catalogue introductions are editorial context, outside the preserved text. */
 .work-intro{display:block;color:var(--mut);font-size:.95rem;line-height:1.65;margin:.7rem 0}
-ul.works .work-intro{clear:both;font-size:.82rem;margin:.2rem 0 .35rem}
 .genre-intro{color:var(--mut);line-height:1.7;max-width:38rem}
-.genre-shelf{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
-.card-intro{display:block;font-size:.85rem;line-height:1.65;color:var(--mut);margin:.5rem 0}
-.browse-links{display:flex;gap:.5rem 1.2rem;flex-wrap:wrap;margin:1rem 0}
-.browse-links a{margin:0;padding:0;color:var(--link)}
 
 /* Retain the source spaces, but keep long printed indents within the viewport. */
 .work.verse .ln .indent{display:inline-block;max-width:45%;overflow:hidden;
  white-space:pre;vertical-align:bottom;text-indent:0}
 
 /* Reviewed metre tags and static discovery. */
-.prosody-details{font-size:.8rem;color:var(--mut);margin:.7rem 0}.prosody-details summary{cursor:pointer;min-height:36px;align-content:center}.prosody-details p{margin:.3rem 0}.prosody-details ul{padding-left:1.3rem}.prosody-note,.prosody-passages{font-size:.8rem;color:var(--mut)}.prosody-passages{margin:.1rem 0 .8rem}.prosody-filters{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;margin:1rem 0}.prosody-filters label{display:flex;align-items:center;gap:.5rem;font-size:.8rem;min-width:0}.prosody-filters select,.prosody-filters #q{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:.35rem;padding:.4rem .6rem;min-height:44px;max-width:100%}.prosody-filters .search-label{flex:1;min-width:min(15rem,100%)}.prosody-filters #q{width:100%}.work [id^=chhanda-]{scroll-margin-top:5rem}
+.prosody-details{font-size:.8rem;color:var(--mut);margin:.7rem 0}.prosody-details summary{cursor:pointer;min-height:36px;align-content:center}.prosody-details p{margin:.3rem 0}.prosody-details ul{padding-left:1.3rem}.prosody-passages{font-size:.8rem;color:var(--mut)}.prosody-passages{margin:.1rem 0 .8rem}.work [id^=chhanda-]{scroll-margin-top:5rem}
 .metre-guide{margin:1rem 0;border-block:1px solid var(--line);font-size:.9rem}
 .metre-guide>summary{cursor:pointer;min-height:44px;align-content:center;padding:.45rem 0;color:var(--link)}
 .metre-guide-body{padding:.2rem 0 1rem;line-height:1.8;overflow-wrap:anywhere}
@@ -249,4 +220,3 @@ ul.works .work-intro{clear:both;font-size:.82rem;margin:.2rem 0 .35rem}
 .metre-reading{font-size:.85rem}
 .reading-divider{color:var(--accent)}
 .work [id^=chhanda-]:target{background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:.15rem}
-.prosody-filters select,.prosody-filters #q{font-size:1rem}.prosody-filters #q{min-width:0}

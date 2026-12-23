@@ -89,7 +89,7 @@ class ProsodyGuideTests(unittest.TestCase):
 
     def test_guide_copy_is_escaped(self):
         guide = copy.deepcopy(self.guides["malini"])
-        guide["description"] = '<script>alert("copy")</script>'
+        guide["structure"] = '<script>alert("copy")</script>'
         rendered = metre_guide("malini", self.metres["malini"], guide,
                                SimpleNamespace(records=[], extras={}))
         self.assertIn("&lt;script&gt;", rendered)

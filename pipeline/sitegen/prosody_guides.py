@@ -97,6 +97,6 @@ def metre_guide(identifier, metre, guide, catalogue):
               if metre.get("writer") else "")
     return ('<details class="metre-guide" id="chhanda-parichaya">'
             '<summary>यस छन्दबारे र पढ्ने तरिका</summary><div class="metre-guide-body">'
-            f'<p>{esc(guide["description"])}</p><p><b>बनोट:</b> {esc(guide["structure"])}</p>'
+            f'<p><b>बनोट:</b> {esc(guide["structure"])}</p>'
             f'{patterns}{legend}<h3>कसरी पढ्ने?</h3><ul>{reading}</ul>'
             f'{_example_html(identifier, guide, catalogue)}{sources}{writer}</div></details>')

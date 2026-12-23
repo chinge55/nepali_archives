@@ -11,6 +11,7 @@ import shutil
 
 from ..assets import asset_version
 from ..config import SITE_NAME
+from ..listing import trail
 
 ENGINE_FILES = ["kundali.mjs", "areas.mjs", "angas.mjs", "sky.mjs", "bs-core.mjs", "vendor/astronomy.mjs", "data/bs-months.json"]
 PAGE_FILES = ["app.js", "explain.js", "places.json", "kundali.css"]
@@ -101,8 +102,7 @@ def write_kundali_page(context, page):
     # be neither focused nor submitted, so a form pressed before then, with
     # scripts off, or after a failed load can never be sent natively and put
     # birth details in a URL. A failed load says so instead of waiting forever.
-    body = f"""<p class="k-crumb"><a href="../patro/">← आजको पात्रो</a></p>
-<h1 class="k-h">चिना</h1>
+    body = f"""{trail(("../", "गृह"), ("../patro/", "आजको पात्रो"))}<h1 class="k-h">चिना</h1>
 <div id="kundali"{endpoint_attr}>
 <noscript><p class="k-nojs">चिना लेख्न यो पृष्ठमा JavaScript चाहिन्छ।</p></noscript>
 <p class="k-fail" id="k-fail" role="alert" hidden>चिना लेख्ने पृष्ठ पूरा खुल्न सकेन। इन्टरनेट जडान जाँचेर पृष्ठ फेरि खोल्नुहोस्।</p>

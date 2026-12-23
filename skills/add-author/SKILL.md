@@ -66,8 +66,8 @@ never content words (राम्, फूल stay).
   sources that you opened, or the author's own book. Leave out what the sources dispute,
   or say plainly that they differ; no praise ("best known", "first", "leading"). Let
   somebody who did not write the paragraph try to prove it wrong.
-- Choose up to three works in `AUTHOR_WORKS` and, with a drawing, the short name in
-  `AUTHOR_SHORT` (both in `pipeline/sitegen/config.py`).
+- Choose up to three works in `AUTHOR_WORKS` and the short name in `AUTHOR_SHORT`
+  (both in `pipeline/sitegen/config.py`).
 - **Drawing — only from a proven likeness.** A photograph counts when independent
   publishers name the person in it. Draw our own line portrait from it and save it as
   `assets/authors/<author_id>.svg`: `viewBox="0 0 100 120"`, black lines on a cream
@@ -75,8 +75,9 @@ never content words (राम्, फूल stay).
   Compare it with the photograph side by side. Never publish the photograph itself.
 - Draw from the cleanest print you can find and look for a second one: stains and
   retouching on a poor copy turn into moustaches and shadows in the ink.
-- Without such a photograph there is no face: put a line or two of the author's own
-  writing, copied exactly from the archive's text, in `AUTHOR_LINES`. A traditional
+- Without such a photograph, never invent a face. The site shows `default.svg`, a reader
+  behind an open book, by itself; put a line or two of the author's own writing, copied
+  exactly from the archive's text, in `AUTHOR_LINES` for their own page. A traditional
   picture may be used only if its origin is known, and then `DRAWING_ORIGINS` must
   say on the page that it is not from life.
 - List the sources of both in `assets/authors/README.md` under `## <author_id>`.
