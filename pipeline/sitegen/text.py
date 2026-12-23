@@ -39,6 +39,14 @@ CHAPTER_RE = re.compile(
     r"काण्ड|सर्ग|सगैँ|अध्याय|विश्राम|विश्वाम|परिच्छेद|अङ्क|उल्लास|खण्ड|"
     r"सोपान|परिशिष्ट|विचार|अघिल्लो आधा|पछिल्लो आधा|CANTO|Canto"
 )
+# A closing line names the part it ends, as in "पहिलो अङ्क तमाम" or "इति पैह्लो अध्याय समाप्त भो."
+# Joined act names (प्रथमोंक, पञ्चमोङ्क, सप्तमोऽङ्कः) and their interludes (षष्ठोङ्कको प्रवेशक).
+_ACT_RE = re.compile(r"ोऽ?(?:ङ्क|ंक)(?:ः|को [बव]िष्कम्भक|को प्रवेशक)?$")
+_NUMBER_WORDS = (
+    "एक", "दुई", "तीन", "चार", "पाँच", "छ", "सात", "आठ", "नौ", "दश", "एघार", "बाह्र", "तेह्र", "चौध",
+    "पन्ध्र", "सोह्र", "सत्र", "अठार", "उन्नाइस", "बीस",
+)
+_CLOSING_RE = re.compile(r"^इति(?:\s|$)|(?:तमाम|समाप्त|सकियो)(?:\s+(?:भयो|भो))?\s*[।.]?$")
 DEVNUM = str.maketrans("0123456789", "०१२३४५६७८९")
 
 
@@ -118,6 +126,51 @@ def work_html(text: str, verse: bool, *, drama: bool = False, line_anchors: dict
     return "\n".join(output)
 
 
+def _numbered_chapters(blocks: list[str]) -> list[tuple[str, str]] | None:
+    """Split at chapters headed only by a number, when the printed run is complete from one."""
+    for names, label in [
+        ([devnum(n) for n in range(1, 200)], "भाग {}"), (list(_NUMBER_WORDS), "{}"),
+    ]:
+        starts = [index for index, block in enumerate(blocks) if block.strip() in names]
+        if len(starts) < 3 or [blocks[i].strip() for i in starts] != names[: len(starts)]:
+            continue
+        pages = [
+            (label.format(blocks[start].strip()), "\n\n".join(blocks[start + 1 : end]))
+            for start, end in zip(starts, starts[1:] + [len(blocks)])
+        ]
+        front = blocks[: starts[0]]
+        if front and is_heading(front[0]):
+            pages.insert(0, (front[0], "\n\n".join(front[1:])))
+        elif front:
+            pages[0] = (pages[0][0], "\n\n".join(front) + "\n\n" + pages[0][1])
+        return pages
+    return None
+
+
+def _split_by_numbers(label: str, blocks: list[str]) -> list[tuple[str, str]]:
+    """Divide a chapter too large for one page at its printed section numbers."""
+    starts = [i for i, block in enumerate(blocks) if re.fullmatch(r"[०-९]{1,3}", block.strip())]
+    if sum(map(len, blocks)) <= 150000 or len(starts) < 3:
+        return [(label, "\n\n".join(blocks))]
+    groups: list[list[int]] = [[starts[0]]]
+    for start, end in zip(starts, starts[1:] + [len(blocks)]):
+        if start != groups[-1][0] and sum(map(len, blocks[groups[-1][0] : end])) > 60000:
+            groups.append([start])
+        elif start != groups[-1][-1]:
+            groups[-1].append(start)
+    if len(groups) > 1 and sum(map(len, blocks[groups[-1][0] :])) < 15000:
+        last_group = groups.pop()
+        groups[-1] += last_group
+    pages = []
+    for index, group in enumerate(groups):
+        begin = 0 if index == 0 else group[0]
+        end = groups[index + 1][0] if index + 1 < len(groups) else len(blocks)
+        first, last = blocks[group[0]].strip(), blocks[group[-1]].strip()
+        numbers = first if len(group) == 1 else f"{first}–{last}"
+        pages.append((f"{label} {numbers}", "\n\n".join(blocks[begin:end])))
+    return pages
+
+
 def _split_work(
     text: str, balance: bool = False, latin: bool = False
 ) -> list[tuple[str, str]] | None:
@@ -128,37 +181,44 @@ def _split_work(
         first = block.split("\n", 1)[0].strip()
         return (
             len(block.splitlines()) <= 2
-            and is_heading(first)
-            and not re.match(r"^इति(?:\s|$)", first)
-            and bool(CHAPTER_RE.search(first))
+            and is_heading(re.sub(r"^\[(.+)\]$", r"\1", first))
+            and not _CLOSING_RE.search(first)
+            and bool(CHAPTER_RE.search(first) or _ACT_RE.search(first))
         )
+
+    def untitled_label(opening: list[str]) -> str:
+        """Name an opening with no heading of its own from its closing line or first inner heading."""
+        ending = re.sub(r"^इति\s+", "", opening[-1].strip())
+        name = _CLOSING_RE.sub("", ending).strip()
+        named = name != ending and "\n" not in name and CHAPTER_RE.search(name)
+        if named:
+            return name
+        inner = (b for b in opening if is_heading(b, latin) and not re.match(r"\s*[-–—(\[]", b))
+        return next(inner, "आरम्भ")
 
     indexes = [index for index, block in enumerate(blocks) if is_chapter(block)]
     if len(indexes) >= 2 and len(text) > 8000:
         front = blocks[: indexes[0]]
         bounds = indexes + [len(blocks)]
         pages: list[tuple[str, str]] = []
-        if (
-            front
-            and len("\n\n".join(front)) > 400
-            and is_heading(front[0].split("\n", 1)[0].strip(), latin)
-        ):
-            pages.append(
-                (front[0].replace("\n", " — "), "\n\n".join(front[1:]))
-            )
+        if front and len("\n\n".join(front)) > 400:
+            if is_heading(front[0].split("\n", 1)[0].strip(), latin):
+                pages.append(
+                    (front[0].replace("\n", " — "), "\n\n".join(front[1:]))
+                )
+            else:
+                pages.append((untitled_label(front), "\n\n".join(front)))
             front = []
         for page_index, start in enumerate(indexes):
             body_blocks = blocks[start + 1 : bounds[page_index + 1]]
             if page_index == 0 and front:
                 body_blocks = front + body_blocks
-            pages.append(
-                (
-                    blocks[start].replace("\n", " — "),
-                    "\n\n".join(body_blocks),
-                )
-            )
+            pages += _split_by_numbers(blocks[start].replace("\n", " — "), body_blocks)
         return pages
     if balance:
+        numbered = _numbered_chapters(blocks)
+        if numbered:
+            return numbered
         target = 20000
         pages = []
         current: list[str] = []
