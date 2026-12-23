@@ -1,0 +1,72 @@
+{
+ "ground": "#f49c8e",
+ "title": {
+  "box": [26, 18, 320],
+  "size": 82,
+  "align": "left",
+  "color": "#24102b"
+ },
+ "author": {
+  "box": [300, 652, 184],
+  "size": 27,
+  "align": "right",
+  "color": "#d6ede3"
+ },
+ "about": "शीर्षक निबन्धको तुलेगाँडो आफ्नो घाँटीको गाँड गलबन्दीले छोपूँ कि नछोपूँ भन्ने दोधारमा पर्छ, र उसकै आँखाबाट धर्म, डिग्री र आदर्शले छोपिएका ठूलाबडाका दोष पनि देखिन थाल्छन्। आलु, चुरोट, टाउको र साँढेजस्ता विषयका अरू निबन्धले मान्छेको धाक, कमजोरी र स्वार्थको खिल्ली उडाउँछन्, र लेखक आफूलाई पनि छोड्दैनन्।",
+ "about_en": "In the title essay a man with a goitre cannot decide whether to hide it under a scarf, and through his eyes we begin to see what respectable people hide under religion, degrees and high ideals. The other essays, on potatoes, cigarettes, heads, bulls and more, laugh at human boasting, weakness and self-interest, and the author does not spare himself.",
+ "line": "ऐनाको गाँडले प्रश्न गर्छ– के गाँडको समस्या गलबन्दीले समाधान हुन्छ ?",
+ "from": "bhairav_aryal/galabandi",
+ "evidence": [
+  {
+   "shown": "A man alone with his own face in the mirror. People have begun to call him mad, he doubts himself, and he goes home to look",
+   "quote": "ऊ आफैँलाई शङ्का लाग्छ, घरमा पुगी ऐना हेर्छ",
+   "from": "bhairav_aryal/galabandi"
+  },
+  {
+   "shown": "The reflection, bare-necked and with its mouth open, asking its question: in the essay it is the swelling in the mirror that speaks",
+   "quote": "ऐनाको गाँडले प्रश्न गर्छ– के गाँडको समस्या गलबन्दीले समाधान हुन्छ ?",
+   "from": "bhairav_aryal/galabandi"
+  },
+  {
+   "shown": "The man himself, wrapping himself in the scarf as he answers that science has made more scarves for hiding than knives for cutting",
+   "quote": "ऊ गलबन्दी ओढ्दै जबाफ दिन्छ– विज्ञानले चिर्ने चक्कुभन्द छोप्ने गलबन्दी धेरै बनाएको छ ।",
+   "from": "bhairav_aryal/galabandi"
+  },
+  {
+   "shown": "The size of the goitre, exaggerated as the essay exaggerates it: put on the scales it would weigh as much as the rest of him. His name, तुलेगाँडो, comes from this",
+   "quote": "तुलामा राखेर जोख्ने हो भने जीउ जति धार्नीको छ, त्यति नै धार्नीको थियो उसको गाँड ।",
+   "from": "bhairav_aryal/galabandi"
+  },
+  {
+   "shown": "The bright, many-coloured scarf, and what nobody can tell is under it",
+   "quote": "अनि कसले भन्न सक्छ रङ्गीचङ्गी गलबन्दीभित्र जाँडको पुङ्गोजस्तो एउटा कुहिएको गाँड पनि छ ।",
+   "from": "bhairav_aryal/galabandi"
+  },
+  {
+   "shown": "The scarf bulging as far forward as the swelling in the mirror. In the essay this is said of respectable people whose goitre is not of flesh but of wrongdoing",
+   "quote": "जजसको ठूलो गलबन्दी छ तिनको गाँड पनि ठूलै हुन्छ",
+   "from": "bhairav_aryal/galabandi"
+  },
+  {
+   "shown": "The two sides that pull at one scarf: what is true, and the ideal that covers it",
+   "quote": "गाँड यथार्थ हो, गलबन्दी त त्यसलाई छोप्ने आदर्श मात्रै ।",
+   "from": "bhairav_aryal/galabandi"
+  },
+  {
+   "shown": "The pull to have the scarf off: earlier in the essay he does throw it away and walks through the bazaar with his neck bare",
+   "quote": "ऊ गलबन्दी फ्याँकिदिन्छ, गाँड हल्लाउँदै बजार घुम्छ ।",
+   "from": "bhairav_aryal/galabandi"
+  },
+  {
+   "shown": "The man's small smile. It comes earlier in the essay, when he grins at the thought that hiding the goitre is all it takes to be a fine young man",
+   "quote": "गलबन्दीले गाँड छोप्न सकेमा तन्नेरी हुन अरू केही चाहिँदैन । तुलेगाँडो ङिसिक्क हाँस्छ ।",
+   "from": "bhairav_aryal/galabandi"
+  },
+  {
+   "shown": "A mirror as the place where a man meets himself: it comes back in another essay of the book, whose speaker wakes from his dream of a new model of human being and is pleased with his old face",
+   "quote": "झटपट उठेर आङ तान्दै ऐनाअघिल्तिर उभिएँ, आफ्नो अनुहार आफैँले म्वाइँ खाऊँ जस्तो राम्रो लाग्यो ।",
+   "from": "bhairav_aryal/manchhe_model_1967"
+  }
+ ],
+ "choices": "Not in the text: (1) The reflection moves on its own and drags the scarf into the mirror. In the essay the swelling in the mirror only asks its question; the tug of war is a picture of the man's divided mind, since he throws the scarf away and later puts it on again. (2) The smile is moved: in the essay he grins earlier, at the first thought of a scarf, and nothing is said of his face as he answers the mirror. (3) The hand laid on the scarf as if to say there is nothing to hide, the sideways look, and both faces. The man is the character तुलेगाँडो and portrays no real person; the author's portrait is not used. (4) The colours and stripes of the scarf; the essay says only that such scarves are many-coloured, and that the one his wife offers him is pashmina. (5) The yellow frame of the mirror and the bare rose-coloured wall. (6) Dress and hair are not described in the essay: a dark coat over a white shirt and combed-back hair are a plain choice for a man who goes to job interviews in the Nepal of the 1960s. (7) The bandage which the hospital ties over the goitre shortly before the mirror scene is left out, so that the swelling itself can be seen. The joke of the essay, and of the cover, is on hiding and not on the illness."
+}

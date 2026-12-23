@@ -1,0 +1,52 @@
+{
+ "ground": "#f3dfa0",
+ "title": {
+  "box": [88, 14, 300],
+  "size": 60,
+  "align": "left",
+  "color": "#14203d"
+ },
+ "author": {
+  "box": [88, 635, 300],
+  "size": 28,
+  "align": "left",
+  "color": "#14203d"
+ },
+ "about": "यस कविताले कारिन्दाको एक दिन, उठेदेखि लम्पसार परुन्जेल, पूरा वाक्यमा होइन, छोटा-छोटा शब्दमा सुनाउँछ: दगुराइ, लेखाइ, ‘हस् हजूर’, अनि ‘ऐजन ऐजन’। यस सङ्ग्रहबाट अभिलेखमा अहिले यही एउटा सानो कविता मात्र छ।",
+ "about_en": "A clerk's whole day told in clipped single words: get up, eat, run, sit and scribble, 'yes sir', trudge, lie down, ditto, ditto. The archive holds only this one very short poem from the collection.",
+ "line": "दुगुर् दुगुर्",
+ "from": "bhairav_aryal/karindako_dinacharya",
+ "evidence": [
+  {
+   "shown": "The clerk runs, one knee up and one foot pushing off, his coat tails flying",
+   "quote": "दुगुर् दुगुर्",
+   "from": "bhairav_aryal/karindako_dinacharya"
+  },
+  {
+   "shown": "Drops of sweat thrown back from his head as he pants along",
+   "quote": "स्वाँ-स्वाँ",
+   "from": "bhairav_aryal/karindako_dinacharya"
+  },
+  {
+   "shown": "The pen in his hand, scrawling on the very line he runs along",
+   "quote": "बस् घस्",
+   "from": "bhairav_aryal/karindako_dinacharya"
+  },
+  {
+   "shown": "His back bent low and one hand at his cap, as before a superior",
+   "quote": "हस् हजूर",
+   "from": "bhairav_aryal/karindako_dinacharya"
+  },
+  {
+   "shown": "The heavy-lidded, tired eye with a bag under it",
+   "quote": "स्याँ-स्याँ",
+   "from": "bhairav_aryal/karindako_dinacharya"
+  },
+  {
+   "shown": "The ruled register page on which every row holds the same scrawl, as an office register writes ऐजन (ditto) for an entry repeated",
+   "quote": "ऐजन ऐजन लम्पसार ।",
+   "from": "bhairav_aryal/karindako_dinacharya"
+  }
+ ],
+ "choices": "The poem names actions only and describes no person. The clerk's face, moustache and build are invented and are not a portrait of the author. In the poem he runs, sits to scribble and says 'yes sir' one after another; doing all of it at once, on a giant register page whose line he both writes and runs along, is the drawing's own idea. घस् is taken as scribbling with a pen. The register, the pen, the sweat and the hand at the cap are additions that make the short words visible; the scrawl in the rows is not writing and says nothing. The coat, tunic, trousers and black cap follow the usual dress of men in Nepali offices in the 1960s and 1970s; the poem mentions no clothes. The getting up, the meal, the vegetables and tobacco, the line पापाको संसार and the lying down at the end are not shown."
+}

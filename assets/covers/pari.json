@@ -1,0 +1,66 @@
+{
+ "ground": "#24102f",
+ "title": {
+  "box": [34, 18, 220],
+  "size": 74,
+  "align": "left",
+  "color": "#f7f2fb"
+ },
+ "author": {
+  "box": [215, 656, 260],
+  "size": 27,
+  "align": "right",
+  "color": "#f7f2fb"
+ },
+ "about": "‘रजनी’ कवितामा ताराबुट्टे नीलो सारी लगाएकी रात स्वर्गबाट ओर्लन्छिन् र कडा जगत्मा कोमल जादू छाउँछ। सङ्ग्रहका अरू कवितामा साँझकी अप्सरा, वनकी छोरी र जादूको बगैँचामा नाच्ने परीहरू भेटिन्छन्; कतै निराशा छ, कतै पत्थरलाई सोधिएका प्रश्न, कतै धैर्य, आशा र बिहानको गान। ‘परी’ शीर्षकको कविता यस अभिलेखमा छैन।",
+ "about_en": "In the poem Rajani, Night comes down from heaven in a blue sari worked with stars, and a gentle magic settles on a hard world. The other poems meet an apsara at sunset, a daughter of the forest and fairies dancing in a magic garden; some speak of despair or put questions to a stone, others of patience, hope and the song of morning. The archive holds no poem called परी.",
+ "line": "कडा जगत्मा कोमल जादू, / जीवन फूल निदायो;",
+ "from": "devkota/rajani",
+ "evidence": [
+  {
+   "shown": "Night as a woman in a blue sari worked with stars, coming down from heaven",
+   "quote": "ताराबुट्टे सारी निलोमा / चन्द्रफूल लगाई / स्वर्गदेखि वर्लिन् रजनी / जगत् प्रसन्न गराई ।",
+   "from": "devkota/rajani"
+  },
+  {
+   "shown": "The moon-flower in her hair",
+   "quote": "चन्द्रफूल लगाई",
+   "from": "devkota/rajani"
+  },
+  {
+   "shown": "The end of her sari spreading out as the night over the world",
+   "quote": "कल्पनाले शृङ्गार लिई / जब छाइन् संसार,",
+   "from": "devkota/rajani"
+  },
+  {
+   "shown": "The sharp stones, and the gentle hand among them",
+   "quote": "कडा जगत्मा कोमल जादू,",
+   "from": "devkota/rajani"
+  },
+  {
+   "shown": "The closed flower, asleep, with her open hand behind it",
+   "quote": "जीवन फूल निदायो;",
+   "from": "devkota/rajani"
+  },
+  {
+   "shown": "The calm pale light in front of her",
+   "quote": "मोहनीमा शान्त उज्यालो",
+   "from": "devkota/rajani"
+  },
+  {
+   "shown": "Her lowered eyes and her smile, taken from the apsara who comes down at sunset in another poem of the book",
+   "quote": "नजर-झुकेकी, … हाँसिरहेकी",
+   "from": "devkota/apsara"
+  }
+ ],
+ "choices": [
+  "None of the poems of this book in the archive is called परी. The cover takes Night from the poem Rajani. That poem does not call her a fairy; fairies are named in another poem, जादूको वाग, where they dance to the sound of a waterfall.",
+  "The poem gives Night a blue sari worked with stars and a moon-flower. That the end of the sari is the sky itself, and that she draws it down with one hand, is imagined.",
+  "The poem says only that the flower, life, fell asleep. The flower growing between stones and her open hand sheltering it from behind are imagined; the kind of flower is not named. She is not picking it.",
+  "The hard world is shown as sharp stones. The poem calls the world hard but names no stones.",
+  "The moon-flower is drawn as a white flower with a crescent in its heart. The poem gives only its name. The poem does not say where she wears the moon-flower; the hair is imagined.",
+  "Her face, brown skin, tied hair, bare feet, dark short-sleeved blouse, the gold border of the sari and the few gold ornaments are not described in the poem. She is no real person.",
+  "Her lowered eyes and smile come from another poem, अप्सरा. That apsara has wings and roses in her hair; Night has neither.",
+  "The colours are chosen for the drawing: blue for the sari as the poem says, plum for the night, lilac for the calm light."
+ ]
+}

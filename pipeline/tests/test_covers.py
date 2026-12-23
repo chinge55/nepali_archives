@@ -67,6 +67,19 @@ class CoverTests(unittest.TestCase):
                     self.assertGreaterEqual(record[part]["size"], smallest)
                     self.assertRegex(record[part]["color"], r"^#[0-9a-f]{3,6}$")
 
+    def test_the_title_can_be_read_before_the_drawing_arrives(self):
+        def light(color):
+            color = color.lstrip("#")
+            if len(color) == 3:
+                color = "".join(c * 2 for c in color)
+            parts = [int(color[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+            parts = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in parts]
+            return 0.2126 * parts[0] + 0.7152 * parts[1] + 0.0722 * parts[2]
+        for slug, record in RECORDS.items():
+            dark, bright = sorted((light(record["ground"]), light(record["title"]["color"])))
+            with self.subTest(slug):
+                self.assertGreaterEqual((bright + 0.05) / (dark + 0.05), 3)
+
     def test_a_book_without_a_drawing_keeps_a_cover_set_in_type(self):
         covers = Covers(ROOT)
         self.assertNotIn("<img", covers.html("no_such_book", "नाम", "लेखक", "../"))
@@ -74,6 +87,17 @@ class CoverTests(unittest.TestCase):
         self.assertIn('src="../covers/naso.svg?v=', drawn)
         self.assertIn('loading="lazy"', drawn)
         self.assertIn(">नासो</b>", drawn)
+
+    def test_a_bracket_of_ours_is_not_part_of_the_title_on_the_cover(self):
+        drawn = Covers(ROOT).html("bhikhari_kabitasanggrah", "भिखारी (कवितासङ्ग्रह)", "लेखक", "../")
+        self.assertIn(">भिखारी</b>", drawn)
+
+    def test_a_record_may_word_the_author_line_itself(self):
+        covers = Covers(ROOT)
+        covers.records["naso"] = {**covers.records["naso"], "by": "मैनालीको एउटा कथा"}
+        drawn = covers.html("naso", "नासो", "गुरुप्रसाद मैनाली", "../")
+        self.assertIn(">मैनालीको एउटा कथा</span>", drawn)
+        self.assertNotIn("गुरुप्रसाद मैनाली", drawn)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,67 @@
+{
+ "ground": "#fff1d8",
+ "title": {
+  "box": [95, 592, 320],
+  "size": 64,
+  "align": "center",
+  "color": "#172440"
+ },
+ "author": {
+  "box": [95, 662, 320],
+  "size": 27,
+  "align": "center",
+  "color": "#172440"
+ },
+ "about": "‘गौंथलीको गुँड’ कथामा एक जना मास्टर रिसको झोँकमा आफ्नो कोठाको गौंथलीको गुँड उखेलेर झ्यालबाहिर फाल्छ; पछुताएर फर्कँदा फुल फुटिसकेका हुन्छन्। अरू कथामा छोरो केही महिनामै मर्छ भन्ने थाहा पाएर पनि त्यो कुरा छोराकी आमालाई भन्न नसक्ने बाबु, भोका जहान र देशको बीचमा छटपटिने युवक, र आफ्नो गर्भाशय सरकारलाई दिनुपर्ने भविष्यकी नारी भेटिन्छन्।",
+ "about_en": "In the title story a schoolteacher, in a fit of temper, tears the swallows' nest out of his room and throws it from the window; when he comes back sorry, the eggs are already broken. In the other stories we meet a father who learns that his small son will die within months and cannot tell the mother, a young man torn between his hungry family and his country, and a woman of the future who must give up her womb to the state.",
+ "line": "कसैको बनिसकेको घर भत्काएर ऊ दानी भई आफ्नो दानको मोलतोल गरिरहेथ्यो ! छि !",
+ "from": "shankar_lamichhane/gaunthaliko_gud",
+ "evidence": [
+  {
+   "shown": "The torn-out nest with two broken eggs in it, and pieces of the broken glass vase lying around",
+   "quote": "बारीमा पुगेर देख्यो– फूलदानका काँचका टुक्राका साथै गुँड फालिएको र त्यसमा चराका फुटेका दुई फुल !",
+   "from": "shankar_lamichhane/gaunthaliko_gud"
+  },
+  {
+   "shown": "The swallows wheeling just above it with open beaks",
+   "quote": "त्यसैमाथि कावा खाइरहेका गौंथली र तिनको एकनासे चिरबिर !",
+   "from": "shankar_lamichhane/gaunthaliko_gud"
+  },
+  {
+   "shown": "Two swallows, the pair that lived in his room",
+   "quote": "देख्यो, कोठामा उही दुई चरी रङमगिएका छन् ।",
+   "from": "shankar_lamichhane/gaunthaliko_gud"
+  },
+  {
+   "shown": "The man's two hands, stopping short of the nest: the hands that tore it out",
+   "quote": "जुरूक्क उठेर पहिले चरा भगायो अनि मेच तानेर गुँड उखेल्दै झ्यालबाहिर बगैंचामा हुत्याइदियो ।",
+   "from": "shankar_lamichhane/gaunthaliko_gud"
+  },
+  {
+   "shown": "The tear",
+   "quote": "उसका आँखामा आँसु छचल्किए ।",
+   "from": "shankar_lamichhane/gaunthaliko_gud"
+  },
+  {
+   "shown": "The tear in the same colour as the glass: he cannot tell what he is crying for",
+   "quote": "त्यस बेला बुझ्न सकिएन यो आँसु केको निम्ति थियो– फूलदान अथवा अनाथालय अथवा गौंथली अथवा तिनको गुँड र बच्चा !",
+   "from": "shankar_lamichhane/gaunthaliko_gud"
+  },
+  {
+   "shown": "The shirt he went out in, and the hot red ground of a burning midday",
+   "quote": "कमिज, सुरुवाल र चप्पलमा यो दिउँसो टन्टलापुर घाममा जाने पो कहाँ ?",
+   "from": "shankar_lamichhane/gaunthaliko_gud"
+  },
+  {
+   "shown": "The nest made of lumps of mud",
+   "quote": "चुच्चोमा माटो ओसार्दै दलिनको कापमा जम्मा गरेको देख्ता उसले रबर्ट ब्रुसको कथा सम्झेको उसलाई अहिलेसम्म याद छ ।",
+   "from": "shankar_lamichhane/gaunthaliko_gud"
+  },
+  {
+   "shown": "The loose strands in the nest, as the author calls the whole book a nest put together from many strands",
+   "quote": "त, यी अनेक त्यान्द्राहरू जोगाड गरेर बनाइएको एउटा गुँड हो यो ।",
+   "from": "shankar_lamichhane/bhumika_gauthaliko_gud"
+  }
+ ],
+ "choices": "In the story the man is the one who tore the nest down, and when he finds it broken he does not pick it up; he sees it and his eyes fill. Bending over it, holding out his hands without touching it, and the tear falling between his forehead and the nest are imagined. So are the view from above, the ring made by his arms and the birds' wings, the break in the nest and the running yolk, the size of the nest beside the man, his short hair, and the colour of his shirt and of the ground. The birds and the speckled eggs follow the barn swallow, which nests inside houses in Nepal; the story only says gaunthali. The man is a character in the story, not the author, and his face is not shown."
+}

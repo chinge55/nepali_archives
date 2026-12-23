@@ -1,0 +1,120 @@
+{
+ "ground": "#22272d",
+ "title": {
+  "box": [28, 14, 300],
+  "size": 64,
+  "align": "left",
+  "color": "#ece4d2"
+ },
+ "author": {
+  "box": [242, 656, 220],
+  "size": 28,
+  "align": "left",
+  "color": "#1c1f24"
+ },
+ "about": "घाम लागेको आँगनमा एक भिखारी लट्ठीको भरमा काँप्दै झोली थाप्छ र एक मुठी चामल माग्छ; कविता सोध्छ, भाइहरूसँग करुणा माग्ने यो ईश्वर हो कि भिखारी? सङ्ग्रहका अरू कवितामा किसान, घाँसी र गरिबको परिश्रम र सन्तोष, वसन्त र साँझको सौन्दर्य, सम्झना, अनि मानिसकै सेवामा ईश्वर भेटिन्छ भन्ने विश्वास छ।",
+ "about_en": "In a sunlit courtyard a trembling beggar leans on his stick, holds out his bag and asks for one handful of rice, and the poem asks whether it is God or a beggar who begs compassion of his brothers. The other poems of the book tell of the work and contentment of a farmer, a grass-cutter and a poor man, of spring and evening, of memory, and of a God who is found in serving people.",
+ "line": "ईश्वर हो कि भिखारी?",
+ "from": "devkota/bhikhari",
+ "evidence": [
+  {
+   "shown": "An old beggar lifting his eyes to the person he asks",
+   "quote": "करुण दृष्टिले नजर उठायो।",
+   "from": "devkota/bhikhari"
+  },
+  {
+   "shown": "The black cloud, and his ragged cloak as the end of the same cloud: he has fallen out of it",
+   "quote": "कालो बादलबाट खसेको",
+   "from": "devkota/bhikhari"
+  },
+  {
+   "shown": "The sun standing behind his head, where a halo would be. The poem asks this question and leaves it open",
+   "quote": "ईश्वर हो कि भिखारी?",
+   "from": "devkota/bhikhari"
+  },
+  {
+   "shown": "The sunlight and the yellow ground of the courtyard",
+   "quote": "घाम उज्यालो आँगन पास।",
+   "from": "devkota/bhikhari"
+  },
+  {
+   "shown": "One dark figure in a bright place",
+   "quote": "घाम उज्यालो आँगनमा यो / एक आँध्यारो अवलोकन।",
+   "from": "devkota/bhikhari"
+  },
+  {
+   "shown": "The open, fraying bag held out",
+   "quote": "झल्लर झोली बढाउँछ, बबुरा।",
+   "from": "devkota/bhikhari"
+  },
+  {
+   "shown": "The bag is empty: he asks for one handful of rice",
+   "quote": "चामल एक मुठी।",
+   "from": "devkota/bhikhari"
+  },
+  {
+   "shown": "Torn clothes, drawn with patches",
+   "quote": "हेर, हेर ती झुत्रा चिथरा",
+   "from": "devkota/bhikhari"
+  },
+  {
+   "shown": "The stick he leans on",
+   "quote": "जड लट्ठीको भरमा पर्दै",
+   "from": "devkota/bhikhari"
+  },
+  {
+   "shown": "White hair standing up like frost",
+   "quote": "बर्ष-बर्षका हेर तुषारा / शिरको उपर गिरेको।",
+   "from": "devkota/bhikhari"
+  },
+  {
+   "shown": "The dark channels down both cheeks: gorges cut by torrents of tears",
+   "quote": "हेर आँसुका खहरेहरूका / मुखमा खोंच परेको,",
+   "from": "devkota/bhikhari"
+  },
+  {
+   "shown": "The dark lines across the bare chest",
+   "quote": "दिन-दिनको त्यो छातीमाथी / चिरा चरक्क चिरेको।",
+   "from": "devkota/bhikhari"
+  },
+  {
+   "shown": "The spark in each eye. The line asks in which mother's lap the child he once was had eyes lit like two lamps",
+   "quote": "बल्थे दृगका दुइ दीप?",
+   "from": "devkota/bhikhari"
+  },
+  {
+   "shown": "The parted lips. The line is about God, who speaks in suffering",
+   "quote": "अधर अनन्त उघारी।",
+   "from": "devkota/bhikhari"
+  },
+  {
+   "shown": "The size and bearing of the figure: the one who begs in the courtyard may be God",
+   "quote": "माग्दछ भिक्षा ईश्वर मेरो / आँगनको एक भिखारी?",
+   "from": "devkota/bhikhari"
+  },
+  {
+   "shown": "The same thought elsewhere in the book: God speaks in the pain of people",
+   "quote": "बोल्दछ ईश्वर मानिसहरूको पीडा, दु:खको गानामा",
+   "from": "devkota/yatri"
+  },
+  {
+   "shown": "The same thought elsewhere in the book: the pilgrim is sent back from the temples to the feet of people",
+   "quote": "फर्क फर्क हे ! जाऊ समाऊ, मानिसहरूको पाउ",
+   "from": "devkota/yatri"
+  },
+  {
+   "shown": "The same thought elsewhere in the book: service to people is chosen before wealth, fame and heaven",
+   "quote": "मैले बोलें, “मेरो अमृत मानिसहरुको सेवा ।“",
+   "from": "devkota/ban"
+  }
+ ],
+ "choices": [
+  "The face is invented; it is not a portrait of anybody. The poem gives no age. White hair, moustache and stubble follow from the frost of years on his head.",
+  "The cloud and the cloak are drawn as one shape. The poem says that he has fallen from a black cloud, not that he wears it.",
+  "The place of the sun behind his head is imagined. The poem speaks only of sunlight in the courtyard.",
+  "The poem calls his face carved by tears and his chest split by the days. Both are drawn as dry, dark lines, without tears or wounds.",
+  "The poem describes him as trembling, short of breath and wailing. The cover shows a quieter moment, when he has raised his eyes and is about to speak.",
+  "The bag is drawn as a cloth shoulder bag with a broad strap. The patches on the bag and the cloak, and all colours, are imagined.",
+  "The laughing roses, the weeping fern, the Buddha and the house of the poem are left out, and so is the person who is asked."
+ ]
+}

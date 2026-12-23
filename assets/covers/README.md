@@ -3,9 +3,12 @@
 Drawn for this archive. None is the original cover of its book, and every page that shows one says
 so. `<collection slug>.svg` is the drawing; `<collection slug>.json` is its record:
 
-- `ground`: the colour shown until the drawing arrives; `title`, `author`: where the words stand on
+- `ground`: the colour shown until the drawing arrives, on which the title must be readable (take the one
+  that lies under the title); `title`, `author`: where the words stand on
   the 500×700 drawing (`box` is left, top, width), their size, side and colour. The words are real
   text set by the page, never part of the drawing.
+- `by` (only where needed): the words that stand in the author's place, when the name alone would claim
+  too much, as for the one essay we hold of an anthology by several writers.
 - `about`, `about_en`: what the book is. `line`, `from`: the author's line the cover rests on, and its work.
 - `evidence`: each thing shown, the line it rests on, and the work that line is in.
 - `choices`: what is imagined and is not in the book.

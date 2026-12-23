@@ -1,0 +1,62 @@
+{
+ "ground": "#28183f",
+ "title": {
+  "box": [30, 26, 240],
+  "size": 62,
+  "align": "left",
+  "color": "#fff0d8"
+ },
+ "author": {
+  "box": [48, 650, 300],
+  "size": 29,
+  "align": "left",
+  "color": "#28183f"
+ },
+ "about": "शीर्षक निबन्धमा लेखक आफूलाई ‘जोकर हुनुपर्ने मान्छे’ भन्छन् र इतिहासले आफूलाई जिउँदै मेटिरहेको ठान्छन्; ‘हुनुपर्ने’ र ‘भइनँ’का बीचको त्यही अवस्था उनको गोधूलि संसार हो। अरू निबन्धमा उनी आफ्नै अतीतसँग सवालजवाफ गर्छन् र लेखन, चित्रकला, समय, मृत्यु र पुराना भेटघाटका कुरा गर्छन्।",
+ "about_en": "In the title essay the author calls himself a man who ought to have been a clown, and feels that history is rubbing him out alive; that state between 'should have been' and 'did not become' is his world of dusk. In the other essays he questions his own past and talks about writing, painting, time, death and old meetings. The cover draws the title essay.",
+ "line": "जेजति लेखें, लाग्छ मैले स्वयम् त के, इतिहासले पनि मेट्न सक्नेछैन त्यसलाई– र अर्कातिर लाग्छ इतिहासले मलाई जिउँदै मेटिरहेछ ।",
+ "from": "shankar_lamichhane/godhuli_sansar",
+ "evidence": [
+  {
+   "shown": "The giant hand rubbing out a written sheet with a man as if he were an eraser: the circus joke the essay retells, in which the strongman makes many mistakes in his letters and corrects them by rubbing the complainant on the paper",
+   "quote": "“सर्कस–म्यानेजरलाई बामपुड्केले उजुर गर्‍यो रे, भीम पहलवानले जहिले पनि चिठी लेख्ता अनेक गल्ती गर्छ र त्यसलाई सच्याउन मलाई इरेजर ठानी कागजमा दलिदिन्छ ।”",
+   "from": "shankar_lamichhane/godhuli_sansar"
+  },
+  {
+   "shown": "Whose hand it is: the author reads the circus as the world, the small complainant as himself and the strongman as history, which corrects its mistakes by rubbing out persons",
+   "quote": "सर्कसलाई संसार र स्वयम्लाई बमपुड्के ठानेर भीम पहलवान इतिहास मानिदिए– त्यसको अर्थ हुन्छ, इतिहासले गल्ती सच्याउन जहिले पनि व्यक्तिलाई र खास गरी उसको पर्सन्यालिटीलाई रगडेको हुन्छ र यो ठट्टा होइन ।",
+   "from": "shankar_lamichhane/godhuli_sansar"
+  },
+  {
+   "shown": "The man as a clown: what the author says he ought to have been",
+   "quote": "खासमा म जोकर हुनुपर्ने मान्छे ।",
+   "from": "shankar_lamichhane/godhuli_sansar"
+  },
+  {
+   "shown": "Clown and eraser as one figure: the essay calls being an eraser the clown's life",
+   "quote": "यो अन्तिम पङ्क्ति खासमा जोकरको जीवन हो । इरेजर बनिदिनु ।",
+   "from": "shankar_lamichhane/godhuli_sansar"
+  },
+  {
+   "shown": "The head wearing away in strips while the arms and legs are still lively, and the last line of writing, which stays whole up to the point of the pen",
+   "quote": "जेजति लेखें, लाग्छ मैले स्वयम् त के, इतिहासले पनि मेट्न सक्नेछैन त्यसलाई– र अर्कातिर लाग्छ इतिहासले मलाई जिउँदै मेटिरहेछ ।",
+   "from": "shankar_lamichhane/godhuli_sansar"
+  },
+  {
+   "shown": "The pen in his hand: writing is the only way left to him, although the same sentence says that he has not been able to write",
+   "quote": "लेख्नुसिवाय केही उपाय रहन गएको छैन र लेख्न सकेको छैन केही ।",
+   "from": "shankar_lamichhane/godhuli_sansar"
+  },
+  {
+   "shown": "The evening sky without sun and without stars. The author takes the image from a poem by Bhimdarshan Roka, quoted earlier in the essay, and says it of himself",
+   "quote": "आगो बाल्न नसकेको अवस्थाको वनमानुष हुँ म र घाम डुबी तारा नउदाएको आकाश हुँ म !",
+   "from": "shankar_lamichhane/godhuli_sansar"
+  },
+  {
+   "shown": "Dusk as a state between two things: between what he should have been and did not become",
+   "quote": "यही ‘हुनुपर्ने’ र ‘भइनँ’का बीचको गोधूली संसारमा म अहिले छु र म जान्दिनँ, म लेखक हुँ वा इन्टरप्रेटर ।",
+   "from": "shankar_lamichhane/godhuli_sansar"
+  }
+ ],
+ "choices": "Invention, not in the text: (1) The joke and the author's reading of it are joined in one scene; the essay tells them one after the other. (2) The clown holds a pen and writes while he is being rubbed out. The essay says that writing is all that is left to him, that he has been unable to write, and that even history cannot rub out what he has written; it does not describe a moment like this. (3) The raised cap, as if greeting an audience. (4) The clown's dress (dotted suit, pleated collar, pointed cap, large shoes) follows the general convention of the circus clown; the essay describes no dress, and no source for circus dress in Nepal or India at that time was found. (5) The sheet with its turned-down corner lies against the evening horizon; the joke has only a letter on paper, and the evening comes from another passage. (6) The writing has the head-line and hanging strokes of a Nepali hand but contains no real letters and says nothing. The pale orange strokes in the second line are what is left of words already rubbed out, and the curls on the sheet are crumbs of rubber. The complainant in the joke is a man of very short stature; the drawing leaves this out and makes the man small only beside the hand, so that nobody's body is the joke. The clown stands for the 'I' of the essay, therefore the head is seen from behind and no face is given. The essay also says that the author became neither clown nor strongman: the clown is his image of himself, not his profession. The author's portrait is not used."
+}

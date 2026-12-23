@@ -1,0 +1,72 @@
+{
+ "ground": "#111318",
+ "title": {
+  "box": [24, 604, 300],
+  "size": 73,
+  "align": "left",
+  "color": "#ffe224"
+ },
+ "author": {
+  "box": [300, 646, 176],
+  "size": 28,
+  "align": "right",
+  "color": "#fff9e8"
+ },
+ "about": "हाँसोको जात-थर केलाउने, भ्यागुताहरूको अन्तर्राष्ट्रिय सम्मेलन बोलाउने र नारदमुनिलाई सुट-टाई लगाइदिने यी हास्यनिबन्धहरूले घिरौँलाजत्रो नाक पार्ने नेतादेखि ठूला राष्ट्रसम्मको फुर्तीलाई काउकुती लगाउँछन्। बिहे, नाम, निम्तो र ‘लभ’को खोजीमा हन्डर खाने ‘म’ पात्रहरू पनि त्यही हाँसोबाट उम्कन पाउँदैनन्।",
+ "about_en": "These comic essays sort laughter into castes and clans, call an international conference of frogs and put the sage Narad into a suit and tie; they tickle vanity wherever it swells, from the petty leader with a nose as big as a gourd to the great powers. The narrators who stumble about in search of a bride, a better name, an invitation or 'love' do not escape the laugh either.",
+ "line": "मैले राजनीति बुझेको छु भन्ने ठानी घिरौँलाजत्रो नाक पार्ने तीनसुके नेता",
+ "from": "bhairav_aryal/hasoko_jat_thar",
+ "evidence": [
+  {
+   "shown": "A self-important leader whose nose has grown into a sponge gourd (घिरौँला). The essay counts him among the people who are pleased with themselves without noticing how foolish they look",
+   "quote": "मैले राजनीति बुझेको छु भन्ने ठानी घिरौँलाजत्रो नाक पार्ने तीनसुके नेता",
+   "from": "bhairav_aryal/hasoko_jat_thar"
+  },
+  {
+   "shown": "He laughs along, as such people do in the essay: they hear the mockery of others and take it for praise. The essay gives them only a hollow smile; the full laugh is the cover's own",
+   "quote": "यिनीहरू अरूले आफूप्रति व्यङ्ग्यात्मक भावले हांसेकोलाई प्रशंसा सम्झेर स्वयं पनि हाँस्न थाल्छन् ।",
+   "from": "bhairav_aryal/hasoko_jat_thar"
+  },
+  {
+   "shown": "The nose as big as a gourd returns in other essays. Here an official goes to ask for promotion, proud of having put every signboard into Nepali",
+   "quote": "सके सप्पै टाँसपाटी नेपालीमा गराएँ भनी घिरौँलाजत्रो नाक पारी पर्मोसन माग्न जाने पनि भित्रभित्रै निस्के होलान् ।",
+   "from": "bhairav_aryal/naya_bhakha_r_naya_kabitta"
+  },
+  {
+   "shown": "The same pride in a great power, this time with a bottle gourd for the nose",
+   "quote": "उसै त ‘पहिले ब्रह्माण्डभेदन गर्ने हामी’ भनी, रूस लौकाजत्रो नाक पार्छ",
+   "from": "bhairav_aryal/mistar_en_muni_nepalama"
+  },
+  {
+   "shown": "The tickle itself. The book has no essay called काउकुती; the word stands only in the author's preface to the third edition, which wonders whether the reader may be tickled once more",
+   "quote": "फेरि एक पटक काउकुती लागिहाल्छ कि ?",
+   "from": "bhairav_aryal/pheri_ek_patak"
+  },
+  {
+   "shown": "The laugh that takes hold of the whole man. The line is about old poets who read modern verse: they itch from crown to sole and have to laugh",
+   "quote": "आधुनिक कविता पढ्दा पुराना कविहरूको तालुदेखि पैतालासम्म चिलचिलाएर हाँसो उठ्छ ।",
+   "from": "bhairav_aryal/hasoko_jat_thar"
+  },
+  {
+   "shown": "The stub of a pencil that does the tickling. In the book it belongs to the reporter who takes notes at the conference of the frogs",
+   "quote": "म आफ्नो ठुटो सिसाकलमलाई न्वारनदेखिको बल झिकेर कुदाउँदै थिएँ",
+   "from": "bhairav_aryal/antarrashtriy_bhyaguta_sammelan"
+  },
+  {
+   "shown": "A dignitary parted from his cap. In the essay a minister is said to have lost his at a hotel party where the drinks flowed",
+   "quote": "सांस्कृतिक मन्त्री द्विवेदीज्यूले आफ्नो टोपी नै हराए रे ।",
+   "from": "bhairav_aryal/ti_parti"
+  },
+  {
+   "shown": "The tie, sign of a man who has a position to keep up. In the essay the speaker and his friends sit in a restaurant and eat just enough to save the honour of their trousers and ties",
+   "quote": "आफ्नो पैन्ट, टाईको इज्जत राख्न भ्याउने गरी खाएर",
+   "from": "bhairav_aryal/labastarako_okhati"
+  },
+  {
+   "shown": "The kind of cap, a black Bhadgaunle topi: in another essay it is what the Nepalis try to put on the head of the sage Narad",
+   "quote": "नेपालीहरूले भादगाउँले टोपी लगाइदिन आँटेका; एक हात लामो टुप्पीले दिँदैदिएन ।",
+   "from": "bhairav_aryal/mistar_en_muni_nepalama"
+  }
+ ],
+ "choices": "Not in the text: (1) The meeting of the parts. The gourd-nosed leader, the reporter's pencil, the tie and the lost cap come from different essays; that the pencil draws a curl and tickles the nose with it is a picture of what the whole book does. (2) The simile is drawn as if it were fact: the nose really turns into a sponge gourd, with ribs, and with the yellow five-petalled flower that this plant bears. The essays name only the gourd. (3) The full belly laugh and the tears of laughter. The essay gives such people only a hollow smile of self-satisfaction (फोस्रो मुस्कान); here the tickling has got the better of it. (4) The man himself: the bald crown, the white fringe and bushy white eyebrows and the double chin are invented. He is a type. He is not the author and portrays no real person. The hand is not meant as a portrait of the author either. (5) Dress is not described for this leader: a dark coat, a white collar and a tie, with a black cap, are a plain choice for a public man in the Nepal of the 1960s. In the essay the minister's cap is simply lost; here it flies off with the laugh. (6) All colours are free."
+}

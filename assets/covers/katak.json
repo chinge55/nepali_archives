@@ -1,0 +1,108 @@
+{
+ "ground": "#ae3618",
+ "title": {
+  "box": [30, 10, 300],
+  "size": 92,
+  "align": "left",
+  "color": "#ecdfc3"
+ },
+ "author": {
+  "box": [34, 128, 300],
+  "size": 27,
+  "align": "left",
+  "color": "#ecdfc3"
+ },
+ "about": "‘वीर बलभद्र वा कलंगा गान’ मा नालापानीको सानो किल्लाबाट मुट्ठीभर सिपाही, स्त्री र बालक ठूलो अङ्ग्रेज फौजसँग लड्छन्; पानी खोसिएपछि बाँचेका सत्तरी जना नाङ्गो तरबार लिएर निस्कन्छन्। अरू गीतमध्ये आधाजति पनि त्यही नेपाल–अङ्ग्रेज युद्धका छन्; तिनमा शत्रुलाई गाली, खिसी र काट्ने हाँक छ। बाँकीले खुकुरी, बिगुल र रणकालीलाई पुकार्छन्, र सबै जातिलाई एउटै नेपाली भनेर जोड्छन्।",
+ "about_en": "In the longest song, on Balabhadra and Kalanga, a handful of soldiers, women and children in the small fort at Nalapani fight a great British army; when their water is cut off, the seventy who are left walk out with drawn swords. About half of the other songs belong to the same war, with abuse, mockery and threats for the enemy. The rest call on the khukuri, the bugle and the war goddess, and join all the peoples of the country under one name.",
+ "line": "मुरी-मुरी गोरा / मुट्ठी नेपाली !",
+ "from": "devkota/bir_balabhadra_ba_kalanga_gan",
+ "evidence": [
+  {
+   "shown": "A few defenders on a wall against a crowd of soldiers that runs out of the picture",
+   "quote": "मुरी-मुरी गोरा / मुट्ठी नेपाली !",
+   "from": "devkota/bir_balabhadra_ba_kalanga_gan"
+  },
+  {
+   "shown": "So many soldiers that the song calls them a sea, and the defenders its shore",
+   "quote": "सागर-सागर गोरा / किनार नेपाली,",
+   "from": "devkota/bir_balabhadra_ba_kalanga_gan"
+  },
+  {
+   "shown": "The woman on the wall, whirling a stone in a sling (घुयँत्रो)",
+   "quote": "पर्खालमाथि सारा / स्वास्नीमानिस वीर, / ढुङ्गा हान्थे घुयँत्रो,",
+   "from": "devkota/bir_balabhadra_ba_kalanga_gan"
+  },
+  {
+   "shown": "Her fearless face",
+   "quote": "वीर लडका जनाना / निडर रणधीर रे !",
+   "from": "devkota/bir_balabhadra_ba_kalanga_gan"
+  },
+  {
+   "shown": "The boy beside her: women and children were inside the fort with the soldiers",
+   "quote": "एक सय स्वास्नीमान्छे, / बालक गोर्खाली !",
+   "from": "devkota/bir_balabhadra_ba_kalanga_gan"
+  },
+  {
+   "shown": "The wall, heaped up from rough stones",
+   "quote": "ढुङ्गा-मुढा, ढुङ्गा-मुढा / जम्मा गरी गाढ,",
+   "from": "devkota/bir_balabhadra_ba_kalanga_gan"
+  },
+  {
+   "shown": "Shot flying like hail",
+   "quote": "गोली असिना,",
+   "from": "devkota/bir_balabhadra_ba_kalanga_gan"
+  },
+  {
+   "shown": "The rolling smoke of cannon",
+   "quote": "गोरा तोप चल्ला,",
+   "from": "devkota/bir_balabhadra_ba_kalanga_gan"
+  },
+  {
+   "shown": "The steel ring round the turban of the man in front (said of the seventy who march out of the fort)",
+   "quote": "सिरमा चक्रधार",
+   "from": "devkota/bir_balabhadra_ba_kalanga_gan"
+  },
+  {
+   "shown": "The drawn khukuri, shown to the enemy",
+   "quote": "गोरासंग लड्नु पर्छ / झल्काऊ खुकुरी,",
+   "from": "devkota/ran_marcha"
+  },
+  {
+   "shown": "The bend of its blade",
+   "quote": "विश्व-विजय गर्ने / बाङ्गो खुकुरी !",
+   "from": "devkota/khukurigan"
+  },
+  {
+   "shown": "The woman's loosened hair, streaming like a storm, as the songs ask of the war goddess Kali",
+   "quote": "आँधी होऊन केश तिम्रा",
+   "from": "devkota/kali_gan"
+  },
+  {
+   "shown": "A human being who takes the goddess's part: 'the fierce Chandi, that is me'",
+   "quote": "उग्रचन्डी मै रे !",
+   "from": "devkota/ranajagaran"
+  },
+  {
+   "shown": "The soldiers' staring eyes and open mouths; the line comes from another song, about British officers",
+   "quote": "थरथर गोरा काँपे ॥",
+   "from": "devkota/tulana_gan"
+  },
+  {
+   "shown": "The red sky: the songs sing of a red rain of blood",
+   "quote": "रगत रातो वर्षा",
+   "from": "devkota/khukurigan"
+  }
+ ],
+ "choices": [
+  "No song is called कटक and the word does not occur in the sixteen texts. It is understood here as a war or an army on campaign, because the songs are battle and marching songs, nine of the sixteen about the war between Nepal and the British in 1814. The cover follows the longest of them, on the fort of Kalanga at Nalapani.",
+  "The woman, the boy and the man are nobody in particular. Balabhadra, the commander, is not shown, so that no likeness of a real person is invented.",
+  "The songs speak mostly in the voice of the soldiers. The women on the wall have only a few lines; one of them stands in the middle because the songs also call again and again on a goddess of war.",
+  "Her loose hair is taken from the song to Kali and given to a human being. She is not the goddess, and has none of the goddess's signs.",
+  "The text says that the women fought with stones, slings, guns and arrows and that children were in the fort. That a boy carries a stone up to the wall is imagined.",
+  "The man's khukuri comes from the marching song and the song of the khukuri. In the fort song the men carry swords, with the khukuri at the waist.",
+  "Dress and ornaments are not described, apart from the ring on the turban: the woman's tied blouse, waistcloth, bangles, earring and nose stud, the man's turban cloth, and the soldiers' red coats, tall caps, plumes and bayonets are chosen for hill people and British infantry of that time.",
+  "The songs call the enemy by insulting names and speak of cut heads and pools of blood. The cover keeps the anger and the scorn, but shows no insult, wound or dead.",
+  "The red sky, the colours and the size of the woman are the artist's. The text gives no colour of the sky.",
+  "In another of the songs much of the attacking force is Indian; the cover follows the song of Kalanga, which speaks only of white soldiers."
+ ]
+}

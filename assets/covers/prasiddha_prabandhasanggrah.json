@@ -1,0 +1,58 @@
+{
+ "ground": "#1f4e9c",
+ "title": {
+  "box": [126, 169, 308],
+  "size": 54,
+  "align": "center",
+  "color": "#fbf1dc"
+ },
+ "author": {
+  "box": [126, 321, 308],
+  "size": 26,
+  "align": "center",
+  "color": "#fbf1dc"
+ },
+ "by": "अनुवाद: लक्ष्मीप्रसाद देवकोटा",
+ "about": "यस सङ्ग्रहका तेह्र रचना अङ्ग्रेजी भाषाका लेखकहरूका हुन्; नेपाली अनुवाद लक्ष्मीप्रसाद देवकोटाले गरेका हुन्। बेकनको ‘पढाइ’ ले कुनै किताब चाख्ने, कुनै निल्ने र थोरैलाई चपाएर पचाउने हो भन्छ, अनि ह्याजलिटको ‘विद्वान्‌को अज्ञान’ ले किताबमै हराउने पढैयालाई गिज्याउँछ। अरू रचनामा जाडो बिहानको न्यानो ओछ्यान, सल्लाघारीको रात, बल्सी खेल्नेको सन्तोष, पोलेको पाठाको पहिलो स्वाद र कुराकानीको कला छन्।",
+ "about_en": "The thirteen pieces of this collection are by writers in English; the Nepali translation is by Laxmi Prasad Devkota. ‘पढाइ’ (Francis Bacon) says that some books are to be tasted, some swallowed, and a few chewed and digested, and ‘विद्वान्‌को अज्ञान’ (William Hazlitt) mocks the reader who loses himself in books. The others hold a warm bed on a cold morning, a night among pines, an angler's contentment, the first taste of roast meat and the art of conversation.",
+ "line": "केही किताब चाख्नाका निमित्त हुन्छन्; केही निल्नाका निमित्त; केही थोरै चपाउन र पचाउनाका निमित्त",
+ "from": "devkota/padhai",
+ "evidence": [
+  {
+   "shown": "A reader who has bitten into the book and holds a torn, printed leaf between her teeth: a book to be chewed and digested",
+   "quote": "केही किताब चाख्नाका निमित्त हुन्छन्; केही निल्नाका निमित्त; केही थोरै चपाउन र पचाउनाका निमित्त",
+   "from": "devkota/padhai"
+  },
+  {
+   "shown": "The two bites, a small one at the upper corner (a taste) and a large one below",
+   "quote": "केही किताब चाख्नाका निमित्त हुन्छन्;",
+   "from": "devkota/padhai"
+  },
+  {
+   "shown": "Her broad grin: reading as delight",
+   "quote": "आनन्द, अलङ्कार र सामर्थ्यको निमित्त पढाइ काम लाग्दछ ।",
+   "from": "devkota/padhai"
+  },
+  {
+   "shown": "The reader alone in a quiet place out of doors",
+   "quote": "आनन्दको निमित्त यसको मुख्य उपयोग एकान्त र शान्त स्थलमा छ",
+   "from": "devkota/padhai"
+  },
+  {
+   "shown": "The open book standing between her eyes and the bright world, like a curtain. Hazlitt says this as a reproach to people who only read; on the cover it is a joke, and she has bitten a hole to laugh through",
+   "quote": "किताबहरू प्रकृतिलाई हेर्ने चस्मा बनाइन्नन्; तर कमजोर नजर सुस्ती स्वभावबाट प्रकृतिको चर्को उज्यालो र चलचित्र छेक्ने पर्दा बनाइन्छन् ।",
+   "from": "devkota/bidbanko_agyaan"
+  },
+  {
+   "shown": "The black pines on both sides",
+   "quote": "तर अझ काला सल्लाका रूखहरू",
+   "from": "devkota/sallagharima_ek_rat"
+  },
+  {
+   "shown": "The pale sky of early morning behind the pines",
+   "quote": "तब टाढा पूर्वतिर मैले क्षितिजउपर प्रकाशको एउटा मिरमिरे कुहिरो देखेँ ।",
+   "from": "devkota/sallagharima_ek_rat"
+  }
+ ],
+ "choices": "The essays speak of readers in general. That the reader is a girl, her two plaits with red ribbons, the dotted blouse with red edging, and the blue book with its black spine and thin ruled border are invented. She is nobody named in the book and no portrait of the translator or of any of the writers. Tasting and chewing are figures of speech in the essay; the cover takes them literally. The pines and the pale morning come from Stevenson's night in the pine wood and are joined here to the quiet place that ‘पढाइ’ gives to reading for delight; no essay describes somebody reading among pines. The lines on the torn leaf stand for print and are not writing."
+}

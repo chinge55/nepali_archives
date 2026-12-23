@@ -5,6 +5,7 @@ is, the author's line the cover rests on, and the proof in the texts for all tha
 """
 
 import json
+import re
 import shutil
 
 from .assets import asset_version
@@ -41,6 +42,8 @@ class Covers:
         record = self.records.get(slug)
         if not record:
             return type_cover(name, author)
+        author = record.get("by", author)    # where the author's name alone would claim too much
+        name = re.sub(r"\s*\([^()]*\)$", "", name)    # "भिखारी (कवितासङ्ग्रह)": the bracket is ours, not the book's title
         return (
             f'<span class="cover art" style="background:{record["ground"]}">'
             f'<picture><img src="{base}covers/{slug}.svg?v={self.versions[slug]}" alt="" '

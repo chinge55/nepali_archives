@@ -1,0 +1,57 @@
+{
+ "ground": "#2c1a4d",
+ "title": {
+  "box": [30, 18, 440],
+  "size": 50,
+  "align": "left",
+  "color": "#fff4d6"
+ },
+ "author": {
+  "box": [30, 656, 300],
+  "size": 27,
+  "align": "left",
+  "color": "#fff4d6"
+ },
+ "about": "‘हिन्दू-विधवा’ गीतमा दिल डुङ्गा बन्छ, पाँच प्राण रुने पन्छी बन्छन् र पालको गीत फर्फराउँछ; विधवा माझी कृष्णलाई चाँडो पारि पुर्‍याइदेऊ भन्छिन्। सङ्ग्रहका अरू गीतमा असार-साउनको झरी र रोपाइँको उमङ्ग, प्रेम र विरह छन्; बाढी, लहर, फूल र जुनकीरी आफैँ बोल्छन्। कतै भिखारी बन्द ढोकामा पुकार्छ, कतै किसान, दमाइँ र गरिबको दुःखमा रिस उठ्छ, र कतै नेपालीलाई जाग्न बोलाइन्छ।",
+ "about_en": "In the song 'Hindu-Vidhava' (A Hindu Widow) the heart becomes a boat, the five breaths of life become crying birds, and the song of the sail flutters; the widow asks Krishna the boatman to take her across soon. The other songs hold the joy of the rains of Asar and Saun and of rice planting, love and separation; a flood, a wave, flowers and a firefly speak for themselves. Elsewhere a beggar calls at a closed door, anger rises at the hardship of the farmer, the Damai tailor and the poor, and Nepalis are called to wake.",
+ "line": "पंचप्राण पन्छी मेरा, क्रन्दनका गला, / फर्फराउँछन् पालको गाना, तरणी छ दिल !",
+ "from": "devkota/hindubidhaba",
+ "evidence": [
+  {
+   "shown": "Five birds with open beaks and full throats: the singer's five breaths of life",
+   "quote": "पंचप्राण पन्छी मेरा, क्रन्दनका गला,",
+   "from": "devkota/hindubidhaba"
+  },
+  {
+   "shown": "The birds' wings joined into one sail, filled and fluttering",
+   "quote": "फर्फराउँछन् पालको गाना, तरणी छ दिल !",
+   "from": "devkota/hindubidhaba"
+  },
+  {
+   "shown": "The boat, in the red of a heart",
+   "quote": "तरणी छ दिल !",
+   "from": "devkota/hindubidhaba"
+  },
+  {
+   "shown": "The woman in the boat, seen from behind, calling with one arm raised (in the song she is calling Krishna, the boatman)",
+   "quote": "बोलाइरहीछु भला !",
+   "from": "devkota/hindubidhaba"
+  },
+  {
+   "shown": "The open water",
+   "quote": "सागरमा खुला !",
+   "from": "devkota/hindubidhaba"
+  },
+  {
+   "shown": "The dark all round, drawn back on the right",
+   "quote": "छिनछिन हट्ला छोप्ने घेरो,",
+   "from": "devkota/hindubidhaba"
+  },
+  {
+   "shown": "The pale streak on the horizon: the first light of the other shore, for which she is still asking",
+   "quote": "कहिले होला मिरमिर धर्को ? / उस किनारको घडी ?",
+   "from": "devkota/hindubidhaba"
+  }
+ ],
+ "choices": "The collection has no title poem. The cover rests on 'हिन्दू-विधवा', the song in which singing itself becomes a picture: the heart is a boat and the song is its sail. A glad song of the same book, 'साउन', also sends the heart out sailing, in a boat of cloud. The poem says that the five breaths are birds and that the song of the sail flutters; that the birds themselves make up the sail is the artist's reading. It names no kind of bird for the five; their rose colour and pale throats are invented. In the song the widow calls Krishna to sit at the sail as her boatman; he is not shown, and she is not named on the cover. The poem describes neither her nor her dress: the plain white cloth, the loose hair and the raised arm are imagined, and her face is turned away. The night, the shape of the boat, the mast, the rope and the waves are also the artist's; the poem speaks only of a covering ring that will draw back, of a faint streak and of open water. The glad songs of rain and rice planting, and the songs of anger at injustice, are not shown."
+}

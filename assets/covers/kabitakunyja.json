@@ -1,0 +1,77 @@
+{
+ "ground": "#279494",
+ "title": {
+  "box": [28, 18, 330],
+  "size": 66,
+  "align": "left",
+  "color": "#fbf4e6"
+ },
+ "author": {
+  "box": [276, 662, 206],
+  "size": 28,
+  "align": "right",
+  "color": "#fbf4e6"
+ },
+ "about": "यस सङ्ग्रहका दुई कविता मात्र अभिलेखमा छन्। ‘शय्याग्रस्त हुँदा’ मा रोगीलाई आफू चिन्ताको बोझ लादिएको ठेलगाडा र समाजको गह्रौँ बोझ भएजस्तो लाग्छ, अनि ‘यो शनिवारको बिदा’ मा छ दिनको कामपछि आएको बिदा भन्ज्याङमा भारी बिसाएर भरियाले फेरेको सासजस्तो रमाइलो छ।",
+ "about_en": "The archive holds only two poems of this book. In ‘शय्याग्रस्त हुँदा’ (Bedridden) a sick man feels that he has become a cart loaded with worry and a heavy burden on society. In ‘यो शनिवारको बिदा’ (This Saturday Holiday) the day off after six days of work is as welcome as the breath a porter lets out when he sets down his load at the pass.",
+ "line": "भारी भन्ज्याङमा बिसाएर भरियाले फेरेको सासजस्तो",
+ "from": "bhimnidhi_tiwari/yo_shanibarako_bida",
+ "evidence": [
+  {
+   "shown": "The long white beard, stretched out as if it were pulling the sick man along: the opening line of the sickbed poem",
+   "quote": "मलाइ, फुलेका लामा दाह्रीले आफूतिर घिच्याएजस्तो लाग्छ",
+   "from": "bhimnidhi_tiwari/shayyagrasta_huda"
+  },
+  {
+   "shown": "The moustache, pushing the same way",
+   "quote": "ओठमाथि फुटेका जुँघाले पनि उतैतिर घुचेटेजस्तो लाग्छ",
+   "from": "bhimnidhi_tiwari/shayyagrasta_huda"
+  },
+  {
+   "shown": "The beard running on as a road over the quilt: the speaker asks how long he can stay on the road of life",
+   "quote": "कति बस्न सकुँला र म यो जीवन-मार्गमा ?",
+   "from": "bhimnidhi_tiwari/shayyagrasta_huda"
+  },
+  {
+   "shown": "The bed, the pillow and the quilt. The bed is named in the poem's title, शय्याग्रस्त हुँदा (Bedridden); in the poem the speaker says that he has not been called healthy on this earth",
+   "quote": "न त पृथ्वीमै निरोग कहाएँ मैले",
+   "from": "bhimnidhi_tiwari/shayyagrasta_huda"
+  },
+  {
+   "shown": "The man in the bed is one who feels himself a burden: a cart loaded with worry, and later a heavy load on society",
+   "quote": "म ता चिन्ताको बोझ लादिएको / ठेलगाडा पो भएँ कि जस्तो लाग्छ",
+   "from": "bhimnidhi_tiwari/shayyagrasta_huda"
+  },
+  {
+   "shown": "The load in the picture stands for his as well: the same thought, near the end of the poem",
+   "quote": "न जुरुक्क न हुरुक्क, समाजको, संसारको नै / एउटा गह्रौँ बोझ पो भएँ कि जस्तो लाग्छ",
+   "from": "bhimnidhi_tiwari/shayyagrasta_huda"
+  },
+  {
+   "shown": "The sun as a copper plate stuck on the sky, neither at noon nor set. In the poem it is the speaker himself who feels like such a plate",
+   "quote": "मलिनो घाम फालेर नभमा टाँसिएको / तामाको थाली पो भएँ कि जस्तो लाग्छ",
+   "from": "bhimnidhi_tiwari/shayyagrasta_huda"
+  },
+  {
+   "shown": "The porter who has set down his load at the pass and lets out his breath. In the holiday poem this is one of the things that Saturday is like",
+   "quote": "भारी भन्ज्याङमा बिसाएर भरियाले फेरेको सासजस्तो",
+   "from": "bhimnidhi_tiwari/yo_shanibarako_bida"
+  },
+  {
+   "shown": "The breath as a wind with leaves in it: two lines later the holiday is like the spring breeze that brings new leaves",
+   "quote": "नयाँ पात प्रदान गर्न बहने बसन्तको बतासजस्तो",
+   "from": "bhimnidhi_tiwari/yo_shanibarako_bida"
+  },
+  {
+   "shown": "The flowers that hang their heads on the quilt near the sick man, who says that he is not like a flower of spring",
+   "quote": "न त वसन्तकै फूलजस्तो रहेको छु म",
+   "from": "bhimnidhi_tiwari/shayyagrasta_huda"
+  },
+  {
+   "shown": "The flowers that stand up again on the hills: the holiday is like water poured at the root of a withered flower",
+   "quote": "वैलेको फूलको जरामा सिंचेको जलजस्तो",
+   "from": "bhimnidhi_tiwari/yo_shanibarako_bida"
+  }
+ ],
+ "choices": "The cover rests on the two poems the archive holds; the rest of the book is not known to it. Imagined, not in the texts: (1) The meeting of the two poems in one picture. In the book they are separate: there is no porter in the sickbed poem and no sick man in the holiday poem. They are joined here because both speak of a load, one of being it and one of setting it down. (2) The quilt that becomes hills with a pass between them, its brick colour, its stitches, its printed flowers, and the bedpost. (3) The beard that becomes a road, and the hand that holds on to it; the poem says only that the beard seems to pull him. (4) The man's dark hair and his shirt. His face is turned away; he portrays no real person and is not a likeness of the author. (5) The porter's face, his pose and clothes, and the basket (डोको) with its sacks and its loose head-strap (नाम्लो). The poem says only that he has set down a load. (6) That the leaves travel on the porter's breath: in the poem the breath and the spring breeze are two separate comparisons. (7) The colours."
+}

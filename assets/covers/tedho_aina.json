@@ -1,0 +1,57 @@
+{
+ "ground": "#d3d5de",
+ "title": {
+  "box": [28, 14, 300],
+  "size": 72,
+  "align": "left",
+  "color": "#1d1733"
+ },
+ "author": {
+  "box": [31, 110, 220],
+  "size": 28,
+  "align": "left",
+  "color": "#1d1733"
+ },
+ "about": "तीन व्यङ्ग्य समाचार, गुप्त सरकारी विज्ञप्ति र तमसुकको नक्कल गरेर लेखिएका छन्; तिनले पुरोहितका माग र मन्त्रीका चुनावी आश्वासन, नातेदारलाई सुटुक्क बाँडिने जागिर अनि विदेशी साहुकहाँ बन्धक राखिएको पार्टीको खिल्ली उडाउँछन्। बाँकी दुई निबन्ध बारम्बार दोहोर्‍याइने टोपीको नियम र एक दिन साँचो मात्र बोल्ने असफल सङ्कल्पबारे छन्। यस सङ्ग्रहका यिनै पाँच रचना मात्र अभिलेखमा छन्।",
+ "about_en": "These satires borrow the voice of a news report, a secret government circular and a bond of debt to laugh at the demands of priests and the election promises of a minister, at posts quietly handed to relatives, and at a political party pawned to a foreign moneylender. With them stand an essay on a rule about caps that has to be issued again and again, and one on a failed resolve to speak only the truth for a single day. The archive holds only these five pieces from the collection, and none of them carries its title; the cover draws the secret circular of the 'Department of Hush'.",
+ "line": "तलका जुन्कीरीदेखि माथिका चन्द्रमासम्मले कुनै सुइँको पाउन सक्ने छैनन् ।",
+ "from": "bhairav_aryal/sutukka_bibhagako_gupta_bigyapti",
+ "evidence": [
+  {
+   "shown": "The private secretary of the 'Department of Hush' (सुटुक्क विभाग), who signs the secret circular",
+   "quote": "निजी सचिव- सुटुक्क विभाग",
+   "from": "bhairav_aryal/sutukka_bibhagako_gupta_bigyapti"
+  },
+  {
+   "shown": "A comic name that Aryal uses for several of his mock writers; spelt बकमफूस, it also signs the bond that pawns a political party to a foreign lender",
+   "quote": "लेखक साक्षी ल.पु.ई. आवाराटोल बस्ने बकमफूस शर्मा",
+   "from": "bhairav_aryal/tamasuk"
+  },
+  {
+   "shown": "The tiptoe and the finger on the lips. The circular complains that some colleagues have begun to do openly what must be done on the quiet, and it speaks in mock earnest",
+   "quote": "पद, प्रमोशन, सरुवा, बढुवा इत्यादिका निम्ति जो जे गर्नुपर्छ एकदम सुटुक्का-सुटुक्की गर्नुपर्ने",
+   "from": "bhairav_aryal/sutukka_bibhagako_gupta_bigyapti"
+  },
+  {
+   "shown": "The chair he carries off: a post in the service, kept for a relative. The circular reserves one even for a son who is not yet born",
+   "quote": "पक्कै छोरो जन्मन्छ भने त्यसका निम्ति पनि स्थान रिजर्भ गरी राखि छोड्नू ।",
+   "from": "bhairav_aryal/sutukka_bibhagako_gupta_bigyapti"
+  },
+  {
+   "shown": "The moon above and the firefly below. The circular promises that neither of them will get wind of the business; on the cover both have seen it",
+   "quote": "तलका जुन्कीरीदेखि माथिका चन्द्रमासम्मले कुनै सुइँको पाउन सक्ने छैनन् ।",
+   "from": "bhairav_aryal/sutukka_bibhagako_gupta_bigyapti"
+  },
+  {
+   "shown": "His dress, coat and cap over daura and suruwal, as the rule for officers asks. The rule comes from the essay on caps, printed some fifteen years after the circular",
+   "quote": "दौरा सुरुवाल टोपी लगाएर अफिस आउनुपर्ने",
+   "from": "bhairav_aryal/topi_niyam_r_sanskaran"
+  },
+  {
+   "shown": "The kind of cap, a black Bhadgaunle topi, which the same essay names among the caps men are fond of",
+   "quote": "भादगाउँले टोपीमा खुकुरीको क्लिप सजाएर शिरशोभा बढाउने",
+   "from": "bhairav_aryal/topi_niyam_r_sanskaran"
+  }
+ ],
+ "choices": "Not in the text: (1) The mirror. It is the title of the collection made visible; none of the five pieces held here describes a mirror. The whole cover is its uneven glass, which bends the man, the chair, the floor and the light, in a wooden frame that hangs askew. The shoes step over the frame and the firefly sits outside the glass. (2) The scene. In the circular the secretary only signs; that he creeps away with a chair, and that a chair stands for a post, is a picture of what the circular orders. (3) The moon with a face and a sidelong look, and the firefly as a witness. The text says that they will notice nothing; the cover smiles at that promise. (4) The secretary's face, moustache and build. The name is a comic one that Aryal uses for several mock writers; the face is invented, portrays no real person, and is not a portrait of the author. (5) His dress is not described in the circular; the cap and the clothes follow the essay on caps and the usual dress of men in the offices of the time, though another piece shows that some officials of those years wore suits. (6) The chequered floor, the form of the chair, and all colours. The demands of the priests and the day of truth are not shown."
+}

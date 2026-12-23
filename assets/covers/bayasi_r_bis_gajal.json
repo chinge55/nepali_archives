@@ -1,0 +1,73 @@
+{
+ "ground": "#ff5f24",
+ "title": {
+  "box": [24, 14, 460],
+  "size": 60,
+  "align": "left",
+  "color": "#260d4a"
+ },
+ "author": {
+  "box": [190, 652, 290],
+  "size": 28,
+  "align": "right",
+  "color": "#ffffff"
+ },
+ "about": "‘चन्द्रमा आफैँ छँदैछ्यौ’ गजलमा एउटी सुन्दरीलाई जिस्क्याउँदै र सराहना गर्दै सोधिन्छ: आफैँ चन्द्रमा भएकीलाई पाउडर, लाली, गाजल, टीका, यारिङ, अत्तर र फूलको गुच्छा लाउनुपर्छ र? यस सङ्ग्रहको यही एउटा गजल मात्र यस अभिलेखमा छ, त्यसैले यो परिचय र आवरण यसैमा आधारित छन्।",
+ "about_en": "In this ghazal a beautiful woman is teased and praised in one breath: she is the moon already, so does she need powder, lipstick, kohl, a tika, earrings, perfume and a bunch of flowers? It is the only ghazal of the collection in the archive, and this note and the cover rest on it alone.",
+ "line": "चन्द्रमा आफैँ छँदैछौ पर्छ पाउडर लाउनु ?",
+ "from": "bhimnidhi_tiwari/chandrama_aphai_chhadaichhyau",
+ "evidence": [
+  {
+   "shown": "The moon with a woman's face: the poem tells her that she is the moon already",
+   "quote": "चन्द्रमा आफैँ छँदैछौ पर्छ पाउडर लाउनु ?",
+   "from": "bhimnidhi_tiwari/chandrama_aphai_chhadaichhyau"
+  },
+  {
+   "shown": "The powder puff at her cheek, and the powder in the air",
+   "quote": "चन्द्रमा आफैँ छँदैछौ पर्छ पाउडर लाउनु ?",
+   "from": "bhimnidhi_tiwari/chandrama_aphai_chhadaichhyau"
+  },
+  {
+   "shown": "Her glowing lips",
+   "quote": "ओठ मानोँ रक्त खस्ला पर्छ लाली लाउनु ?",
+   "from": "bhimnidhi_tiwari/chandrama_aphai_chhadaichhyau"
+  },
+  {
+   "shown": "The sidelong, playful look",
+   "quote": "नक्कले तिर्छी नजरमा पर्छ गाजल लाउनु ?",
+   "from": "bhimnidhi_tiwari/chandrama_aphai_chhadaichhyau"
+  },
+  {
+   "shown": "Her bare forehead, without a tika",
+   "quote": "अप्सराजस्ती तिमी छौ पर्छ टीका लाउनु ?",
+   "from": "bhimnidhi_tiwari/chandrama_aphai_chhadaichhyau"
+  },
+  {
+   "shown": "The even row of teeth in her smile",
+   "quote": "हार हीरा मात गर्ने दाँत-पंक्ति देख्तछु",
+   "from": "bhimnidhi_tiwari/chandrama_aphai_chhadaichhyau"
+  },
+  {
+   "shown": "The earring that hangs from her ear",
+   "quote": "कानमा व्यर्थ झुलाई पर्छ यारिङ् लाउनु ?",
+   "from": "bhimnidhi_tiwari/chandrama_aphai_chhadaichhyau"
+  },
+  {
+   "shown": "The bees that circle her face and make for her mouth",
+   "quote": "घुम्दछन् भौँरा सदा आएर जसका मुखमा",
+   "from": "bhimnidhi_tiwari/chandrama_aphai_chhadaichhyau"
+  }
+ ],
+ "choices": [
+  "The poem calls the woman the moon. The cover takes it at its word: the moon itself has her face and is powdering her cheek.",
+  "The poem only asks whether she must wear powder. That she is putting it on at this moment, with her own hand, is imagined.",
+  "The poem does not give her answer. Her smile, the raised eyebrow and the calm with which she goes on are imagined. The one who speaks to her is not shown.",
+  "The shape of the puff and of the earring, the two bangles and the loose hair are not described in the poem.",
+  "The marks on the moon are those of the moon in the sky, not of the poem.",
+  "The kind of bee is not named. The bees are drawn dark with orange bands, in the colours of the cover.",
+  "The poem says that her lips look as if blood would drip from them. The cover shows only their bright colour, and in orange.",
+  "The poem asks whether that sidelong look needs kohl; it does not say whether she wears any. Her eyes are drawn with dark lines that can be taken for it. The perfume and the bunch of flowers of the poem are not shown.",
+  "The poem names no time or place. The orange ground, the silver face and the violet hair are chosen for the drawing.",
+  "One ghazal of this collection is in the archive. The cover cannot speak for the others."
+ ]
+}

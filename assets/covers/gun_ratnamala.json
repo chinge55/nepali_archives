@@ -1,0 +1,47 @@
+{
+ "ground": "#dfae6c",
+ "title": {
+  "box": [28, 12, 440],
+  "size": 64,
+  "align": "left",
+  "color": "#141736"
+ },
+ "author": {
+  "box": [30, 102, 300],
+  "size": 26,
+  "align": "left",
+  "color": "#141736"
+ },
+ "about": "चौँतीस रचनाको यो सङ्ग्रह भोग, लोभ र आलस्यमा भुलेको मनलाई हप्काउने र सम्झाउने किताब हो। एउटा कवितामा सर्पले आधा निलिसकेको भ्यागुतो अझै झिँगा निलिरहेको छ, अर्कोमा मानिसको देह नौ प्वालबाट पानी पस्ने डुङ्गा हो। अरूमा सत्य, विद्या, उद्योग र भक्तिका अर्ती छन्। ‘मातृ वियोग’ मा भने आमा गुमाएका कवि आफैँ रुन्छन् र काललाई ‘मलाई पनि लिजाऊ’ भन्छन्।",
+ "about_en": "The thirty-four pieces of this book scold and coax a mind that has lost itself in pleasure, greed and idleness. In one poem a frog, already half swallowed by a snake, goes on swallowing flies; in another the human body is a boat with nine holes through which the water comes in. Others counsel truthfulness, learning, effort and devotion. In the long lament मातृ वियोग (Parted from Mother) it is the poet himself who weeps for his mother and asks Death to take him too. No piece carries the title; the cover draws the frog of इन्द्रिय वश गर्ने उपाय (How to Master the Senses).",
+ "line": "आधा देह छ सर्पले निलियको त्यो भ्यागुतो तै पनी / झीँगा निल्दछ सासले खिँचि–खिँची आनन्द भोगौँ भनी ।",
+ "from": "jagannath_upadhyay_guraganyin/indriy_bash_garne_upay",
+ "evidence": [
+  {
+   "shown": "A frog with its front half still outside and its hind half already down a snake's throat",
+   "quote": "आधा देह छ सर्पले निलियको त्यो भ्यागुतो तै पनी",
+   "from": "jagannath_upadhyay_guraganyin/indriy_bash_garne_upay"
+  },
+  {
+   "shown": "The flies, and the curling breath by which the frog draws them into its open mouth",
+   "quote": "झीँगा निल्दछ सासले खिँचि–खिँची आनन्द भोगौँ भनी ।",
+   "from": "jagannath_upadhyay_guraganyin/indriy_bash_garne_upay"
+  },
+  {
+   "shown": "The frog's eyes, one of them heavy-lidded, turned to the flies and not to the jaws that hold it: the poem says that people are as blind as this with death in front of them",
+   "quote": "तेस्तै मृत्यु छ सामुमा, तर पनी मानीस अन्धा सरी,",
+   "from": "jagannath_upadhyay_guraganyin/indriy_bash_garne_upay"
+  },
+  {
+   "shown": "The frog at its ease, one arm on the lip of the snake and the other hand out for more: the poem says of people, whom the frog stands for, that they are sunk in pleasures at every hour",
+   "quote": "नाना भोग विलासकै विषयमा चुर्लुम्म छन् हर्घरी ! !",
+   "from": "jagannath_upadhyay_guraganyin/indriy_bash_garne_upay"
+  },
+  {
+   "shown": "The dark shapes of a bird, a fish, an elephant and a deer in the belly of the snake. In the lament for his mother the poet speaks to Death (काल) and says that creatures of every kind have gone into its wide belly",
+   "quote": "तिम्रै फराक भुँडिमा यि थरी–थरीका । / प्राणीहरु परिसके जगतै भरीका ॥",
+   "from": "jagannath_upadhyay_guraganyin/matri_biyog"
+  }
+ ],
+ "choices": "The poem names a frog, a snake and flies and does not describe them. Their colours, the chequered skin of the snake, the snake's glare, the two stripes below its eye, the frog's lazy look, the arm on the snake's lip and the reaching hand are imagined. The snake stands both for the snake of the comparison and for Death in the lament for the mother; joining the two poems in one animal is the artist's choice. The poet says only that creatures of every kind are in Death's belly: the bird, the fish, the elephant and the deer were chosen for the cover. The same poem also says that Death has eaten all our forefathers; no human being is drawn there, out of respect for the lament. The ground is plain because the poem gives no place or time of day. The counsels on truth, learning, effort and devotion are not shown."
+}

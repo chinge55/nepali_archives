@@ -1,0 +1,107 @@
+{
+ "ground": "#d9ebee",
+ "title": {
+  "box": [54, 234, 380],
+  "size": 54,
+  "align": "left",
+  "color": "#5e1129"
+ },
+ "author": {
+  "box": [24, 654, 300],
+  "size": 27,
+  "align": "left",
+  "color": "#5e1129"
+ },
+ "about": "यस सङ्ग्रहका तेह्र कथामा धेरै मानिसको जीवनको फैसला अरूले गरिदिन्छन्: कतै तमसुकले, कतै झारफुकले, कतै गुरुको वचनले, कतै इज्जत र चलनले। बाबुआमाले बेचेकी मर्स्याङ्दी, नसोधी बिहे छिनिएकी शिशिली र तीजको खर्चले थिचिएका रमाकान्तका कथासँगै यहाँ मेमसाहेबको प्रेममा परेका बबुल बाबु र खुकुरी देखाएर बङ्गाली तीर्थयात्रीलाई तर्साउने युवकका हाँसोका कथा पनि छन्।",
+ "about_en": "In many of these thirteen stories somebody else decides how a person shall live: a deed of sale, a healer's spell, a guru's word, family honour, custom. Beside Marsyangdi, sold by her parents, Shishili, whose marriage is fixed without asking her, and Ramakanta, crushed by the cost of a festival, there are comic tales: a student in love with an Englishwoman, and a young man whose show with a khukuri frightens a Bengali pilgrim.",
+ "line": "चश्मेले कलम अडाएर भौँगाँठे कर्कशतासँग बोल्यो, 'बेचेपछि, केको घर जान्छ ? घर ता यही भै गो नि !'",
+ "from": "devkota/marsyangdi",
+ "evidence": [
+  {
+   "shown": "The deed being written, the long pale sheet that carries the title",
+   "quote": "एक माघे दिन, नानीबाबुको बैठकमा तमसुक लेखिन लागेको थियो ।",
+   "from": "devkota/marsyangdi"
+  },
+  {
+   "shown": "The scribe: spectacles, pen held still, knotted brows",
+   "quote": "चश्मेले कलम अडाएर भौँगाँठे कर्कशतासँग बोल्यो, 'बेचेपछि, केको घर जान्छ ? घर ता यही भै गो नि !'",
+   "from": "devkota/marsyangdi"
+  },
+  {
+   "shown": "His sharp, masterful look down over the family",
+   "quote": "चश्मे लडर पाध्येले चश्मा उठाएर लामाको मुखमा तिखो मालिक आँखे नजर चूपचापसँग लगायो ।",
+   "from": "devkota/marsyangdi"
+  },
+  {
+   "shown": "The girl, Marsyangdi, staring up at the scribe",
+   "quote": "मर्स्याङ्दीले उतिर फर्केर क्वारक्वार्ती हेरी ।",
+   "from": "devkota/marsyangdi"
+  },
+  {
+   "shown": "Her eyes filled with tears",
+   "quote": "मर्स्याङ्दीले दुइटा आँखाभरि गरेर भूइँ कोट्ट्याई ।",
+   "from": "devkota/marsyangdi"
+  },
+  {
+   "shown": "Her age and her coral necklace",
+   "quote": "पन्ध्र वर्षको रोशन रहरे काँची कोपिल बैँसेले मुगाको माला कोट्ट्याएर केही सोधी ।",
+   "from": "devkota/marsyangdi"
+  },
+  {
+   "shown": "The mother close to her, lifting her chin",
+   "quote": "छोरीसँग तामाङ कुराले गुनगुन गर्दै लेग्रो पसार्दै कहिले चिउँडो उचाल्दै",
+   "from": "devkota/marsyangdi"
+  },
+  {
+   "shown": "The mother weeping",
+   "quote": "आमा पनि रुँदै आँखा पुछ्तै सम्झाउन लागी ।",
+   "from": "devkota/marsyangdi"
+  },
+  {
+   "shown": "The one or two strands that stand out in the mother's hair: she is a little older than the father",
+   "quote": "पोइभन्दा अलि केही बूढी, एक-दुई रौँ",
+   "from": "devkota/marsyangdi"
+  },
+  {
+   "shown": "The father bowed, his hand on his head",
+   "quote": "ऊ बराबर यसो घोप्टे आँखा घुमाएर अरूका मुखमा हेर्ने गर्थ्यो र बराबर थाप्लामा हात लगाएर घोप्टिन्थ्यो ।",
+   "from": "devkota/marsyangdi"
+  },
+  {
+   "shown": "Stray hairs standing out from the father's brows",
+   "quote": "यौटा पाको घोप्टे आँखीभौँमा दुई-चार बिरालाका जुँघा उछिट्टिएजस्तो",
+   "from": "devkota/marsyangdi"
+  },
+  {
+   "shown": "The father's woollen coat and blue garment",
+   "quote": "पाखीकोट र झल्लर झुत्रे घुडा छोप्ने नीलो दौरा लगाएको",
+   "from": "devkota/marsyangdi"
+  },
+  {
+   "shown": "The father's mark on the finished deed",
+   "quote": "यत्तिपछि तमसुक तयार भयो । लामाले छाप लायो ।",
+   "from": "devkota/marsyangdi"
+  },
+  {
+   "shown": "A mark made with the thumb: the story names the thumb when the girl herself is later made to set her mark",
+   "quote": "राजाको कागजमा म बेचिएकी हुँ भनेर फेरि छाप लगाउनुपर्‍यो भनेर औँठे छाप लगाइदिए ।",
+   "from": "devkota/marsyangdi"
+  },
+  {
+   "shown": "The sheet passing round the girl like a band (years later it is her small son who feels, without understanding it, that something has tied him and her)",
+   "quote": "उसले सम्झ्यो उसलाई र उसकी आमालाई केही कुराले बाँधेको छ ।",
+   "from": "devkota/marsyangdi"
+  },
+  {
+   "shown": "What the scene stands for in the other stories: lives settled over people's heads (Shishili, on hearing that her marriage has been fixed)",
+   "quote": "मलाई भन्दै नभनिकन ? मेरो बिहे कि बाबुआमाको ?",
+   "from": "devkota/shishili_aphno_bihe_aphai_garchhin"
+  },
+  {
+   "shown": "The same thought in another story: a young wife, married to a man of forty-five, tells him that men look on women as goods",
+   "quote": "हजूरहरू स्त्रीलाई मालताल सम्झिबक्सिन्छ ।",
+   "from": "devkota/byaktitba"
+  }
+ ],
+ "choices": "The collection has no title story; the cover takes the opening scene of its longest story, 'Marsyangdi'. The giant size of the scribe, the endless sheet and the way it winds round the girl are invented: in the story the paper binds her only in law. The scribe's age, white brows and maroon coat, the faces, the plaited hair, the colours of the women's clothes, the pale tint of the mother's strands of hair, her bangle and the girl's fingers gripping the sheet are imagined. The text gives no colour for the mark; it is red here to answer the coral beads. The lines on the sheet are strokes, not writing. The master of the house, who is also in the room, is left out. The scribe is nobody's portrait. The comic stories, and those of illness, hunger and false piety, are not shown."
+}

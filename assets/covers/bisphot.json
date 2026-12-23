@@ -1,0 +1,67 @@
+{
+ "ground": "#c8d6db",
+ "title": {
+  "box": [28, 22, 440],
+  "size": 100,
+  "align": "left",
+  "color": "#17120f"
+ },
+ "author": {
+  "box": [33, 166, 300],
+  "size": 29,
+  "align": "left",
+  "color": "#17120f"
+ },
+ "about": "वक्तव्यमा भीमनिधि तिवारी लेख्छन्: सं. २००७ पछि शासन, समाज र साहित्यमा असत्य, अन्याय र अविवेक देखा पर्दा उनको मनमा भूकम्प उठ्यो र कविता बनेर विस्फोट भयो। यस सङ्ग्रहका धेरै कवितामा भोक, निदाएको गाउँ, खोक्रा नेता र कदर नपाएको कलमबारे रिस र व्यङ्ग्य छ; सानी छोरीको मृत्युको शोक र श्रीमतीप्रतिको माया पनि छ।",
+ "about_en": "In his foreword Bhimnidhi Tiwari writes that the untruth, injustice and unreason he saw in government, society and literature after 1950 raised an earthquake in his heart, and that it burst out as poems. Most of the book is anger and satire: hunger, the sleeping village, hollow leaders, the writer whom nobody values. Beside these stand his grief for a small daughter and his affection for his wife.",
+ "line": "यो देहाती जीवन, ज्वालामुखी जीवन, / पर्खिरहेछ पर्खिरहेछ त्यो क्षण र त्यो दिन",
+ "from": "bhimnidhi_tiwari/dehati_jiban",
+ "evidence": [
+  {
+   "shown": "The boy asleep on the back of a grazing buffalo, exactly as the poem on village life finds him",
+   "quote": "छोरो चरिरहेको भैंसीको पीठमा सुतिरहेछ",
+   "from": "bhimnidhi_tiwari/dehati_jiban"
+  },
+  {
+   "shown": "The fire under the hide: in the same poem the drowsy village is a volcano, waiting for its moment",
+   "quote": "यो देहाती जीवन, ज्वालामुखी जीवन, / पर्खिरहेछ पर्खिरहेछ त्यो क्षण र त्यो दिन",
+   "from": "bhimnidhi_tiwari/dehati_jiban"
+  },
+  {
+   "shown": "What the cracks announce. The poem looks forward to this blast: it is the village waking and going to work, not a disaster that has happened",
+   "quote": "विस्फोट हुन्छ, विस्फोट हुन्छ, ठूलो भूकम्प आउँछ / धूवाँ, आगो, खरानी, ग्यास पानी बहाउँछ",
+   "from": "bhimnidhi_tiwari/dehati_jiban"
+  },
+  {
+   "shown": "The buffalo's body as a black hill with fire in its belly: in another poem, what looks like a mere heap of sand is a volcano. That poem ends by calling this fire the one torch of a crore of Nepalis",
+   "quote": "'ज्वालामुखी पहाड हो, भित्र पेटमा आगो छ ।'",
+   "from": "bhimnidhi_tiwari/drishtibhram"
+  },
+  {
+   "shown": "The hide split like broken earth. The words are a simile for the speaker's grief when he sees a mother who has no wood to burn her dead son; the book tells of no real earthquake",
+   "quote": "महाप्रलय भूकम्पमा पृथ्वीको छाती फाटे झैँ / कलेजोमा चिरा चिरा परेर आउँछ मानौँ कर्दले काटे झैँ",
+   "from": "bhimnidhi_tiwari/mastishkako_bikar"
+  },
+  {
+   "shown": "A sleep so deep that nothing disturbs it: the sleeper stands for the country as the book sees it",
+   "quote": "देश सुतेको सुत्यै छ, आर्थिक कष्ट उठेको उठ्यै छ",
+   "from": "bhimnidhi_tiwari/mastishkako_bikar"
+  },
+  {
+   "shown": "The hand on the empty belly and the patched shirt: the village is hungry and barely clothed",
+   "quote": "भोको, नांगो हाँडी घोप्टेको जीवन",
+   "from": "bhimnidhi_tiwari/dehati_jiban"
+  },
+  {
+   "shown": "Broad daylight, in which the village still sleeps: the sun of noon is shining in the poem (the sun itself is not drawn)",
+   "quote": "यता मध्याह्नका सूर्य नभमा चंकिरहेछन्",
+   "from": "bhimnidhi_tiwari/dehati_jiban"
+  },
+  {
+   "shown": "The title: in his foreword the author says that untruth, injustice and unreason after 1950 raised an earthquake in his heart, which burst out as poems",
+   "quote": "सं २००७ पछि शासनमा, समाजमा, साहित्यमा जब असत्य, अन्याय, अविवेक देखापरे दिलमा भूकम्प उठ्‌यो अनि कविताको रूपमा विस्फोट भयो ।",
+   "from": "bhimnidhi_tiwari/baktabya"
+  }
+ ],
+ "choices": "No poem in the book is called विस्फोट; the cover rests on देहाती जीवन, the poem in which the word is a promise. Imagined, not in the text: (1) That the fire is inside the buffalo. In the poem the village is the volcano; here the animal, the black earth and the village are made one body. The animal is unhurt and goes on grazing. (2) The boy's pose, his age, his face, the hand on his belly, and his clothes: a patched shirt and short trousers. The poem says only that he sleeps on the buffalo's back; he portrays no real person. (3) The shape of the animal: a black hill buffalo with sword-shaped horns, as such breeds are described; the poem names no breed. (4) That he sleeps alone. In the poem his father sleeps under a mango tree, his mother on a pillow of cut grass and his sister on the bare ground. (5) The cold, empty sky and all the colours."
+}

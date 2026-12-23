@@ -1,0 +1,82 @@
+{
+ "ground": "#14234a",
+ "title": {
+  "box": [28, 15, 450],
+  "size": 64,
+  "align": "left",
+  "color": "#f9cfa6"
+ },
+ "author": {
+  "box": [28, 645, 260],
+  "size": 29,
+  "align": "left",
+  "color": "#14234a"
+ },
+ "about": "यी निबन्धमा शङ्कर लामिछाने आफूले नजिकबाट चिनेका साहित्यकार, कलाकार, नेता र मित्रहरूलाई आफ्नो नजरमा जस्ता देखिए त्यस्तै उतार्छन्, र एउटा निबन्धमा आफैँलाई पनि त्यसरी नै हेर्छन्। भेटघाट, ठट्टा, चिठी र बिछोडका सम्झनाबाट बनेका यी शब्दचित्रमा आत्मीयता छ, र मान्छेलाई पूरै चिन्न नसकिएको स्वीकार पनि छ।",
+ "about_en": "In these essays Shankar Lamichhane draws the writers, artists, politicians and friends he knew closely as they appeared in his own eye, and in one essay he looks at himself in the same way. The portraits are made of meetings, jokes, letters and partings; they are full of affection, and they admit that a person can never be known completely.",
+ "line": "यस चित्रणमा केही विरूपता छ भने त्यो मेरो दृष्टिदोष होस् अन्यथा विम्ब त निर्मल नै थियो ।",
+ "from": "shankar_lamichhane/bhumika_bimba_pratibimba",
+ "evidence": [
+  {
+   "shown": "The whole idea of the cover, people above and their image in the water below: in the preface the author says that his portraits are the reflection of a person in his own eye",
+   "quote": "एक प्रकारले मेरो नजरमा उनको व्यक्तित्वको परेको प्रतिविम्ब हो ।",
+   "from": "shankar_lamichhane/bhumika_bimba_pratibimba"
+  },
+  {
+   "shown": "Why the reflection has other colours than the two men: the people in the essays are not the people as they really were",
+   "quote": "ती रचनामा चित्रित व्यक्ति त्यही होइनन्, जो ती वास्तवमा थिए । बरु ती हुन्, जो वास्तवमा मैले तिनलाई देखें ।",
+   "from": "shankar_lamichhane/bhumika_bimba_pratibimba"
+  },
+  {
+   "shown": "The upper picture whole and the lower one broken and bent: any distortion is the fault of the author's eye, the thing itself was clear",
+   "quote": "यस चित्रणमा केही विरूपता छ भने त्यो मेरो दृष्टिदोष होस् अन्यथा विम्ब त निर्मल नै थियो ।",
+   "from": "shankar_lamichhane/bhumika_bimba_pratibimba"
+  },
+  {
+   "shown": "The bridge, the river below it and the night: the author meets the poet Bhupi Sherchan on the bridge over the Bishnumati at eleven at night",
+   "quote": "उसलाई एक दिन यस्तै गरी भेटें, विष्णुमतीको पुलमा । राति एघार बजे ।",
+   "from": "shankar_lamichhane/bhupi_sherachan"
+  },
+  {
+   "shown": "The bridge that bends and trembles under the two men's walk",
+   "quote": "हामी दुवैको हिंडाइले पुल कामिरहेको थियो ।",
+   "from": "shankar_lamichhane/bhupi_sherachan"
+  },
+  {
+   "shown": "The embrace, and the bodies that lean on each other: laughing, the two friends keep each other from falling",
+   "quote": "हामीले हाँसेर अँगालो मार्‍यौं र एकले अर्कालाई लड्नबाट बचायौं ।",
+   "from": "shankar_lamichhane/bhupi_sherachan"
+  },
+  {
+   "shown": "The build of the man on the right, in blue: broad head and chest, narrow below the waist, in trousers",
+   "quote": "टाउको र छाती निकै चौडा छ, कम्मरभन्दा मुनिको अंशचाहिं खुम्चिएको पेन्टजस्तो– मानौं, पेन्टको डिजाइन नै उसलाई देखेर बनेको हो ।",
+   "from": "shankar_lamichhane/bhupi_sherachan"
+  },
+  {
+   "shown": "The man on the right is the shorter one. The essay on Ambar Gurung compares Ambar with Bhupi: short like him, with the same large head",
+   "quote": "भूपीजस्तो पुड्को, उस्तै ठूलो टाउको, उस्तै हँसिलो ।",
+   "from": "shankar_lamichhane/ambar_gurungga"
+  },
+  {
+   "shown": "The comet: at the end of the same essay the author calls Bhupi a long-tailed star that shone in the sky of Nepal",
+   "quote": "भूपी नेपालको आकाशमा चम्केको एउटा लामपुच्छ्रे तारा हो, जो आफ्नो अग्निले आकाशलाई डाम्ने प्रयास गरिरहेछ र गहिराइ नापिरहेछ हेर्नलाई र चिरिरहेछ अन्धकारलाई ।",
+   "from": "shankar_lamichhane/bhupi_sherachan"
+  },
+  {
+   "shown": "The tail across the whole sky, from one side of the cover to the other",
+   "quote": "र, जसले बलेको लामपुच्छ्रे तारा आफ्ना आँखाले देखेनन्, उनलाई बुझाउन असाध्य गाहारो हुन्छ– आकाश कहाँदेखि कहाँसम्म चिरिएको थियो भनी ।",
+   "from": "shankar_lamichhane/bhupi_sherachan"
+  },
+  {
+   "shown": "The moving water, broken into waves: in the essay on himself the author recalls six years in an office by the Bagmati, counting the waves",
+   "quote": "श्री ३ सरकार गुठीको वागमतीको अड्डामा बसेर उसले ६ वर्षसम्म पानी बगेको लहर गनिरह्यो ।",
+   "from": "shankar_lamichhane/shankar_lamichhane"
+  },
+  {
+   "shown": "The shoes of the man on the left, who stands for the author: he names his own British shoes when he tells of his first visit to Devkota",
+   "quote": "मेरा असल कलम, घडी, बिलायती जुत्ता... छिः मलाई आफूदेखि घृणा लाग्यो ।",
+   "from": "shankar_lamichhane/lakshmiprasad_debakota"
+  }
+ ],
+ "choices": "Invention, not in the text: (1) The reflection of the two men in the river. The essay tells of the meeting on the bridge, the preface speaks of a reflection in the author's eye; the cover joins the two. (2) The comet was not in the sky that night. It is the author's image for Bhupi Sherchan later in the same essay, and is drawn as if it were really there. (3) The colours of the clothes and of the water, and the change of colours between the men and their reflection. (4) The dragging foot, the tilt of the heads and the way the arms lie; the essay says only that they embraced laughing and kept each other from falling. (5) The form of the bridge, with planks and a plain railing: the essay does not describe it, and the cover is no record of the Bishnumati bridge of that time. (6) The cut of the jackets. (7) The author as the taller of the two; the book gives no height for him as a grown man. Both men are real persons, therefore their faces are hidden in the embrace and no likeness of a face is attempted; only the build of the man on the right follows the essay's words. The essay says that the walk of both men shook the bridge and that each kept the other from falling; the cover shows both unsteady. The western dress of the man on the left is an addition. The other persons of the book are not shown."
+}
