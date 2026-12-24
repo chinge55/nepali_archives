@@ -48,6 +48,11 @@ class LayoutTests(unittest.TestCase):
         self.assertIn(quick, PAGE("सूची", "", surface="catalogue"))
         self.assertNotIn(quick, PAGE("शीर्षक", "", canon="authors/example/work/"))
 
+    def test_only_pages_with_drawn_covers_carry_their_script(self):
+        near = "classList.add('nearby')"
+        self.assertIn(near, PAGE("सङ्ग्रह", '<span class="cover art"></span>', surface="catalogue"))
+        self.assertNotIn(near, PAGE("सूची", "", surface="catalogue"))
+
     def test_asset_version_changes_with_content(self):
         self.assertEqual(asset_version("same"), asset_version("same"))
         self.assertNotEqual(asset_version("one"), asset_version("two"))

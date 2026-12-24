@@ -105,7 +105,7 @@
 .catalogue-page .authors .tile { padding: .6rem .5rem .5rem; text-align: center; }
 .authors .author-drawing { align-self: stretch; aspect-ratio: 5 / 6; margin: 0 .2rem .4rem; border-bottom: 1px solid var(--fg); }
 .authors b { font-size: .92rem; }
-.quick .authors .author-drawing, .quick .tile .art picture { content-visibility: hidden; }
+.quick .authors .author-drawing { content-visibility: hidden; }
 /* A book: its cover set in type, in the colour of what it holds. */
 .books { --tile: 8rem; }
 .catalogue-page .books .tile.tile { padding: 0; border: 0; background: none; }
@@ -117,6 +117,9 @@
 :root[data-theme=dark] .cover { --cloth: color-mix(in srgb, var(--gc) 32%, var(--bg)); --ink: var(--fg); }
 /* A drawn cover: the words stand on the drawing, sized by its width. Until the drawing comes, its ground colour. */
 .cover.art { display: block; position: relative; container-type: inline-size; padding: 0; outline: 0; border-radius: 3px; overflow: hidden; box-shadow: 0 1px 4px rgb(0 0 0 / .35); }
+/* In a list, one far from the screen is not laid out, and its drawing not fetched (NEAR_COVERS in layout.py). */
+.tile .cover.art { content-visibility: auto; }
+.nearby .tile .art:not(.near) picture { content-visibility: hidden; }
 .art picture { position: absolute; inset: 0; }
 .art img { display: block; width: 100%; height: 100%; }
 .art > :is(b, span) { position: absolute; line-height: 1.45; text-wrap: balance; }

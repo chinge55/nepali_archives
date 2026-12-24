@@ -27,6 +27,19 @@ if(!t)return lift();
 new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();lift();}},{rootMargin:'99999px 0px 100px'}).observe(t);
 });});})()"""
 
+# The drawn covers of a list are fetched half a screen ahead of the reader, and not before the letters
+# have come. The browser's own rule for lazy pictures reaches much further, furthest on a slow line:
+# it asked for 36 covers where six were on the screen. Without this script that rule holds.
+NEAR_COVERS = """(function(){if(!window.IntersectionObserver)return;
+document.documentElement.classList.add('nearby');
+var due=[],o=new IntersectionObserver(function(l){l.forEach(function(e){if(!e.isIntersecting)return;
+o.unobserve(e.target);
+if(due)due.push(e.target);else show(e.target);
+});},{rootMargin:'50% 0px'});
+function show(c){c.classList.add('near');c.querySelector('img').loading='eager';}
+addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.tile .art').forEach(function(c){o.observe(c);});});
+addEventListener('load',function(){var d=due;due=0;d.forEach(show);});})()"""
+
 
 @dataclass(frozen=True)
 class PageRenderer:
@@ -53,6 +66,8 @@ class PageRenderer:
         )
         if catalogue or surface == "authors":
             surface_css = f"<script>{QUICK_LIST}</script>\n{surface_css}"
+        if 'class="cover art"' in body:
+            surface_css = f"<script>{NEAR_COVERS}</script>\n{surface_css}"
         # Single-page styles stay out of the shared stylesheet and need no extra request.
         if canon in self.assets.page_styles:
             surface_css += f"<style>{self.assets.page_styles[canon]}</style>\n"

@@ -9,6 +9,7 @@ const pages = [
   ['authors/devkota/', 130000],
   ['authors/lekhnath_paudyal/chariko_bilap/', 100000],
   ['patro/', 100000],
+  ['collections/', 155000],
 ];
 
 async function measure(browser, path, limit) {
@@ -53,6 +54,26 @@ async function measure(browser, path, limit) {
       await page.goto(new URL('?jump', base).href, {waitUntil: 'networkidle0'});
       await page.evaluate(() => scrollTo({top: document.body.scrollHeight, behavior: 'instant'}));
       await page.waitForFunction(() => [...document.querySelectorAll('.art img')].every(i => i.complete && i.naturalWidth), {timeout: 5000});
+    }
+    if (path === 'collections/') {
+      // Only the covers on the screen and half a screen below it are fetched; the others come before the reader does.
+      const state = () => page.$$eval('.tile .art', covers => covers.map(cover => {
+        const {top} = cover.getBoundingClientRect(), image = cover.querySelector('img');
+        return {ahead: top / innerHeight, there: image.complete && image.naturalWidth > 0};
+      }));
+      const wrong = (await state()).filter(c => c.there !== c.ahead < 1.5);
+      assert.deepEqual(wrong, [], 'covers fetched too early or missing');
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += innerHeight / 2) {
+          scrollTo({top: y, behavior: 'instant'});
+          await new Promise(done => setTimeout(done, 80));
+        }
+      });
+      await page.waitForFunction(() => [...document.querySelectorAll('.tile .art img')].every(i => i.complete && i.naturalWidth), {timeout: 5000});
+      // Opened at a place far down, the covers there are the ones that come.
+      await page.goto(new URL('collections/?place#' + await page.$$eval('.group[id]', groups => groups.at(-1).id), base).href, {waitUntil: 'networkidle0'});
+      const lower = await state();
+      assert.ok(lower.every(c => c.there || c.ahead < -.5 || c.ahead > 1), 'covers on the screen are there');
     }
     const reader = path.includes('chariko_bilap');
     assert.ok(js <= (reader ? 5200 : 11000), 'JS byte budget exceeded');
