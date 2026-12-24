@@ -16,7 +16,7 @@ from ..text import devnum
 from ..world_map import world_map_available, write_world_map
 
 ENGINE_FILES = ["kundali.mjs", "clock.mjs", "areas.mjs", "angas.mjs", "sky.mjs", "bs-core.mjs", "vendor/astronomy.mjs", "data/bs-months.json"]
-PAGE_FILES = ["app.js", "explain.js", "places.json", "kundali.css"]
+PAGE_FILES = ["app.js", "padhna.js", "explain.js", "places.json", "kundali.css"]
 MAP_FILES = ["thau.js", "naksa.js", "naksa.css"]  # fetched only when the reader opens the map or names a place abroad
 
 

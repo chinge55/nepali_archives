@@ -125,3 +125,11 @@ houses count from the Moon's sign and ashtakavarga is left out; the page says so
 योग listed: गजकेसरी (बृहस्पति in a केन्द्र from the Moon), चन्द्र-मङ्गल (same
 sign), the five महापुरुष (मङ्गल/बुध/बृहस्पति/शुक्र/शनि own or exalted in a केन्द्र
 from the lagna), हर्ष/सरल/विमल विपरीत राजयोग (lord of 6/8/12 in 6/8/12), नीचभङ्ग.
+
+## Help for reading (`assets/kundali/padhna.js`)
+
+It speaks only when a house of the chart, a dotted word or "कसरी पढ्ने?" is pressed. It gives a definition or reads
+off this chart: the sign of the house, its lord and where that lord stands, the planets in it and what each stands
+for, and the page's own reading of the house (`lifeAreas`) with its reasons. The 8th house is only named. नीचभङ्ग is
+said where it applies. Without a birth time the first house is the Moon's sign, and when a planet changed its sign
+that day the help says that the chart is the one of noon.

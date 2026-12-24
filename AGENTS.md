@@ -220,7 +220,9 @@ author dir == `author.id`; `text.txt` non-empty in its `script` (Devanagari, or 
   from the year when unambiguous, places typed. Birth details stay in the
   browser unless the reader presses an explanation button, which says what it sends;
   those buttons appear only when the build has `--reader-endpoint`. The finished chart takes the place of the
-  form, which folds into one line. Test: `pipeline/tests/browser/kundali.cjs`.
+  form, which folds into one line. Help for reading it (`padhna.js`) says only what a word means or what stands in this
+  very chart, never a prediction, and only when a house, a dotted word or "कसरी पढ्ने?" is pressed. Test:
+  `pipeline/tests/browser/kundali.cjs`.
 - **Birthplace map** (`assets/kundali/thau.js`, `naksa.js`, `naksa.css`; `pipeline/sitegen/world_map.py`): any place on
   earth can be a birthplace: typed (Nepal's towns, well-known cities, a country, coordinates or a map link) or chosen on
   a line map of the country, which moves below a fixed pin. None of it is loaded before it is asked for, every file is
