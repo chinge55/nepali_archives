@@ -73,6 +73,9 @@ never content words (राम्, फूल stay).
   `assets/authors/<author_id>.svg`: `viewBox="0 0 100 120"`, black lines on a cream
   shape so that it works on a dark page, at most 2.4 KB after gzip, no embedded image.
   Compare it with the photograph side by side. Never publish the photograph itself.
+- A new portrait also joins the picture of everyone at the top of the authors page: measure where
+  the head begins and ends in it and add a line to `HEADS` in `pipeline/sitegen/pages/authors.py`
+  (and to `BEHIND` when its shoulders are cut straight). Then look at the picture.
 - Draw from the cleanest print you can find and look for a second one: stains and
   retouching on a poor copy turn into moustaches and shadows in the ink.
 - Without such a photograph, never invent a face. The site shows `default.svg`, a reader

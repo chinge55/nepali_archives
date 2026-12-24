@@ -1,4 +1,4 @@
-"""The authors page: the writers of the heritage together in order of birth, then one author at a time.
+"""The authors page: the writers of the heritage in one picture, by birth, then one author at a time.
 
 Whoever gave their own works to the archive stands apart, in a section after them."""
 
@@ -6,15 +6,27 @@ import re
 import shutil
 
 from ..assets import asset_version
-from ..config import AUTHOR_SHORT, AUTHOR_WORKS, SITE_NAME
+from ..config import AUTHOR_WORKS, SITE_NAME
 from ..introductions import AUTHOR_LINES, AUTHOR_NOTES, DRAWING_ORIGINS
 from ..listing import page_head, trail, ways
 from ..text import devnum, esc
 
 DRAWING_NOTE = (
     "रेखाचित्रहरू लेखकका पुराना तस्बिर हेरेर यसै अभिलेखका लागि बनाइएका हुन्। "
+    "माथिको सामूहिक चित्र ती छुट्टाछुट्टै रेखाचित्र जोडेर बनाइएको हो; यी लेखक एकै ठाउँमा उभिएका होइनन्। "
     "किताबले मुख छोपेको चित्र प्रतीक मात्र हो; ती लेखकको प्रमाणित चित्र हामीसँग छैन।"
 )
+# For the picture of everyone together: how much to enlarge a portrait so that the heads agree in size, and
+# where the head begins and ends in it, in parts of a hundred of its width. A new portrait stands with (1, 20, 80).
+HEADS = {
+    "bhanubhakta_acharya": (1.07, 17, 61), "pahalman_singh_swar": (1.08, 26, 82), "lekhnath_paudyal": (1.04, 17, 83),
+    "baburam_acharya": (1.09, 22, 74), "shambhuprasad_dhungyal": (1.06, 28, 78), "guruprasad_mainali": (1, 22, 80),
+    "devkota": (1.06, 14, 82), "bhimnidhi_tiwari": (1.02, 21, 78), "hriday_chandra_sinh_pradhan": (1.07, 23, 78),
+    "gopalaprasad_rimal": (1, 19, 79), "tarini_prasad_koirala": (.94, 9, 90), "shankar_lamichhane": (1.02, 21, 82),
+    "bhairav_aryal": (1, 20, 78),
+}
+# Their shoulders end at the edge of the drawing: they stand behind their neighbours, who cover the straight cut.
+BEHIND = {"lekhnath_paudyal", "guruprasad_mainali", "gopalaprasad_rimal", "shankar_lamichhane"}
 
 
 def birth_year(dates):
@@ -90,16 +102,42 @@ def by_birth(catalogue, authors):
         catalogue.author_info(a, catalogue.by_author[a][0][1])[2]))
 
 
+def together(authors, drawings, name):
+    """Everyone whose face we know in one picture: shoulder to shoulder on one line, the middle ones in front.
+
+    Each person has a strip of the picture that leads to their entry; the drawing reaches beyond it, behind or
+    before the neighbours. All measures are parts of the picture's width, so it keeps its form on every screen."""
+    if not authors:
+        return ""
+    people, end = [], None
+    for author in authors:
+        scale, left, right = HEADS.get(author, (1, 20, 80))
+        start = 0 if end is None else end - 4 - scale * left    # heads touch lightly, faces stay free
+        people.append((author, scale, start, start + scale * left, start + scale * right))
+        end = start + scale * right
+    width = people[-1][2] + 100 * people[-1][1]
+    height = 120 * max(scale for _, scale, *_ in people)
+    edges = [0, *((a[4] + b[3]) / 2 for a, b in zip(people, people[1:])), width]
+    figures = []
+    for n, (author, scale, start, _, _) in enumerate(people):
+        strip = edges[n + 1] - edges[n]
+        image = drawings.html(author, "../", wait=True).replace(
+            '<picture class="author-drawing">',
+            f'<picture style="left:{(start - edges[n]) / strip:.1%};width:{100 * scale / strip:.1%}">')
+        depth = 1 if author in BEHIND else min(n, len(people) - 1 - n) + 2
+        figures.append(
+            f'<li style="left:{edges[n] / width:.2%};width:{strip / width:.2%};z-index:{depth}">'
+            f'<a href="#{author}" title="{esc(name(author))}" aria-label="{esc(name(author))}">{image}</a></li>')
+    return (f'<nav class="gathering" aria-label="लेखक छान्नुहोस्">\n<ul style="aspect-ratio:{width / height:.3f}">'
+            f'{"".join(figures)}</ul></nav>\n')
+
+
 def write_authors_page(context, page, assets, catalogue):
     drawings = Drawings(context.root)
     drawings.install(context.site)
 
     def full_name(author):
         return catalogue.author_info(author, catalogue.by_author[author][0][1])[0]
-
-    def face(author):
-        return (f'<li><a href="#{author}">{drawings.html(author, "../", wait=True)}'
-                f'<span>{esc(AUTHOR_SHORT.get(author) or full_name(author))}</span></a></li>')
 
     def entry(author):
         records = catalogue.by_author[author]
@@ -122,8 +160,7 @@ def write_authors_page(context, page, assets, catalogue):
     everyone = [author for *_, authors in groups for author in authors]
     heritage = [author for key, *_, authors in groups if key == "heritage" for author in authors]
     counted = heritage or everyone
-    gathering = (f'<nav class="gathering" aria-label="लेखक छान्नुहोस्">\n<ul class="faces">{"".join(map(face, heritage))}</ul></nav>\n'
-                 if heritage else "")
+    gathering = together([author for author in heritage if drawings.is_portrait(author)], drawings, full_name)
     sections = "".join(
         f'<section class="author-section" id="authors-{key}" aria-labelledby="authors-{key}-title">'
         f'<header><h2 id="authors-{key}-title">{esc(title)}</h2><p>{esc(intro)}</p></header>'

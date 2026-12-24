@@ -7,14 +7,16 @@
 .quick .author-drawing { content-visibility: hidden; }
 .quick .author { content-visibility: auto; contain-intrinsic-size: auto 24rem; }
 
-/* Everyone together, shoulder to shoulder on one line, as in an old group photograph. */
-.faces { list-style: none; margin: 1rem 0 0; padding: 1rem .8rem .6rem 1.8rem; border: 1px solid var(--line); border-radius: 4px; background: color-mix(in srgb, var(--link) 8%, var(--bg)); display: flex; flex-wrap: wrap; row-gap: .7rem; justify-content: center; }
-.faces li { flex: 0 0 10%; }
-.gathering a { margin: 0; padding: 0; font-size: inherit; color: var(--link); }
-.gathering .faces a { display: block; color: var(--link); font-weight: 600; text-decoration: none; }
-.faces .author-drawing { width: calc(100% + 1.6rem); margin-left: -1.3rem; }
-.faces span { display: block; border-top: 1px solid var(--fg); margin-left: -1.3rem; padding: .3rem 0 0 .2rem; text-align: center; font-size: .82rem; line-height: 1.6; }
-.gathering .faces a:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: .22em; }
+/* Everyone whose face we know in one picture: shoulder to shoulder on one line. Places and sizes come with the page. */
+.gathering { margin-top: 1.6rem; border-bottom: 1px solid var(--fg); }
+.gathering ul { position: relative; list-style: none; margin: 0; padding: 0; }
+.quick .gathering ul { content-visibility: hidden; }
+.gathering li { position: absolute; inset-block: 0; }
+.gathering a { display: block; height: 100%; margin: 0; padding: 0; }
+.gathering picture { position: absolute; bottom: 0; pointer-events: none; transform-origin: bottom; transition: transform .15s ease; }
+.gathering img { display: block; width: 100%; height: auto; }
+.gathering a:is(:hover, :focus-visible) picture { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) { .gathering picture { transition: none; } }
 
 .author-section > header { margin: 4rem 0 0; }
 .archive-page .author-section h2 { margin: 0; }
@@ -35,7 +37,6 @@
 .drawing-note { margin-top: 2.4rem; max-width: 65ch; font-size: .85rem; color: var(--mut); text-wrap: pretty; }
 
 @media (max-width: 900px) {
-  .faces li { flex: 0 0 14.28%; }
   .author { grid-template: auto auto 1fr / 180px minmax(0, 1fr); column-gap: 1.6rem; }
   .author > .author-drawing { width: 180px; }
   .author > .author-drawing { grid-row: 1 / 4; }
@@ -44,10 +45,6 @@
 }
 @media (max-width: 600px) {
   .quick .author { contain-intrinsic-size: auto 38rem; }
-  .faces { padding: .8rem .4rem .5rem 1.2rem; }
-  .faces li { flex: 0 0 20%; }
-  .faces .author-drawing { width: calc(100% + 1rem); margin-left: -.9rem; }
-  .faces span { margin-left: -.9rem; font-size: .76rem; }
   .author { grid-template: auto / 124px minmax(0, 1fr); column-gap: 1.1rem; }
   .author > .author-drawing { width: 124px; grid-row: 1; }
   .author > header { align-self: end; padding-bottom: .8rem; }

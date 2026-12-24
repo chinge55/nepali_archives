@@ -531,6 +531,10 @@ class FullBuildTests(unittest.TestCase):
             (directory / "text.txt").write_text("यो कविता हो।")
             index["works"].append({"id": "sample", "path": relative.as_posix()})
         index_path.write_text(json.dumps(index))
+        faces = self.root / "assets/authors"
+        faces.mkdir(parents=True, exist_ok=True)
+        for slug in ("heritage_fixture", "contributor_fixture", "test_author"):
+            (faces / f"{slug}.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120"/>')
         with patch.dict(AUTHOR_GROUPS, {"heritage_fixture": "heritage",
                                        "contributor_fixture": "contributions"}):
             context, result = self.run_build("author-groups")
@@ -546,7 +550,7 @@ class FullBuildTests(unittest.TestCase):
                                     + r'".*?</section>', html, re.S).group()
                 self.assertIn(link, section)
                 self.assertEqual(html.count(link), 1)
-        # The gathering at the top of the authors page is of the heritage alone, and in every list it comes first.
+        # The picture at the top of the authors page is of the heritage alone, and in every list it comes first.
         top = (context.site / "authors/index.html").read_text().split('<section class="author-section"')[0]
         self.assertIn('href="#heritage_fixture"', top)
         self.assertNotIn("contributor_fixture", top)

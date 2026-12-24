@@ -116,7 +116,7 @@ AUTHOR_WORKS = {
     "shilaj_baral": ("rabi", "sundarata", "ma"),
 }
 
-# The name an author is commonly known by, for the row of faces on the authors page.
+# The name an author is commonly known by, for the line below a cover on the home page.
 AUTHOR_SHORT = {
     "devkota": "देवकोटा",
     "bhanubhakta_acharya": "भानुभक्त",

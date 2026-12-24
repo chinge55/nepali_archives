@@ -52,6 +52,24 @@ const capture = process.env.JOURNEY_SCREENSHOTS;
       await page.$eval('#q', el => {el.value = ''; el.dispatchEvent(new Event('input', {bubbles: true}));});
       assert.notEqual(await page.$eval('.home-browse', el => getComputedStyle(el).display), 'none');
       await follow('.home-sec > header > a[href="authors/"]');
+      // Everyone together: one line, the whole width, and a press on a face finds that person.
+      await page.waitForFunction(() => [...document.querySelectorAll('.gathering img')].every(i => i.complete && i.naturalWidth));
+      await page.waitForFunction(() => !document.documentElement.classList.contains('quick'));
+      const picture = await page.evaluate(() => {
+        const nav = document.querySelector('.gathering'), box = nav.getBoundingClientRect();
+        nav.scrollIntoView({block: 'center', behavior: 'instant'});
+        return {over: document.documentElement.scrollWidth - innerWidth, wide: box.width / document.querySelector('.page-head').getBoundingClientRect().width,
+          names: nav.innerText.trim(), faces: [...nav.querySelectorAll('a')].map(a => {
+            const {left, width, bottom, height} = a.querySelector('img').getBoundingClientRect();
+            const face = document.elementFromPoint(left + width / 2, bottom - height * .5);
+            return [face?.closest('a')?.hash, a.hash, Math.round(bottom)];
+          })};
+      });
+      assert.ok(picture.faces.length > 10);
+      assert.deepEqual(picture.faces.map(f => f[0]), picture.faces.map(f => f[1]));
+      assert.equal(new Set(picture.faces.map(f => f[2])).size, 1, 'all stand on one line');
+      assert.deepEqual([picture.over, picture.names], [0, '']);
+      assert.ok(Math.abs(picture.wide - 1) < .01);
       await follow('#devkota h3 a[href="devkota/"]');
       await page.type('#q', 'yatri');
       await follow('a.row-link[href="yatri/"]');
