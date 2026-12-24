@@ -5,9 +5,10 @@ import json
 from pathlib import Path
 import re
 import shutil
+from urllib.parse import quote
 
 from ..adults import AdultGate, closed_chapters, offers_files, without_files
-from ..config import GENRE, PROSE_GENRES, SITE_URL
+from ..config import CONTACT, GENRE, PROSE_GENRES, SITE_URL
 from ..introductions import work_intro
 from ..listing import page_head, reading_time, trail
 from ..text import devnum, esc, reader_sections, work_html
@@ -68,6 +69,13 @@ def companion_note(meta, other, other_slug, genre_name):
     language = LANGUAGE_NAMES.get(other.get("language"), ("अर्को भाषा", ""))[0]
     return (f'<p class="companion">{esc(meta["author"]["name"])}को {language} {esc(genre_name)}: '
             f'<a href="{href}"{language_attribute(other)}>{esc(other["title"])}</a></p>')
+
+
+def report_line(title, route):
+    """Below a text: where to tell us of a mistake. The letter already names the page, so the reader only adds the line."""
+    subject, body = f"गल्ती: {title}", f"{SITE_URL}{route}\r\n\r\nगल्ती भएको हरफ:\r\n\r\nहुनुपर्ने:\r\n"
+    letter = f"mailto:{CONTACT}?subject={quote(subject)}&body={quote(body)}"
+    return f'<p class="report">गल्ती देख्नुभयो? <a href="{esc(letter)}">{CONTACT}</a> मा लेख्नुहोस्।</p>'
 
 
 def related_work_link(slug, meta, text, excerpt):
@@ -325,6 +333,7 @@ def write_work_pages(context, page, assets, catalogue):
                 '<span style="font-size:.78rem">स्रोत: '
                 f"{source_html} · {rights_label} · {text_status}</span></p>"
             )
+            report = "" if adults else "\n  " + report_line(meta["title"], f"{relative}/")
             related_works = related.get(work["id"], "")
             sequence_nav = (f'<p class="return-to-author"><a href="{up}authors/{author_slug}/">'
                             f'← {esc(author_name)}का सबै कृति</a></p>'
@@ -382,7 +391,7 @@ def write_work_pages(context, page, assets, catalogue):
                 page_filters = filters + (metre_filters(metre_ids) if annotation and annotation["kind"] == "mixed" else "")
                 body = f"""{head}{reading_body(output, rendered_text, page_filters)}
   {related_works}
-  {downloads}
+  {downloads}{report}
 {after}</article>
 {sequence_nav}"""
                 (output / "index.html").write_text(
@@ -410,7 +419,7 @@ def write_work_pages(context, page, assets, catalogue):
                 contents_body = f"""{head}  <h2 class="tochint">{devnum(section_count)} खण्ड</h2>
   <ol class="toc works">{contents}</ol>
   {related_works}
-  {downloads}
+  {downloads}{report}
 {after}</article>
 {sequence_nav}"""
                 (output / "index.html").write_text(
@@ -474,7 +483,7 @@ def write_work_pages(context, page, assets, catalogue):
                         section_text = gate.close_chapter(section_dir, section_text, work_html(chapter, verse, latin=latin), "verse" if verse else "prose")
                     section_nav = f'<nav class="seqnav">{"".join(section_nav)}</nav>'
                     section_body = f"""{section_head}{reading_body(section_dir, section_text, local_filters)}
-{section_nav + after if adults else ""}</article>
+{section_nav + after if adults else report_line(f"{meta['title']}, {label}", f"{relative}/{section.number}/")}</article>
 {"" if adults else section_nav}"""
                     (section_dir / "index.html").write_text(
                         page(

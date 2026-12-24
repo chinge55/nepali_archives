@@ -98,6 +98,7 @@ h1{font-size:2.35rem;line-height:1.25;margin:.7rem 0 .3rem}
 .seqnav .lbl{display:block;color:var(--mut);font-size:.72rem}
 .downloads{font-size:.85rem;margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--mut)}
 .downloads a{margin-right:1rem}
+.report{margin:1.6rem 0 0;font-size:.85rem;color:var(--mut)}.downloads + .report{margin-top:.4rem}
 .meta a{color:var(--link);text-decoration:none}
 .meta a:hover{text-decoration:underline}
 .lead{color:var(--mut);font-size:1.05rem}
@@ -182,12 +183,8 @@ body{transition:background-color .25s ease,color .25s ease}
 .statlink{margin:1.6rem 0 0;font-size:.92rem}
 .statlink a{text-decoration:none;color:var(--mut)}
 .statlink a:hover{color:var(--accent)}
-.aboutcall{margin:1.3rem 0;padding:.8rem 1rem;border-left:4px solid var(--accent);
- background:color-mix(in srgb,var(--accent) 6%,var(--bg));font-size:.92rem}
-.aboutcall a{font-weight:600;text-decoration:none}
-.aboutcall a:hover{text-decoration:underline}
 @media print{
- header.site,footer.site,.crumb,.tools,.seqnav,.downloads,.toc{display:none}
+ header.site,footer.site,.crumb,.tools,.seqnav,.downloads,.report,.toc{display:none}
  body{font-size:12pt;color:#000;background:#fff}
  main{max-width:none}
  a{color:#000;text-decoration:none}

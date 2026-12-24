@@ -133,6 +133,9 @@ author dir == `author.id`; `text.txt` non-empty in its `script` (Devanagari, or 
   We do not emphasise what not to read: no list, contents page or search result marks a work, and the line never
   says where or what. Which works carry it is the maintainer's decision. The text itself is never changed for it.
   The full download list (every edition, EPUB, TXT) and the metre passages stand below the text.
+  The last line below a text or a chapter (`report_line`) is where readers tell us of a mistake: our address, with a
+  letter that already names the page. A work for adults has none. A report is a hint, not proof: change a text only
+  after the print or the source has been looked at.
 - **Works for adults** (`adults_only: true` with a `notice`; `pipeline/sitegen/adults.py`, `assets/site/age.*`):
   every page of such a work asks first whether the reader is 18. The text is not in the page: it lies packed
   beside it (`patha.bin`) and is fetched only after consent. It stays out of the search, the sitemap and the

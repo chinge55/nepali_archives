@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
+from urllib.parse import unquote
 
 
 PIPELINE = Path(__file__).resolve().parents[1]
@@ -580,6 +581,24 @@ class FullBuildTests(unittest.TestCase):
         self.assertEqual(len(search["works"]), 5)
         self.assertEqual(find_broken_links(context.site), [])
 
+    def test_a_reader_can_report_a_mistake_below_every_text(self):
+        context, _ = self.run_build("report")
+        for route, title in (("verse_work", "गल्ती: "), ("long_work", "गल्ती: "), ("long_work/1", ", ")):
+            html = (context.site / "authors/test_author" / route / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(html.count('class="report"'), 1, route)
+            letter = unquote(re.search(r'class="report">.*?href="mailto:([^"]+)"', html).group(1))
+            self.assertTrue(letter.startswith("mail@nepaliarchives.org?subject=गल्ती: "), letter)
+            self.assertIn(title, letter.split("&amp;body=")[0])
+            self.assertIn(f"nepaliarchives.org/authors/test_author/{route}/\r\n", letter)
+            self.assertLess(html.index('class="work' if route != "long_work" else 'class="toc'), html.index('class="report"'))
+
+    def test_the_about_page_tells_what_is_not_yet_proofread(self):
+        context, _ = self.run_build("about")
+        html = (context.site / "about.html").read_text(encoding="utf-8")
+        self.assertRegex(html, "[०-९]+ मध्ये [०-९]+ कृति मूल स्रोतसँग")
+        self.assertIn('id="galti"', html)
+        self.assertNotIn("प्रत्येक कृति HTML", html)
+
     def test_a_notice_is_one_quiet_line_at_the_top_of_its_work_only(self):
         path = self.root / "archives/authors/test_author/long_work/metadata.json"
         meta = json.loads(path.read_text(encoding="utf-8"))
@@ -612,6 +631,7 @@ class FullBuildTests(unittest.TestCase):
             self.assertIn('<meta name="robots" content="noindex', html)
             self.assertIn('data-age="no"', html)
             self.assertNotIn("data-endpoint", html)
+            self.assertNotIn('class="report"', html)
         self.assertFalse((parent / "text.txt").exists() or (parent / "reader.epub").exists())
         self.assertNotIn("long_work", (context.site / "sitemap.txt").read_text())
         for page in ("index.html", "authors/test_author/index.html", "search-index.json"):    # no list points at it

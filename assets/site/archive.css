@@ -88,9 +88,9 @@
 .archive-page .seqnav a { max-width: none; min-height: 44px; margin: 0; padding: .55rem .9rem .6rem; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
 .seqnav .nx { grid-column: 2; }
 .seqnav .lbl { font-weight: 400; }
-.archive-page .downloads a { display: inline-flex; align-items: center; min-height: 44px; }
+.archive-page :is(.downloads, .report) a { display: inline-flex; align-items: center; min-height: 44px; }
 .archive-page :where(input, textarea)::placeholder { color: var(--mut); opacity: 1; }
-.archive-page .aboutcall, .archive-page .agent-boundary { border-left-width: 1px; }
+.archive-page .agent-boundary { border-left-width: 1px; }
 /* The workflow explanation uses the same quiet heading as the archive. */
 .archive-page .ocr-hero { padding: 0; border: 0; border-radius: 0; background: none; }
 .archive-page .ocr-hero::after { content: none; }
