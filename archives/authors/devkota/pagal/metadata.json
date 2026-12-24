@@ -15,12 +15,12 @@
     "poem"
   ],
   "first_published": {
-    "bs": null,
-    "ad": null
+    "bs": 2010,
+    "ad": 1953
   },
   "edition": null,
   "publisher": null,
-  "description": "From the collection लक्ष्मी कवितासङ्ग्रह.",
+  "description": "From the collection लक्ष्मी कवितासङ्ग्रह. First printing: प्रगति, वर्ष १, अङ्क ३, भाद्र–आश्विन २०१० वि.सं. (1953), pp. 1–5 (TU scan PDF pp. 6–10). Source catalogue: https://elibrary.tucl.edu.np/items/f1eb1828-4438-423d-a39c-691196dd4a56 ; scan: https://elibrary.tucl.edu.np/bitstreams/0706f6a9-f9c3-48f0-86dd-69d72bfba81d/download#page=6 . Catalogue title reverses year and issue; cover, title page and contents confirm the issue and author. The first printing contains an explicit algebraic expression beginning (क+ख) वर्ग and reads चालीस दिन rather than तीन दिन (printed p. 2); printed p. 1 has बास्नालाई स्वाद. The scan SHA-256 is f3d57ea411be94b0afa7280fb63e75af4a2e9e224376a63755131ae040c4c3bb; the expansion is not fully legible. These are edition variants, not established errors in the collection version. The present transcription retains its Kavita Kosh source and has not been proofread against a print edition.",
   "rights": {
     "status": "public-domain",
     "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
@@ -45,7 +45,7 @@
     "epub": "reader.epub"
   },
   "added": "2026-06-05",
-  "updated": "2026-09-08",
+  "updated": "2026-12-24",
   "summary": "आफूलाई पागल ठान्ने समाजसँग संवाद गर्दै संवेदना, अन्याय र सामाजिक मूल्यलाई प्रश्न गर्ने कविता।",
   "prosody": {
     "status": "reviewed",
