@@ -3,6 +3,8 @@ const $ = id => document.getElementById(id);
 const VERSION = new URL(import.meta.url).searchParams.get('v') || '';
 const versioned = path => `${path}?v=${encodeURIComponent(VERSION)}`;
 const DRAFT_KEY = 'nepaliarchives:chhanda:draft:v1';
+const FREE = 'muktachhanda';
+const tool = $('chhanda-tool');
 const notice = message => { $('notice').textContent = message; };
 const element = (tag, text, className) => {
   const node = document.createElement(tag);
@@ -14,55 +16,27 @@ let bootstrapAttempt = 0;
 $('boot-retry').addEventListener('click', boot);
 
 async function start() {
-  const attempt = bootstrapAttempt++;
-  const [{ createMetres, VOCABULARY, GANAS }, { analyse, rebaseOverrides, splitPadas, suggestWords, digits, weightName }, { pendingWord, changedRange, transliterateEdit, inputScript }, { problemRanges, createUnderlines }, data] = await Promise.all([
-    import(`${versioned('./metres.js')}&attempt=${attempt}`), import(`${versioned('./engine.js')}&attempt=${attempt}`),
-    import(`${versioned('./inline.js')}&attempt=${attempt}`),
-    import(`${versioned('./underlines.js')}&attempt=${attempt}`),
-    fetch(versioned('./writer-data.json')).then(response => { if (!response.ok) throw new Error('Metres unavailable'); return response.json(); }),
+  // The first attempt uses the addresses the page has already asked for.
+  const again = bootstrapAttempt++ ? `&attempt=${bootstrapAttempt}` : '';
+  const module = name => import(versioned(`./${name}.js`) + again);
+  const [{ createMetres, VOCABULARY, GANAS }, { analyse, rebaseOverrides, splitPadas, suggestWords, digits, weightName },
+    { pendingWord, changedRange, transliterateEdit, inputScript }, { problemRanges, createMarks }, { beat, shape, sign, measureOf },
+    { createSearch, attachChooser }, data] = await Promise.all([
+    module('metres'), module('engine'), module('inline'), module('underlines'), module('beat'), module('choose'),
+    fetch(versioned('metres.json') + again).then(response => { if (!response.ok) throw new Error('Metres unavailable'); return response.json(); }),
   ]);
   const METRES = createMetres(data.metres);
-  const poem = $('poem');
-  const underlines = createUnderlines(poem, $('poem-measure'), $('poem-underlines'));
-  let state = { version: 2, text: poem.value, metre: METRES[0].id, overrides: {}, finalFlexible: true, mode: 'devanagari', automatic: true };
-  let parts = [], readings = [], active = 0, composing = false, timer, preview = null;
+  const poem = $('poem'), marks = createMarks(poem, $('poem-measure'), $('poem-underlines'));
+  let state = { version: 2, text: poem.value, metre: FREE, overrides: {}, finalFlexible: true, mode: 'devanagari', automatic: true };
+  let parts = [], readings = [], beats = [], active = 0, composing = false, timer, picked = -1;
   let typingEngine = null, typingLoading = false, typingAttempt = 0, dirtyRoman = null;
   let vocabulary = [...VOCABULARY], undo = [], redo = [], suggestionTimer;
-  let selection = { start: 0, end: 0 }, storageOK = true;
-  const currentMetre = () => METRES.find(m => m.id === state.metre);
+  let selection = { start: poem.selectionStart, end: poem.selectionEnd };
+  const metreOf = id => METRES.find(m => m.id === id), currentMetre = () => metreOf(state.metre);
+  const chosenMetre = () => state.metre === FREE ? null : currentMetre();
   const romanEnabled = () => state.automatic || state.mode === 'roman';
   const clone = value => JSON.parse(JSON.stringify(value));
   const snapshot = () => ({ ...clone(state), selection: { ...selection } });
-
-  let updateDetector, detectorAttempt = 0;
-  const detector = $('identify-panel');
-  detector.addEventListener('toggle', async () => {
-    if (!detector.open) return;
-    try {
-      if (!updateDetector) {
-        const token = ++detectorAttempt;
-        const module = await import(versioned('./identify-panel.js') + '&attempt=' + token);
-        if (token !== detectorAttempt || !detector.open) return;
-        updateDetector = module.attachDetector({
-          metres: METRES, ganas: GANAS, digits, element, workerURL: versioned('./identify-worker.js'),
-          select(id) {
-            if (state.metre !== id) action(() => { state.metre = id; });
-            $('analysis-panel').open = true;
-            $('analysis-panel').scrollIntoView({block:'nearest'});
-          },
-          locate(start, end) {
-            selection = {start, end};
-            poem.focus();
-            poem.setSelectionRange(start, end);
-            render();
-          },
-        });
-      }
-      updateDetector(state);
-    } catch {
-      $('identify-status').textContent = 'छन्द पहिचान खुल्न सकेन। बन्द गरेर फेरि खोल्नुहोस्।';
-    }
-  });
 
   function validProject(value) {
     if (!value || ![1, 2].includes(value.version) || typeof value.text !== 'string' || value.text.length > 500000 ||
@@ -81,21 +55,15 @@ async function start() {
       mode: value.mode === 'roman' || oldPending ? 'roman' : 'devanagari', automatic: value.automatic === true };
   }
 
+  const KEPT = $('draft-status').textContent;
   function save() {
     try {
-      if (state.text) localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
+      if (state.text || state.metre !== FREE) localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
       else localStorage.removeItem(DRAFT_KEY);
-      storageOK = true;
-      $('draft-status').textContent = state.text ? 'यस ब्राउजरमा सुरक्षित' : '';
+      $('draft-status').textContent = state.text ? 'यही यन्त्रमा सुरक्षित छ, हामीकहाँ आउँदैन।' : KEPT;
     } catch {
-      storageOK = false;
-      $('draft-status').textContent = 'ब्राउजरमा सुरक्षित भएन। मस्यौदा फाइल डाउनलोड गर्नुहोस्।';
+      $('draft-status').textContent = 'ब्राउजरमा सुरक्षित भएन। “राख्नुहोस्” बाट फाइल डाउनलोड गर्नुहोस्।';
     }
-  }
-
-  // Preserve choices for unchanged words before/after an edit, rebasing offsets.
-  function preserveReadings(oldText, text) {
-    return rebaseOverrides(oldText, text, state.overrides);
   }
 
   function remember() {
@@ -104,10 +72,7 @@ async function start() {
   function action(fn) { remember(); fn(); sync(); render(); save(); }
   function sync() {
     if (poem.value !== state.text) poem.value = state.text;
-    $('roman-mode').checked = state.mode === 'roman';
-    $('roman-mode').dataset.selection = state.automatic ? 'automatic' : 'manual';
-    $('roman-mode').title = state.automatic ? 'अक्षरअनुसार स्वतः छानिन्छ। स्विचबाट आफ्नै रोजाइ राख्न सकिन्छ।' : 'तपाईंले रोज्नुभएको लेखन तरिका';
-    $('metre-select').value = state.metre;
+    $('roman-mode').checked = romanEnabled();
     $('final-flexible').checked = state.finalFlexible;
     $('undo').disabled = !undo.length; $('redo').disabled = !redo.length;
     if (typingEngine) renderRoman();
@@ -117,16 +82,16 @@ async function start() {
     to.push(snapshot()); const previous = from.pop();
     state = validProject(previous); selection = previous.selection || { start: 0, end: 0 };
     dirtyRoman = null;
-    sync(); poem.focus(); poem.setSelectionRange(selection.start, selection.end); render(); save();
-    if (state.mode === 'roman') loadTyping();
+    sync(); poem.focus({ preventScroll: true }); poem.setSelectionRange(selection.start, selection.end); render(); reveal(); save();
+    if (pendingWord(state.text, selection.start)) loadTyping();
   }
   function edited() {
-    underlines.clear();
+    marks.clear();
     let updated = poem.value, caret = poem.selectionStart;
     const area = changedRange(state.text, updated, caret);
     const added = updated.slice(area.start, area.end);
     if (state.automatic) state.mode = inputScript(added) || state.mode;
-    const needsTyping = romanEnabled() && (/[A-Za-z]/.test(added) || dirtyRoman || state.mode === 'roman');
+    const needsTyping = romanEnabled() && (/[A-Za-z]/.test(added) || dirtyRoman);
     if (romanEnabled()) {
       if (typingEngine) {
         const converted = transliterateEdit(state.text, updated, caret, convertRoman);
@@ -134,22 +99,32 @@ async function start() {
       } else if (needsTyping) dirtyRoman = { start: Math.min(dirtyRoman?.start ?? area.start, area.start),
         end: Math.max(area.end, dirtyRoman ? dirtyRoman.end + updated.length - state.text.length : area.end) };
     }
-    state.overrides = preserveReadings(state.text, updated); state.text = updated;
+    state.overrides = rebaseOverrides(state.text, updated, state.overrides); state.text = updated;
     if (poem.value !== updated) { poem.value = updated; poem.setSelectionRange(caret, caret); }
     selection = { start: caret, end: poem.selectionEnd };
-    updateDetector?.(state);
-    clearTimeout(timer); timer = setTimeout(() => { render(); save(); }, 75);
+    picked = -1; notice('');
+    marks.follow(updated); reveal();
+    clearTimeout(timer); timer = setTimeout(() => { render(); renderRoman(); reveal(); save(); }, 75);
     $('undo').disabled = !undo.length; $('redo').disabled = !redo.length;
     if (needsTyping && !typingEngine) loadTyping();
   }
-  function insert(text, startPos = selection.start, endPos = selection.end) {
+  function insert(text, startPos, endPos) {
     action(() => {
       const updated = state.text.slice(0, startPos) + text + state.text.slice(endPos);
-      state.overrides = preserveReadings(state.text, updated); state.text = updated;
+      state.overrides = rebaseOverrides(state.text, updated, state.overrides); state.text = updated; picked = -1;
       selection = { start: startPos + text.length, end: startPos + text.length };
     });
-    poem.focus(); poem.setSelectionRange(selection.start, selection.end);
+    poem.focus({ preventScroll: true }); poem.setSelectionRange(selection.start, selection.end); reveal();
   }
+
+  // The line being written stays above the beat, and the beat above the keyboard.
+  function reveal() {
+    if (document.activeElement !== poem) return;
+    const view = window.visualViewport, foot = document.querySelector('.ch-foot').offsetHeight;
+    const hidden = marks.caret(selection.start).bottom + 14 - ((view ? view.height + view.offsetTop : innerHeight) - foot);
+    if (hidden > 0) scrollBy({ top: hidden, behavior: 'instant' });
+  }
+
   function options(part) {
     const overrides = {};
     for (const [key, value] of Object.entries(state.overrides)) {
@@ -158,197 +133,255 @@ async function start() {
     }
     return { overrides, finalFlexible: state.finalFlexible, pada: part.ordinal || 0 };
   }
-  const statusLabels = { match: '✓ लय मिल्यो', counted: 'गणना मिल्यो', guided: 'लेख्दै…', partial: 'अधुरो पाउ', mismatch: '△ लय जाँच्नुहोस्', uncertain: '? पाठ जाँच्नुहोस्', empty: '', typing: 'लेख्दै…' };
-
-  function render() {
-    updateDetector?.(state);
-    preview = null; $('word-preview').hidden = true;
-    const metre = currentMetre();
-    $('guide-heading').textContent = metre.name;
-    $('metre-description').textContent = metre.description;
-    $('metre-ganas').textContent = metre.structure;
-    $('pause-note').textContent = metre.pauseNote;
-    $('analysis-panel').querySelector('summary').textContent = metre.mode === 'pattern' ? 'लय जाँच्नुहोस्' : 'गणना हेर्नुहोस्';
-    $('final-flexible').closest('label').hidden = !metre.allowFinalFlexible;
-    $('word-note').textContent = metre.mode === 'pattern' ? 'तौलमा मिल्ने विकल्पहरू। अर्थ र भावअनुसार रोज्नुहोस्।'
-      : metre.mode === 'count' ? 'गणनाभित्र आउने विकल्पहरू। भित्री लय, अर्थ र भावअनुसार रोज्नुहोस्।'
-        : 'शब्दभण्डारका विकल्पहरू। आफ्नो लय, अर्थ र भावअनुसार रोज्नुहोस्।';
-    $('example-text').textContent = metre.example;
-    $('example-source').href = metre.source;
-    $('example-source').textContent = [metre.author, metre.citation].filter(Boolean).join(' · ');
-    $('example-page').textContent = metre.exampleNote;
-
-    parts = splitPadas(state.text);
-    active = parts.findIndex(p => selection.start >= p.start && selection.start <= p.end);
-    if (active < 0) active = parts.findIndex(p => p.start > selection.start);
-    if (active < 0) {
-      if (!parts.length || /[\n/|]\s*$/.test(state.text.slice(parts.at(-1)?.end || 0))) {
-        const last = parts.at(-1);
-        parts.push({ text: '', start: state.text.length, end: state.text.length,
-          stanza: (last?.stanza || 0) + (/\n\s*\n/.test(state.text.slice(last?.end || 0)) ? 1 : 0) });
-      }
-      active = parts.length - 1;
-    }
-    const ordinals = new Map();
-    parts.forEach(p => { p.ordinal = ordinals.get(p.stanza) || 0; ordinals.set(p.stanza, p.ordinal + 1); });
-    const pending = romanEnabled() ? pendingWord(state.text, selection.start) : null;
-    readings = parts.map(p => {
-      const localStart = pending ? pending.start - p.start : -1;
-      const waiting = localStart >= 0 && pending.end <= p.end;
-      const text = waiting ? p.text.slice(0, localStart) + ' '.repeat(pending.end - pending.start) + p.text.slice(pending.end - p.start) : p.text;
-      const reading = analyse(text, metre, options(p));
-      const loading = dirtyRoman && !typingEngine && dirtyRoman.start < p.end && dirtyRoman.end > p.start;
-      return waiting || loading ? { ...reading, status: 'typing' } : reading;
-    });
-    underlines.update(state.text, composing ? [] : problemRanges(state.text, parts, readings));
-    const part = parts[active], reading = readings[active];
-    $('active-label').textContent = `${metre.lineName} ${digits(active + 1)}`;
-    const pattern = reading.targetPattern;
-    let offset = 0;
-    const groupedLength = metre.groups.reduce((a,b) => a+b,0);
-    const groups = metre.groups.length && groupedLength === pattern.length ? metre.groups
-      : metre.extraFinalShort && groupedLength + 1 === pattern.length ? [...metre.groups, 1]
-      : Array.from({ length: Math.ceil(pattern.length / 3) }, (_,i) => Math.min(3, pattern.length - i*3));
-    $('metre-pattern').replaceChildren(...groups.map(size => {
-      const node = element('span'); node.append(element('b', [...pattern.slice(offset, offset + size)].map(w => w === 'G' ? 'ग' : 'ल').join(' ')));
-      offset += size; return node;
-    }));
-    const tabs = parts.map((p, i) => {
-      const button = element('button', `${digits(i + 1)} ${readings[i].status === 'match' ? '✓' : readings[i].status === 'mismatch' ? '△' : '◌'}`, 'ch-pada');
-      button.type = 'button'; button.dataset.status = readings[i].status;
-      button.setAttribute('aria-label', `${metre.lineName} ${digits(i + 1)}: ${statusLabels[readings[i].status]}`);
-      button.setAttribute('aria-pressed', String(i === active));
-      button.addEventListener('click', () => {
-        selection = { start: p.start, end: p.start }; poem.focus(); poem.setSelectionRange(p.start, p.start); render();
-      }); return button;
-    });
-    $('pada-tabs').replaceChildren(...tabs);
-    $('analysis-status').textContent = statusLabels[reading.status] + (reading.flexible && reading.status === 'match' ? ' · पदान्त छुटसहित' : '');
-    $('analysis-status').dataset.status = reading.status;
-    const amount = reading.measure === 'matras' ? reading.matras : reading.syllables.length;
-    const unit = reading.measure === 'matras' ? 'मात्रा' : 'अक्षर';
-    const counted = `${digits(amount)}${reading.flexible && reading.measure === 'matras' ? ' + १' : ''}${reading.targetCount ? ' / ' + digits(reading.targetCount) : ''} ${unit}`;
-    $('editor-live-status').textContent = reading.status === 'empty' ? '' : `${statusLabels[reading.status]} · ${counted}`;
-    $('editor-live-status').dataset.status = reading.status;
-    $('editor-live-pattern').textContent = reading.status === 'partial' ? `अझै ${digits(reading.targetCount - amount)} ${unit}` : '';
-    $('counts').textContent = reading.measure === 'matras' ? `${counted} · ${digits(reading.syllables.length)} अक्षर` : `${counted} · ${digits(reading.matras)} मात्रा`;
-    const slots = reading.slots.map(slot => {
-      const node = element(slot.syllable ? 'button' : 'div', undefined, `ch-slot ch-${slot.kind}${metre.pauses.includes(slot.position) ? ' ch-pause' : ''}`);
-      node.append(element('small', slot.position ? digits(slot.position) : 'थप'),
-        element('span', slot.syllable?.text || '·'),
-        element('span', slot.syllable ? (slot.syllable.weight === 'G' ? 'ग' : 'ल') + (slot.kind === 'flexible' ? '*' : '') : '—'),
-        element('span', slot.expected ? `चाहिने ${slot.expected === 'G' ? 'ग' : 'ल'}` : slot.kind === 'extra' ? 'बढी' : '', 'ch-expected'));
-      if (slot.syllable) {
-        node.type = 'button';
-        const s = slot.syllable;
-        const explanation = `“${s.text}”: ${weightName(s.weight)}। ${s.reasons.join(' ')}${slot.kind === 'mismatch' ? ` यहाँ ${weightName(slot.expected)} चाहिन्छ।` : ''}${slot.kind === 'flexible' ? ' पाउको अन्त्यमा गुरुको ठाउँमा लघु मानिएको छ।' : ''}`;
-        node.setAttribute('aria-label', explanation);
-        node.addEventListener('click', () => {
-          $('syllable-detail').textContent = explanation;
-          selection = { start: part.start + s.start, end: part.start + s.end };
-          poem.focus({ preventScroll: true }); poem.setSelectionRange(selection.start, selection.end);
-          // Selection is available for replacing the highlighted syllable/word.
-          queueSuggestions();
-        });
-      }
-      return node;
-    });
-    $('scansion').replaceChildren(...slots);
-    $('syllable-detail').textContent = metre.mode === 'pattern'
-      ? 'अक्षर थिचेर लघु वा गुरु हुनुको कारण हेर्नुहोस्। माथिल्लो पङ्क्तिमा तपाईंको पाठ, तल चाहिने तौल छ।'
-      : 'अक्षर थिचेर लघु वा गुरु हुनुको कारण हेर्नुहोस्। यहाँ उच्चारणअनुसारको गणना देखाइएको छ।';
-    const missing = (reading.targetCount || 0) - amount;
-    let hint = reading.status === 'partial' ? `अझै ${digits(missing)} ${unit}${reading.remaining ? ': ' + [...reading.remaining].map(weightName).join(' · ') : '।'}`
-      : reading.status === 'mismatch' ? missing > 0 ? `${digits(missing)} ${unit} कम छन्। सङ्केत गरिएका स्थानको तौल पनि जाँच्नुहोस्।`
-        : missing < 0 ? `${digits(-missing)} ${unit} बढी छन्। सङ्केत गरिएका स्थान जाँच्नुहोस्।`
-          : 'अक्षर सङ्ख्या पुगेको छ। सङ्केत गरिएका स्थानमा लघु–गुरुको क्रम वा शब्दको उच्चारण जाँच्नुहोस्।'
-        : reading.status === 'uncertain' ? reading.oversized ? 'यो पाउ धेरै लामो छ। / वा नयाँ हरफले पाउ छुट्याउनुहोस्।' : reading.issues.join(' ')
-          : reading.status === 'match' ? 'यो नतिजा देखाइएको काव्यपाठमा आधारित छ। शब्दको उच्चारण आफ्नो पाठसँग मिलाउनुहोस्।'
-            : reading.status === 'counted' ? 'अहिले अक्षर वा मात्राको गणना मिलेको छ। भित्री गणक्रम र लय छन्दको बनोटसँग दाँजेर पढ्नुहोस्।'
-              : reading.status === 'guided' ? metre.pauseNote : 'ल = लघु, ग = गुरु। एउटा हरफमा एउटा पाउ लेखेर सुरु गर्न सकिन्छ।';
-    for (const pause of reading.pauses) if (pause.wordBoundary === false) hint += ` ${digits(pause.position)}औँ अक्षरमा शब्द सकिएको छैन; यतिको पाठ जाँच्नुहोस्।`;
-    if (metre.extraFinalShort && pattern.length > metre.pattern.length) hint += ' यस बहरमा अन्त्यको अतिरिक्त लघु अनुमत छ।';
-    $('analysis-hint').textContent = hint;
-
-    const choices = (reading.oversized ? [] : reading.words.filter(w => w.canDrop)).map(w => {
-      const label = element('label', w.text), select = element('select');
-      select.setAttribute('aria-label', `${w.text} को अन्तिम अ`);
-      for (const [value, text] of [['keep', 'अ उच्चारित'], ['drop', 'अ नबोल्ने']]) {
-        const option = element('option', text); option.value = value; select.append(option);
-      }
-      select.value = w.dropped ? 'drop' : 'keep';
-      select.addEventListener('change', () => action(() => {
-        const key = `${part.start + w.start}:${w.text}`;
-        if (select.value === 'drop') state.overrides[key] = 'drop'; else delete state.overrides[key];
-      }));
-      label.append(select); return label;
-    });
-    $('reading-choices').replaceChildren(...choices);
-    $('reading-count').textContent = choices.length ? `(${digits(choices.length)})` : '';
-    if (!choices.length) $('reading-choices').append(element('p', 'यो पाउमा अन्तिम अ बदल्न मिल्ने शब्द छैन।', 'ch-caption'));
-    const nonempty = parts.filter(p => p.text.trim());
-    const stanza = new Map();
-    nonempty.forEach(p => stanza.set(p.stanza, (stanza.get(p.stanza) || 0) + 1));
-    const complete = metre.stanzaSize ? [...stanza.values()].filter(count => count === metre.stanzaSize).length : 0;
-    const matches = readings.filter(r => r.status === 'match').length;
-    $('stanza-summary').textContent = nonempty.length ? metre.mode === 'pattern'
-      ? `${digits(nonempty.length)} ${metre.lineName}मध्ये ${digits(matches)} मा तौल मिल्यो। ${digits(complete)} ${metre.kind === 'bahr' ? 'शेरमा दुई मिसरा' : 'श्लोकमा चार पाउ'} छन्।`
-      : `${digits(nonempty.length)} ${metre.lineName}। ${metre.mode === 'count' ? 'अक्षर वा मात्राको गणनासँगै भित्री लय पनि पढेर हेर्नुहोस्।' : 'हरफको अर्थ र आफ्नो लयअनुसार पढ्नुहोस्।'}` : '';
-    sync(); queueSuggestions();
+  // Unchanged lines keep their reading: only the line being written is read again.
+  let known = new Map(), knownMetre = null;
+  function read(text, part, metre, writing) {
+    const settings = options(part), id = JSON.stringify([text, writing, settings]);
+    let entry = known.get(id);
+    if (!entry) { const reading = analyse(text, metre, settings); entry = { reading, beat: beat(reading, metre, writing) }; }
+    return [id, entry];
   }
 
-  function insertionContext() {
-    const part = parts[active];
-    return { part, start: Math.max(0, Math.min(part.text.length, selection.start - part.start)),
-      end: Math.max(0, Math.min(part.text.length, selection.end - part.start)) };
+  function render() {
+    const metre = currentMetre(), free = metre.id === FREE;
+    tool.dataset.metre = metre.id;
+    tool.classList.toggle('free', free);
+    chooser?.refresh();
+    $('free').setAttribute('aria-pressed', String(free));
+    $('pulse').hidden = free; $('guide-open').hidden = free;
+    poem.placeholder = free ? 'पहिलो हरफ…' : [metre.example, metre.author && '— ' + metre.author].filter(Boolean).join('\n');
+    marks.follow(state.text);
+    if (openPanel === 'identify') askAgain();
+    if (openPanel === 'guide') free ? togglePanel('guide') : showGuide();
+    if (free) {   // Free writing: nothing is counted, marked or judged.
+      parts = []; readings = []; beats = []; known.clear(); marks.clear(); toggleLook(false);
+      return;
+    }
+    if (knownMetre !== metre) { known.clear(); knownMetre = metre; }
+    parts = splitPadas(state.text);
+    // After the closing । the finished line is still the one spoken of, until the next begins.
+    active = parts.findIndex(p => selection.start >= p.start && (selection.start <= p.end || /^[ \t।॥|/]*$/.test(state.text.slice(p.end, selection.start))));
+    if (active < 0) {
+      const last = parts.at(-1), between = parts.findIndex(p => p.start > selection.start);
+      const empty = { text: '', start: selection.start, end: selection.start,
+        stanza: between >= 0 ? parts[between].stanza : (last?.stanza || 0) + (/\n\s*\n/.test(state.text.slice(last?.end || 0)) ? 1 : 0) };
+      active = between >= 0 ? between : parts.length;
+      parts.splice(active, 0, empty);
+    }
+    const ordinals = new Map();
+    parts.forEach(p => { p.ordinal = ordinals.get(p.stanza) || 0; if (p.text) ordinals.set(p.stanza, p.ordinal + 1); });
+    const pending = romanEnabled() ? pendingWord(state.text, selection.start) : null, kept = new Map();
+    const decorations = [];
+    readings = []; beats = [];
+    parts.forEach((p, i) => {
+      const at = pending ? pending.start - p.start : -1, waiting = at >= 0 && pending.end <= p.end;
+      const text = waiting ? p.text.slice(0, at) + ' '.repeat(pending.end - pending.start) + p.text.slice(pending.end - p.start) : p.text;
+      const writing = i === active && (waiting || selection.start <= p.end && selection.start >= p.start + p.text.trimEnd().length);
+      const [id, entry] = read(text, p, metre, writing); kept.set(id, entry);
+      const { reading } = entry, unread = dirtyRoman && !typingEngine && dirtyRoman.start < p.end && dirtyRoman.end > p.start;
+      readings.push(reading); beats.push(entry.beat);
+      p.status = waiting || unread ? 'typing' : reading.status;
+      if (!p.text || p.status === 'typing' || composing) return;
+      const unfinished = writing && reading.syllables.length < (reading.targetPattern.length || Infinity);
+      if (p.status === 'match' || p.status === 'counted') decorations.push({ start: p.start, end: p.end, sign: '✓' });
+      else if (!unfinished && ['mismatch', 'partial'].includes(p.status)) {
+        decorations.push(...problemRanges(state.text, p, p.status, entry.beat.cells), { start: p.start, end: p.end, sign: '≈', off: true });
+      }
+    });
+    known = kept;
+    // A long poem is measured only around the line being written.
+    const near = parts.length > 120 ? [parts[Math.max(0, active - 60)].start, parts[Math.min(parts.length - 1, active + 60)].end] : [0, Infinity];
+    marks.update(state.text, decorations.filter(d => d.start >= near[0] && d.end <= near[1]));
+    const { cells, say } = beats[active], typing = parts[active].status === 'typing';
+    $('beat').replaceChildren(...cells.map(cell => element('i', cell.sign, cell.kind + (cell.next ? ' next' : '') + (cell.rest ? ' rest' : ''))));
+    $('beat').dataset.status = parts[active].status;
+    $('say').textContent = typing && !readings[active].syllables.length ? '' : say;
+    renderLook();
+  }
+
+  function toggleLook(open) {
+    $('look').hidden = !open; $('look-open').setAttribute('aria-expanded', String(open));
+    if (!open) return;
+    loadCore(); renderLook();
+  }
+  // The word of the pressed syllable is what the writer may want to change; otherwise the place of the cursor.
+  function target() {
+    const part = parts[active], syllable = beats[active].cells[picked]?.syllable;
+    const word = syllable && readings[active].words.find(w => syllable.start >= w.start && syllable.start < w.end);
+    if (word) return { part, word, start: word.start, end: word.end };
+    const at = p => Math.max(0, Math.min(part.text.length, p - part.start));
+    return { part, start: at(selection.start), end: at(selection.end) };
+  }
+  function renderLook() {
+    if ($('look').hidden || !beats[active]) return;
+    const metre = currentMetre(), reading = readings[active], { cells } = beats[active];
+    $('scansion').replaceChildren(...cells.map((cell, i) => {
+      const s = cell.syllable, node = element(s ? 'button' : 'span', undefined, cell.kind + (cell.rest ? ' rest' : ''));
+      node.append(s ? s.text : '–', element('small', s ? sign(s.weight) + (cell.kind === 'off' && cell.expected && cell.expected !== s.weight ? ` (${sign(cell.expected)})` : '') : cell.sign));
+      if (s) {
+        node.type = 'button'; node.setAttribute('aria-pressed', String(i === picked));
+        node.setAttribute('aria-label', `“${s.text}” ${weightName(s.weight)}`);
+        node.addEventListener('click', () => { picked = picked === i ? -1 : i; renderLook(); $('scansion').children[i].focus({ preventScroll: true }); });
+      }
+      return node;
+    }));
+    const shown = cells[picked] || cells.find(c => c.kind === 'off' && c.syllable), s = shown?.syllable;
+    const cut = reading.pauses.filter(p => p.wordBoundary === false).map(p => `${digits(p.position)}औँ अक्षरको यतिमा शब्द सकिएको छैन।`);
+    $('syllable-detail').textContent = s ? `“${s.text}” ${weightName(s.weight)}: ${s.reasons.join(' ')}` : ['अक्षर थिच्दा त्यो किन लघु वा गुरु भयो भनेर देखिन्छ।', ...cut].join(' ');
+    $('reading-choices').replaceChildren(...(reading.oversized ? [] : reading.words.filter(w => w.canDrop)).map((w, i) => {
+      const label = element('label', undefined, 'ch-check'), box = element('input');
+      box.type = 'checkbox'; box.checked = w.dropped;
+      box.addEventListener('change', () => {
+        action(() => {
+          const id = `${parts[active].start + w.start}:${w.text}`;
+          if (box.checked) state.overrides[id] = 'drop'; else delete state.overrides[id];
+        });
+        $('reading-choices').querySelectorAll('input')[i]?.focus({ preventScroll: true });
+      });
+      label.append(box, `“${w.text}” को अन्तिम अ नबोल्ने`); return label;
+    }));
+    $('final').hidden = !metre.allowFinalFlexible;
+    const written = parts.filter(p => p.text), matched = written.filter(p => p.status === 'match' || p.status === 'counted').length;
+    $('stanza-summary').textContent = written.length > 1 && metre.mode !== 'guided' ? `${digits(written.length)} ${metre.lineName}मध्ये ${digits(matched)} मा ${metre.mode === 'pattern' ? 'लय' : 'गणना'} मिल्यो।` : '';
+    queueSuggestions();
   }
   function queueSuggestions() {
     clearTimeout(suggestionTimer);
-    if ($('word-panel').open) suggestionTimer = setTimeout(renderSuggestions, 100);
+    if (!$('look').hidden) suggestionTimer = setTimeout(renderSuggestions, 60);
+  }
+  // The beginning of a word may be typed in Roman too, with the same engine as the poem.
+  function beginnings(typed) {
+    if (!/^[a-z]+$/i.test(typed)) return typed;
+    if (!typingEngine) { loadTyping(); return typed; }
+    return typingEngine.candidates(typed, 5).map(c => c.d.replace(/्$/, '')).filter(d => /^[\u0900-\u097f]+$/.test(d));
   }
   function renderSuggestions() {
-    const { part, start: begin, end } = insertionContext();
-    if (!part) return;
-    const prefix = $('word-prefix').value.trim();
-    const response = suggestWords(part.text, begin, end, currentMetre(), vocabulary, prefix, options(part));
-    $('suggestion-context').textContent = begin !== end ? 'छानिएको पाठको ठाउँमा मिल्ने शब्दहरू।'
-      : `कर्सर भएको ठाउँमा मिल्ने शब्दहरू${readings[active].remaining ? ` · बाँकी ${[...readings[active].remaining].map(w => w === 'G' ? 'ग' : 'ल').join(' ')}` : ''}।`;
-    const buttons = response.results.map(candidate => {
-      const button = element('button', candidate.word); button.type = 'button';
-      button.addEventListener('click', () => {
-        preview = { ...candidate, start: part.start + begin, end: part.start + end };
-        $('preview-line').textContent = candidate.candidate;
-        $('word-preview').hidden = false;
-        $('insert-word').focus({ preventScroll: true });
-      }); return button;
-    });
-    $('word-choices').replaceChildren(...buttons);
-    if (!buttons.length) $('word-choices').append(element('p', response.needsRepair ? 'पहिले पाउको सुरुतिरको तौल मिलाउनुहोस् वा बदल्ने शब्द छान्नुहोस्।'
-      : readings[active].status === 'match' && begin === end ? 'पाउको तौल पुगेको छ। अर्को पाउ सुरु गर्न सक्नुहुन्छ।'
-        : 'यो ढाँचामा मिल्ने शब्द भेटिएन। सुरुको अक्षर बदल्नुहोस् वा अर्को शब्द छान्नुहोस्।', 'ch-caption'));
+    if ($('look').hidden || !parts[active]) return;
+    const { part, word, start: from, end } = target();
+    const response = suggestWords(part.text, from, end, currentMetre(), vocabulary, beginnings($('word-prefix').value.trim()), options(part));
+    document.querySelector('.ch-words label').textContent = word ? `“${word.text}” को सट्टा` : 'मिल्ने शब्द';
+    $('word-choices').replaceChildren(...response.results.map(candidate => {
+      const button = element('button', candidate.word); button.type = 'button'; button.title = candidate.candidate;
+      button.addEventListener('click', () => insert(candidate.inserted, part.start + from, part.start + end));
+      return button;
+    }));
+    if (!response.results.length) $('word-choices').append(element('p', word ? 'यसको सट्टा मिल्ने शब्द भेटिएन।'
+      : response.needsRepair ? 'फरक परेको अक्षर थिच्दा त्यसको सट्टा मिल्ने शब्द आउँछन्।'
+        : parts[active].status === 'match' ? 'पाउ पूरा भयो। अर्को हरफ सुरु गर्नुहोस्।' : 'यहाँ मिल्ने शब्द भेटिएन। सुरुको अक्षर बदलेर हेर्नुहोस्।'));
   }
 
-  METRES.forEach(metre => {
-    const option = element('option', metre.name); option.value = metre.id; $('metre-select').append(option);
-  });
-  $('metre-select').addEventListener('change', () => action(() => { state.metre = $('metre-select').value; }));
+  // One worker listens to the newest text; an answer to an older one is dropped.
+  let worker = null, answer = null;
+  function identify() {
+    if (answer) { worker?.terminate(); worker = null; answer(null); }
+    return new Promise((resolve, reject) => {
+      const fresh = !worker;
+      worker ||= new Worker(versioned('./identify-worker.js'), { type: 'module' });
+      const finish = answer = value => { if (answer === finish) answer = null; resolve(value); };
+      const fail = () => { worker?.terminate(); worker = null; if (answer === finish) answer = null; reject(new Error('Identification failed')); };
+      worker.onerror = event => { event.preventDefault(); fail(); };
+      worker.onmessage = ({ data: result }) => result.failed ? fail() : finish(result);
+      worker.postMessage({ text: state.text, options: { overrides: state.overrides, finalFlexible: state.finalFlexible }, metres: fresh ? METRES : undefined });
+    });
+  }
+  async function heard() {
+    if (!state.text.trim()) return null;
+    const result = await identify(), top = result && !result.mixed && result.candidates[0];
+    return top && (top.confidence !== 'low' || sounds(top)) ? metreOf(top.metre) : null;
+  }
+  // One line is little evidence, but a long one that keeps the whole beat is hardly chance.
+  function sounds(candidate) {
+    return !candidate.structural && candidate.exact === candidate.total && (metreOf(candidate.metre).pattern || '').length >= 11;
+  }
+
+  let openPanel = null, asked = null, askTimer;
+  function togglePanel(name) {
+    openPanel = openPanel === name ? null : name;
+    for (const id of ['identify', 'guide']) {
+      $(id).hidden = openPanel !== id; $(id + '-open').setAttribute('aria-expanded', String(openPanel === id));
+    }
+    asked = null; clearTimeout(askTimer);
+    if (openPanel === 'identify') askAgain(0);
+    if (openPanel === 'guide') showGuide();
+  }
+  function askAgain(wait = 200) {
+    const question = JSON.stringify([state.text, state.overrides, state.finalFlexible, state.metre]);
+    if (question === asked) return;
+    asked = question; clearTimeout(askTimer);
+    const status = $('identify-status'), output = $('identify-results');
+    if (!state.text.trim()) { status.textContent = 'पहिले एक–दुई हरफ लेख्नुहोस्। पूरा श्लोकबाट लय चिन्न सजिलो हुन्छ।'; output.replaceChildren(); return; }
+    if (!wait) status.textContent = 'सुन्दै…';
+    askTimer = setTimeout(async () => {
+      try {
+        const [{ showIdentification }, result] = await Promise.all([import(versioned('./identify-panel.js')), identify()]);
+        if (question !== asked) return;
+        if (!result) { asked = null; askAgain(); return; }   // the list of metres listened in between
+        showIdentification({ metres: METRES, ganas: GANAS, digits, element, sounds, current: currentMetre, status, output, select: choose,
+          locate(from, to) {
+            selection = { start: from, end: to };
+            poem.focus({ preventScroll: true }); poem.setSelectionRange(from, to); render();
+          } }, result, state.text);
+      } catch {
+        if (question !== asked) return;
+        asked = null; output.replaceChildren(); status.textContent = 'छन्द पहिचान खुल्न सकेन। बन्द गरेर फेरि खोल्नुहोस्।';
+      }
+    }, wait);
+  }
+
+  let guides = null;
+  async function showGuide() {
+    const metre = currentMetre(), panel = $('guide');
+    if (panel.dataset.metre === metre.id) return;
+    panel.dataset.metre = metre.id; panel.replaceChildren(element('p', 'खुल्दै…'));
+    try {
+      guides ||= fetch(versioned('writer-data.json')).then(response => { if (!response.ok) throw new Error('Guides unavailable'); return response.json(); });
+      const guide = (await guides).metres.find(m => m.id === metre.id);
+      if (panel.dataset.metre !== metre.id) return;
+      const tips = element('ul'); tips.append(...guide.tips.map(tip => element('li', tip)));
+      panel.replaceChildren(element('h2', guide.name), element('p', guide.description), element('p', shape(metre), 'ch-shape' + (metre.mode === 'pattern' ? ' signs' : '')), element('p', guide.structure), tips);
+      if (guide.example) {
+        const source = element('p'), link = element('a', [guide.author, guide.citation].filter(Boolean).join(', ')), use = element('button', 'यो नमुना लेखेर हेर्ने');
+        link.href = guide.source; source.append(link); use.type = 'button'; use.id = 'use-example';
+        use.addEventListener('click', () => {
+          action(() => { state.text = guide.draftExample || guide.example; state.overrides = {}; selection = { start: 0, end: 0 }; });
+          notice('नमुना राखियो। ↶ ले तपाईंको पाठ फर्काउँछ।');
+        });
+        panel.append(element('blockquote', guide.example), source, element('p', guide.exampleNote, 'ch-quiet'), use);
+      }
+    } catch { guides = null; delete panel.dataset.metre; panel.replaceChildren(element('p', 'खुल्न सकेन। बन्द गरेर फेरि खोल्नुहोस्।')); }
+  }
+
+  function choose(metre) {
+    const id = metre?.id || FREE;
+    if (id !== state.metre) action(() => { state.metre = id; picked = -1; });
+    poem.focus({ preventScroll: true }); poem.setSelectionRange(selection.start, selection.end); reveal();
+  }
+  let chooser = null;
+  // A family's own example may follow its second pattern: the beat shown beside a line is the beat of that line.
+  const shapes = new Map();
+  function shapeOf(metre) {
+    if (!shapes.has(metre)) shapes.set(metre, shape(metre, analyse((metre.example || '').split('\n')[0], metre).targetPattern || undefined));
+    return shapes.get(metre);
+  }
+
+  $('free').addEventListener('click', () => choose(null));
+  $('look-open').addEventListener('click', () => toggleLook($('look').hidden));
+  $('identify-open').addEventListener('click', () => togglePanel('identify'));
+  $('guide-open').addEventListener('click', () => togglePanel('guide'));
   poem.addEventListener('beforeinput', event => {
     if (event.inputType === 'historyUndo' || event.inputType === 'historyRedo') {
       event.preventDefault(); event.inputType === 'historyUndo' ? travel(undo, redo) : travel(redo, undo);
     } else if (!composing && !event.isComposing) remember();
   });
-  poem.addEventListener('compositionstart', () => { remember(); composing = true; underlines.clear(); });
+  poem.addEventListener('compositionstart', () => { remember(); composing = true; marks.clear(); });
   poem.addEventListener('compositionend', () => { composing = false; edited(); });
-  poem.addEventListener('input', event => { if (!composing && !event.isComposing) edited(); });
+  poem.addEventListener('input', event => { if (!composing && !event.isComposing) edited(); else marks.follow(poem.value); });
   function selectionChanged() {
-    selection = { start: poem.selectionStart, end: poem.selectionEnd };
-    const current = parts[active];
-    if (!current || selection.start < current.start || selection.start > current.end) render();
-    else queueSuggestions();
-    renderRoman();
+    if (composing || selection.start === poem.selectionStart && selection.end === poem.selectionEnd) return;
+    selection = { start: poem.selectionStart, end: poem.selectionEnd }; picked = -1;
+    render(); renderRoman();
   }
-  poem.addEventListener('click', selectionChanged); poem.addEventListener('keyup', selectionChanged);
-  poem.addEventListener('select', selectionChanged);
+  for (const name of ['click', 'keyup', 'select']) poem.addEventListener(name, selectionChanged);
   poem.addEventListener('keydown', event => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') {
       event.preventDefault(); event.shiftKey ? travel(redo, undo) : travel(undo, redo);
@@ -359,20 +392,13 @@ async function start() {
   $('undo').addEventListener('click', () => travel(undo, redo)); $('redo').addEventListener('click', () => travel(redo, undo));
   $('final-flexible').addEventListener('change', () => action(() => { state.finalFlexible = $('final-flexible').checked; }));
   $('word-prefix').addEventListener('input', queueSuggestions);
-  $('word-panel').addEventListener('toggle', queueSuggestions);
-  $('insert-word').addEventListener('click', () => { if (preview) { const choice = preview; insert(choice.inserted, choice.start, choice.end); } });
-  $('cancel-preview').addEventListener('click', () => { preview = null; $('word-preview').hidden = true; });
-  $('example-open').addEventListener('click', () => $('example-dialog').showModal());
-  $('example-close').addEventListener('click', () => $('example-dialog').close());
-  $('use-example').addEventListener('click', () => {
-    action(() => { state.text = currentMetre().draftExample || currentMetre().example; state.overrides = {}; selection = { start: 0, end: 0 }; });
-    $('example-dialog').close();
-    poem.focus(); poem.setSelectionRange(0, 0); poem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  });
+  const files = document.querySelector('.ch-file-menu');
+  document.addEventListener('click', event => { if (files.open && !files.contains(event.target)) files.open = false; });
+  files.addEventListener('keydown', event => { if (event.key === 'Escape') { files.open = false; files.firstElementChild.focus(); } });
   $('clear').addEventListener('click', () => {
-    action(() => { state.text = ''; state.overrides = {}; state.automatic = true; state.mode = 'devanagari'; selection = { start: 0, end: 0 }; dirtyRoman = null; });
-    document.querySelector('.ch-file-menu').open = false;
-    notice('नयाँ कविता सुरु गर्नुहोस्। फर्काउने बटनले अघिल्लो पाठ फर्काउँछ।'); poem.focus();
+    action(() => { Object.assign(state, { text: '', overrides: {}, automatic: true, mode: 'devanagari' }); selection = { start: 0, end: 0 }; dirtyRoman = null; });
+    files.open = false;
+    notice('नयाँ पाना। ↶ ले अघिल्लो पाठ फर्काउँछ।'); poem.focus();
   });
   $('copy').addEventListener('click', async () => {
     finishRoman();
@@ -397,25 +423,27 @@ async function start() {
       if (file.size > 2000000) throw new Error('Large file');
       const imported = validProject(JSON.parse(await file.text()));
       action(() => { state = imported; selection = { start: 0, end: 0 }; });
-      document.querySelector('.ch-file-menu').open = false;
-      if (romanEnabled() && /[A-Za-z]/.test(state.text)) loadTyping();
-      notice('मस्यौदा खुल्यो। फर्काउने बटनले अघिल्लो पाठ फर्काउँछ।');
-    } catch { notice('मस्यौदा खुलेन। यस साधनबाट सुरक्षित गरिएको JSON फाइल छान्नुहोस्। तपाईंको पाठ उस्तै छ।'); }
+      files.open = false;
+      notice('मस्यौदा खुल्यो। ↶ ले अघिल्लो पाठ फर्काउँछ।');
+    } catch { notice('मस्यौदा खुलेन। यहीँबाट राखिएको JSON फाइल छान्नुहोस्। तपाईंको पाठ उस्तै छ।'); }
     event.target.value = '';
   });
 
-  // Metre suggestions use only the core vocabulary. Defer the full typing
-  // engine and its predictor until the first Roman edit or explicit opt-in.
+  // The word list serves the fitting words and Roman typing. It is fetched for the first of the two, not before.
   const typingVersion = document.querySelector('script[data-type-v]').dataset.typeV;
-  const core = fetch(`../type/lexicon-core.json?v=${typingVersion}`).then(response => {
-    if (!response.ok) throw new Error('Core vocabulary unavailable');
-    return response.json();
-  });
-  core.then(data => {
-    vocabulary = [...new Set([...VOCABULARY, ...data.words.map(row => row[0])])];
-    queueSuggestions();
-  }).catch(() => { /* The bundled common vocabulary remains available. */ });
-
+  let core = null;
+  function loadCore() {
+    if (core) return core;
+    core = fetch(`../type/lexicon-core.json?v=${typingVersion}`).then(response => {
+      if (!response.ok) throw new Error('Core vocabulary unavailable');
+      return response.json();
+    });
+    core.then(words => {
+      vocabulary = [...new Set([...VOCABULARY, ...words.words.map(row => row[0])])];
+      queueSuggestions();
+    }).catch(() => { core = null; /* The bundled common vocabulary remains available. */ });
+    return core;
+  }
   function convertRoman(word, prefix) {
     return typingEngine.candidatesAt(word, prefix, prefix.length, 1)[0]?.d || word;
   }
@@ -423,40 +451,29 @@ async function start() {
   async function loadTyping() {
     if (typingLoading || typingEngine) return;
     typingLoading = true; $('roman-retry').hidden = true;
-    $('roman-status').textContent = state.automatic ? '' : 'टाइप गर्ने साधन तयार हुँदैछ…';
+    $('roman-status').textContent = 'रोमनका शब्द आउँदैछन्…';
     try {
       const url = `../type/loader.js?v=${typingVersion}&attempt=${typingAttempt++}`;
       const {loadTypingEngine} = await import(url);
-      const loaded = await loadTypingEngine({core});
+      const loaded = await loadTypingEngine({core: loadCore()});
       typingEngine = loaded.engine;
-      $('chhanda-tool').dataset.typingReady = 'true';
-      loaded.assets.spelling.then(ok => {
-        $('chhanda-tool').dataset.spelling = ok ? 'ready' : 'unavailable';
-      });
+      tool.dataset.typingReady = 'true';
+      loaded.assets.spelling.then(ok => { tool.dataset.spelling = ok ? 'ready' : 'unavailable'; });
       for (const asset of Object.values(loaded.assets)) asset.then(renderRoman);
+      Promise.all(Object.values(loaded.assets)).then(() => { tool.dataset.words = 'all'; });
       $('roman-status').textContent = '';
       if (dirtyRoman && romanEnabled()) {
         const converted = transliterateEdit('', state.text, selection.start, convertRoman, { range: dirtyRoman });
-        state.overrides = preserveReadings(state.text, converted.text); state.text = converted.text;
+        state.overrides = rebaseOverrides(state.text, converted.text, state.overrides); state.text = converted.text;
         selection = { start: converted.caret, end: converted.caret }; dirtyRoman = null;
         sync(); poem.setSelectionRange(selection.start, selection.end); render(); save();
       }
-      renderRoman();
+      renderRoman(); queueSuggestions();
     } catch {
-      $('roman-status').textContent = 'रोमन साधन खुलेन। नेपालीमा सिधै लेख्न सकिन्छ।'; $('roman-retry').hidden = false;
+      $('roman-status').textContent = 'रोमनका शब्द आएनन्। नेपालीमा सिधै लेख्न सकिन्छ।'; $('roman-retry').hidden = false;
     } finally { typingLoading = false; }
   }
   function currentRoman() { return romanEnabled() ? pendingWord(state.text, selection.start) : null; }
-  function romanCandidates() {
-    const word = currentRoman();
-    return typingEngine && word ? typingEngine.candidatesAt(word.text, state.text, word.start) : [];
-  }
-  function commitRoman(word) {
-    const pending = currentRoman();
-    if (!word || !pending) return;
-    insert(word, pending.start, pending.end);
-    renderRoman();
-  }
   function finishRoman() {
     if (composing || !romanEnabled() || !typingEngine) return;
     const pending = currentRoman();
@@ -464,35 +481,49 @@ async function start() {
     const converted = transliterateEdit(state.text, state.text, selection.start, convertRoman,
       { force: true, range: { start: pending.start, end: pending.end } });
     if (converted.text !== state.text) action(() => {
-      state.overrides = preserveReadings(state.text, converted.text); state.text = converted.text;
+      state.overrides = rebaseOverrides(state.text, converted.text, state.overrides); state.text = converted.text;
       selection = { start: converted.caret, end: converted.caret };
     });
   }
   function renderRoman() {
-    const candidates = romanCandidates();
+    const pending = typingEngine && currentRoman();
+    const candidates = pending ? typingEngine.candidatesAt(pending.text, state.text, pending.start) : [];
     $('roman-choices').hidden = !candidates.length;
     $('roman-choices').replaceChildren(...candidates.map(candidate => {
       const button = element('button', candidate.d); button.type = 'button';
-      button.addEventListener('click', () => commitRoman(candidate.d)); return button;
+      button.addEventListener('mousedown', event => event.preventDefault());
+      button.addEventListener('click', () => {
+        const word = currentRoman();
+        if (word) insert(candidate.d, word.start, word.end);
+      }); return button;
     }));
   }
   $('roman-mode').addEventListener('change', () => {
-    const roman = $('roman-mode').checked;
-    action(() => { state.mode = roman ? 'roman' : 'devanagari'; state.automatic = false; if (!roman) dirtyRoman = null; });
-    if (roman) loadTyping();
-    else { $('roman-status').textContent = ''; $('roman-retry').hidden = true; }
-    renderRoman(); poem.focus(); poem.setSelectionRange(selection.start, selection.end);
+    const on = $('roman-mode').checked;
+    action(() => { state.automatic = on; state.mode = 'devanagari'; if (!on) dirtyRoman = null; });
+    if (!on) { $('roman-status').textContent = ''; $('roman-retry').hidden = true; }
+    else if (currentRoman()) loadTyping();
+    renderRoman();
   });
   $('roman-retry').addEventListener('click', loadTyping);
 
+  // On a slow connection somebody may have begun to write before this script came.
+  const early = state.text;
+  if (/[A-Za-z]/.test(early)) dirtyRoman = { start: 0, end: early.length };
   try {
-    const stored = localStorage.getItem(DRAFT_KEY);
-    if (stored && !state.text) { state = validProject(JSON.parse(stored)); notice('अघिल्लो स्थानीय मस्यौदा फर्काइएको छ।'); }
-  } catch { notice('अघिल्लो मस्यौदा खुल्न सकेन। लेख्न सकिन्छ; सुरक्षित मस्यौदा फाइल भए खोल्नुहोस्।'); }
+    const stored = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'), draft = stored && validProject(stored);
+    if (draft && early && draft.text && draft.text !== early) {
+      undo.push({ ...draft, selection: { start: draft.text.length, end: draft.text.length } });
+      notice('अघिल्लो मस्यौदा पनि छ: ↶ थिच्दा फर्कन्छ।');
+    } else if (draft && !early) {
+      state = draft; selection = { start: state.text.length, end: state.text.length };
+      if (state.text) $('draft-status').textContent = 'अघिल्लो मस्यौदा यहीँ छ। यही यन्त्रमा सुरक्षित रहन्छ।';
+    }
+  } catch { notice('अघिल्लो मस्यौदा खुल्न सकेन। लेख्न सकिन्छ; राखेको फाइल भए खोल्नुहोस्।'); }
   const requestedMetre = new URL(location.href).searchParams.get('metre');
   if (METRES.some(metre => metre.id === requestedMetre) && requestedMetre !== state.metre) {
     remember(); state.metre = requestedMetre;
-    if (state.text) notice('मस्यौदाको पाठ कायम राखेर छन्द छानिएको छ।');
+    if (state.text) notice('अघिल्लो मस्यौदा उस्तै छ; छन्द मात्र छानिएको छ।');
   }
   if (requestedMetre !== null) {
     // A link presets this visit; later reloads respect the writer's saved choice.
@@ -501,24 +532,25 @@ async function start() {
   }
   window.addEventListener('pagehide', () => { if (composing) edited(); save(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { if (composing) edited(); save(); } });
-  function keyboardLayout() {
-    const editing = document.activeElement?.id === 'poem';
-    document.body.classList.toggle('ch-keyboard', editing && innerWidth < 760 && (window.visualViewport?.height || innerHeight) < 520);
+  const view = window.visualViewport;
+  function keyboard() {
+    const covered = Math.max(0, Math.round(document.documentElement.clientHeight - view.height - view.offsetTop));
+    tool.style.setProperty('--keyboard', (view.scale > 1.05 ? 0 : covered) + 'px');
   }
-  window.visualViewport?.addEventListener('resize', keyboardLayout);
-  document.addEventListener('focusin', keyboardLayout);
-  document.addEventListener('focusout', () => setTimeout(keyboardLayout, 0));
-  sync(); render();
+  for (const name of view ? ['resize', 'scroll'] : []) view.addEventListener(name, keyboard);
+  sync();
+  chooser = attachChooser({ field: $('metre'), box: $('metres'), metres: METRES, search: createSearch(METRES, { measureOf }), shape: shapeOf, element,
+    current: chosenMetre, heard, select: choose, leave: () => poem.focus({ preventScroll: true }) });
+  render();
   if (romanEnabled() && /[A-Za-z]/.test(state.text)) loadTyping();
-  $('boot-status').hidden = true;
-  $('chhanda-tool').dataset.ready = 'true';
-  if (!storageOK) notice('मस्यौदा फाइलमा डाउनलोड गरेर सुरक्षित राख्नुहोस्।');
+  $('boot-status').textContent = '';
+  tool.dataset.ready = 'true';
 }
 
 function boot() {
   $('boot-retry').hidden = true;
   start().catch(() => {
-    $('boot-status').textContent = 'लेखन सहायक खुलेन। लेखेको पाठ यहीँ छ; फेरि प्रयास गर्नुहोस्।';
+    $('boot-status').textContent = 'छन्दको साथ खुलेन। लेखेको पाठ यहीँ छ।';
     $('boot-retry').hidden = false;
   });
 }

@@ -4,15 +4,16 @@ The `/kavita-lekhan/` writer analyses the spelling under an explicit verse readi
 The retired `/chhanda/` URL redirects to it, preserving query parameters and
 fragments. The original local draft key stays unchanged for saved writing.
 
-Open **छन्द पत्ता लगाउनुहोस्** to identify an unknown metre. The optional
+Open **यो कुन छन्द हो?** to identify an unknown metre. The optional
 [detector](identification.md) compares readings without changing the draft,
 metre preset or pronunciation. The manual analysis below always checks the
 chosen metre against the original line breaks.
 
 Every archive category, including मुक्तछन्द, has a writing mode.
 `catalogue.json` and `guides.json` supply the names, definitions and reviewed
-examples; the site build emits `writer-data.json` for the editor. The same ids
-drive browse-page writing links and the dropdown. Adding a category cannot leave
+examples; the site build emits `metres.json` (what the page needs to begin) and
+`writer-data.json` (the guides, fetched when one is opened). The same ids
+drive browse-page writing links and the list of metres. Adding a category cannot leave
 its writing link behind. No draft text is sent to the build or server.
 
 The original ten classical fixtures retain their source-checked formulae:
@@ -62,13 +63,36 @@ Writing in any category preserves the same textarea, script detection, draft
 storage, exports and undo history. A category chosen from a browse page presets
 the writer while retaining the existing poem; reloading retains the saved mode.
 
-The main writing surface has one textarea, a Devanagari/Roman switch, and a
-metre dropdown. Roman words are composed and converted in that same textarea
-when Space, Enter, or punctuation is entered. Candidates replace the active
-Roman word at its actual location. Examples open only after an explicit click;
-analysis, pronunciation settings, word search, and help stay collapsed by
-default. Compact feedback supports the current line without opening a lesson.
-Soft red underlines mark metrical problems inside the writer. They are visual
+**The page**
+
+It opens in free writing (**स्वतन्त्र**, the metre `muktachhanda`): one sheet, in
+which nothing is counted, marked or judged. The metre is looked up in the first
+line of the sheet (`choose.js`). The list lies over the sheet and scrolls inside
+itself; it takes the room there is above a phone's keyboard, so the page stays
+where it is. Each metre shows its name, one line of verse and its beat in ऽ and
+। signs, with a gap at the यति. Where only the count is fixed (अनुष्टुप्, गीति,
+सवाई and others) it shows the count, never invented signs. A metre is found by
+its Nepali or Roman name however spelled, its number of syllables or मात्रा, the
+beginning of its beat (ऽ । or S I), or words of its line. When something is
+written already, the metre heard in it stands first.
+
+With a metre chosen, the beat of the line being written stands below the sheet
+(`beat.js`) with one sentence. While a line is in progress only the first
+departure is named; a finished line is compared as a whole. ✓ and ≈ stand at the
+end of finished lines. The closing । leaves the finished line in view; a new line
+begins a new beat. **अक्षर हेर्नुहोस्** opens the syllables with their reasons,
+words that fit, and the pronunciation choices. The guide of the metre and the
+detector open only when asked for. There is one textarea and it never scrolls:
+the sheet grows with the poem and the page scrolls.
+
+Roman words are converted in the same textarea when Space, Enter or punctuation
+is entered; one checkbox switches this off. The word lists for it are fetched
+with the first Roman letter in two phases, the same for everybody: the common
+words (about 110 KB), with which typing begins, then the larger lists (1.6 MB) one
+after another behind the writing. They never change a word that stands in the
+draft. A reader who has told the browser to save data keeps the common words.
+
+Soft brown underlines mark metrical problems inside the writer. They are visual
 decorations over the native textarea; they never enter the draft or change its
 caret, selection, or clipboard text. Correct unfinished prefixes remain clear
 while writing; a boundary makes an incomplete पाउ eligible for a mark. Marks
@@ -148,19 +172,19 @@ copy contain the poem alone. Browser storage failure does not prevent writing.
 Version 2 projects store the input mode and keep uncommitted Roman text in the
 poem itself. Existing version 1 drafts migrate without dropping their pending
 word. Switching modes does not move writing into a separate field.
-New drafts detect the input script automatically: Roman words convert in place
-and Devanagari passes through. Only newly entered letters affect the switch;
-punctuation, digits, and the converted output do not change it. An explicit
-toggle choice disables automatic selection for that draft and survives reload
-and export/import. Older saved drafts retain their recorded input mode.
+Roman words convert in place and Devanagari passes through; a draft in which the
+conversion was switched off keeps that through reload and export/import. Older
+saved drafts retain their recorded input mode. Writing that began before the
+script had arrived is kept, and the stored draft is then one ↶ away.
 Draft text is never transmitted or encoded into URLs. Static data is fetched
 from the same site; no analysis service or telemetry is required.
 
 **Verification**
 
-Run `node --test chhanda_writer/tests/engine.mjs` and the browser harness
-`NODE_PATH=<browser-test-dependencies> node chhanda_writer/tests/browser.cjs`.
-The latter defaults to `http://localhost:8263/kavita-lekhan/`; set `CHHANDA_TEST_URL`
+Run `node --test chhanda_writer/tests/*.mjs` and the browser harnesses
+`NODE_PATH=<browser-test-dependencies> node chhanda_writer/tests/browser.cjs` and
+`coverage.cjs` (each runs its scenarios side by side, `WORKERS` browsers at once).
+They default to `http://localhost:8263/kavita-lekhan/`; set `CHHANDA_TEST_URL`
 to exercise a deployed route. Run site-generator tests, the existing typing
 regressions, source validation, site-link and SEO audits, and the browser
 verification described in the repository skills before shipping.

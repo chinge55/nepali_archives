@@ -223,7 +223,7 @@ export function suggestWords(text, start, end, metre, words, prefix = '', option
   const original = analyse(text, metre, options), results = [];
   const patterns = metrePatterns(metre, options.pada || 0);
   for (const word of words) {
-    if (prefix && !word.startsWith(prefix)) continue;
+    if (prefix && ![prefix].flat().some(beginning => word.startsWith(beginning))) continue;
     const inserted = lead + word + tail;
     const candidate = before + inserted + after;
     const scanned = scan(candidate, rebaseOverrides(text, candidate, options.overrides));

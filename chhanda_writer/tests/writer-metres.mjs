@@ -4,6 +4,7 @@ import {test} from 'node:test';
 import {createMetres} from '../../assets/chhanda/metres.js';
 import {analyse, metrePatterns, suggestWords} from '../../assets/chhanda/engine.js';
 import {problemRanges} from '../../assets/chhanda/underlines.js';
+import {beat} from '../../assets/chhanda/beat.js';
 
 const {metres: entries} = JSON.parse(readFileSync(new URL('../../assets/chhanda/catalogue.json', import.meta.url)));
 const {guides} = JSON.parse(readFileSync(new URL('../../assets/chhanda/guides.json', import.meta.url)));
@@ -79,7 +80,7 @@ test('count assistance never declares complete metre correctness', () => {
   const result = analyse(text,metre('anushtup'));
   assert.equal(result.status,'counted');
   assert.equal(result.targetCount,8);
-  assert.deepEqual(problemRanges(text,[{start:0,end:text.length}],[result]),[]);
+  assert.deepEqual(problemRanges(text,{start:0,end:text.length},result.status,beat(result,metre('anushtup'),false).cells),[]);
 });
 
 test('folk and free-verse writing have neutral counts and no false error underlines', () => {
@@ -88,7 +89,7 @@ test('folk and free-verse writing have neutral counts and no false error underli
     const result = analyse(text,metre(id));
     assert.equal(result.status,'guided');
     assert.equal(result.targetCount,null);
-    assert.deepEqual(problemRanges(text,[{start:0,end:text.length}],[result]),[]);
+    assert.deepEqual(problemRanges(text,{start:0,end:text.length},result.status,beat(result,metre(id),false).cells),[]);
     const response = suggestWords('',0,0,metre(id),['मन','वन'],'म');
     assert.deepEqual(response.results.map(row => row.word),['मन']);
   }

@@ -41,6 +41,7 @@ async function load() {
       $('type-tool').dataset.spelling = ok ? 'ready' : 'unavailable';
       render();
     });
+    Promise.all(Object.values(loaded.assets)).then(() => { $('type-tool').dataset.words = 'all'; });
     english.then(ok => {
       if (!ok) notice('english', 'English शब्दकोश लोड भएन — जस्ताको तस्तै राख्ने विकल्प प्रयोग गर्नुहोस्। Use “Keep as typed” for English.');
       render();

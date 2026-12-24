@@ -29,12 +29,15 @@ const root = process.env.ARCHIVE_TEST_URL || 'http://127.0.0.1:8262/', shots = p
   const settle = page => page.waitForFunction(() => !/खुल्दै/.test(document.querySelector('.age-trouble').textContent));
   const open = async (page, path) => { await page.goto(base + path, { waitUntil: 'networkidle0' }); return state(page); };
 
-  for (const [name, width, height, scheme] of [['wide', 1200, 900, 'light'], ['phone', 390, 844, 'light'], ['dark', 390, 844, 'dark'], ['small', 320, 640, 'light']]) {
+  // Four screens side by side, each in a browser of its own.
+  const screens = [['wide', 1200, 900, 'light'], ['phone', 390, 844, 'light'], ['dark', 390, 844, 'dark'], ['small', 320, 640, 'light']];
+  await Promise.all(screens.map(async ([name, width, height, scheme]) => {
+    const browser = await puppeteer.launch({ headless: 'new', args: ['--no-sandbox'] });
     const context = await browser.createIncognitoBrowserContext(), page = await context.newPage(), asked = [];
     page.on('request', request => { if (request.url().endsWith('.bin')) asked.push(request.url()); });
     await page.setViewport({ width, height });
     await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: scheme }]);
-    const chapter = (await (await fetch(base + '1/')).status) === 200 ? '1/' : '';
+    const chapter = (await page.goto(base + '1/', { waitUntil: 'networkidle0' })).status() === 200 ? '1/' : '';
 
     let now = await open(page, chapter);
     assert.deepStrictEqual([now.ask, now.no, now.bar, now.after, now.words], [true, false, false, false, 0], name + ': question first');
@@ -48,7 +51,8 @@ const root = process.env.ARCHIVE_TEST_URL || 'http://127.0.0.1:8262/', shots = p
     await shot(page, name + '-no');
     now = await open(page, chapter);
     assert.deepStrictEqual([now.ask, now.no, now.words], [false, true, 0], name + ': the answer holds after a reload');
-    for (const link of await page.$$eval('.age-no a', all => all.map(a => a.href))) assert.strictEqual((await fetch(link)).status, 200, link);
+    // The links are tried by the reader's own browser.
+    for (const link of await page.$$eval('.age-no a', all => all.map(a => a.href))) assert.strictEqual(await page.evaluate(async url => (await fetch(url)).status, link), 200, link);
     assert.strictEqual(asked.length, 0, name + ': nothing fetched for a reader under 18');
 
     const other = await context.newPage();
@@ -69,8 +73,8 @@ const root = process.env.ARCHIVE_TEST_URL || 'http://127.0.0.1:8262/', shots = p
     await other.click('[data-age=close]');
     now = await state(other);
     assert.deepStrictEqual([now.ask, now.after, now.words], [true, false, 0], name + ': closed again');
-    await context.close();
-  }
+    await browser.close();
+  }));
   // Without scripts, and when the text cannot come, the page stays closed and says why.
   const page = await browser.newPage();
   await page.setJavaScriptEnabled(false);

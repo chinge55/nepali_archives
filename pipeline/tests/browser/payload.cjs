@@ -10,14 +10,18 @@ const pages = [
   ['authors/lekhnath_paudyal/chariko_bilap/', 100000],
   ['patro/', 100000],
   ['collections/', 155000],
+  ['kavita-lekhan/', 120000],
 ];
+// The verse writer is a tool: its help is script, but not more than this before somebody writes.
+const SCRIPTS = {'kavita-lekhan/': 31000};
 
 async function measure(browser, path, limit) {
   const page = await browser.newPage();
   await page.setCacheEnabled(false);
   await page.setViewport({width: 1366, height: 844});
   const responses = [];
-  page.on('response', response => responses.push(response));
+  // The browser fetches the site's icon (1 KB) once, in its own time, during whichever page is open then.
+  page.on('response', response => { if (!response.url().endsWith('/favicon.png')) responses.push(response); });
   await page.goto(new URL(path, base).href, {waitUntil: 'networkidle0'});
   await page.evaluate(() => document.fonts.ready);
   let total = 0, fonts = 0, css = 0, js = 0;
@@ -27,7 +31,7 @@ async function measure(browser, path, limit) {
     assert.ok(response.ok(), url.href);
     const bytes = await response.buffer();
     const type = response.request().resourceType();
-    const size = ['document', 'script', 'stylesheet'].includes(type) || url.pathname.endsWith('.svg')
+    const size = ['document', 'script', 'stylesheet'].includes(type) || /\.(svg|json)$/.test(url.pathname)
       ? gzipSync(bytes, {level: 9}).length : bytes.length;
     total += size;
     if (type === 'font') fonts++;
@@ -76,7 +80,9 @@ async function measure(browser, path, limit) {
       assert.ok(lower.every(c => c.there || c.ahead < -.5 || c.ahead > 1), 'covers on the screen are there');
     }
     const reader = path.includes('chariko_bilap');
-    assert.ok(js <= (reader ? 5200 : 11000), 'JS byte budget exceeded');
+    assert.ok(js <= (SCRIPTS[path] || (reader ? 5200 : 11000)), 'JS byte budget exceeded');
+    // Word lists, guides and the detector wait until they are asked for.
+    if (path === 'kavita-lekhan/') assert.deepEqual(responses.map(r => new URL(r.url()).pathname).filter(name => /\/type\/|identify|writer-data/.test(name)), []);
     if (reader) {
       await page.waitForSelector('.ra-whole', {visible: true, timeout: 3000});
       assert.equal(await page.$('.ra-panel'), null);

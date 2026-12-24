@@ -6,10 +6,11 @@ See [`mission.MD`](./mission.MD) for the charter and [`CONTRIBUTING.md`](./CONTR
 Report credentials or personal-data exposure privately; see
 [`SECURITY.md`](./SECURITY.md).
 
-The [कविता लेखन assistant](https://www.nepaliarchives.org/kavita-lekhan/) offers
-syllable feedback, pronunciation controls and word suggestions. Open **छन्द
-पत्ता लगाउनुहोस्** to compare a draft with 31 named forms and inspect changes
-of metre across stanzas. Drafts stay in the browser. See the [writing
+The [कविता लेखन assistant](https://www.nepaliarchives.org/kavita-lekhan/) opens
+as an empty sheet for free writing. A metre can be looked up in the first line of
+the sheet by its name, its syllables, its beat (ऽ ।) or a line of verse; the page
+then shows the beat of the line being written, and offers fitting words. **यो कुन
+छन्द हो?** listens to a draft and names its metre. Drafts stay in the browser. See the [writing
 rules](chhanda_writer/rules.md) and [identification benchmark](chhanda_writer/identification.md).
 
 This repository is **source-only**: it holds the texts, their metadata, and the

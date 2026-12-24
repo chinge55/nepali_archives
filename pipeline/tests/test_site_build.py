@@ -363,8 +363,8 @@ class FullBuildTests(unittest.TestCase):
         context, result = self.run_build("site-fixture")
         chhanda = (context.site / "kavita-lekhan/index.html").read_text(encoding="utf-8")
         self.assertIn('id="poem"', chhanda)
-        self.assertIn('<h1>छन्दमा कविता लेखन</h1>', chhanda)
-        self.assertIn('छन्दमा कविता लेखन — नेपाली अभिलेख', chhanda)
+        self.assertIn('<h1>कविता लेखन</h1>', chhanda)
+        self.assertIn('<title>कविता लेखन — नेपाली अभिलेख</title>', chhanda)
         self.assertIn('href="../kavita-lekhan/" class="on" aria-current="page">कविता लेखन</a>', chhanda)
         self.assertIn('href="chhanda.css?v=', chhanda)
         self.assertTrue((context.site / "kavita-lekhan/engine.js").is_file())
@@ -373,7 +373,16 @@ class FullBuildTests(unittest.TestCase):
         self.assertEqual(len(definitions), len(catalogue) + 1)    # and free verse
         self.assertEqual({m["id"] for m in definitions}, {m["writer"] for m in definitions})
         self.assertTrue(all(m["description"] and m["structure"] for m in definitions))
-        self.assertFalse((context.site / "kavita-lekhan/package.json").exists())
+        first = json.loads((context.site / "kavita-lekhan/metres.json").read_text())["metres"]
+        self.assertEqual({m["id"] for m in first}, {m["id"] for m in definitions})
+        self.assertEqual(first[-1]["id"], "muktachhanda")
+        for name in ("package.json", "guides.json", "catalogue.json"):
+            self.assertFalse((context.site / "kavita-lekhan" / name).exists(), name)
+        # What the page names in its head is what its script asks for: same address, one download.
+        version = re.search(r'app\.js\?v=(\w+)', chhanda)[1]
+        for name in ("engine.js", "metres.js", "beat.js", "choose.js", "inline.js", "underlines.js", "metres.json"):
+            self.assertIn(f'href="{name}?v={version}"', chhanda)
+            self.assertTrue((context.site / "kavita-lekhan" / name).is_file(), name)
         self.assertIn('rel="canonical" href="https://www.nepaliarchives.org/kavita-lekhan/"', chhanda)
         legacy = (context.site / "chhanda/index.html").read_text(encoding="utf-8")
         self.assertIn('<meta name="robots" content="noindex,follow">', legacy)

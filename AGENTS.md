@@ -163,12 +163,15 @@ author dir == `author.id`; `text.txt` non-empty in its `script` (Devanagari, or 
   research, evals: `roman_nepali_transliteration/` (plan.md is the roadmap; the
   Aksharantar test split is HELD OUT for evaluation — never feed it to a build).
 - **Chhanda writer** (`write_chhanda_page`): `/kavita-lekhan/` — browser-local verse
-  editor with all catalogue categories, form-specific patterns or count guidance,
-  syllable explanations, explicit final-vowel
-  choices, contextual word suggestions, optional shared Roman typing, and draft
-  exports. Sources: `assets/chhanda/`; rules and tests: `chhanda_writer/`;
-  roadmap: `plans/chhanda-writer.md`. Keep pronunciation choices visible, never
-  alter a draft to force a match, and keep all analysis assets off reader pages.
+  editor. It opens in free writing, where nothing is counted or marked (`muktachhanda`). The metre is looked up in
+  the first line of the sheet (`choose.js`): the list scrolls inside itself and shows each metre with a line and its
+  beat in ऽ । signs, or its count where the order is not fixed. The beat of the line being written stands below the
+  sheet (`beat.js`). Sources: `assets/chhanda/`; rules and tests: `chhanda_writer/`; history: `plans/chhanda-writer.md`.
+  It loads in one round and stays under its weight limit in `payload.cjs`: guides (`writer-data.json`), detector and
+  word lists wait until asked for. Roman typing comes in two phases for everybody (`assets/type/loader.js`, shared with
+  `/type/`): the common words first, then the big lists one after another behind the writing. Do not guess at the connection.
+  Keep pronunciation choices visible, never alter a draft to force a match, never let a press or the list move the
+  page away from the line being written, and keep all analysis assets off reader pages.
   `/chhanda/` only redirects, preserving query parameters and fragments. Keep the
   existing local draft storage key when renaming the tool or its route.
   Run `node --test chhanda_writer/tests/*.mjs` and the browser harnesses in
