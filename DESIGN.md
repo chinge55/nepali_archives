@@ -116,8 +116,8 @@ they are not additional global type steps.
 
 The shared masthead and footer use a 60rem outer frame across widths; page content
 uses its own measure. Homepage introduction is capped at 37rem and search at
-38rem. Reading, typing and about pages use 44rem; the calendar 46rem;
-poetry writing 52rem; catalogue, OCR and statistics pages 60rem; PDF viewers 64rem.
+38rem. Reading, typing and about pages use 44rem;
+poetry writing 52rem; catalogue, calendar, चिना, OCR and statistics pages 60rem; PDF viewers 64rem.
 These are maximum widths, not fixed widths. Preserve
 verse line spacing, hanging indents and stanza numbering. The homepage opens with
 a spacious, centered, scrollable hero: the two-line heading “नेपाली साहित्य,
@@ -168,6 +168,8 @@ corners; small genre chips use 2px corners. Focus outlines remain conspicuous.
 - Question before a work for adults (`adults_only`): stands where the text would be. १८+ and the heading side by side, then in bold the friendly request to turn back for anybody under 18, the notice, and two buttons, of which "no" is the filled one. "No" thanks the reader and leads to the children's books. The text is not in the page until the reader has said yes; then a thin bar with a red edge stays above it.
 - Question before one chapter (`adults_chapters`): the same question in the reading column, smaller and without the large १८+, exactly where the chapter begins; the chapters before and after it stand open. "No" leads on to the next chapter. Nothing on the contents page, in lists or in search says that such a chapter exists: a mark there would be an advertisement.
 - On catalogue and reading pages this bright red belongs to the age question alone. The tools (verse writer, चिना) use a darker red for their own errors and marks.
+- Calendar (`assets/site/patro.css`): a Nepali wall calendar on the archive's paper. The date is large, the day of the English month small in Latin digits, the tithi below it, and Saturday brick red. The full and the new moon are drawn as discs behind their dates, so a year shows the Moon's rhythm; today fills its cell with the accent. The day itself stands beside its month: the date in large type, the Moon as it stands in that tithi (an inline drawing worked out from the tithi, not an ornament) its festivals, the great ones in brick red, and one line for each limb of the panchanga, its end written as people say it (बिहान ७:१३ सम्म). A small dot marks the day of a festival; the names stand below the month, one row each, and the fasts that return every month follow in one quiet line, so that they never bury दशैं or तिहार. On phones the month comes straight after the date. Below follow the twelve months of the year, three to a row, two or one on narrower screens. No script draws anything: every day is a link in the page.
+- चिना: a form whose labels stand beside their fields, one hairline between them, and next to it the empty chart with what each of its twelve houses means. When the chart is worked out the form folds into one line, so the result appears where the reader already is.
 - PDF viewer: the same head, the editions as plain links where there are several, and one toolbar (back to the text, download, page, zoom) that stays in view.
 - Reader actions: at least 44px targets for chapter navigation, downloads and PDF zoom. Enlarged scans pan within their viewer without widening the page; zoom controls indicate their limits.
 - Printing: omit shared navigation, theme and skip controls.

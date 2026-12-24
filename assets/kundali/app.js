@@ -15,6 +15,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const latin = (s) => String(s).replace(/[०-९]/g, (d) => "०१२३४५६७८९".indexOf(d)).trim();
 const STORE = "kundali-form-v1";
 const ORDINAL = ["पहिलो", "दोस्रो", "तेस्रो", "चौथो"];
+const HOUSE_ORDINAL = ["पहिलो", "दोस्रो", "तेस्रो", "चौथो", "पाँचौँ", "छैटौँ", "सातौँ", "आठौँ", "नवौँ", "दसौँ", "एघारौँ", "बाह्रौँ"];
 const AD_MONTHS = ["जनवरी", "फेब्रुअरी", "मार्च", "अप्रिल", "मे", "जुन", "जुलाई", "अगस्ट", "सेप्टेम्बर", "अक्टोबर", "नोभेम्बर", "डिसेम्बर"];
 const VARA = ["आइतबार", "सोमबार", "मङ्गलबार", "बुधबार", "बिहीबार", "शुक्रबार", "शनिबार"];
 const BHAVA = ["तनु", "धन", "सहज", "सुख", "सुत", "रिपु", "जाया", "आयु", "भाग्य", "कर्म", "लाभ", "व्यय"];
@@ -470,6 +471,27 @@ $(".k-forget", root).addEventListener("click", () => {
   $(".k-forget", root).hidden = true;
 });
 
+// Once the chart stands, the form folds into one line of what was given, so
+// that the chart appears where the reader already is.
+function fold(people) {
+  const given = $(".k-given", root);
+  $("p", given).innerHTML = people.map(({ name, k }) => {
+    const { input } = k, bs = cal.bsDate(input.date); // the date as given: before sunrise the चिना itself counts one day less
+    const words = [`${cal.monthNames[bs.month - 1]} ${dv(bs.day)}, ${dv(bs.year)}`, input.time ? clockOf(input.time) : "समय थाहा छैन", placeName(k)];
+    return `<span>${name ? `<b>${esc(name)}</b> ` : ""}${esc(words.join(", "))}</span>`;
+  }).join("");
+  given.hidden = false;
+  $(".k-desk", root).hidden = true;
+  if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ block: "start", behavior: "instant" });
+  $("#k-result").focus({ preventScroll: true });
+}
+$(".k-edit", root).addEventListener("click", () => {
+  $(".k-given", root).hidden = true;
+  $("#k-result").hidden = true;
+  $(".k-desk", root).hidden = false;
+  $("[name=date]", forms.find((f) => !f.hidden)).focus({ preventScroll: true });
+});
+
 // ------------------------------------------------------------------ drawing
 
 const S = 320, q = S / 4, h2 = S / 2, t3 = 3 * S / 4;
@@ -552,7 +574,7 @@ function dashaHtml(k) {
     const a = Math.max(0, yearsOld(birth, m.start)), b = Math.min(span, yearsOld(birth, m.end));
     if (b <= 0 || a >= span) continue;
     const now = age >= a && age < b;
-    bars.push(`<div class="k-dseg${now ? " now" : ""}" style="left:${a}%;width:${b - a}%"><span>${GRAHA_NAME[m.lord]}</span></div>`);
+    bars.push(`<div class="k-dseg${now ? " now" : ""}" style="left:${a}%;width:${b - a}%">${b - a < 4 ? "" : `<span>${GRAHA_NAME[m.lord]}</span>`}</div>`);
     if (b < span) ticks.push(`<span style="left:${b}%">${dv(Math.round(b))}</span>`);
   }
   const marker = age >= 0 && age < span ? `<div class="k-dnow" style="left:${age}%"><span>अहिले, ${dv(Math.floor(age))} वर्ष</span></div>` : "";
@@ -631,7 +653,7 @@ function manglikHtml(k, name) {
   const who = name ? `${esc(name)}को` : "यस";
   // Without a birth time there is no lagna, and the Moon may have changed sign that day.
   const noLagna = k.timeKnown ? "" : `<p class="k-note">जन्म समय नभएकाले लग्नबाट हेर्न सकिएन; चन्द्र र शुक्रबाट मात्र हेरिएको छ।</p>`;
-  const houses = (m) => `${m.label}बाट ${m.houses.map(dv).join(" वा ")} औँ`;
+  const houses = (m) => `${m.label}बाट ${m.houses.map((h) => HOUSE_ORDINAL[h - 1]).join(" वा ")}`;
   if (st.verdict === null) {
     return `<p>जन्म समय थाहा नभएकाले ${who} कुण्डलीमा मङ्गल दोष छ वा छैन भन्न सकिँदैन: त्यस दिन ग्रहले राशि बदलेकाले मङ्गल ${houses(st.from[0])} भावमा हुन सक्छ।</p>${noLagna}`;
   }
@@ -781,7 +803,7 @@ $("#k-form").addEventListener("submit", (e) => {
   }
   save();
   $(".k-forget", root).hidden = false;
-  $("#k-result").scrollIntoView({ behavior: "smooth", block: "start" });
+  fold(people);
 });
 
 $("#k-result").addEventListener("click", async (e) => {

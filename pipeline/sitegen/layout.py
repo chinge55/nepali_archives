@@ -102,6 +102,7 @@ class PageRenderer:
                 ("type", "type/", "टाइप"),
                 ("chhanda", "kavita-lekhan/", "कविता लेखन"),
                 ("patro", "patro/", "पात्रो"),
+                ("kundali", "kundali/", "चिना"),
                 ("about", "about.html", "बारेमा"),
             ]
         )

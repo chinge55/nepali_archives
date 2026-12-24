@@ -9,7 +9,8 @@ download nothing, and take about 4 ms per day.
 `horoscope/content/panchanga-*.json` is committed, reviewed source exported by
 the Python reference in `horoscope/pipeline/`. It covers a fixed span, and the
 site could not show a date outside it. `compute.mjs` now computes every date
-after the committed span, up to 60 days ahead, into
+after the committed span, through the end of the Bikram Sambat year that is
+running 60 days ahead (`/patro/` shows the whole year), into
 `horoscope/content/computed/`. That folder is git-ignored build output; the
 site renderer reads it alongside the committed months, and committed days win
 wherever the two overlap.
@@ -49,6 +50,34 @@ rounding.
 Template text and the नामाक्षर table live in `horoscope/rashifal_templates.json`,
 which both implementations read. Change a rule in both places and regenerate
 or extend the committed months with `export_month.py` as before.
+
+## Checked against published calendars (December 2026)
+
+BS 2083 was compared with three published calendars, day by day:
+
+- **Month lengths.** All twelve months begin and end as in the national patro
+  (राष्ट्रिय पञ्चाङ्ग) and in two calendar sites.
+- **Tithi at sunrise.** Identical on all 365 days with a calendar that computes
+  astronomically. Different on 34 days from the national patro, whose committee
+  states that it follows the traditional सौरोक्त method. For BS 2083 the pages
+  therefore show the national patro itself (next section).
+
+## The national patro
+
+`horoscope/content/national/2083.json` holds राष्ट्रिय-पञ्चाङ्गम् २०८३ of the Nepal
+Panchanga committee, day by day: tithi, nakshatra, yoga, karana and the Moon's sign with
+their ends, sunrise, sunset, and every entry of the festival column exactly as printed
+(1 marks heavy type). `pipeline/sitegen/national.py` lays it over the computed days, the
+readings follow its facts, and the pages name it as their source. A year without such a
+file keeps our calculation and says so. The engine and its tests do not read it.
+
+How 2083 was read, to be repeated for a new year: the PDF has no text, but its digits are
+outlines of one font, so each was told by its shape, not by OCR. Every end time was tested
+against the घटी–पल column beside it (sunrise + घटी × 24 min), and every tithi, nakshatra,
+yoga, karana and sign against the one before it. Where the print contradicts itself, the
+file says so under `corrections`. The festival column was read twice, by readers working
+apart, compared, and the easily confused letters counted against their outlines.
+`pipeline/tests/test_national_patro.py` repeats the tests that need no PDF.
 
 ## Known limits
 

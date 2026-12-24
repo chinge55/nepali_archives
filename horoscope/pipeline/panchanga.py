@@ -217,7 +217,8 @@ def compute(date: dt.date, ayan: str = "chitra") -> dict:
     return {
         "ad": date.isoformat(),
         "bs": bs.strftime("%K-%n-%D"),
-        "bs_str": bs.strftime("%N %D गते"),
+        # The package spells two months जेष्ठ and फाल्गुण.
+        "bs_str": bs.strftime("%N %D गते").replace("जेष्ठ", "ज्येष्ठ").replace("फाल्गुण", "फाल्गुन"),
         "vara": VARA[(date.weekday() + 1) % 7],
         "sunrise": rise_npt.strftime("%H:%M"),
         "sunset": sets[0].astimezone(NPT).strftime("%H:%M") if len(sets) else "",

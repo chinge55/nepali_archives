@@ -1,6 +1,19 @@
 /* /kundali/ — चिना. Uses the archive's colour variables only, so light and dark both follow the site. */
-main{max-width:48rem}
-h1.k-h{margin:.2rem 0 1rem}
+#kundali [hidden]{display:none}
+/* the form and, beside it, what a chart is */
+.k-desk{display:grid;grid-template-columns:minmax(0,33rem) minmax(0,1fr);gap:2.4rem 4rem;align-items:start;margin-top:1rem}
+.k-houses{margin:.6rem 0 0}
+.k-houses figcaption{color:var(--mut);font-size:.88rem;line-height:1.8;margin-top:.8rem}
+.k-chart.k-empty text{font-size:14px}
+.k-chart.k-empty text.n{font-size:12px}
+@media(max-width:56rem){.k-desk{grid-template-columns:minmax(0,1fr)}.k-houses{max-width:24rem}}
+/* what was given, once the chart stands in the place of the form */
+.k-given{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.2rem 1.5rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.k-given p{margin:0;color:var(--mut)}
+.k-given p span{display:block}
+.k-given b{color:var(--fg);font-weight:600}
+.k-edit{font:inherit;font-size:.95rem;background:none;border:0;color:var(--link);text-decoration:underline;text-underline-offset:.22em;cursor:pointer;padding:0;min-height:44px}
+#k-result:focus{outline:none}
 .k-nojs{color:var(--mut)}
 #kundali:not(.ready) form{opacity:.55;pointer-events:none}
 .k-all{border:0;padding:0;margin:0;min-width:0}
@@ -18,12 +31,14 @@ h1.k-h{margin:.2rem 0 1rem}
 /* fields: ordinary boxed inputs, labels above, so each looks like a place to type */
 .kp{border:0;padding:0;margin:0}
 .kp legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.k-field{margin:1.1rem 0 0;max-width:30rem}
-.k-field>label{display:block;font-size:.92rem;font-weight:600;margin:0 0 .35rem}
-.k-opt{font-weight:400;color:var(--mut);font-size:.8rem;margin-left:.3rem}
+.k-field{display:grid;grid-template-columns:6.2rem minmax(0,1fr);gap:0 1.2rem;padding:.85rem 0 .5rem;border-bottom:1px solid var(--line)}
+.k-field>label{font-size:.95rem;font-weight:600;line-height:1.5;padding-top:.65rem}
+@media(max-width:36rem){.k-field{grid-template-columns:minmax(0,1fr);padding-top:.6rem}.k-field>label{padding:0 0 .25rem}}
+.k-opt{font-weight:400;color:var(--mut);font-size:.8rem;display:block}
+@media(max-width:36rem){.k-opt{display:inline;margin-left:.3rem}}
 .kp input[type=text],.kp input[inputmode]{font:inherit;font-size:1rem;color:var(--fg);
  background:color-mix(in srgb,var(--fg) 3%,var(--bg));border:1px solid color-mix(in srgb,var(--fg) 22%,var(--bg));
- border-radius:8px;padding:.55rem .75rem;min-height:2.75rem;width:100%;box-sizing:border-box}
+ border-radius:4px;padding:.65rem .75rem .4rem;min-height:2.75rem;line-height:1.5;width:100%;box-sizing:border-box}
 .kp input::placeholder{color:color-mix(in srgb,var(--mut) 75%,var(--bg))}
 .kp input:hover{border-color:color-mix(in srgb,var(--fg) 35%,var(--bg))}
 .kp input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
@@ -33,22 +48,27 @@ h1.k-h{margin:.2rem 0 1rem}
 .k-coords input{flex:1}.k-coords input[name=off]{flex:0 0 4.5rem}
 .k-custom>input{margin-bottom:.5rem}
 .k-pick{flex:0 0 2.75rem;display:grid;place-items:center;background:none;cursor:pointer;color:var(--accent);
- border:1px solid color-mix(in srgb,var(--fg) 22%,var(--bg));border-radius:8px;padding:0}
+ border:1px solid color-mix(in srgb,var(--fg) 22%,var(--bg));border-radius:4px;padding:0}
 .k-pick svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 .k-pick:hover,.k-pick[aria-expanded=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .k-pick:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.k-seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:0 0 auto}
-.k-seg button{font:inherit;font-size:.82rem;background:none;border:0;color:var(--mut);padding:0 .65rem;cursor:pointer;min-height:2.75rem}
+.k-seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;flex:0 0 auto}
+.k-seg button{font:inherit;font-size:.82rem;background:none;border:0;color:var(--mut);padding:.3rem .65rem 0;cursor:pointer;min-height:2.75rem}
 .k-seg button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--fg);font-weight:600}
 .k-seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.k-hint{color:var(--mut);font-size:.84rem;margin:.35rem 0 0;min-height:1.2em}
+.k-hint{color:var(--mut);font-size:.84rem;line-height:1.6;margin:.2rem 0 0;min-height:1.6em}
 .k-hint.bad{color:#b3261e}
 :root[data-theme=dark] .k-hint.bad{color:#f2a49b}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .k-hint.bad{color:#f2a49b}}
-.k-check{display:inline-flex;align-items:center;gap:.4rem;font-size:.86rem;color:var(--mut);cursor:pointer;margin-top:.2rem;min-height:2rem}
-.k-check input{width:1.05rem;height:1.05rem;accent-color:var(--accent)}
-.k-time[hidden]{display:none}
-.k-err{color:#b3261e;font-weight:600;margin:.8rem 0 0;min-height:1.2em}
+.k-check{display:inline-flex;align-items:center;gap:.4rem;font-size:.86rem;color:var(--mut);cursor:pointer;min-height:2.3rem}
+.k-check input{width:1.05rem;height:1.05rem;margin:0;accent-color:var(--accent);position:relative;top:-.15rem}
+:root[data-theme=dark] .k-all{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .k-all{color-scheme:dark}}
+.k-under{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 1rem;margin-top:.35rem}
+.k-under .k-hint{margin:0;min-height:0}
+.k-placepick[hidden]~.k-under .k-hint{display:none}
+.k-err{color:#b3261e;font-weight:600;margin:.8rem 0 0}
+.k-err:empty{margin:0}
 :root[data-theme=dark] :is(.k-err,.k-fail){color:#f2a49b}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.k-err,.k-fail){color:#f2a49b}}
 .k-unpair{font:inherit;font-size:.85rem;background:none;border:0;color:var(--link);cursor:pointer;text-decoration:underline;padding:.4rem 0}
@@ -56,7 +76,7 @@ h1.k-h{margin:.2rem 0 1rem}
 /* calendar popover */
 .k-datebox{position:relative}
 .k-pop{position:absolute;z-index:20;top:calc(100% + .35rem);left:0;width:min(19rem,calc(100vw - 2rem));
- background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.6rem;
+ background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:.6rem;
  box-shadow:0 10px 30px color-mix(in srgb,#000 18%,transparent)}
 .k-pop-head{display:flex;gap:.3rem;align-items:center;margin-bottom:.4rem}
 .k-pop-head select{font:inherit;font-size:.9rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.3rem .25rem;min-height:2.3rem}
@@ -72,24 +92,26 @@ h1.k-h{margin:.2rem 0 1rem}
 .k-pop-cal{margin:.35rem 0 0;font-size:.72rem;color:var(--mut);text-align:right}
 
 .k-go{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;margin:1.5rem 0 .4rem}
-.k-submit{font:inherit;font-size:1.05rem;font-weight:600;background:var(--accent);color:var(--bg);border:0;border-radius:8px;
- padding:.7rem 1.4rem;cursor:pointer;min-height:2.9rem}
+.k-submit{font:inherit;font-size:1.05rem;font-weight:600;background:var(--accent);color:var(--bg);border:0;border-radius:4px;
+ padding:.85rem 1.5rem .55rem;line-height:1.5;cursor:pointer;min-height:2.9rem}
 .k-submit:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 .k-go small{color:var(--mut);font-size:.82rem;max-width:26rem}
 .k-forget{font:inherit;font-size:.82rem;background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer}
 
 /* result */
-#k-result{margin-top:2.2rem;scroll-margin-top:1rem}
-#k-result h2{margin:2.2rem 0 .6rem;font-size:1.25rem}
+#k-result h2{margin:2.8rem 0 .6rem;padding-top:1.4rem;border-top:1px solid var(--line);font-size:1.35rem}
+#k-result .k-person>h2:first-child{margin-top:1.4rem;padding-top:0;border:0}
+#k-result .k-person>:is(p,ul,.k-ai){max-width:44rem}
+#k-result h2~.k-pair{margin-inline:0}
 .k-scroll-text{border-top:3px double color-mix(in srgb,var(--accent) 55%,var(--line));border-bottom:3px double color-mix(in srgb,var(--accent) 55%,var(--line));
- padding:1.1rem clamp(0rem,4vw,3rem);margin:1.6rem 0;font-size:1.12rem;line-height:2.05}
+ padding:1.1rem clamp(0rem,4vw,3rem);margin:1.8rem auto;max-width:48rem;font-size:1.12rem;line-height:2.05}
 .k-scroll-text b{font-weight:650}
 .k-om{text-align:center;color:var(--accent);margin:.2rem 0}
 .k-note{color:var(--mut);font-size:.84rem;line-height:1.7}
 .k-lead{margin:.2rem 0 .8rem}
 .k-big{font-size:1.2rem}
 
-.k-pair{display:grid;grid-template-columns:1.5fr 1fr;gap:1.4rem;align-items:start;margin:1.5rem 0}
+.k-pair{display:grid;grid-template-columns:1.5fr 1fr;gap:1.4rem 2.4rem;align-items:start;margin:1.5rem auto;max-width:48rem}
 @media(max-width:36rem){.k-pair{grid-template-columns:1fr}}
 .k-pair figure{margin:0}
 .k-pair figcaption{color:var(--mut);font-size:.8rem;text-align:center;margin-top:.3rem}
@@ -133,8 +155,8 @@ h1.k-h{margin:.2rem 0 1rem}
 .k-table th,.k-table td{text-align:left;padding:.4rem .6rem .4rem 0;border-bottom:1px solid var(--line);white-space:nowrap}
 .k-table thead th{color:var(--mut);font-weight:400;font-size:.78rem}
 
-.k-ai{margin:1rem 0 1.4rem;padding:.85rem 1rem;border:1px dashed var(--line);border-radius:10px}
-.k-aibtn{font:inherit;font-size:.95rem;background:none;border:1px solid var(--accent);color:var(--fg);border-radius:8px;padding:.5rem 1rem;cursor:pointer;min-height:2.6rem}
+.k-ai{margin:1rem 0 1.4rem;padding:.85rem 1rem;border:1px dashed var(--line);border-radius:4px}
+.k-aibtn{font:inherit;font-size:.95rem;background:none;border:1px solid var(--accent);color:var(--fg);border-radius:4px;padding:.5rem 1rem;cursor:pointer;min-height:2.6rem}
 .k-aibtn:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .k-aibtn[disabled]{opacity:.6;cursor:progress}
 .k-aisend[hidden]{display:none}
@@ -151,23 +173,24 @@ h1.k-h{margin:.2rem 0 1rem}
 .k-ainotes{margin:.9rem 0 0;padding-top:.5rem;border-top:1px dashed var(--line);color:var(--mut);font-size:.8rem;line-height:1.7}
 .k-ainotes p{margin:.15rem 0}
 .k-foot{margin-top:2.8rem;padding-top:1rem;border-top:1px solid var(--line)}
+.k-foot p{max-width:44rem}
 
 /* जीवनका पक्ष */
 .k-areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:.6rem;align-items:start;margin:.8rem 0 1.4rem}
-.k-area{border:1px solid var(--line);border-radius:10px;padding:0;--band:var(--mut)}
+.k-area{border:1px solid var(--line);border-radius:4px;background:color-mix(in srgb,var(--link) 4%,var(--bg));--band:var(--mut)}
 .k-area.strong{--band:var(--accent)}
 .k-area.attention{--band:#a2452f}
 :root[data-theme=dark] .k-area.attention{--band:#e2937f}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .k-area.attention{--band:#e2937f}}
-.k-area{border-left:3px solid var(--band)}
 .k-area summary{list-style:none;cursor:pointer;padding:.7rem .9rem;display:grid;grid-template-columns:1fr auto;gap:.1rem .6rem;align-items:baseline}
 .k-area summary::-webkit-details-marker{display:none}
 .k-area summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:9px}
 .k-an{font-weight:600}
 .k-band{font-size:.78rem;color:var(--band);font-weight:600;white-space:nowrap}
 .k-about{grid-column:1;color:var(--mut);font-size:.8rem}
-.k-area summary::after{content:"किन? ▾";grid-column:2;justify-self:end;font-size:.74rem;color:var(--link);white-space:nowrap}
-.k-area[open] summary::after{content:"बन्द ▴"}
+.k-area summary:hover{background:color-mix(in srgb,var(--link) 9%,var(--bg))}
+.k-area summary::after{content:"किन?";grid-column:2;justify-self:end;font-size:.74rem;color:var(--link);white-space:nowrap}
+.k-area[open] summary::after{content:"बन्द"}
 .k-why{list-style:none;margin:0;padding:.1rem .9rem .7rem;font-size:.86rem;line-height:1.7}
 .k-why li{display:flex;gap:.45rem;margin:.15rem 0}
 .k-why li span{flex:0 0 auto;font-size:.7rem;padding-top:.3rem}
@@ -175,7 +198,7 @@ h1.k-h{margin:.2rem 0 1rem}
 :root[data-theme=dark] .k-why li.minus span{color:#e2937f}
 .k-area .k-ai{margin:0 .9rem .8rem}
 /* Without a birth time some areas read differently through the day. */
-.k-area.unsure{border-left-style:dashed}
+.k-area.unsure{border-style:dashed}
 .k-when{margin:.4rem .9rem 0;font-size:.82rem;color:var(--mut)}
 .k-when b{color:var(--fg)}
 .k-onlyif{color:var(--mut);font-size:.9em}
@@ -185,3 +208,5 @@ h1.k-h{margin:.2rem 0 1rem}
 
 /* Without a birth time the दशा bar is an estimate. */
 .k-dasha.approx .k-dseg{opacity:.55;background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(127,127,127,.18) 6px 12px)}
+
+@media print{.k-given button,.k-ai,.k-swap,.k-foot,#k-result .k-tabs{display:none!important}}

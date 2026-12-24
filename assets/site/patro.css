@@ -1,55 +1,130 @@
-main{max-width:46rem}
-h1.pt{margin-bottom:0}
-.pt-bs{font-size:1.5rem;font-weight:600;margin:.9rem 0 .1rem;line-height:1.4}
-.pt-bs .yr{color:var(--mut);font-weight:400}
-.pt-date{color:var(--mut);font-size:.92rem;margin:.15rem 0 1.5rem}
-.pt-panch{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.2rem,1fr));
- gap:.8rem 1rem;margin:1.2rem 0;padding:.95rem 1.1rem;border:1px solid var(--line);
- border-radius:10px}
-.pt-panch div{font-size:.95rem}
+/* The calendar. A wall calendar on the archive's own paper: गते large, the English day small,
+   the tithi below, Saturday in brick red, and the full and the new moon drawn behind their dates. */
+:root{--red:#9a3b26;--good:#4e7345;--bad:#7a3b2e;--lit:#f7e6b4;--dark:#4a4336}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--red:#e2937f;--good:#7fa873;--bad:#c98a70;--lit:#f0dfb0;--dark:#3a362b}}
+:root[data-theme=dark]{--red:#e2937f;--good:#7fa873;--bad:#c98a70;--lit:#f0dfb0;--dark:#3a362b}
+.pt-stale{display:none;color:var(--accent);border:1px solid var(--line);padding:.7rem 1rem;border-radius:4px;font-size:.9rem}
+.pt-stale.is-stale,html[data-patro-stale] .pt-stale{display:block}
+.pt-top{display:grid;grid-template-columns:minmax(0,24rem) minmax(0,1fr);gap:2rem 3.2rem;align-items:start;margin-top:1.8rem}
+
+/* today */
+.pt-leaf{display:grid;grid-template-columns:auto 1fr auto;column-gap:1.1rem;align-items:center}
+.pt-gate{grid-row:1/3;font-size:6.4rem;font-weight:700;line-height:1.25;color:var(--accent);margin-top:-.4rem}
+.archive-page .pt-leaf .pt-bs{margin:0;align-self:end;font-size:1.35rem;font-weight:700;line-height:1.45}
+.pt-bs span{display:block;font-weight:600}
+.pt-date{margin:0;align-self:start;color:var(--mut);font-size:.95rem}
+.sat .pt-gate,.sat .pt-bs span{color:var(--red)}
+.pt-moon{grid-row:1/3;grid-column:3;width:4.4rem;height:4.4rem}
+.pt-moon circle{fill:var(--dark)}
+.pt-moon .lit{fill:var(--lit)}
+.pt-moon>:first-child{stroke:color-mix(in srgb,var(--accent) 55%,var(--bg));stroke-width:2}
+.pt-parva{margin:.9rem 0 0;line-height:1.75;color:var(--mut);font-size:.95rem}
+.pt-parva b{color:var(--red);font-size:1.05rem;font-weight:600}
+.pt-panch{margin:.9rem 0 0}
+.pt-panch div{display:grid;grid-template-columns:5.2rem 1fr;border-top:1px solid var(--line);padding:.42rem 0 .38rem}
+.pt-panch dt{color:var(--mut);font-size:.88rem;line-height:1.9}
+.pt-panch dd{display:grid;grid-template-columns:7.4rem 1fr;margin:0;line-height:1.7}
 .pt-panch b{font-weight:600}
-.pt-panch .lbl{color:var(--mut);font-size:.74rem;display:block;margin-bottom:.1rem}
-.pt-panch .end{display:block;color:var(--mut);font-size:.78rem}
-.pt-ashtam{margin:.6rem 0 0;font-size:.88rem;color:var(--mut)}
-.pt-ashtam b{color:var(--accent)}
-.zg{display:grid;grid-template-columns:repeat(6,1fr);gap:.45rem;margin:.9rem 0 1.1rem}
-@media(max-width:40rem){.zg{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:26rem){.zg{grid-template-columns:repeat(3,1fr)}}
-.zt{font-family:inherit;font-size:.98rem;color:var(--fg);background:none;
- border:1px solid var(--line);border-radius:9px;padding:.55rem .2rem .5rem;
- cursor:pointer;text-align:center;line-height:1.35;transition:border-color .15s,background .15s}
-.zt .ltr{display:block;color:var(--mut);font-size:.68rem;letter-spacing:.04em;margin-top:.15rem}
-.zt .dot{display:inline-block;width:.45rem;height:.45rem;border-radius:50%;
- margin-left:.3rem;vertical-align:.08rem;background:var(--line)}
-.zt .dot.v-मध्यम{background:var(--accent)}
-.zt:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)}
-.zt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.zt[aria-pressed=true]{border-color:var(--accent);
- background:color-mix(in srgb,var(--accent) 10%,transparent);font-weight:600}
-.pt-detail{margin:0 0 1.4rem}
-.pt-card{border:1px solid var(--line);border-left:1px solid var(--line);
- border-radius:10px;padding:1.05rem 1.2rem;margin:.9rem 0}
+.pt-panch span{color:var(--mut);font-size:.88rem;line-height:1.9}
+.pt-ashtam{margin:0;border-top:1px solid var(--line);padding-top:.5rem;font-size:.88rem;color:var(--mut)}
+.pt-ashtam b{color:var(--fg);font-weight:600}
+
+/* a month */
+.pt-leaflet{scroll-margin-top:1rem}
+.pt-month{width:100%;border-collapse:collapse;table-layout:fixed}
+.pt-month caption{text-align:left;font-size:1.15rem;font-weight:700;line-height:1.6;padding-bottom:.15rem}
+.pt-month caption span{color:var(--mut);font-size:.8rem;font-weight:400;margin-left:.4rem}
+.pt-month th{font-size:.74rem;font-weight:400;color:var(--mut);padding:.1rem 0;border-bottom:1px solid var(--mut)}
+.pt-month td{padding:0;height:1px;vertical-align:top;text-align:center;border-bottom:1px solid var(--line);position:relative}
+.pt-month td>a{display:block;height:100%;min-height:3.2rem;padding:.42rem 0 .3rem;font-size:.66rem;line-height:1.35;color:var(--mut);text-decoration:none}
+.pt-month td>b{margin-top:.42rem;color:var(--mut)}
+.pt-month b{display:block;width:1.5rem;height:1.5rem;margin:0 auto .22rem;padding-top:.12rem;font-size:1.08rem;font-weight:600;line-height:1.5rem;color:var(--fg)}
+.pt-month i{position:absolute;top:0;right:.08rem;font:400 .58rem/1.4 Georgia,serif;color:var(--mut)}
+.pt-month td:nth-child(7) b,.pt-month th:nth-child(7){color:var(--red)}
+.pt-month a:hover{background:var(--wash)}
+.pt-month a:focus-visible{outline-offset:-2px}
+/* Full and new moon: the date stands on the Moon itself. */
+:is(.pt-month,.pt-key) b.full,:is(.pt-month,.pt-key) b.new{border-radius:50%;box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 55%,var(--bg))}
+:is(.pt-month,.pt-key) b.full{background:var(--lit);color:#1a1a1a}
+:is(.pt-month,.pt-key) b.new{background:var(--dark);color:#fbfaf7}
+.pt-month td:nth-child(7) b.full{color:#9a3b26}
+.pt-month td:nth-child(7) b.new{color:#f0b3a4}
+.pt-month a[aria-current]{background:var(--accent);color:var(--bg)}
+.pt-month a[aria-current] :is(i,b:not(.full,.new)){color:var(--bg)}
+/* a day with a festival carries a dot; the names stand below the month, the monthly fasts in one line */
+.pt-month .f::before{content:"";position:absolute;top:.35rem;left:.25rem;width:.3rem;height:.3rem;border-radius:50%;background:var(--red)}
+.pt-month .f:has([aria-current])::before{background:var(--bg);z-index:1}
+.pt-feasts{list-style:none;margin:.45rem 0 0;padding:0;font-size:.82rem;line-height:1.55}
+.pt-feasts a{display:grid;grid-template-columns:1.35rem minmax(0,1fr);gap:.5rem;padding:.2rem 0;color:var(--fg);text-decoration:none}
+.pt-feasts b{font-weight:600;color:var(--red);text-align:right}
+.pt-feasts a:hover{color:var(--link);text-decoration:underline}
+.pt-fasts{margin:.5rem 0 0;color:var(--mut);font-size:.8rem;line-height:1.7}
+.pt-fasts b{font-weight:600}
+/* the month of the day, larger */
+.pt-sheet caption{font-size:1.35rem}
+.pt-sheet caption span{font-size:.88rem}
+.pt-sheet th{font-size:.84rem;padding:.25rem 0}
+.pt-sheet td>a{min-height:4.2rem;font-size:.76rem;padding-top:.35rem}
+.pt-sheet td b{width:2.1rem;height:2.1rem;padding-top:.16rem;font-size:1.45rem;line-height:2.1rem}
+.pt-sheet i{font-size:.7rem;top:.25rem;right:.35rem}
+.pt-sheet .pt-feasts{columns:2;column-gap:1.8rem;font-size:.92rem;margin-top:.7rem}
+.pt-sheet .pt-fasts{font-size:.86rem}
+.pt-sheet .pt-feasts li{break-inside:avoid}
+
+/* the whole year */
+.archive-page .pt-all h2{font-size:1.6rem;margin:3.2rem 0 .2rem;scroll-margin-top:1rem}
+.pt-months{display:flex;flex-wrap:wrap;gap:0 1.35rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.pt-months a{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0;font-size:.95rem;color:var(--link);background:none}
+.pt-months a:hover{background:none;text-decoration:underline}
+.pt-year{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2rem 2rem;align-items:start;margin-top:1.4rem}
+.pt-key{max-width:44rem;margin:1.8rem 0 0;color:var(--mut);font-size:.88rem;line-height:1.9}
+.pt-key b{display:inline-block;width:1.6rem;height:1.6rem;line-height:1.6rem;padding-top:.1rem;text-align:center;font-weight:600;font-size:.85rem;margin:0 .1rem 0 .3rem}
+
+/* राशिफल */
+.pt-hint{color:var(--mut);font-size:.92rem;margin:0 0 .7rem}
+.pt-rashi .pt-hint a{white-space:nowrap}
+.pt-all .pt-hint{max-width:44rem;margin:.8rem 0 .9rem}
+.zg{display:grid;grid-template-columns:repeat(12,1fr);gap:.4rem}
+.zt{font:inherit;font-size:.95rem;font-weight:600;line-height:1.5;color:var(--link);cursor:pointer;padding:.45rem 0 .4rem;
+ border:1px solid var(--line);border-radius:4px;background:color-mix(in srgb,var(--link) 8%,var(--bg))}
+.zt span{display:block;font-size:.72rem;font-weight:400}
+.zt .ltr{color:var(--mut)}
+.zt:hover{border-color:currentColor;background:color-mix(in srgb,var(--link) 15%,var(--bg))}
+.zt[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.zt[aria-pressed=true] span{color:inherit}
+.v-शुभ{color:var(--good)}.v-मध्यम{color:var(--mut)}.v-सावधान{color:var(--bad)}
+.pt-card{max-width:44rem;margin:1.4rem 0}
 .js .pt-card{display:none}
-.pt-card.v-मध्यम{border-left-color:var(--accent)}
-.pt-card h3{margin:0;font-size:1.22rem}
-.pt-card h3 .val{color:var(--mut);font-weight:400;font-size:.85rem}
-.pt-card .nam{color:var(--mut);font-size:.78rem;margin:.15rem 0 .55rem}
-.pt-card p{margin:.3rem 0;font-size:1.02rem;line-height:1.85}
-.pt-card .rule{color:var(--mut);font-size:.78rem;margin-top:.6rem}
-.pt-card .flag{font-weight:600;font-size:.85rem}
-.pt-hint{display:none;color:var(--mut);font-size:.95rem;border:1px dashed var(--line);
- border-radius:10px;padding:1.1rem 1.2rem;margin:.9rem 0;text-align:center}
-.js .pt-hint{display:block}
-.js .pt-hint.off{display:none}
-.pt-note{color:var(--mut);font-size:.85rem;border-top:1px solid var(--line);
- margin-top:2.2rem;padding-top:1rem;line-height:1.7}
-:root{--v-good:#4e7345;--v-bad:#7a3b2e}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
- --v-good:#7fa873;--v-bad:#c98a70}}
-:root[data-theme=dark]{--v-good:#7fa873;--v-bad:#c98a70}
-.pt-card.v-शुभ{border-left-color:var(--v-good)}
-.pt-card.v-सावधान{border-left-color:var(--v-bad)}
-.zt .dot.v-शुभ{background:var(--v-good)}
-.zt .dot.v-सावधान{background:var(--v-bad)}
-.pt-card .flag{color:var(--v-bad)}
-.pt-china{margin:1.4rem 0 .2rem;font-size:1rem}.pt-china span{display:block;color:var(--mut);font-size:.82rem}
+.pt-card h3{margin:0;font-size:1.3rem;line-height:1.5}
+.pt-card .val{font-weight:400;font-size:.92rem;margin-left:.3rem}
+.pt-card p{margin:.3rem 0}
+.pt-card :is(.nam,.rule){color:var(--mut);font-size:.85rem}
+.pt-card .flag{color:var(--bad);font-weight:600;font-size:.95rem}
+.pt-note{max-width:44rem;color:var(--mut);font-size:.85rem;border-top:1px solid var(--line);margin-top:2.6rem;padding-top:1rem;line-height:1.8}
+
+@media(max-width:60rem){.pt-year{grid-template-columns:repeat(2,minmax(0,1fr))}.zg{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:52rem){
+ /* One column: the date, its month, then the details of the day. */
+ .pt-top{grid-template-columns:minmax(0,1fr);gap:0}
+ .pt-day{display:contents}
+ .pt-sheet{order:1;margin:1.1rem 0 1.4rem}
+ .pt-panch,.pt-ashtam{order:2}
+}
+@media(max-width:36rem){
+ .pt-top{margin-top:1.1rem}
+ .pt-panch div{grid-template-columns:4.3rem 1fr}
+ .pt-panch dd{grid-template-columns:6.1rem 1fr}
+ .pt-panch :is(dt,span){font-size:.84rem;line-height:2}
+ .pt-year{grid-template-columns:minmax(0,1fr);gap:2rem}
+ .zg{grid-template-columns:repeat(4,1fr)}
+ .pt-gate{font-size:5.2rem}
+ .pt-leaf{column-gap:.8rem}
+ .pt-moon{width:3.8rem;height:3.8rem}
+ .pt-sheet td>a{min-height:3.7rem;font-size:.68rem}
+ .pt-sheet i{right:.08rem;top:.05rem;font-size:.6rem}
+ .pt-sheet .pt-feasts{columns:1}
+ .pt-sheet td b{width:1.75rem;height:1.75rem;font-size:1.22rem;line-height:1.75rem}
+ .pt-months{display:grid;grid-template-columns:repeat(6,1fr);gap:0}
+ .pt-months a{justify-content:center;font-size:.84rem}
+}
+@media print{.pt-months,.pt-rashi,.pt-stale,.pt-all .pt-key,.seqnav{display:none!important}.pt-month{break-inside:avoid}}

@@ -11,7 +11,8 @@ import shutil
 
 from ..assets import asset_version
 from ..config import SITE_NAME
-from ..listing import trail
+from ..listing import page_head, trail
+from ..text import devnum
 
 ENGINE_FILES = ["kundali.mjs", "areas.mjs", "angas.mjs", "sky.mjs", "bs-core.mjs", "vendor/astronomy.mjs", "data/bs-months.json"]
 PAGE_FILES = ["app.js", "explain.js", "places.json", "kundali.css"]
@@ -23,6 +24,25 @@ def kundali_endpoint(reader_endpoint: str) -> str:
     return reader_endpoint[: -len(suffix)] + "/api/kundali" if reader_endpoint.endswith(suffix) else ""
 
 
+# The twelve houses of the chart: where each stands in a 320-unit square, its name and what it is about.
+# assets/kundali/app.js draws the reader's own chart in the same frame.
+HOUSES = (
+    (160, 80, "तनु", "शरीर"), (80, 34, "धन", "सम्पत्ति"), (34, 80, "सहज", "पराक्रम"), (80, 160, "सुख", "घर"),
+    (34, 240, "सुत", "सन्तान"), (80, 286, "रिपु", "रोग, शत्रु"), (160, 240, "जाया", "जीवनसाथी"), (240, 286, "आयु", "आयु"),
+    (286, 240, "भाग्य", "धर्म"), (240, 160, "कर्म", "पेसा"), (286, 80, "लाभ", "आम्दानी"), (240, 34, "व्यय", "खर्च"))
+
+
+def empty_chart() -> str:
+    """The chart before it is filled in: what each of its twelve houses stands for."""
+    houses = "".join(
+        f'<text class="n" x="{x}" y="{y - 13}">{devnum(i)}</text><text x="{x}" y="{y + 5}">{about}</text>'
+        for i, (x, y, _, about) in enumerate(HOUSES, 1))
+    return ('<svg class="k-chart k-empty" viewBox="0 0 320 320" role="img" aria-label="चिनाका बाह्र घर: '
+            + ", ".join(f"{devnum(i)} {about}" for i, (_, _, _, about) in enumerate(HOUSES, 1))
+            + '"><rect class="o" x="1.5" y="1.5" width="317" height="317"/><rect x="6" y="6" width="308" height="308"/>'
+            '<path d="M6 6L314 314M314 6L6 314M160 6L314 160L160 314L6 160Z"/>' + houses + "</svg>")
+
+
 def person_fields(index: int) -> str:
     # Date and time use inputmode="decimal": a phone's numeric pad has no
     # separator at all, the decimal pad has one (२०५५.४.१५, ७.३०).
@@ -32,22 +52,21 @@ def person_fields(index: int) -> str:
     return f"""<fieldset class="kp" data-person="{i}"{" hidden" if i else ""}>
 <legend>{who}</legend>
 <div class="k-field"><label for="k{i}-name">नाम <span class="k-opt">ऐच्छिक</span></label>
-<input type="text" id="k{i}-name" name="name" autocomplete="off" placeholder="{'जस्तै: आशा' if i == 0 else 'जस्तै: रोहन'}"> {unpair}</div>
+<div><input type="text" id="k{i}-name" name="name" autocomplete="off" placeholder="{'जस्तै: आशा' if i == 0 else 'जस्तै: रोहन'}"> {unpair}</div></div>
 <div class="k-field"><label for="k{i}-date">जन्म मिति</label>
-<div class="k-datebox"><div class="k-with">
+<div><div class="k-datebox"><div class="k-with">
 <input type="text" id="k{i}-date" name="date" inputmode="decimal" autocomplete="off" placeholder="जस्तै: २०५५/४/१५" aria-describedby="k{i}-dh">
 <button type="button" class="k-pick" aria-label="पात्रोबाट छान्नुहोस्" aria-expanded="false" title="पात्रोबाट छान्नुहोस्"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2"/><path d="M2.5 8h15M6.5 2v4M13.5 2v4"/></svg></button>
 <span class="k-seg k-cal" role="group" aria-label="संवत्"><button type="button" data-cal="bs" aria-pressed="true">वि.सं.</button><button type="button" data-cal="ad" aria-pressed="false">ई.सं.</button></span>
 </div></div>
-<p class="k-hint k-datehint" id="k{i}-dh" aria-live="polite"></p></div>
+<p class="k-hint k-datehint" id="k{i}-dh" aria-live="polite"></p></div></div>
 <div class="k-field"><label for="k{i}-tm">जन्म समय</label>
-<div class="k-with k-time"><input type="text" id="k{i}-tm" name="tm" inputmode="decimal" autocomplete="off" placeholder="जस्तै: ७:३०" aria-describedby="k{i}-th">
+<div><div class="k-with k-time"><input type="text" id="k{i}-tm" name="tm" inputmode="decimal" autocomplete="off" placeholder="जस्तै: ७:३०" aria-describedby="k{i}-th">
 <span class="k-seg k-ampm" role="group" aria-label="पूर्वाह्न वा अपराह्न"><button type="button" data-ampm="am" aria-pressed="true">पूर्वाह्न</button><button type="button" data-ampm="pm" aria-pressed="false">अपराह्न</button></span></div>
-<p class="k-hint k-timehint k-time" id="k{i}-th" aria-live="polite"></p>
-<label class="k-check"><input type="checkbox" name="notime"> समय थाहा छैन</label></div>
+<div class="k-under"><label class="k-check"><input type="checkbox" name="notime"> समय थाहा छैन</label>
+<p class="k-hint k-timehint k-time" id="k{i}-th" aria-live="polite"></p></div></div></div>
 <div class="k-field"><label for="k{i}-place">जन्मस्थान</label>
-<div class="k-placepick"><input type="text" id="k{i}-place" name="place" list="k-places" autocomplete="off" placeholder="जस्तै: काठमाडौं">
-<p class="k-hint k-placehint" aria-live="polite"></p></div>
+<div><div class="k-placepick"><input type="text" id="k{i}-place" name="place" list="k-places" autocomplete="off" placeholder="जस्तै: काठमाडौं"></div>
 <div class="k-custom" hidden>
 <input type="text" name="placename" aria-label="ठाउँको नाम" placeholder="ठाउँको नाम">
 <div class="k-with k-coords">
@@ -55,7 +74,8 @@ def person_fields(index: int) -> str:
 <input name="lon" inputmode="decimal" aria-label="देशान्तर (पूर्व)" placeholder="देशान्तर, जस्तै ७७.२">
 <input name="off" inputmode="decimal" aria-label="UTC भन्दा कति घण्टा अगाडि" placeholder="नेपाल भए खाली"></div>
 <p class="k-hint">नेपालभित्रको ठाउँ भए समय-अन्तर खाली छोड्नुहोस्; जन्मेको बेलाको नेपाली घडी आफैँ लगाइन्छ। विदेशमा भए त्यसबेलाको घडी UTC भन्दा कति घण्टा अगाडि थियो लेख्नुहोस् (जस्तै भारत ५.५)।</p></div>
-<label class="k-check"><input type="checkbox" name="custom"> सूचीमा नभएको ठाउँ</label></div>
+<div class="k-under"><label class="k-check"><input type="checkbox" name="custom"> सूचीमा नभएको ठाउँ</label>
+<p class="k-hint k-placehint" aria-live="polite"></p></div></div></div>
 <p class="k-err" role="alert"></p>
 </fieldset>"""
 
@@ -102,10 +122,12 @@ def write_kundali_page(context, page):
     # be neither focused nor submitted, so a form pressed before then, with
     # scripts off, or after a failed load can never be sent natively and put
     # birth details in a URL. A failed load says so instead of waiting forever.
-    body = f"""{trail(("../", "गृह"), ("../patro/", "आजको पात्रो"))}<h1 class="k-h">चिना</h1>
-<div id="kundali"{endpoint_attr}>
+    head = page_head("चिना", about="<p>जन्म मिति, समय र ठाउँबाट लग्न कुण्डली, नवांश, ग्रहदशा र जीवनका बाह्र पक्ष। "
+                     "दुई जनाको विवरण भरे गुण मिलन पनि देखिन्छ।</p>")
+    body = f"""{trail(("../", "गृह"))}{head}<div id="kundali"{endpoint_attr}>
 <noscript><p class="k-nojs">चिना लेख्न यो पृष्ठमा JavaScript चाहिन्छ।</p></noscript>
 <p class="k-fail" id="k-fail" role="alert" hidden>चिना लेख्ने पृष्ठ पूरा खुल्न सकेन। इन्टरनेट जडान जाँचेर पृष्ठ फेरि खोल्नुहोस्।</p>
+<div class="k-desk">
 <form id="k-form" novalidate>
 <fieldset class="k-all" disabled>
 <div class="k-tabs" role="tablist" aria-label="कसको विवरण">
@@ -119,7 +141,11 @@ def write_kundali_page(context, page):
 <small>गणना तपाईंकै उपकरणमा हुन्छ। विवरण यही ब्राउजरमा मात्र सुरक्षित रहन्छ। <button type="button" class="k-forget" hidden>विवरण मेटाउनुहोस्</button></small></div>
 </fieldset>
 </form>
-<div id="k-result" hidden></div>
+<figure class="k-houses">{empty_chart()}
+<figcaption>चिनाका बाह्र घर। पहिलो घर जन्मँदा पूर्वमा उदाइरहेको राशि, अर्थात् लग्न हो; त्यहाँबाट देब्रेतिर गन्दै जाइन्छ। कुन घरमा कुन ग्रह पर्‍यो भन्ने जन्मको मिति, समय र ठाउँले बताउँछ।</figcaption></figure>
+</div>
+<div class="k-given" hidden><p></p><button type="button" class="k-edit">विवरण बदल्नुहोस्</button></div>
+<div id="k-result" tabindex="-1" hidden></div>
 <div class="k-foot k-note">
 <p>ग्रह स्थिति खगोलीय गणनाबाट निकालिएको हो (चित्रपक्ष अयनांश, सम्पूर्ण राशि भाव)। गुण मिलन
 परम्परागत अष्टकूट पद्धतिअनुसार छ। यो खण्ड सांस्कृतिक जानकारी र मनोरञ्जनका लागि मात्र हो —
@@ -127,13 +153,17 @@ def write_kundali_page(context, page):
 {ai_note}</div>
 </div>
 <script type="module" src="v-{version}/app.js" onerror="document.getElementById('k-fail').hidden=false"></script>"""
+    # Modules and tables found one after another would each cost a slow line one more round trip.
+    preload = "".join(f'<link rel="modulepreload" href="v-{version}/engine/{name}">\n' for name in ENGINE_FILES if name.endswith(".mjs"))
+    preload += "".join(f'<link rel="preload" as="fetch" crossorigin href="v-{version}/{name}">\n'
+                       for name in ("engine/data/bs-months.json", "namakshar.json", "places.json"))
     html = page(
         "चिना — जन्मकुण्डली र गुण मिलन · " + SITE_NAME,
         body,
         desc="जन्म मिति, समय र ठाउँबाट नेपाली चिना — लग्न कुण्डली, नवांश, विंशोत्तरी दशा, अष्टकवर्ग र गुण मिलन",
         css_depth=1,
-        extra_head=f'<link rel="stylesheet" href="v-{version}/kundali.css">\n',
-        active="patro",
+        extra_head=f'<link rel="stylesheet" href="v-{version}/kundali.css">\n' + preload,
+        active="kundali",
         canon="kundali/",
     )
     (out / "index.html").write_text(html, encoding="utf-8")

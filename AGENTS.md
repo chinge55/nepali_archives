@@ -183,8 +183,19 @@ author dir == `author.id`; `text.txt` non-empty in its `script` (Devanagari, or 
   benchmark. The offline `chhanda_writer/pipeline/suggest.mjs --unreviewed` creates
   a candidate report without modifying metadata. Verify tags, filters and writer
   presets with `pipeline/tests/browser/prosody.cjs` after building the search index.
+- **Patro pages** (`pipeline/sitegen/pages/patro.py`): `/patro/` is today, its month, the राशिफल and all twelve
+  months of the running Bikram Sambat year; `/patro/2083/` is a year alone (written for every year the data covers
+  fully) and `/patro/YYYY-MM-DD/` one day in its month. Month lengths come from `horoscope/engine/data/bs-months.json`.
+  A tithi that begins and ends between two sunrises is written as the second one of its day.
+- **National patro** (`pipeline/sitegen/national.py`): a year in `horoscope/content/national/<year>.json` (2083 so far)
+  is shown as the Nepal Panchanga committee printed it, festivals included, and the pages name it as the source. Never
+  correct or add a festival there: it holds the print, letter for letter. Which days the month lists name beyond its
+  heavy type is `ALSO_MAIN`, which fasts go into the quiet line is `MONTHLY`. Other years keep our own astronomical
+  tithis, which differ from the national patro on some days: those pages say so, and that note stays. How to read a new
+  year is in `horoscope/engine/README.md`; the rules of the readings are in `pipeline/rashifal_rules.py`.
+  Tests: `pipeline/tests/browser/patro.cjs`.
 - **Patro coverage**: `horoscope/content/panchanga-*.json` is committed, reviewed source
-  and wins for the dates it holds. Later dates are computed at build time by
+  and wins for the dates it holds. Later dates, to the end of a Bikram Sambat year, are computed at build time by
   `horoscope/engine/compute.mjs` into the git-ignored `horoscope/content/computed/`,
   so the calendar no longer expires; never commit that folder. The engine mirrors
   `horoscope/pipeline/` and is regression-tested against the committed months
@@ -194,7 +205,7 @@ author dir == `author.id`; `text.txt` non-empty in its `script` (Devanagari, or 
   calendar environment (`--skip-existing` resumes a batch). Deploys run the coverage
   check with `--warn-only`; pull requests run it strictly. Keep stale-date notices
   and multi-day transition labels accurate.
-- **चिना** (`write_kundali_page`): `/kundali/`, linked from the patro. The chart is
+- **चिना** (`write_kundali_page`): `/kundali/`, in the site nav. The chart is
   computed in the browser by `horoscope/engine/kundali.mjs` (rules:
   `horoscope/kundali.md`), which must stay free of file access: `angas.mjs` and
   `bs-core.mjs` are the browser-safe halves of `panchanga.mjs` and `bs.mjs`. Page
@@ -202,7 +213,8 @@ author dir == `author.id`; `text.txt` non-empty in its `script` (Devanagari, or 
   content-hashed folder. Easy input comes first: one person by default, BS/AD chosen
   from the year when unambiguous, places from a list. Birth details stay in the
   browser unless the reader presses an explanation button, which says what it sends;
-  those buttons appear only when the build has `--reader-endpoint`.
+  those buttons appear only when the build has `--reader-endpoint`. The finished chart takes the place of the
+  form, which folds into one line. Test: `pipeline/tests/browser/kundali.cjs`.
 
 ## Git / deploy
 

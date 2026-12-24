@@ -81,7 +81,7 @@
 
 .page-scan { --page-width: 64rem; }
 .page-chhanda { --page-width: 52rem; }
-.page-patro { --page-width: 46rem; }
+.page-patro, .page-kundali { --page-width: 60rem; }
 .page-overview { --page-width: 60rem; }
 .archive-page footer.site { margin-top: 1rem; padding-block: 1.4rem 2rem; }
 .archive-page .seqnav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; border: 0; padding: 0; font-size: 1rem; }

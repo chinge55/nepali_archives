@@ -8,6 +8,7 @@ const pages = [
   ['', 105000],
   ['authors/devkota/', 130000],
   ['authors/lekhnath_paudyal/chariko_bilap/', 100000],
+  ['patro/', 100000],
 ];
 
 async function measure(browser, path, limit) {

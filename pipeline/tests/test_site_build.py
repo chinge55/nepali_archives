@@ -15,6 +15,7 @@ sys.path.insert(0, str(PIPELINE))
 from check_site_links import find_broken_links
 from sitegen.builder import build
 from sitegen.context import BuildContext
+from sitegen.pages.kundali import ENGINE_FILES
 from sitegen.seo import audit_site
 from prosody import text_digest
 import hashlib
@@ -126,6 +127,11 @@ class FullBuildTests(unittest.TestCase):
         )
         horoscope = self.root / "horoscope" / "content"
         horoscope.mkdir(parents=True)
+        # The menu of every page leads to the चिना page, so the site under test needs its sources too.
+        for name in [f"horoscope/engine/{f}" for f in ENGINE_FILES] + ["horoscope/rashifal_templates.json"]:
+            (self.root / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / name, self.root / name)
+        shutil.copytree(ROOT / "assets" / "kundali", self.root / "assets" / "kundali")
         anga = {"name": "परीक्षण", "ends": "2026-08-13T12:00"}
         panchanga = {
             "bs_str": "२०८३ साउन २८",
@@ -750,7 +756,68 @@ class FullBuildTests(unittest.TestCase):
         path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         context, _ = self.run_build("site-patro-transit")
         html = (context.site / "patro/index.html").read_text(encoding="utf-8")
-        self.assertIn("१८:०३ (२ दिनपछि)", html)
+        self.assertIn("२ दिनपछि बेलुका ६:०३ सम्म", html)
+
+    def test_patro_shows_every_day_of_the_year(self):
+        context, _ = self.run_build("site-patro-year")
+        html = (context.site / "patro/index.html").read_text(encoding="utf-8")
+        year = html.split('class="pt-year"', 1)[1].split("pt-key", 1)[0]
+        months = year.split("<table")[1:]
+        self.assertEqual([len(re.findall(r"<b[ >]", m)) for m in months],
+                         [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30])
+        self.assertEqual([re.search(r"<caption>(\S+)", m).group(1) for m in months][1], "ज्येष्ठ")
+        # Each date stands under its own weekday: भदौ १ २०८३ is a Monday, 17 August 2026.
+        self.assertIn('<tr><td></td><td><b>१</b><i>17</i></td>', months[4])
+        # A day without data is printed but leads nowhere, and a year with gaps has no page of its own.
+        self.assertEqual(re.findall(r'href="(2026[^"]+)"', year), ["2026-08-13/", "2026-08-14/"])
+        self.assertIn('href="2026-08-13/" aria-current="date"', year)
+        self.assertFalse((context.site / "patro/2083").exists())
+        # The national patro is made another way: a page with computed tithis says so.
+        for name in ("", "2026-08-13/"):
+            self.assertIn("हामीले\nगनेका हुन्", (context.site / "patro" / name / "index.html").read_text(encoding="utf-8"))
+
+    def test_patro_shows_the_national_patro_where_we_have_it(self):
+        folder = self.root / "horoscope/content/national"
+        folder.mkdir()
+        limbs = {"sunrise": "05:36", "sunset": "18:42", "nakshatra": ["मघा", "29:10"], "yoga": ["परिघ"],
+                 "karana": ["बव", "10:32"]}
+        (folder / "2083.json").write_text(json.dumps({
+            "year": 2083, "publisher": "परीक्षण समिति", "url": "https://example.org/patro",
+            "days": {
+                "2026-08-13": {**limbs, "tithi": ["शुक्ल चतुर्दशी", "08:15", "28:40"], "moon_rashi": ["सिंह"],
+                               "parva": [["भ.८:३१ देखि २०:५७ बजेसम्म", 0], ["रक्षाबन्धन", 1], ["पूर्णिमाव्रत", 1], ["दर्शश्राद्ध", 1], ["बाजुरा <मेला>", 0]]},
+                "2026-08-14": {**limbs, "tithi": ["कृष्ण प्रतिपदा", "28:01"], "moon_rashi": ["सिंह", "13:01"], "parva": []},
+            }}, ensure_ascii=False), encoding="utf-8")
+        context, _ = self.run_build("site-patro-national")
+        html = (context.site / "patro/index.html").read_text(encoding="utf-8")
+        # Both tithis with their ends; an hour past midnight belongs to the next day.
+        self.assertIn('<b class="full">२८</b>चतुर्दशी<br>पूर्णिमा<i>13</i>', html)
+        self.assertIn("बिहान ८:१५ सम्म<br>त्यसपछि शुक्ल पूर्णिमा, भोलिपल्ट बिहान ४:४० सम्म", html)
+        # The Moon's sign names its end from the day on which the print gives it.
+        self.assertIn("<b>सिंह</b> <span>भोलिपल्ट दिउँसो १:०१ सम्म</span>", html)
+        self.assertIn("<b>परिघ</b> <span></span>", html)
+        # The day tells all its festivals, the list of the month the main ones, neither the astrologer's hours.
+        # The fasts of every month are never set as festivals: they share one quiet line.
+        self.assertIn('<p class="pt-parva"><b>रक्षाबन्धन</b>, पूर्णिमाव्रत, दर्शश्राद्ध, बाजुरा &lt;मेला&gt;</p>', html)
+        self.assertIn('<li><a href="2026-08-13/"><b>२८</b> रक्षाबन्धन</a></li>', html)
+        self.assertIn('<p class="pt-fasts"><b>२८</b>&nbsp;पूर्णिमाव्रत र दर्शश्राद्ध</p>', html)
+        self.assertNotIn("भ.८:३१", html)
+        # The readings follow the same Moon, and the source is named and linked.
+        self.assertIn("चन्द्रमा सिंहबाट पहिलो स्थानमा", html)
+        self.assertIn('<a href="https://example.org/patro" rel="noopener">परीक्षण समितिको राष्ट्रिय पञ्चाङ्ग २०८३</a>', html)
+        self.assertNotIn("गनेका हुन्", html)
+
+    def test_patro_names_a_tithi_that_no_sunrise_meets(self):
+        path = self.root / "horoscope/content/panchanga-2026-08.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["days"]["2026-08-13"]["tithi"] = {"name": "शुक्ल चतुर्दशी", "ends": "2026-08-13T08:15"}
+        data["days"]["2026-08-14"]["tithi"] = {"name": "कृष्ण प्रतिपदा", "ends": "2026-08-14T06:00"}
+        path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        context, _ = self.run_build("site-patro-tithi")
+        html = (context.site / "patro/index.html").read_text(encoding="utf-8")
+        # The full moon falls between two sunrises: both tithis stand on the day, and so does the Moon.
+        self.assertIn('<b class="full">२८</b>चतुर्दशी<br>पूर्णिमा<i>13</i>', html)
+        self.assertIn("बिहान ८:१५ सम्म<br>त्यसपछि शुक्ल पूर्णिमा", html)
 
     def test_page_specific_assets_remain_scoped(self):
         context, _ = self.run_build("site-assets")
