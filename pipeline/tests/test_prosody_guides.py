@@ -10,7 +10,8 @@ ROOT = PIPELINE.parent
 sys.path.insert(0, str(PIPELINE))
 
 from prosody import FREE_VERSE, load_metres, published_metres, published_prosody
-from sitegen.pages.prosody import SYLLABLE, passage_notes, passage_places
+from sitegen.beat import load_beats, matras, parse, plain, timed, wave
+from sitegen.pages.prosody import passage_notes, passage_places
 from sitegen.prosody_guides import load_guides, metre_guide
 
 
@@ -40,15 +41,35 @@ class ProsodyGuideTests(unittest.TestCase):
                 self.assertTrue(guide["description"])
                 self.assertTrue(guide["structure"])
 
-    def test_example_lines_have_the_syllables_of_their_metre(self):
-        # The metres page sorts these lines by length; a wrong count would put one on the wrong step.
-        for identifier, guide in self.guides.items():
-            metre = self.metres[identifier]
-            patterns = [metre["pattern"]] if "pattern" in metre else metre.get("patterns", [])
-            if patterns:
-                with self.subTest(identifier=identifier):
-                    count = len(SYLLABLE.findall(guide["example"]["lines"][0]))
-                    self.assertIn(count, {len(pattern) for pattern in patterns})
+    def test_the_waves_are_the_example_lines_in_the_order_of_their_metre(self):
+        beats = load_beats(ROOT)
+        self.assertEqual(set(beats), set(self.metres) - {FREE_VERSE["id"]})
+        for identifier, lines in beats.items():
+            with self.subTest(identifier=identifier):
+                self.assertEqual([plain(line) for line in lines],
+                                 [" ".join(line.split()) for line in self.guides[identifier]["example"]["lines"]])
+                metre = self.metres[identifier]
+                patterns = [metre["pattern"]] if "pattern" in metre else metre.get("patterns", [])
+                for line in lines:
+                    weights = "".join(" LG"[weight] for part in parse(line) for word in part for _, weight, _ in word)
+                    if patterns:
+                        self.assertIn(weights, patterns)
+                    self.assertEqual("".join(weights.split()) == "", metre["kind"] == "folk")    # sung lines are only counted
+
+    def test_a_long_syllable_takes_twice_the_time_of_a_short_one(self):
+        self.assertEqual((matras("क1"), matras("का2"), matras("क1 का2 | क1")), (1, 2, 4))
+        self.assertIn('viewBox="0 -14 10 31"', wave("क1"))
+        self.assertIn('viewBox="0 -14 20 31"', wave("का2"))
+        self.assertIn('viewBox="0 -14 39 31"', wave("का2 | क1"))    # and the breath between them
+        shown = timed("का2क1 | <1")
+        self.assertEqual((shown.count("<svg"), shown.count('class="part breath"')), (2, 2))
+        self.assertIn('<i class="m2">का</i><i class="m1">क</i>', shown)
+        self.assertNotIn("<1", shown)
+
+    def test_a_name_is_explained_only_with_a_source(self):
+        self.assertNotIn("meaning", self.guides["jhyaure"])
+        guide = self.guides["shardul"]
+        self.assertIn(guide["meaning"]["source"], metre_guide("shardul", self.metres["shardul"], guide, self.example_catalogue("shardul")))
 
     def test_a_metre_is_named_where_it_begins_and_only_once(self):
         text = "पहिलो हरफ\nदोस्रो हरफ\n\nअर्को हरफ\n\n(मालिनी)\nछापिएको नाम\n\nफेरि उही\nअन्तिम हरफ"

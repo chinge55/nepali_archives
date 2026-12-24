@@ -176,6 +176,11 @@ author dir == `author.id`; `text.txt` non-empty in its `script` (Devanagari, or 
   existing local draft storage key when renaming the tool or its route.
   Run `node --test chhanda_writer/tests/*.mjs` and the browser harnesses in
   `chhanda_writer/tests/browser.cjs` and `coverage.cjs` when changing this tool.
+- **How a metre moves** (`pipeline/sitegen/beat.py`): the waves on the home page, `/chhandas/` and each metre's page are
+  drawn from `assets/chhanda/beats.json`, which `node chhanda_writer/pipeline/beats.mjs` writes with the writer's engine
+  from the example verses. Run it after a change of `guides.json`, `catalogue.json` or the engine (a test compares them).
+  Never draw or adjust a wave by hand. What the name of a metre means is `meaning` in `guides.json`, always with the
+  dictionary it comes from; a name whose meaning is not certain has none.
 - **Reviewed metre tags**: optional `metadata.prosody` is independent of `genre`
   and `text.proofread`. Source evidence and text hashes are validated; only current,
   reviewed annotations appear on readers and `/chhandas/`. Mixed works use uniquely

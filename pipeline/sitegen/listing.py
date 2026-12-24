@@ -57,7 +57,7 @@ def work_row(catalogue, work, meta, href, *, summary=False, author=False, extra=
 
 
 def tile(href, name, count, *, note="", figure="", kind=""):
-    """A place to enter: an author, a genre or a metre. The whole tile is the link."""
+    """A place to enter: an author or a genre. The whole tile is the link."""
     return (f'<li><a class="tile{kind and " " + kind}" href="{href}">{figure}<b>{esc(name)}</b>'
             f'{f"""<span class="note">{note}</span>""" if note else ""}<span class="n">{devnum(count)} कृति</span></a></li>')
 

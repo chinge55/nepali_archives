@@ -75,6 +75,32 @@ const scenarios = [
     assert.match(await page.$eval('.about', n => n.textContent), /कृतिको छन्द हालसम्म जाँचिएको छ/);
     assert.ok(await page.$$eval('.lists .row-link', n => n.length) >= 51);
     assert.ok(await page.$$eval('.lists .row-link', rows => rows.every(row => row.querySelector('.work-intro')?.textContent.trim())), 'every metre is shown by a line of verse');
+    // Each metre also shows how it moves, and inside a family the waves grow. Free verse has no measure.
+    const waves = await page.$$eval('.lists .group', groups => groups.map(g => Array.from(g.querySelectorAll('.row-link'),
+      row => {
+        const svg = row.querySelector('.chal'), breaths = svg?.innerHTML.match(/m/g)?.length || 0;
+        return [new URL(row.href).pathname.split('/').at(-2), svg ? svg.viewBox.baseVal.width - 9 * breaths : 0];
+      })));
+    for (const [id, long] of waves.flat()) assert.equal(long > 0, id !== 'muktachhanda', id);
+    for (const family of waves) assert.deepEqual(family.map(w => w[1] || 999), family.map(w => w[1] || 999).sort((a, b) => a - b));
+    // The verse at the top: every syllable fills the width of its own wave, a long one twice that of a short one.
+    const spread = async () => page.$$eval('.timed .part', parts => parts.map(part => {
+      const width = n => n.getBoundingClientRect().width;
+      return { wave: width(part.querySelector('svg')), words: width(part.querySelector('.words')), room: innerWidth - part.getBoundingClientRect().right,
+        long: width(part.querySelector('.m2')), short: part.querySelector('.m1') && width(part.querySelector('.m1')) };
+    }));
+    for (const width of [320, 390, 1280]) {
+      await page.setViewport({ width, height: 900 });
+      for (const p of await spread()) {
+        assert.ok(Math.abs(p.wave - p.words) < 1 && p.room >= 0, `${width}: ${JSON.stringify(p)}`);
+        if (p.short) assert.ok(Math.abs(p.long - 2 * p.short) < 1);
+      }
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}: too wide`);
+    }
+    await go('');
+    assert.deepEqual(await page.$$eval('.metres .tile', tiles => tiles.map(t => !!(t.querySelector('.chal') && t.querySelector('.verse') && t.querySelector('.poet')))),
+      Array(6).fill(true), 'the metres on the home page move, speak and name their poet');
+    await go('chhandas/');
     await page.screenshot({ path: '/tmp/prosody-browse-desktop.png', fullPage: true });
     await go('authors/lekhnath_paudyal/radhakrishna/');
     assert.match(await page.$eval('.byline', n => n.textContent), /छन्द: मालिनी/);

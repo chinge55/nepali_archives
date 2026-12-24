@@ -13,7 +13,9 @@ Every archive category, including मुक्तछन्द, has a writing mod
 `catalogue.json` and `guides.json` supply the names, definitions and reviewed
 examples; the site build emits `metres.json` (what the page needs to begin) and
 `writer-data.json` (the guides, fetched when one is opened). The same ids
-drive browse-page writing links and the list of metres. Adding a category cannot leave
+drive browse-page writing links and the list of metres. `beats.json` is worked
+out from the examples by `pipeline/beats.mjs` for the waves on the catalogue
+pages; the writer itself does not load it. Adding a category cannot leave
 its writing link behind. No draft text is sent to the build or server.
 
 The original ten classical fixtures retain their source-checked formulae:

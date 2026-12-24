@@ -63,7 +63,7 @@ class AssetBundle:
         )
         return cls(
             css=read("style.css"),
-            page_styles={key + "/": read(key + ".css") for key in ("author", "authors", "ocr", "stats")},
+            page_styles={key + "/": read(key + ".css") for key in ("author", "authors", "chhandas", "ocr", "stats")},
             archive_css=read("archive.css"),
             catalogue_css=read("catalogue.css"),
             search_js=search_js,

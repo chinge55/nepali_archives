@@ -5,11 +5,13 @@ from collections import Counter
 from functools import partial
 from pathlib import Path
 
-from ..config import AUTHOR_SHORT, GENRE, HOME_BOOKS, HOME_WORKS, SITE_NAME
+from ..beat import load_beats, verse_line, wave
+from ..config import AUTHOR_SHORT, GENRE, HOME_BOOKS, HOME_METRES, HOME_WORKS, SITE_NAME
 from ..covers import NOTE, SHELF_NOTE, Covers
 from ..introductions import GENRE_INTROS
 from ..listing import (book_lists, book_tile, companion_rows, group, listing, page_head, rows,
                        split_companions, tile, tiles, trail, ways, work_row)
+from ..prosody_guides import guide_example, load_guides, name_meaning
 from ..text import devnum, esc
 from .authors import Drawings
 
@@ -20,7 +22,7 @@ def write_catalogue_pages(context, page, assets, catalogue):
     covers.install(context.site)
     write_collections(context.site, listed, assets, catalogue, Drawings(context.root), covers)
     write_genres(context.site, listed, assets, catalogue)
-    write_home(context.site, page, assets, catalogue, Drawings(context.root), covers)
+    write_home(context, page, assets, catalogue, Drawings(context.root), covers)
 
 
 def save(output, html):
@@ -66,14 +68,23 @@ def genre_tiles(catalogue, base):
                   for genre in catalogue.genres_present), "genres")
 
 
-BEAT_NOTE = "नाममुनिको चिह्न छन्दको लय हो: ऽ गुरु (लामो) अक्षर, । लघु (छोटो) अक्षर।"
+BEAT_NOTE = "छन्द भनेको कविताको चाल हो। लामो अक्षरको लहर ठूलो छ, छोटोको सानो।"
 
 
-def metre_tiles(catalogue, metres, base):
-    """Each metre with its beat: ऽ for a long syllable, । for a short one."""
-    return tiles((tile(f"{base}{metre}/", catalogue.metres[metre]["name"], len(catalogue.by_metre[metre]),
-                       note=(catalogue.metres[metre].get("pattern") or "").replace("G", "ऽ").replace("L", "।"))
-                  for metre in metres), "metres")
+def metre_tiles(root, catalogue, metres, base):
+    """Each metre by how it moves: a line of verse written in it, and the wave its syllables make."""
+    beats, guides = load_beats(root), load_guides(root, catalogue.metres)
+    items = []
+    for metre in metres:
+        example, line = guide_example(metre, guides[metre], catalogue), beats.get(metre, [""])[0]
+        author = example and example[0]["author"]
+        verse = (f'<span class="verse">{verse_line(guides[metre])} '
+                 f'<span class="poet">{esc(AUTHOR_SHORT.get(author["id"]) or author["name"])}</span></span>') if example else ""
+        meaning = name_meaning(guides[metre])
+        items.append(f'<li><a class="tile" href="{base}{metre}/">{wave(line) if line else ""}{verse}'
+                     f'<b>{esc(catalogue.metres[metre]["name"])}</b>{f"<small>{esc(meaning)}</small>" if meaning else ""}'
+                     f'<span class="n">{devnum(len(catalogue.by_metre[metre]))} कृति</span></a></li>')
+    return tiles(items, "metres")
 
 
 def write_collections(site, page, assets, catalogue, drawings, covers):
@@ -210,7 +221,9 @@ def write_genres(site, page, assets, catalogue):
         ))
 
 
-def write_home(site, page, assets, catalogue, drawings, covers):
+def write_home(context, page, assets, catalogue, drawings, covers):
+    site = context.site
+
     def author_tiles(authors):
         return tiles((tile(f"authors/{author}/", author_name(catalogue, author), len(catalogue.by_author[author]),
                            figure=drawings.html(author, "", wait=True)) for author in authors), "authors")
@@ -237,7 +250,8 @@ def write_home(site, page, assets, catalogue, drawings, covers):
     named = {slug: name for name, slug in catalogue.collection_slugs.items() if name in catalogue.collections}
     books = [named[slug] for slug in HOME_BOOKS if slug in named] or sorted(
         catalogue.collections, key=lambda name: (-len(catalogue.collections[name]), name))[:6]
-    metres = sorted(catalogue.by_metre, key=lambda metre: (-len(catalogue.by_metre[metre]), metre))[:6]
+    metres = [metre for metre in HOME_METRES if metre in catalogue.by_metre] or sorted(
+        catalogue.by_metre, key=lambda metre: (-len(catalogue.by_metre[metre]), metre))[:6]
     library = starts + section(
         "authors", "लेखक", people, "सबै लेखकको परिचय"
     ) + section("genres", "विधा", genre_tiles(catalogue, "genres/"))
@@ -245,7 +259,7 @@ def write_home(site, page, assets, catalogue, drawings, covers):
         library += section("collections", "सङ्ग्रह", book_tiles(catalogue, covers, books, "", by=True),
                            f"सबै {devnum(len(catalogue.collections))} सङ्ग्रह", SHELF_NOTE if covers.records else "")
     if metres:
-        library += section("chhandas", "छन्द", metre_tiles(catalogue, metres, "chhandas/"),
+        library += section("chhandas", "छन्द", metre_tiles(context.root, catalogue, metres, "chhandas/"),
                            f"सबै {devnum(len(catalogue.by_metre))} छन्द", BEAT_NOTE)
     muna_reader = (
         '<a href="authors/devkota/munamadan/">मुनामदन पढ्नुहोस्</a>'

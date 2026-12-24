@@ -1,21 +1,21 @@
 """Static discovery pages for reviewed metres and located passages."""
 
-import re
 from functools import partial
 from pathlib import Path
 
 from prosody import FREE_VERSE, POETIC_GENRES, published_metres
 
+from ..beat import load_beats, matras, timed, verse_line, wave
 from ..config import SITE_NAME
 from ..listing import group, line_rows, listing, page_head, rows, trail, ways, work_row
-from ..prosody_guides import guide_example, load_guides, metre_guide
+from ..prosody_guides import guide_example, load_guides, metre_guide, name_meaning
 from ..text import devnum, esc
 from .catalogue import author_name, by_author, save
 
 # The metres as a reader would look for them: the kinds of the catalogue, and their heading.
 FAMILIES = (("lok", "लोकलय र मुक्तछन्द", ("folk", "free-verse")), ("shastriya", "शास्त्रीय छन्द", ("varnika", "matrika")),
             ("gajal", "गजलका बहर", ("bahr",)))
-SYLLABLE = re.compile("[अ-औॠ]|[क-ह]़?(?![़्])")    # a vowel, or a consonant that is not joined to the next
+SHOWN = "mandakranta"    # the verse that shows how to read the waves: slow, then quick, then swaying
 
 
 def passage_places(targets):
@@ -71,15 +71,17 @@ def write_prosody_pages(context, page, assets, catalogue):
     page = partial(page, surface="catalogue", active="browse")
     output = context.site / "chhandas"
     present = sorted(catalogue.by_metre, key=lambda key: catalogue.metres[key]["name"])
-    guides = load_guides(context.root, catalogue.metres)
+    guides, beats = load_guides(context.root, catalogue.metres), load_beats(context.root)
     poetic_count = sum((meta.get("genre") or [""])[0] in POETIC_GENRES for _, meta, _ in catalogue.records)
     save(output, page(
         "छन्दअनुसार नेपाली कविता — " + SITE_NAME,
         trail(("../", "गृह"))
-        + page_head("छन्द", facts=(f"{devnum(len(present))} छन्द",), about=(
-            "<p>छन्द भनेको कविताको लय हो। यहाँ हरेक छन्द त्यसैमा लेखिएको एउटा हरफसँग छ, छोटो हरफदेखि लामोसम्म। "
-            f"{devnum(poetic_count)} काव्यात्मक कृतिमध्ये {devnum(catalogue.prosody_count)} कृतिको छन्द हालसम्म जाँचिएको छ।</p>"))
-        + ways("../", "chhandas") + listing(metre_lists(catalogue, present, guides), len(present))
+        + page_head("छन्द", facts=(f"{devnum(len(present))} छन्द",), kind="plain beat", about=(
+            "<p>छन्द भनेको कविताको चाल हो। हरेक अक्षरको एउटा लहर छ: लामो अक्षरको ठूलो, छोटोको सानो। "
+            "औँलाले लहर पछ्याउँदै पढ्नुहोस्; लहर टुटेको ठाउँमा सास फेर्नुहोस्।</p>"
+            + verse_in_time(SHOWN, guides, beats, catalogue, "../", named=True)
+            + f"<p>{devnum(poetic_count)} काव्यात्मक कृतिमध्ये {devnum(catalogue.prosody_count)} कृतिको छन्द हालसम्म जाँचिएको छ।</p>"))
+        + ways("../", "chhandas") + listing(metre_lists(catalogue, present, guides, beats), len(present))
         + '<p class="closing"><a href="../kavita-lekhan/">छन्दमा कविता लेख्नुहोस्</a></p>',
         css_depth=1, canon="chhandas/", noindex=not present,
         desc="छन्दअनुसार नेपाली कविता खोज्नुहोस्। समीक्षा गरिएका छन्दका रचना, लेखक र लामो काव्यका मिल्दा अंश पढ्नुहोस्।",
@@ -97,34 +99,49 @@ def write_prosody_pages(context, page, assets, catalogue):
             f"{heading} — {SITE_NAME}",
             trail(("../../", "गृह"), ("../", "छन्द"))
             + page_head(heading, facts=(f"{devnum(len(records))} कृति", f"{devnum(len(authors))} लेखक"),
-                        about=f'<p>{esc(guide["description"])}</p>' + metre_guide(identifier, metre, guide, catalogue))
+                        kind="plain beat", about=(
+                            f'<p>{f"""नामको अर्थ: {esc(name_meaning(guide))}। """ if name_meaning(guide) else ""}{esc(guide["description"])}</p>'
+                            + verse_in_time(identifier, guides, beats, catalogue, "../../")
+                            + metre_guide(identifier, metre, guide, catalogue)))
             + listing(groups, len(records), index_label="लेखक",
                       entries=[(author, author_name(catalogue, author), len(held)) for author, held in authors],
                       search_label=f"यस छन्दका {devnum(len(records))} कृतिमा खोज्नुहोस्",
                       scope=f'data-scope-metre="{identifier}"', script=assets.search_script("../../")),
             css_depth=2, canon=f"chhandas/{identifier}/",
+            extra_head=f"<style>{assets.page_styles['chhandas/']}</style>\n",
             desc=f"{heading} पढ्नुहोस्। {devnum(len(records))} कृतिमा समीक्षा गरिएका छन्द, लेखकअनुसार छनोट र मूल पाठका अंश हेर्नुहोस्।",
         ))
 
 
-def metre_lists(catalogue, present, guides):
-    """The metres by family, each with a line written in it, from the shortest line to the longest.
+def verse_in_time(identifier, guides, beats, catalogue, up, *, named=False):
+    """The example verse of a metre, every syllable below its own wave, and whose it is."""
+    example = guide_example(identifier, guides[identifier], catalogue)
+    if not example or identifier not in beats:
+        return ""
+    meta, _, href = example
+    sung = "" if catalogue.metres[identifier]["kind"] != "folk" else " गाइने लयमा अक्षर मात्र गनिन्छ, त्यसैले सबै लहर बराबर छन्।"
+    metre = f'{esc(catalogue.metres[identifier]["name"])} छन्द, ' if named else ""
+    return (f'<figure class="in-time">{"".join(map(timed, beats[identifier]))}'
+            f'<figcaption>{metre}{esc(meta["author"]["name"])}को <a href="{up}{esc(href)}">{esc(meta["title"])}</a> बाट।{sung}</figcaption></figure>')
 
-    So the verses themselves show what a metre is: the steps they form are the design.
-    """
-    def verse(identifier):
-        return guides[identifier]["example"]["lines"][0].strip()
+
+def metre_lists(catalogue, present, guides, beats):
+    """The metres by family, each with a line written in it and the wave the line makes, from the shortest to the longest."""
+    def length(identifier):
+        return matras(beats[identifier][0]) if identifier in beats else 99    # free verse is not measured: it stands last
 
     def entry(identifier):
-        example = guide_example(identifier, guides[identifier], catalogue)
-        line = f'<span class="work-intro">{esc(verse(identifier))}</span>' if example else ""
-        return (f'<li><a class="row-link" href="{identifier}/"><span class="wmeta">{devnum(len(catalogue.by_metre[identifier]))} कृति</span>'
-                f'{esc(catalogue.metres[identifier]["name"])}{line}</a></li>')
+        example, meaning = guide_example(identifier, guides[identifier], catalogue), name_meaning(guides[identifier])
+        line = f'<span class="work-intro">{verse_line(guides[identifier])}</span>' if example else ""
+        drawn = wave(beats[identifier][0]) if example and identifier in beats else ""
+        return (f'<li><a class="row-link" href="{identifier}/">'
+                f'<span class="wmeta">{devnum(len(catalogue.by_metre[identifier]))} कृति</span>'
+                f'<span>{esc(catalogue.metres[identifier]["name"])}{f" <small>{esc(meaning)}</small>" if meaning else ""}</span>{line}{drawn}</a></li>')
 
     parts = []
     for name, heading, kinds in FAMILIES:
         held = sorted((key for key in present if catalogue.metres[key]["kind"] in kinds),
-                      key=lambda key: (len(SYLLABLE.findall(verse(key))), -len(catalogue.by_metre[key]), key))
+                      key=lambda key: (length(key), -len(catalogue.by_metre[key]), key))
         if held:
             parts.append(group(name, heading, len(held), line_rows(entry(key) for key in held)))
     return "\n".join(parts)

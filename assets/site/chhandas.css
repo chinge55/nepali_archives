@@ -1,0 +1,32 @@
+/* The metres page and the page of a metre (prosody.py); the wave itself is in catalogue.css. */
+/* A verse spread out in time: every syllable below its wave, the headline drawn on through the word. */
+.beat > .about { max-width: none; }
+.beat > .about > p { max-width: 66ch; }
+.in-time { margin: 1.5rem 0 1.2rem; }
+.timed { --u: min(1.75rem, calc((100vw - 2.7rem) / var(--n))); display: flex; flex-wrap: wrap; row-gap: 1rem; margin: 0; font-size: clamp(1rem, var(--u), 1.35rem); line-height: 1.9; }
+.timed + .timed { margin-top: 1rem; }
+.part { width: calc(var(--w) * var(--u)); }
+.part.breath { margin-right: var(--u); }
+.timed .chal { width: 100%; height: auto; }
+.words, .words > span, .words i { display: flex; }
+.words i { align-items: baseline; font-style: normal; white-space: nowrap; width: var(--u); }
+.words .m2 { width: calc(2 * var(--u)); }
+.words .m0 { width: calc(1.5 * var(--u)); }
+.words i:not(:last-child)::after { content: ""; flex: 1; position: relative; bottom: .564em; height: 1px; margin: 0 -.04em; background: currentColor; }
+.in-time figcaption { margin-top: .5rem; color: var(--mut); font-size: .85rem; }
+
+.about .metre-guide { margin: .3rem 0 0; border: 0; }
+
+/* Metres: the name and what it means, a line written in it, the wave of the line, the number of works. The waves grow. */
+.lines .row-link { grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) 16.5rem 4.2rem; align-items: center; padding: .3rem 0; }
+.lines .row-link::after { display: none; }
+.lines .work-intro { order: 1; grid-column: auto; margin: 0; color: var(--fg); font-size: 1.05rem; }
+.lines .chal { order: 2; }
+.lines .wmeta { order: 3; grid-column: 4; text-align: right; }
+.lines small { margin-left: .35rem; color: var(--mut); font-size: .82rem; }
+/* Where the four columns have no room: the name and the number, then the line, then its wave. */
+@media (max-width: 1060px) {
+  .lines .row-link { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; padding: .55rem 0; }
+  .lines .wmeta { order: 1; grid-column: auto; }
+  .lines :is(.work-intro, .chal) { order: 3; grid-column: 1 / -1; }
+}
