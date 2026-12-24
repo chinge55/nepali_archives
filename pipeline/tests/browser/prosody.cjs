@@ -4,10 +4,9 @@ const puppeteer = require('puppeteer');
 const base = (process.env.PROSODY_TEST_URL || 'http://localhost:8262/').replace(/\/?$/, '/');
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-(async () => {
+async function run(scenario) {
   const browser = await puppeteer.launch({ headless: 'new', args: ['--no-sandbox'] });
-  const context = await browser.createIncognitoBrowserContext();
-  const page = await context.newPage(), errors = [], requests = [];
+  const page = await browser.newPage(), errors = [], requests = [];
   page.on('pageerror', error => errors.push(error.message));
   // Puppeteer 21 loses a tab that switches to a prerendered page; follow links the ordinary way.
   await (await page.createCDPSession()).send('Page.setPrerenderingAllowed', {isAllowed: false});
@@ -27,8 +26,50 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
       return top >= 0 && top < innerHeight && now - previous.since >= 200;
     });
   }
+  // Every metre of a mixed work is one line in the list, and its first place opens at the right verse.
+  const checkMixed = async route => {
+    const { metres, passages } = require('../../../archives/authors/' + route + '/metadata.json').prosody;
+    await go('authors/' + route + '/');
+    assert.match(await page.$eval('.byline', n => n.textContent), /छन्द: मिश्रित/);
+    assert.equal(await page.$eval('#chhanda-details', n => n.open), false);
+    await page.click('#chhanda-details summary');
+    assert.equal(await page.$$eval('#chhanda-details li', n => n.length), metres.length, route);
+    const links = await page.$$eval('#chhanda-details a', nodes => nodes.map(n => ({ href: n.href, hash: new URL(n.href).hash })));
+    assert.ok(links.every(n => passages.some(p => n.hash === '#chhanda-' + p.id)), route);
+    // Links are read before leaving the contents page: long works route to sections.
+    for (const metre of metres) {
+      const passage = passages.find(p => p.metre === metre), link = links.find(n => n.hash === '#chhanda-' + passage.id);
+      assert.ok(link, route + ': ' + passage.id);
+      await page.goto(link.href, { waitUntil: 'load' });   // waitForPassage waits for the scroll itself
+      // Reader typography keeps punctuation with the line using nonbreaking spaces.
+      assert.equal(await page.$eval('.ln:target, .sec:target', n => n.textContent.replace(/\s+/g, ' ').trim()),
+        passage.start.replace(/\s+/g, ' ').trim());
+      await waitForPassage();
+    }
+    return metres.length;
+  };
   try {
     await page.setViewport({ width: 1152, height: 1000 });
+    await scenario({ page, go, pause, requests, checkMixed });
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+}
+
+const remainingMixed = [
+  'lekhnath_paudyal/kabikabitalap', 'lekhnath_paudyal/kabikabitalap_lalitya_bhag',
+  'bhanubhakta_acharya/roj_roj_darshan', 'bhanubhakta_acharya/sharir_chh_ati_kachcha_annajalle',
+  'motiram_bhatta/panchak_prapanch', 'motiram_bhatta/pikadut',
+  'jagannath_upadhyay_guraganyin/dharmako_phal', 'jagannath_upadhyay_guraganyin/matri_biyog',
+  'jagannath_upadhyay_guraganyin/murkhalai_rijhaun_sakidain', 'jagannath_upadhyay_guraganyin/nyayale_dhan_badhau',
+  'jagannath_upadhyay_guraganyin/prashnauttar', 'jagannath_upadhyay_guraganyin/pratigyaa_pal',
+  'jagannath_upadhyay_guraganyin/satpurushaka_gun', 'jagannath_upadhyay_guraganyin/shriramacharitr',
+  'jagannath_upadhyay_guraganyin/udyogi_ban', 'lekhnath_paudyal/satya_sandeshaharu',
+  'devkota/ek_sundari_beshya_prati', 'devkota/nepali_meghadut', 'lekhnath_paudyal/ritu_bichar',
+  'lekhnath_paudyal/tarun_tapasi', 'devkota/raj_kumar_prabhakar', 'motiram_bhatta/satya_harishchandra_katha',
+];
+
+const scenarios = [
+  async ({ page, go, pause, requests, checkMixed }) => {
     await go('chhandas/');
     assert.equal(await page.$eval('h1', n => n.textContent), 'छन्द');
     assert.match(await page.$eval('.about', n => n.textContent), /कृतिको छन्द हालसम्म जाँचिएको छ/);
@@ -56,7 +97,8 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
     const place = await page.$eval('#lekhnath_paudyal', n => n.getBoundingClientRect().top);
     assert.ok(place >= 0 && place < 300, 'the index leads to the author');
     console.log('PASS: reviewed tags, index of authors and metre-scoped full-text search');
-
+  },
+  async ({ page, go, pause, requests, checkMixed }) => {
     await go('chhandas/malini/');
     await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle0' }), page.click('.prosody-passages a[href*="/shakuntala/"]')]);
     assert.match(new URL(page.url()).hash, /^#chhanda-/);
@@ -65,7 +107,8 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.match(await page.$eval('h1', n => n.textContent), /प्रथम सर्ग/);
     await page.screenshot({ path: '/tmp/prosody-passage.png', fullPage: false });
     console.log('PASS: mixed works link directly to the correct text passage');
-
+  },
+  async ({ page, go, pause, requests, checkMixed }) => {
     await go('chhandas/upajati/');
     assert.match(await page.$eval('h1', n => n.textContent), /उपजाति छन्दका कविता/);
     assert.ok(await page.$('.prosody-write'));
@@ -94,34 +137,13 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
     await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle0' }), page.click('#chhanda-details a[href*="#chhanda-malini-1"]')]);
     assert.match(await page.$eval('.ln:target', n => n.textContent), /यति दिन पछि मैले/);
     console.log('PASS: new metre families, uncertain exclusions and both Balaji stanza links');
-
+  },
+  async ({ page, go, pause, requests, checkMixed }) => {
     await go('chhandas/anushtup/');
     assert.match(await page.$eval('h1', n => n.textContent), /अनुष्टुप् छन्दका कविता/);
     assert.ok(await page.$('.prosody-write'));
     await page.screenshot({ path: '/tmp/prosody-anushtup-desktop.png', fullPage: true });
     assert.ok(await page.$('.lists .row-link[href*="/manoladdu/"]'));
-    // Every metre of a mixed work is one line in the list, and its first place opens at the right verse.
-    const checkMixed = async route => {
-      const { metres, passages } = require('../../../archives/authors/' + route + '/metadata.json').prosody;
-      await go('authors/' + route + '/');
-      assert.match(await page.$eval('.byline', n => n.textContent), /छन्द: मिश्रित/);
-      assert.equal(await page.$eval('#chhanda-details', n => n.open), false);
-      await page.click('#chhanda-details summary');
-      assert.equal(await page.$$eval('#chhanda-details li', n => n.length), metres.length, route);
-      const links = await page.$$eval('#chhanda-details a', nodes => nodes.map(n => ({ href: n.href, hash: new URL(n.href).hash })));
-      assert.ok(links.every(n => passages.some(p => n.hash === '#chhanda-' + p.id)), route);
-      // Links are read before leaving the contents page: long works route to sections.
-      for (const metre of metres) {
-        const passage = passages.find(p => p.metre === metre), link = links.find(n => n.hash === '#chhanda-' + passage.id);
-        assert.ok(link, route + ': ' + passage.id);
-        await page.goto(link.href, { waitUntil: 'load' });   // waitForPassage waits for the scroll itself
-        // Reader typography keeps punctuation with the line using nonbreaking spaces.
-        assert.equal(await page.$eval('.ln:target, .sec:target', n => n.textContent.replace(/\s+/g, ' ').trim()),
-          passage.start.replace(/\s+/g, ' ').trim());
-        await waitForPassage();
-      }
-      return metres.length;
-    };
     for (const route of ['jagannath_upadhyay_guraganyin/bairagya_ba_santosh', 'lekhnath_paudyal/manoladdu',
       'bhanubhakta_acharya/badhushiksha', 'bhanubhakta_acharya/prashnottaramala']) {
       await checkMixed(route);
@@ -130,7 +152,8 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
     await go('authors/devkota/shila/');
     assert.equal(await page.$('.byline a[href*="chhandas/"]'), null, 'partial evidence alone cannot certify the whole poem');
     console.log('PASS: anushtup, the metres of four mixed works and an unresolved reading');
-
+  },
+  async ({ page, go, pause, requests, checkMixed }) => {
     for (const [id, name] of [['panchachamara', 'पञ्चचामर'], ['upajati_12', 'द्वादशाक्षरी उपजाति'], ['viyogini', 'वियोगिनी']]) {
       await go('chhandas/' + id + '/');
       assert.ok((await page.$eval('h1', n => n.textContent)).includes(name));
@@ -147,7 +170,8 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
       if (route.endsWith('/ramayana')) await page.screenshot({ path: '/tmp/prosody-ramayana-passage.png', fullPage: false });
     }
     console.log('PASS: three archive metre families and the metres of five mixed works, including paginated books');
-
+  },
+  async ({ page, go, pause, requests, checkMixed }) => {
     for (const id of ['ramal_musamman_mahzuf', 'hazaj_musamman_salim', 'hazaj_musaddas_mahzuf',
       'mutaqarib_musamman_mahzuf', 'kamil_musamman_salim', 'vidyunmala', 'mattamayuri',
       'pramanika', 'giti', 'pushpitagra', 'aupachchhandasika', 'padakulak', 'sawai', 'vir', 'sar', 'sarasi', 'arya', 'rathoddhata', 'sragvini', 'dodhaka', 'kanakamanjari', 'muzare_musamman_akhrab']) {
@@ -162,31 +186,16 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
       await go('authors/' + route + '/');
       assert.equal(await page.$('.byline a[href*="chhandas/"]'), null, 'unresolved rhythms must not publish a guessed tag');
     }
-    const remainingMixed = [
-      'lekhnath_paudyal/kabikabitalap', 'lekhnath_paudyal/kabikabitalap_lalitya_bhag',
-      'bhanubhakta_acharya/roj_roj_darshan', 'bhanubhakta_acharya/sharir_chh_ati_kachcha_annajalle',
-      'motiram_bhatta/panchak_prapanch', 'motiram_bhatta/pikadut',
-      'jagannath_upadhyay_guraganyin/dharmako_phal', 'jagannath_upadhyay_guraganyin/matri_biyog',
-      'jagannath_upadhyay_guraganyin/murkhalai_rijhaun_sakidain', 'jagannath_upadhyay_guraganyin/nyayale_dhan_badhau',
-      'jagannath_upadhyay_guraganyin/prashnauttar', 'jagannath_upadhyay_guraganyin/pratigyaa_pal',
-      'jagannath_upadhyay_guraganyin/satpurushaka_gun', 'jagannath_upadhyay_guraganyin/shriramacharitr',
-      'jagannath_upadhyay_guraganyin/udyogi_ban', 'lekhnath_paudyal/satya_sandeshaharu',
-      'devkota/ek_sundari_beshya_prati', 'devkota/nepali_meghadut', 'lekhnath_paudyal/ritu_bichar',
-      'lekhnath_paudyal/tarun_tapasi', 'devkota/raj_kumar_prabhakar', 'motiram_bhatta/satya_harishchandra_katha',
-    ];
-    let count = 0;
-    for (const route of remainingMixed) {
-      count += await checkMixed(route);
-      if (route.endsWith('/tarun_tapasi')) await page.screenshot({ path: '/tmp/prosody-tarun-passage.png', fullPage: false });
-    }
-    console.log(`PASS: added archive categories, unresolved exclusions and ${count} metres in the other mixed works`);
-
+    console.log('PASS: added archive categories and unresolved exclusions');
+  },
+  async ({ page, go, pause, requests, checkMixed }) => {
     await go('authors/devkota/pagal/');
     assert.match(await page.$eval('.byline', n => n.textContent), /मुक्तछन्द/);
     await go('chhandas/jhyaure/');
     assert.ok(await page.$('.prosody-write'));
     console.log('PASS: reviewed free verse and folk metre have writing links');
-
+  },
+  async ({ page, go, pause, requests, checkMixed }) => {
     await go('chhandas/malini/');
     await page.click('.metre-guide > summary');
     await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle0' }), page.click('.prosody-write')]);
@@ -210,7 +219,8 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.equal(await page.$eval('#chhanda-tool', n => n.dataset.metre), 'malini');
     assert.equal(await page.$eval('#poem', n => n.value), draft);
     console.log('PASS: writer presets retain existing drafts and can be undone');
-
+  },
+  async ({ page, go, pause, requests, checkMixed }) => {
     await go('?q=malini');
     await page.waitForSelector('#results a[href*="radhakrishna/"]');
     await go('?q=upajati');
@@ -220,12 +230,27 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
     await go('?q=panchachamara');
     await page.waitForSelector('#results a[href*="dagbatti/"]');
     console.log('PASS: Roman metre names find reviewed works in the main search');
+  },
+  async ({ page, go, pause, requests, checkMixed }) => {
     await page.setViewport({ width: 390, height: 844 });
     await go('chhandas/muktachhanda/');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark')); await pause(350);
     await page.screenshot({ path: '/tmp/prosody-browse-mobile.png', fullPage: false });
-    assert.deepEqual(errors, []);
     console.log('PASS: mobile and dark-theme browsing without browser errors');
-  } finally { await context.close(); await browser.close(); }
+  },
+  ...[0, 1, 2, 3].map(part => async ({ page, checkMixed }) => {
+    let count = 0;
+    for (const route of remainingMixed.filter((_, i) => i % 4 === part)) {
+      count += await checkMixed(route);
+      if (route.endsWith('/tarun_tapasi')) await page.screenshot({ path: '/tmp/prosody-tarun-passage.png', fullPage: false });
+    }
+    console.log(`PASS: ${count} metres in the other mixed works, part ${part + 1} of 4`);
+  }),
+];
+
+(async () => {
+  // Side by side, each in a browser of its own: pages of one browser wait for each other.
+  const waiting = [...scenarios], workers = Number(process.env.WORKERS) || Math.min(5, require('node:os').cpus().length);
+  await Promise.all(Array.from({ length: workers }, async () => { while (waiting.length) await run(waiting.shift()); }));
 })().catch(error => { console.error(error); process.exitCode = 1; });
