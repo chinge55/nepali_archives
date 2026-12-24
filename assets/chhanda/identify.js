@@ -1,42 +1,58 @@
 // Pure detector. The caller supplies the same versioned scanner and catalogue as the writer.
 // No titles, work IDs, source annotations or previously selected metre enter the ranking.
-const matras = pattern => pattern.length + (pattern.match(/G/g) || []).length;
+const matras = pattern => {
+  let n = pattern.length;
+  for (let i = 0; i < pattern.length; i++) if (pattern[i] === 'G') n++;
+  return n;
+};
 const range = rows => [rows[0].start, rows.at(-1).end];
 
 function reading(text, start, scan, overrides) {
   const local = {};
-  // Joining visual lines replaces each newline with one space, preserving all offsets.
-  for (const key of Object.keys(overrides)) {
+  for (const key in overrides) {
     const colon = key.indexOf(':'), i = Number(key.slice(0, colon)) - start;
     if (i >= 0 && i < text.length) local[i + key.slice(colon)] = overrides[key];
   }
-  const result = scan(text.replace(/\.(?=\s*$)/u, ' '), local);
-  const { syllables, pattern } = result;
-  const breaks = new Set(), variants = [];
+  const { words, syllables, pattern, issues } = scan(text.replace(/\.(?=\s*$)/u, ' '), local);
+  const breaks = new Set(), drops = [];
   let i = 0;
-  for (const word of result.words) {
+  for (const word of words) {
     i += word.syllables.length;
     breaks.add(i);
-    // One optional reading at a time. Never change the original syllables or the draft.
-    if (word.canDrop && !word.dropped && pattern.length <= 24) {
-      variants.push({ pattern: pattern.slice(0, i - 2) + 'G' + pattern.slice(i),
-        word: word.text, boundary:i, offset: start + word.start });
-    }
+    if (word.canDrop && !word.dropped) drops.push({ word: word.text, boundary: i, offset: start + word.start });
   }
-  return { start, end: start + text.length, pattern, breaks, variants,
-    uncertain: !!result.issues.length || syllables.length > 40 };
+  const last = syllables.at(-1);
+  return { start, end: start + text.length, pattern, breaks, drops, words, syllables,
+    // What the neighbouring line needs to know when two lines are read as one.
+    cluster: syllables[0]?.onset >= 2 && !text.slice(0, syllables[0].start).trim(),
+    open: !!last && !text.slice(last.end).trim(),
+    uncertain: !!issues.length || syllables.length > 40 };
+}
+
+// Read consecutive lines as one without scanning them again.
+function join(rows) {
+  const breaks = new Set(), drops = [];
+  let pattern = '';
+  rows.forEach((row, k) => {
+    const n = pattern.length;
+    for (const b of row.breaks) breaks.add(n + b);
+    for (const d of row.drops) drops.push({ ...d, boundary: n + d.boundary });
+    pattern += row.open && rows[k + 1]?.cluster ? row.pattern.slice(0, -1) + 'G' : row.pattern;
+  });
+  return { start: rows[0].start, end: rows.at(-1).end, pattern, breaks, drops, uncertain: false };
 }
 
 // Only a single substitution, insertion or deletion can earn partial credit.
 // This bounded edit distance has linear cost and never counts as an exact reading.
 function fit(row, target, flexible) {
   const actual = row.pattern, delta = actual.length - target.length;
+  if (delta > 1 || delta < -1) return null;
   const matches = p => p === target || (flexible && p.length === target.length &&
     p.endsWith('L') && target.endsWith('G') && p.slice(0, -1) === target.slice(0, -1));
-  if (Math.abs(delta) > 1) return null;
   if (matches(actual)) return { weight: 1, final: actual !== target };
-  if (delta === 1 && row.variants) {
-    const variant = row.variants.find(v => matches(v.pattern));
+  if (delta === 1 && row.drops && actual.length <= 24) {
+    // One optional silent अ at a time. Never change the original syllables or the draft.
+    const variant = row.drops.find(({boundary:i}) => matches(actual.slice(0, i - 2) + 'G' + actual.slice(i)));
     if (variant) return { weight: 0.7, variant };
   }
   const expected = flexible && actual.endsWith('L') && target.endsWith('G')
@@ -66,71 +82,161 @@ function countHit(row, target, flexible, tail = '') {
   return { weight: 1, final };
 }
 
-// Folk phrasing counts spoken syllables. Only propose an optional final अ
-// if the resulting word boundaries actually support every required pause.
-function folk(row, sawai) {
-  const cuts = sawai ? [4, 8, 14] : [5, 10, 16];
-  const n = row.pattern.length;
-  // Map each spoken cut back to the source boundary before suppression.
-  const matches = (dropped = Infinity) => cuts.every(i => row.breaks.has(i < dropped - 1 ? i : i + 1));
-  if (n === cuts[2] && matches()) {
-    if (!sawai) return {weight:1, division:'5+5+6'};
-    const division = row.breaks.has(12) ? '4+4+4+2' : row.breaks.has(11) ? '4+4+3+3' : '4+4+6';
-    return {weight:1, division};
+// Sung metres. A song is not written to an exact count: a final or inner अ
+// falls silent, इ and उ glide into the vowel before them, and one पाउ may
+// stand on one, two or three printed lines. So each word has a range of
+// lengths, and the question is how much of the poem can be sung this way.
+//   parts: the length on either side of the main pause; beat: where the first
+//   part itself divides; end: the closing weights. chance and spread: the share
+//   of lines that fewer than 3 in 1000 excerpts of prose and free verse reach by
+//   accident, and how much more a short text needs (measured, see identification.md).
+const SUNG = {
+  sawai: {parts:[8,6], beat:4, division:'8+6', chance:0.42, spread:1.90},
+  jhyaure: {parts:[10,6], beat:5, division:'5+5+6', chance:0.35, spread:1.00},
+  padakulak: {parts:[16], beat:8, matras:true, twin:true, division:'8+8', chance:0.43, spread:0.80},
+  sar: {parts:[16,12], beat:8, matras:true, end:'GG', division:'16+12', chance:0.25, spread:1.00},
+  sarasi: {parts:[16,11], beat:8, matras:true, end:'GL', division:'16+11', chance:0.25, spread:1.00},
+  vir: {parts:[16,15], beat:8, matras:true, end:'GL', division:'16+15', chance:0.25, spread:1.00},
+};
+
+// Running totals before each word: syllables spoken at least (a) and as written
+// (b), matras at least (c) and as written (d). Every later question is a subtraction.
+function lengths(row) {
+  if (row.lengths) return row.lengths;
+  const a = [0], b = [0], c = [0], d = [0];
+  let k = 0, w = 0;
+  for (const word of row.words) {
+    const own = word.syllables, n = own.length;
+    if (!n) continue;
+    const silent = i => own[i].implicit && own[i].onset === 1;
+    let few = n, count = 0;
+    for (let i = 0; i < n; i++) count += row.pattern[k + i] === 'G' ? 2 : 1;
+    let least = count;
+    const dropped = n > 1 && word.canDrop && !word.dropped && silent(n - 1);
+    if (dropped) { few--; if (row.pattern[k + n - 2] === 'G') least--; }
+    for (let i = n - (dropped ? 3 : 2); i > 0; i--) {
+      if (silent(i) && own[i].weight === 'L' && own[i + 1].onset === 1) { few--; i--; }
+    }
+    for (let i = 1; i < n; i++) if (!own[i].onset && 'इउ'.includes(row.syllables[k + i].text[0]) && few > 1) few--;
+    // Heavy only because of the next word's conjunct.
+    if (own[n - 1].weight === 'L' && row.pattern[k + n - 1] === 'G') least--;
+    a.push(a[w] + few); b.push(b[w] + n); c.push(c[w] + least); d.push(d[w] + count);
+    k += n; w++;
   }
-  if (n === cuts[2] + 1) {
-    const variant = row.variants.find(v => matches(v.boundary));
-    if (variant) return {weight:0.7, variant};
-  }
-  if (!sawai && ((n === 16 && (row.breaks.has(5) || row.breaks.has(10))) ||
-      (n === 17 && row.breaks.has(5) && row.breaks.has(10)))) return {weight:0.4};
-  return null;
+  return row.lengths = {a, b, c, d};
 }
 
-// A caesura is a real word boundary. Compute the left sum from the final
-// scanned pattern, since a following cluster can change a word's last weight.
-function divided(row, left, right, flexible, tail = '') {
-  const count = matras(row.pattern);
-  if (count !== left + right && !(flexible && count === left + right - 1)) return null;
-  for (const cut of row.breaks) {
-    const a = countHit({pattern:row.pattern.slice(0,cut)}, left, false);
-    if (!a) continue;
-    const b = countHit({pattern:row.pattern.slice(cut)}, right, flexible, tail);
-    if (b) return {weight:1, final:b.final, division:left + '+' + right};
+const away = (low, high, target) => target < low ? low - target : target > high ? target - high : 0;
+
+// Do syllables end on every fourth matra up to the beat and beyond it?
+function inFours(pattern, i, end) {
+  let count = 0;
+  for (; i < end; i++) {
+    count += pattern[i] === 'G' ? 2 : 1;
+    if (count > 4) return false;
+    if (count === 4) count = 0;
   }
-  return null;
+  return true;
+}
+
+// How far the words from..to are from a part of the given length. A beat that
+// falls inside a word costs half a step, unless the line runs in even fours.
+function part(row, low, high, from, to, target, beat, matras) {
+  const cost = away(low[to] - low[from], high[to] - high[from], target);
+  if (!beat || cost > 1) return cost;
+  for (let i = from + 1; i < to; i++) {
+    if (!away(low[i] - low[from], high[i] - high[from], beat) &&
+        !away(low[to] - low[i], high[to] - high[i], target - beat)) return cost;
+  }
+  return matras && inFours(row.pattern, row.lengths.b[from], row.lengths.b[to]) ? cost : cost + 0.5;
+}
+
+// The cost of one पाउ on lines i..i+k-1: whole on one line, its two parts on
+// two, or the first part halved over three. "written" allows no silent letter.
+function sungCost(rows, i, k, form, flexible, written) {
+  const {parts:[first, second], beat, matras, end, twin} = form;
+  const last = rows[i + k - 1], light = last.pattern.endsWith('L');
+  const held = light && flexible && matras && end !== 'GL' ? 1 : 0;
+  // A 16+12 line that needs its last light syllable held may be 16+11 as printed.
+  let cost = !end || last.pattern.endsWith(end) ? 0 : held && last.pattern.endsWith('GL') ? 0.5 : 1;
+  const targets = k === 1 ? [first] : k === 2 ? [second ? first : beat, second || first - beat]
+    : second ? [beat, first - beat, second] : null;
+  if (!targets) return Infinity;
+  for (let line = 0; line < k && cost <= 1; line++) {
+    const row = rows[i + line], l = lengths(row), high = matras ? l.d : l.b, n = high.length - 1;
+    const low = written ? high : matras ? l.c : l.a;
+    // A light last syllable may be held for one more matra.
+    const to = goal => line === k - 1 && held && high[n] - high[0] < goal ? held : 0;
+    if (k > 1) {
+      const target = targets[line] - to(targets[line]);
+      cost += part(row, low, high, 0, n, target, targets[line] === first ? beat : 0, matras);
+    } else if (!second) {
+      let best = part(row, low, high, 0, n, first - to(first), beat, matras);
+      if (best > 1 && twin) for (let c = 1; c < n; c++) {
+        const rest = part(row, low, high, c, n, first, beat, matras);
+        if (rest <= 1) best = Math.min(best, rest + part(row, low, high, 0, c, first, beat, matras));
+      }
+      cost += best;
+    } else {
+      let best = Infinity;
+      for (let c = 1; c < n && best; c++) {
+        const rest = away(low[n] - low[c], high[n] - high[c] + held, second);
+        if (rest <= 1 && rest < best) best = Math.min(best, rest + part(row, low, high, 0, c, first, beat, matras));
+      }
+      cost += best;
+    }
+  }
+  return cost;
+}
+
+// Choose the reading of a stanza that explains most of its lines. A refrain
+// or a stray line in between is left out instead of shifting the rest.
+function sung(rule, rows) {
+  const form = SUNG[rule.m.id], n = rows.length, best = [0], from = [], hits = [], fits = new Set();
+  for (let i = 1; i <= n; i++) {
+    best[i] = best[i - 1];
+    for (let k = 1; k <= Math.min(3, i); k++) {
+      const top = i - k;
+      if (rows[top].uncertain || k > 1 && rows[top + 1].apart) break;
+      const cost = sungCost(rows, top, k, form, rule.flexible);
+      const weight = cost === 0 ? 1 : cost === 0.5 ? 0.8 : cost === 1 ? 0.5 : 0;
+      if (weight && best[top] + weight * k > best[i]) {
+        best[i] = best[top] + weight * k;
+        from[i] = {k, weight, cost};
+      }
+    }
+  }
+  for (let i = n; i > 0;) {
+    const step = from[i];
+    if (!step) { i--; continue; }
+    const {k, cost} = step, used = rows.slice(i - k, i);
+    const spoken = cost < 1 && sungCost(rows, i - k, k, form, rule.flexible, true) !== cost;
+    for (const row of used) fits.add(row);
+    hits.push({weight: spoken ? step.weight - 0.1 : step.weight, spoken, whole: cost < 1 && !spoken,
+      final: form.end === 'GG' && !used[k - 1].pattern.endsWith('GG'), units:k, pair:k > 1, wrapped:k > 1,
+      division:form.division, start:used[0].start, end:used[k - 1].end, pattern:used.map(r => r.pattern).join('/'), rows:used});
+    i -= k;
+  }
+  // A refrain that does not fit counts once, however often it returns.
+  let total = 0;
+  for (const row of rows) if (!row.again || fits.has(row)) total++;
+  return {rule, stride:1, hits:hits.reverse(), total};
+}
+
+// Name the one silent अ that alone makes a line fit, to show it to the writer.
+function spokenWord({rows}, {m, flexible}) {
+  for (const row of rows) for (const drop of row.drops) {
+    // After a conjunct the final अ is spoken: सूर्य, मित्र.
+    if (row.syllables[drop.boundary - 1].onset > 1) continue;
+    const l = lengths(row), less = (list, by) => list.map((n, i) => l.b[i] >= drop.boundary ? n - by : n);
+    const b = less(l.b, 1), d = less(l.d, row.pattern[drop.boundary - 2] === 'G' ? 1 : 0);
+    const tried = rows.map(r => r === row ? {...r, lengths:{a:b, b, c:d, d}} : r);
+    if (sungCost(tried, 0, tried.length, SUNG[m.id], flexible, true) < 1) return drop;
+  }
 }
 
 function resolved(pattern, hit) {
   return hit.final ? pattern.slice(0,-1) + 'G' : pattern;
-}
-
-// A पादाकुलक pada consists of four complete four-matra groups. A guru
-// crossing a boundary can give the same total but a different rhythm.
-function fourGroups(pattern, flexible) {
-  const hit = countHit({pattern},16,flexible);
-  if (!hit) return null;
-  let count = 0;
-  for (const w of resolved(pattern,hit)) {
-    count += w === 'G' ? 2 : 1;
-    if (count > 4) return null;
-    if (count === 4) count = 0;
-  }
-  return hit;
-}
-
-function padakulak(row, flexible) {
-  const single = fourGroups(row.pattern,flexible);
-  if (single) return single;
-  const total = countHit(row,16,flexible);
-  if (total) return {...total, weight:0.4};
-  if (matras(row.pattern) !== 32) return null;
-  for (const cut of row.breaks) {
-    if (fourGroups(row.pattern.slice(0,cut),false) && fourGroups(row.pattern.slice(cut),false)) {
-      return {weight:1, division:'16+16'};
-    }
-  }
-  return null;
 }
 
 // Test four-matra groups as well as totals in the आर्या family. The
@@ -181,19 +287,7 @@ function evaluate(m, rows, i, flexible, patterns) {
   const a = rows[i], b = rows[i + 1], p = a.pattern;
   if (a.uncertain) return null;
   if (patterns.length && !m.sequence) return patternHit(a, patterns[0], flexible);
-  if (m.id === 'jhyaure' || m.id === 'sawai') {
-    const direct = folk(a, m.id === 'sawai');
-    if (!direct && a.wrap) {
-      const joined = folk(a.wrap, m.id === 'sawai');
-      if (joined && joined.weight >= 0.7) return {...joined, units:2, wrapped:true};
-    }
-    return direct;
-  }
   if (m.id === 'arya') return arya(rows,i,flexible,true);
-  if (m.id === 'vir') return divided(a,16,15,false,'GL');
-  if (m.id === 'sar') return divided(a,16,12,flexible,'GG');
-  if (m.id === 'sarasi') return divided(a,16,11,false,'GL');
-  if (m.id === 'padakulak') return padakulak(a,flexible);
   if (m.id === 'giti') {
     if (matras(p) >= 28) return arya(rows,i,flexible,false);
     if (!b || b.uncertain) return null;
@@ -253,35 +347,30 @@ function rank(groups, localVotes = new Map()) {
     if (!hits.length) continue;
     const { m } = rule;
     const sum = f => hits.reduce((n, h) => n + h.units * f(h), 0);
-    const exact = sum(h => Number(h.weight === 1));
-    const readings = sum(h => Number(!!h.variant));
-    const close = sum(h => Number(h.weight < 1 && !h.variant));
+    const exact = sum(h => Number(h.whole ?? h.weight === 1));
+    const readings = sum(h => Number(!!(h.variant || h.spoken)));
+    const close = sum(h => Number(h.weight < 1 && !h.variant && !h.spoken && !h.whole));
     const support = sum(h => h.weight);
     const ratio = support / total;
     const structural = m.mode !== 'pattern';
-    // Loose count coincidences, isolated edits and scattered fragments are
-    // especially common in prose. Require repetition before offering them.
-    // Plain matra totals are weaker evidence than an ordered ending.
-    if (m.id === 'padakulak') {
-      // A lone correct count never rescues a couplet. In a quatrain one
-      // misplaced internal boundary may count as weak support.
-      if (exact < Math.ceil(total / 2) || (hits.some(h => h.division) && exact < 3)) continue;
-      if (total <= 4 && (hits.length !== total || exact < Math.min(total,3))) continue;
-    }
-    if (m.kind === 'folk' && hits.filter(h => h.weight === 1).length < 2) continue;
-    if (m.id === 'sawai') {
-      const complete = hits.filter(h => h.division === '4+4+4+2' || h.division === '4+4+3+3').length;
-      const phrases = total - hits.filter(h => h.wrapped).length;
-      if (complete < (phrases > 4 ? 3 : 2) || ratio < 0.34) continue;
+    const form = SUNG[m.id];
+    if (form) {
+      // More of the poem must fit than prose does by accident, and a short text
+      // almost entirely. Lines that fit as written are stronger evidence.
+      const least = Math.min(0.92, form.chance + form.spread / Math.sqrt(total) / 2);
+      const plain = hits.length > 1 && exact > 1 && (!form.twin || total > 2 || hits.every(h => h.rows.every(r => inFours(r.pattern, 0, r.pattern.length)))) &&
+        exact >= total * (total < 4 ? 1 : 0.6);
+      if (!plain && (hits.length < 2 || exact + readings < 3 || ratio < least)) continue;
+      // Speech alone can bend many songs towards 5+5+6. Some lines must have it as written.
+      if (m.id === 'jhyaure' && exact < total * 0.15) continue;
     }
     if (m.id === 'arya' && total > 4 && hits.length < 2) continue;
-    if (['vir','sar','sarasi'].includes(m.id) && (ratio < 0.4 || exact < Math.min(3,total))) continue;
     if (m.id === 'giti' && total <= 4 && exact < total) continue;
     // Two independently scanned आर्या stanzas can be a minority in a
     // mixed work. Keep them available alongside the other local metre.
     const recurringArya = m.id === 'arya' && localVotes.get(m.id) >= 2;
-    const minimum = recurringArya ? 0 : m.id === 'jhyaure' && exact >= 4 ? 0.20 : 0.30;
-    if (structural && (ratio < minimum || (exact < 2 && m.id !== 'anushtup'))) continue;
+    const minimum = recurringArya ? 0 : 0.30;
+    if (structural && (ratio < minimum || (exact + readings < 2 && m.id !== 'anushtup'))) continue;
     if (!structural && !localVotes.has(m.id) && (ratio < 0.12 || (!exact && readings < 2 &&
         (close < 3 || close / total < 0.6)))) continue;
     if (stride > 1 && !exact) continue;
@@ -289,30 +378,36 @@ function rank(groups, localVotes = new Map()) {
       ? hits.filter(h => h.weight === 1 && h.target === m.patterns[1]).length : 0;
     // Vamshastha is a subset of twelve-syllable Upajati. Require evidence
     // for the second component before preferring the broader family.
-    // A 16+12 line that needs its last light syllable held is a 16+11 सरसी line as printed.
-    const held = m.id === 'sar' && hits.filter(h => h.final).length * 2 > hits.length;
-    const familyPenalty = held || m.id === 'upajati_12' && components < (exact > 10 ? 2 : 1) ? 0.8 : 1;
+    const familyPenalty = m.id === 'upajati_12' && components < (exact > 10 ? 2 : 1) ? 0.8 : 1;
     // In a mixed work favour direct evidence over near matches to other sections.
     const strength = localVotes.size ? (0.8 * exact + 0.2 * support) / total : ratio;
     // On a short paste a plausible count alone must not displace a fixed
     // pattern. Require a full stanza of support for full count credit.
-    const countOnly = m.id === 'padakulak' || m.id === 'giti';
+    const countOnly = m.id === 'giti';
     const specificity = countOnly ? 0.72 * Math.min(1, exact / 4)
-      : m.kind === 'folk' ? 0.55 : structural ? 0.72 : 1;
+      : form ? 0.62 : structural ? 0.72 : 1;
     const score = strength * familyPenalty * specificity / stride ** 0.25;
     if (score <= (best.get(m.id)?.score || 0)) continue;
-    best.set(m.id, { metre: m.id, structural, countOnly, stride, score, exact, readings, close, total,
+    best.set(m.id, { metre: m.id, structural, sung: !!form, countOnly, stride, score, exact, readings, close, total,
       examples: hits.sort((a,b) => b.weight - a.weight).slice(0, 2),
       deviation: hits.find(h => h.edit),
-      wrapped: hits.filter(h => h.wrapped).length,
+      wrapped: hits.filter(h => h.wrapped).length, rule, hits,
       reading: hits.find(h => h.variant)?.variant });
   }
+  // Lines that follow a fixed pattern syllable by syllable also have a regular
+  // count. The pattern is the better explanation when it recurs.
+  const fixed = [...best.values()].some(c => !c.structural && c.exact >= 2 && c.exact / c.total >= 0.25);
+  if (fixed) for (const c of best.values()) if (SUNG[c.metre]) c.score *= 0.5;
   const ranked = [...best.values()].sort((a,b) => b.score - a.score || b.exact - a.exact ||
     a.metre.localeCompare(b.metre)).slice(0, 3);
   for (const c of ranked) {
     const clear = (!c.countOnly || c.exact >= 4) && c === ranked[0] && c.score - (ranked[1]?.score || 0) >= 0.12;
+    const spoken = c.hits.find(h => h.spoken);
+    if (spoken) c.reading ||= spokenWord(spoken, c.rule);
+    c.examples = c.examples.map(({rows, spoken, whole, ...hit}) => hit);
+    delete c.hits; delete c.rule;
     c.confidence = !c.structural && c.exact >= 3 && c.score >= 0.65 && clear ? 'high'
-      : c.exact >= 2 && c.score >= 0.30 && clear ? 'medium' : 'low';
+      : c.exact + (c.structural ? c.readings : 0) >= (SUNG[c.metre] ? 4 : 2) && c.score >= 0.30 && clear ? 'medium' : 'low';
   }
   return ranked;
 }
@@ -333,30 +428,23 @@ export function createIdentifier({scan, splitPadas, metrePatterns}, metres) {
   }));
   return function identify(text, {overrides = {}, finalFlexible = true} = {}) {
     const rules = catalogue.map(rule => ({...rule, flexible: finalFlexible && rule.m.allowFinalFlexible}));
-    const blocks = new Map();
-    let skipped = 0, uncertain = 0;
+    const blocks = new Map(), seen = new Set();
+    let skipped = 0, uncertain = 0, previous = 0;
     for (const part of splitPadas(text)) {
       if (/^\s*(?:(?:वि|बि)\.?\s*सं\.?|[०-९0-9()\s.]+$)/u.test(part.text)) { skipped++; continue; }
       const row = reading(part.text, part.start, scan, overrides);
       if (row.pattern.length < 4 && !row.uncertain) { skipped++; continue; }
       if (row.uncertain) uncertain++;
+      const line = part.text.trim();
+      row.again = seen.has(line);
+      seen.add(line);
+      row.apart = /[।॥|/]/u.test(text.slice(previous, row.start));
+      previous = row.end;
       if (!blocks.has(part.stanza)) blocks.set(part.stanza, []);
       blocks.get(part.stanza).push(row);
     }
-    const stanzas = [], aggregate = new Map();
+    const stanzas = [], aggregate = new Map(), unread = [0, 0, 0, 0];
     for (const rows of stanzaGroups(blocks.values())) {
-      // Unevenly printed songs mix full lines with 10+6 or 8+6 fragments.
-      // Join only consecutive eligible lines. A danda after the second
-      // line is allowed. Never join across a pause. Count both source rows.
-      for (let i = 1; i < rows.length; i++) {
-        const a = rows[i-1], b = rows[i];
-        if (a.uncertain || b.uncertain || ![8,9,10,11].includes(a.pattern.length) ||
-            ![6,7].includes(b.pattern.length)) continue;
-        const gap = text.slice(a.end,b.start);
-        if (!/^[^\S\r\n]*\r?\n[^\S\r\n]*$/u.test(gap) || /[।॥|/]/u.test(text.slice(a.start,a.end))) continue;
-        const joined = reading(text.slice(a.start,b.end).replace(/[\n\r]/g,' '),a.start,scan,overrides);
-        if (!joined.uncertain) a.wrap = joined;
-      }
       const groups = [];
       for (const stride of [1, 2, 3]) {
         // Count unjoinable blocks in the denominator too. A single join in a long
@@ -366,25 +454,29 @@ export function createIdentifier({scan, splitPadas, metrePatterns}, metres) {
           if (stride === 1) { layout.push(rows[i]); continue; }
           const chunk = rows.slice(i, i + stride);
           const [start,end] = range(chunk);
-          const raw = text.slice(start,end);
-          if (chunk.length !== stride || /[।॥|/]/u.test(raw) || chunk.some(r => r.uncertain)
+          if (chunk.length !== stride || chunk.some(r => r.uncertain) || /[।॥|/]/u.test(text.slice(start,end))
               || chunk.reduce((n,r) => n + r.pattern.length, 0) > 22) {
             layout.push({uncertain:true, start, end});
-          } else layout.push(reading(raw.replace(/[\n\r]/g,' '), start, scan, overrides));
+          } else layout.push(join(chunk));
         }
+        // Lines too long to be parts of one पाउ: only the total is needed.
+        if (stride > 1 && layout.every(row => row.uncertain)) { unread[stride] += layout.length; continue; }
         for (const rule of rules) {
-          const group = evidence(rule, layout, stride);
+          const song = SUNG[rule.m.id];
+          if (song && stride > 1) continue;
+          const group = song ? sung(rule, rows) : evidence(rule, layout, stride);
           if (group.hits.length) groups.push(group);
           const key = rule.m.id + ':' + stride;
           if (!aggregate.has(key)) aggregate.set(key, {...group, hits:[], total:0});
           const all = aggregate.get(key);
           all.total += group.total;
-          all.hits.push(...group.hits);
+          for (const hit of group.hits) all.hits.push(hit);
         }
       }
       const candidates = rank(groups);
       stanzas.push({index: stanzas.length, range: range(rows), candidates});
     }
+    for (const group of aggregate.values()) if (!SUNG[group.rule.m.id]) group.total += unread[group.stride];
     const votes = new Map(), families = new Map();
     for (const stanza of stanzas) {
       const top = stanza.candidates[0];

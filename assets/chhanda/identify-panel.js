@@ -14,11 +14,12 @@ export function attachDetector({metres, ganas, digits, element, select, locate, 
     card.dataset.metre = c.metre;
     const heading = element('div', undefined, 'ch-section-top');
     heading.append(element('strong', m.name), element('span', 'आधार ' + confidence[c.confidence], 'ch-caption'));
-    const evidence = [digits(c.exact) + ' / ' + digits(c.total) +
-      (c.structural ? ' मा गणना वा चाल मिल्यो' : ' मा तौल मिल्यो')];
+    // A song fits as it is spoken, so its spoken lines count too.
+    const evidence = [digits(c.exact + (c.sung ? c.readings : 0)) + ' / ' + digits(c.total) +
+      (c.sung ? ' हरफ यस चालमा मिले' : c.structural ? ' मा गणना वा चाल मिल्यो' : ' मा तौल मिल्यो')];
     if (c.stride > 1) evidence.push(digits(c.stride) + ' हरफ जोडेर एक पाउ');
     if (c.close) evidence.push(digits(c.close) + ' नजिक');
-    if (c.readings) evidence.push(digits(c.readings) + ' वैकल्पिक उच्चारणमा');
+    if (c.readings) evidence.push(c.sung ? 'तीमध्ये ' + digits(c.readings) + ' बोल्दाको उच्चारणमा' : digits(c.readings) + ' वैकल्पिक उच्चारणमा');
     const sample = c.examples[0];
     if (sample.division) evidence.push('नमुना · ' + sample.division.replace(/[0-9]+/g, digits)
       + (m.kind === 'folk' ? ' अक्षर' : ' मात्रा'));
@@ -134,7 +135,7 @@ export function attachDetector({metres, ganas, digits, element, select, locate, 
         };
         active.postMessage({text, options:{overrides, finalFlexible}, metres:fresh ? metres : undefined});
       } catch { failure(); }
-    }, 240);
+    }, 120);
   }
   panel.addEventListener('toggle', () => { if (!panel.open) stop(); });
   return update;
