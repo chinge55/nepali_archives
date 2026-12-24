@@ -45,8 +45,15 @@
 .k-with{display:flex;gap:.5rem;align-items:stretch}
 .k-with>input{flex:1;min-width:0}
 .kp input[name=date],.kp input[name=tm]{max-width:12rem}
-.k-coords input{flex:1}.k-coords input[name=off]{flex:0 0 4.5rem}
-.k-custom>input{margin-bottom:.5rem}
+.k-mapbtn{flex:none;display:inline-flex;align-items:center;gap:.4rem;font:inherit;font-size:.95rem;line-height:1.5;background:none;color:var(--accent);cursor:pointer;
+ border:1px solid color-mix(in srgb,var(--fg) 22%,var(--bg));border-radius:4px;padding:.3rem .8rem .05rem;min-height:2.75rem}
+.k-mapbtn svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:1.6;position:relative;top:-.12rem}
+.k-mapbtn:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.k-mapbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.k-placehint button{font:inherit;background:none;border:0;padding:.35rem .1rem;color:var(--link);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.k-placehint .k-openmap+.k-openmap{margin-left:.7rem}
+.k-clock{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .8rem;font-size:.88rem;margin:.3rem 0 .4rem}
+.kp .k-clock input{width:6.5rem}
 .k-pick{flex:0 0 2.75rem;display:grid;place-items:center;background:none;cursor:pointer;color:var(--accent);
  border:1px solid color-mix(in srgb,var(--fg) 22%,var(--bg));border-radius:4px;padding:0}
 .k-pick svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
@@ -66,7 +73,6 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .k-all{color-scheme:dark}}
 .k-under{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 1rem;margin-top:.35rem}
 .k-under .k-hint{margin:0;min-height:0}
-.k-placepick[hidden]~.k-under .k-hint{display:none}
 .k-err{color:#b3261e;font-weight:600;margin:.8rem 0 0}
 .k-err:empty{margin:0}
 :root[data-theme=dark] :is(.k-err,.k-fail){color:#f2a49b}

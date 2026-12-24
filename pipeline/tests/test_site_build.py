@@ -131,7 +131,14 @@ class FullBuildTests(unittest.TestCase):
         for name in [f"horoscope/engine/{f}" for f in ENGINE_FILES] + ["horoscope/rashifal_templates.json"]:
             (self.root / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / name, self.root / name)
-        shutil.copytree(ROOT / "assets" / "kundali", self.root / "assets" / "kundali")
+        shutil.copytree(ROOT / "assets" / "kundali", self.root / "assets" / "kundali", ignore=shutil.ignore_patterns("map"))
+        world = self.root / "assets" / "kundali" / "map"  # a world of one small land
+        world.mkdir()
+        (world / "countries.json").write_text(json.dumps({"countries": [["NP", "Nepal", "नेपाल", ["Asia/Kathmandu"], [80, 26, 81, 27]]],
+                                                          "often": ["NP"], "cities": []}), encoding="utf-8")
+        (world / "shapes.jsonl").write_text(json.dumps({"cc": "NP", "k": 1000, "a": [[80000, 26000, 1000, 0, 0, 1000, -1000, -1000]],
+                                                        "u": [["कास्की", [[0]]]], "r": []}) + "\n", encoding="utf-8")
+        (world / "towns.tsv").write_text("".join(f"NP\tTown {i}\t{26000 + i}\t{80000 + i}\t0\n" for i in range(320)), encoding="utf-8")
         anga = {"name": "परीक्षण", "ends": "2026-08-13T12:00"}
         panchanga = {
             "bs_str": "२०८३ साउन २८",

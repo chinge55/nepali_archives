@@ -211,10 +211,18 @@ author dir == `author.id`; `text.txt` non-empty in its `script` (Devanagari, or 
   `bs-core.mjs` are the browser-safe halves of `panchanga.mjs` and `bs.mjs`. Page
   sources live in `assets/kundali/`; the build copies them with the engine into one
   content-hashed folder. Easy input comes first: one person by default, BS/AD chosen
-  from the year when unambiguous, places from a list. Birth details stay in the
+  from the year when unambiguous, places typed. Birth details stay in the
   browser unless the reader presses an explanation button, which says what it sends;
   those buttons appear only when the build has `--reader-endpoint`. The finished chart takes the place of the
   form, which folds into one line. Test: `pipeline/tests/browser/kundali.cjs`.
+- **Birthplace map** (`assets/kundali/thau.js`, `naksa.js`, `naksa.css`; `pipeline/sitegen/world_map.py`): any place on
+  earth can be a birthplace: typed (Nepal's towns, well-known cities, a country, coordinates or a map link) or chosen on
+  a line map of the country, which moves below a fixed pin. None of it is loaded before it is asked for, every file is
+  our own, and the page never says where the pin stands. The clock of the place on that day comes from the browser's
+  time zone data (`horoscope/engine/clock.mjs`) and is always told in words, so that it can be corrected.
+  `pipeline/world_map.py` made the data in `assets/kundali/map/` from open sources (see the README there); names in
+  Nepali are in `pipeline/world_names.json`. **Nepal is drawn as its official map of 2077 draws it**, Limpiyadhura,
+  Lipulekh and Kalapani included; a test holds this. Tests: `test_world_map.py`, `pipeline/tests/browser/birthplace.cjs`.
 
 ## Git / deploy
 

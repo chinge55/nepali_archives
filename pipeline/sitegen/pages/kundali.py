@@ -13,9 +13,11 @@ from ..assets import asset_version
 from ..config import SITE_NAME
 from ..listing import page_head, trail
 from ..text import devnum
+from ..world_map import world_map_available, write_world_map
 
-ENGINE_FILES = ["kundali.mjs", "areas.mjs", "angas.mjs", "sky.mjs", "bs-core.mjs", "vendor/astronomy.mjs", "data/bs-months.json"]
+ENGINE_FILES = ["kundali.mjs", "clock.mjs", "areas.mjs", "angas.mjs", "sky.mjs", "bs-core.mjs", "vendor/astronomy.mjs", "data/bs-months.json"]
 PAGE_FILES = ["app.js", "explain.js", "places.json", "kundali.css"]
+MAP_FILES = ["thau.js", "naksa.js", "naksa.css"]  # fetched only when the reader opens the map or names a place abroad
 
 
 def kundali_endpoint(reader_endpoint: str) -> str:
@@ -66,16 +68,11 @@ def person_fields(index: int) -> str:
 <div class="k-under"><label class="k-check"><input type="checkbox" name="notime"> समय थाहा छैन</label>
 <p class="k-hint k-timehint k-time" id="k{i}-th" aria-live="polite"></p></div></div></div>
 <div class="k-field"><label for="k{i}-place">जन्मस्थान</label>
-<div><div class="k-placepick"><input type="text" id="k{i}-place" name="place" list="k-places" autocomplete="off" placeholder="जस्तै: काठमाडौं"></div>
-<div class="k-custom" hidden>
-<input type="text" name="placename" aria-label="ठाउँको नाम" placeholder="ठाउँको नाम">
-<div class="k-with k-coords">
-<input name="lat" inputmode="decimal" aria-label="अक्षांश (उत्तर)" placeholder="अक्षांश, जस्तै २८.६">
-<input name="lon" inputmode="decimal" aria-label="देशान्तर (पूर्व)" placeholder="देशान्तर, जस्तै ७७.२">
-<input name="off" inputmode="decimal" aria-label="UTC भन्दा कति घण्टा अगाडि" placeholder="नेपाल भए खाली"></div>
-<p class="k-hint">नेपालभित्रको ठाउँ भए समय-अन्तर खाली छोड्नुहोस्; जन्मेको बेलाको नेपाली घडी आफैँ लगाइन्छ। विदेशमा भए त्यसबेलाको घडी UTC भन्दा कति घण्टा अगाडि थियो लेख्नुहोस् (जस्तै भारत ५.५)।</p></div>
-<div class="k-under"><label class="k-check"><input type="checkbox" name="custom"> सूचीमा नभएको ठाउँ</label>
-<p class="k-hint k-placehint" aria-live="polite"></p></div></div></div>
+<div><div class="k-with"><input type="text" id="k{i}-place" name="place" list="k-places" autocomplete="off" placeholder="जस्तै: काठमाडौं" aria-describedby="k{i}-ph">
+<button type="button" class="k-mapbtn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18S16 11.4 16 7.6a6 6 0 0 0-12 0C4 11.4 10 18 10 18Z"/><circle cx="10" cy="7.6" r="2"/></svg>नक्सा</button></div>
+<p class="k-hint k-placehint" id="k{i}-ph" aria-live="polite">गाउँ, पहाड वा विदेशमा जन्मेको भए नक्सामा ठाउँ छान्नुहोस्।</p>
+<div class="k-clock" hidden><label for="k{i}-off">त्यहाँको घडी UTC भन्दा कति घण्टा अगाडि थियो?</label>
+<input type="text" id="k{i}-off" name="off" inputmode="decimal" autocomplete="off" placeholder="जस्तै: ५.५"></div></div></div>
 <p class="k-err" role="alert"></p>
 </fieldset>"""
 
@@ -83,9 +80,9 @@ def person_fields(index: int) -> str:
 def kundali_available(root) -> bool:
     """True when the engine, the page assets and the नामाक्षर table are all present."""
     needed = [root / "horoscope" / "engine" / f for f in ENGINE_FILES]
-    needed += [root / "assets" / "kundali" / f for f in PAGE_FILES]
+    needed += [root / "assets" / "kundali" / f for f in PAGE_FILES + MAP_FILES]
     needed.append(root / "horoscope" / "rashifal_templates.json")
-    return all(p.exists() for p in needed)
+    return all(p.exists() for p in needed) and world_map_available(root)
 
 
 def write_kundali_page(context, page):
@@ -98,7 +95,7 @@ def write_kundali_page(context, page):
     templates = json.loads((root / "horoscope" / "rashifal_templates.json").read_text(encoding="utf-8"))
     namakshar = json.dumps(templates["namakshar"], ensure_ascii=False)
 
-    sources = [engine / f for f in ENGINE_FILES] + [source / f for f in PAGE_FILES]
+    sources = [engine / f for f in ENGINE_FILES] + [source / f for f in PAGE_FILES + MAP_FILES]
     version = asset_version("".join(p.read_text(encoding="utf-8") for p in sources) + namakshar)
     out = context.site / "kundali"
     if out.exists():
@@ -107,8 +104,9 @@ def write_kundali_page(context, page):
     for name in ENGINE_FILES:
         (target / "engine" / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(engine / name, target / "engine" / name)
-    for name in PAGE_FILES:
+    for name in PAGE_FILES + MAP_FILES:
         shutil.copy(source / name, target / name)
+    world_map = write_world_map(root, out)
     (target / "namakshar.json").write_text(namakshar, encoding="utf-8")
 
     endpoint = kundali_endpoint(context.reader_endpoint)
@@ -124,7 +122,7 @@ def write_kundali_page(context, page):
     # birth details in a URL. A failed load says so instead of waiting forever.
     head = page_head("चिना", about="<p>जन्म मिति, समय र ठाउँबाट लग्न कुण्डली, नवांश, ग्रहदशा र जीवनका बाह्र पक्ष। "
                      "दुई जनाको विवरण भरे गुण मिलन पनि देखिन्छ।</p>")
-    body = f"""{trail(("../", "गृह"))}{head}<div id="kundali"{endpoint_attr}>
+    body = f"""{trail(("../", "गृह"))}{head}<div id="kundali" data-map="{world_map}"{endpoint_attr}>
 <noscript><p class="k-nojs">चिना लेख्न यो पृष्ठमा JavaScript चाहिन्छ।</p></noscript>
 <p class="k-fail" id="k-fail" role="alert" hidden>चिना लेख्ने पृष्ठ पूरा खुल्न सकेन। इन्टरनेट जडान जाँचेर पृष्ठ फेरि खोल्नुहोस्।</p>
 <div class="k-desk">
@@ -150,6 +148,8 @@ def write_kundali_page(context, page):
 <p>ग्रह स्थिति खगोलीय गणनाबाट निकालिएको हो (चित्रपक्ष अयनांश, सम्पूर्ण राशि भाव)। गुण मिलन
 परम्परागत अष्टकूट पद्धतिअनुसार छ। यो खण्ड सांस्कृतिक जानकारी र मनोरञ्जनका लागि मात्र हो —
 स्वास्थ्य, आर्थिक, वैवाहिक वा कानुनी निर्णयका लागि प्रयोग नगर्नुहोस्।</p>
+<p>नक्सा पनि नेपाली अभिलेखकै हो; नक्सा बनाउने कुनै कम्पनीसँग केही मागिँदैन। नक्सा खोल्दा त्यस देशको रेखाचित्र र हेरिएको
+भागका ठाउँका नाम मात्र ल्याइन्छ, पिन राखेको ठाउँ कतै पठाइँदैन।</p>
 {ai_note}</div>
 </div>
 <script type="module" src="v-{version}/app.js" onerror="document.getElementById('k-fail').hidden=false"></script>"""

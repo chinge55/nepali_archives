@@ -77,6 +77,15 @@ gana and nadi tables are the common North Indian ones; tara counts both ways
 groom. These tables differ between traditions; this one reproduces the
 reference.
 
+## Place and clock
+
+- 10 km move the lagna by 0.15° at most, as much as 35 seconds of birth time, so a village or a mountainside is exact
+  enough. An hour's error of the clock moves it by about 12°, so the clock of the day matters most.
+- In Nepal the clock is Nepal's own history (`nepalOffsetMinutes`). Elsewhere it is the one the nearest town kept on
+  that day (`clock.mjs`): Korea ran an hour ahead in the summer of 1988. The reader sees it in words and can correct it.
+- China keeps one clock by law, Xinjiang included; its papers use it, and so does the page.
+- Beyond 66° north or south the sun does not rise every day; the page says that no चिना can be worked out there.
+
 ## Explanations (optional)
 
 With `--reader-endpoint …/api/explain`, the page also offers explanation

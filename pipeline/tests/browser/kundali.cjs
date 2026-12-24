@@ -70,9 +70,7 @@ const url = new URL('kundali/', process.env.ARCHIVE_TEST_URL || 'http://localhos
       assert.equal(await visible(page, '#k-form'), true);
       await page.click('[name=notime]');
       assert.equal(await visible(page, '#k0-tm'), false);
-      await page.click('[name=custom]');
-      assert.equal(await visible(page, '#k0-place'), false);
-      assert.equal(await visible(page, '[name=lat]'), true);
+      assert.equal(await visible(page, '#k0-off'), false, 'the clock is asked for only when it is in doubt');
     });
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

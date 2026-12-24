@@ -4,9 +4,10 @@
 
 import { bsCalendar, devanagari as dv } from "./engine/bs-core.mjs";
 import {
-  dayCharts, dayMoonRange, DASHA_YEARS, GRAHA_NAME, GRAHA_SHORT, GRAHAS, gunMilan, gunMilanRange, kundali, manglikStatus, NAKSHATRA, RASHI,
+  dayCharts, dayMoonRange, DASHA_YEARS, GRAHA_NAME, GRAHA_SHORT, GRAHAS, gunMilan, gunMilanRange, kundali, manglikStatus, NAKSHATRA, nepalOffsetMinutes, RASHI,
   runningDasha, shakaYear, untimedDasha,
 } from "./engine/kundali.mjs";
+import { summerTime, zoneOffsetMinutes } from "./engine/clock.mjs";
 import { BAND_NAME, lifeAreasOfDay, yogasOfDay } from "./engine/areas.mjs";
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -206,17 +207,17 @@ function readPerson(fs) {
     time = t.time;
   }
   let place;
-  if ($("[name=custom]", fs).checked) {
-    // An empty offset means a place in Nepal: the engine then uses the clock
-    // Nepal kept on that date (local mean time, +5:30 until 1985, then +5:45).
-    const lat = Number(latin(v("lat"))), lon = Number(latin(v("lon"))), offText = v("off").trim(), off = Number(latin(offText));
-    if (!v("lat").trim() || !v("lon").trim() || !(Math.abs(lat) <= 66) || !(Math.abs(lon) <= 180) || (offText && !(Math.abs(off) <= 14))) return { error: "अक्षांश, देशान्तर र समय-अन्तर अङ्कमा लेख्नुहोस्।", field: "lat" };
-    place = { name: v("placename").trim() || null, latitude: lat, longitude: lon, ...(offText ? { offsetMinutes: Math.round(off * 60) } : {}) };
+  const pin = pins.get(fs);
+  if (pin) {
+    if (!(Math.abs(pin.lat) <= 66)) return { error: "यति उत्तर वा दक्षिणमा सूर्य सधैँ नउदाउने हुनाले चिना निकाल्न मिल्दैन।", field: "place" };
+    const offset = pinOffset(fs, pin, when.date, time ?? "12:00");
+    if (offset === null) return { error: "त्यस ठाउँको घडी UTC भन्दा कति घण्टा अगाडि थियो, अङ्कमा लेख्नुहोस् (जस्तै भारत ५.५)।", field: "off" };
+    place = { name: pin.name || null, latitude: pin.lat, longitude: pin.lon, ...(offset === undefined ? {} : { offsetMinutes: offset }) };
   } else {
     const p = findPlace(v("place"));
     const many = ambiguousPlace(v("place"));
     if (many) return { error: many, field: "place" };
-    if (!p) return { error: "सूचीबाट जन्मस्थान छान्नुहोस्। सूचीमा नभए ‘सूचीमा नभएको ठाउँ’ मा चिनो लगाउनुहोस्।", field: "place" };
+    if (!p) return { error: v("place").trim() ? "यो ठाउँ सूचीमा भेटिएन। ‘नक्सा’ थिचेर जन्मेको ठाउँमा पिन राख्नुहोस्।" : "जन्मस्थान लेख्नुहोस्, वा नक्सामा छान्नुहोस्।", field: "place" };
     place = { name: p.ne, latitude: p.lat, longitude: p.lon };
   }
   return { value: { name: v("name").trim(), date: when.date, time, place } };
@@ -261,10 +262,97 @@ function whenText({ from, until }) {
   return `${clockOf(from)} देखि ${clockOf(until)} सम्म`;
 }
 
+// ---- places beyond the list: a pin from the map, a city abroad or typed coordinates.
+// thau.js and naksa.js with the map's own files are fetched only when one of these is asked for.
+
+/** The pin of a person's fieldset: { lat, lon, cc, zone, name }. Typing another place takes it away. */
+const pins = new Map();
+const PLACE_HINT = $(".k-placehint", root).textContent;
+const degrees = (lat, lon) => `${dv(Math.abs(lat).toFixed(2))}° ${lat < 0 ? "द." : "उ."}, ${dv(Math.abs(lon).toFixed(2))}° ${lon < 0 ? "प." : "पू."}`;
+
+/** Minutes east of UTC for a pin; undefined leaves it to Nepal's own history; null when nobody can tell. */
+function pinOffset(fs, pin, date, time) {
+  const typed = $("[name=off]", fs).value.trim(), hours = Number(latin(typed));
+  if (typed) return Math.abs(hours) <= 14 ? Math.round(hours * 60) : null;
+  if (pin.zone === "Asia/Kathmandu") return undefined;
+  if (!pin.zone) return null;
+  try { return Math.round(zoneOffsetMinutes(pin.zone, date, time)); } catch { return null; } // no such clock in this browser
+}
+/** The clock of a place on the day of birth, set against Nepal's: "त्यस दिन त्यहाँको घडी नेपालभन्दा …". */
+function clockSentence(fs, pin) {
+  if (pin.zone === "Asia/Kathmandu") return "";
+  const when = readDate(fs);
+  if (when.error) return "जन्म मिति लेखेपछि त्यस दिनको घडी आफैँ मिलाइन्छ।";
+  const t = $("[name=notime]", fs).checked ? {} : readTime(fs), time = t.time ?? "12:00";
+  const offset = pinOffset(fs, pin, when.date, time);
+  if (offset === null) return "त्यहाँको घडी आफैँ लेख्नुहोस्।";
+  const gap = Math.round(offset - nepalOffsetMinutes(when.date)), h = Math.floor(Math.abs(gap) / 60), m = Math.abs(gap) % 60;
+  const words = [h && `${dv(h)} घण्टा`, m && `${dv(m)} मिनेट`].filter(Boolean).join(" ");
+  const summer = !$("[name=off]", fs).value.trim() && summerTime(pin.zone, when.date, time) ? " (गर्मीमा अघि सारिएको घडी)" : "";
+  return gap ? `त्यस दिन त्यहाँको घडी नेपालभन्दा ${words} ${gap > 0 ? "अगाडि" : "पछाडि"} थियो${summer}।` : `त्यस दिन त्यहाँको घडी नेपालसँग मिल्थ्यो${summer}।`;
+}
+
 function placeHint(fs) {
-  const out = $(".k-placehint", fs);
-  const p = findPlace($("[name=place]", fs).value);
-  out.textContent = p ? `${p.district}, ${dv(p.lat.toFixed(2))}° उ., ${dv(p.lon.toFixed(2))}° पू.` : ambiguousPlace($("[name=place]", fs).value) ?? "";
+  const out = $(".k-placehint", fs), text = $("[name=place]", fs).value, pin = pins.get(fs), p = findPlace(text);
+  const clock = pin ? clockSentence(fs, pin) : "";
+  if (!pin) $(".k-clock", fs).hidden = true;
+  if (pin) {
+    const field = $("[name=place]", fs); // a long name is told in full below its field
+    out.textContent = `${field.scrollWidth > field.clientWidth ? `${pin.name}। ` : ""}${degrees(pin.lat, pin.lon)}। ${clock}`;
+    if (clock && $(".k-clock", fs).hidden) {
+      if (pin.zone) out.insertAdjacentHTML("beforeend", ` <button type="button" class="k-setclock">घडी फरक थियो?</button>`);
+      else $(".k-clock", fs).hidden = false;
+    }
+  } else out.textContent = p ? `${p.district}, ${degrees(p.lat, p.lon)}` : ambiguousPlace(text) ?? (text.trim() ? "" : PLACE_HINT);
+}
+function setPin(fs, pin) {
+  pins.set(fs, pin);
+  $("[name=place]", fs).value = pin.name;
+  $("[name=off]", fs).value = "";
+  $(".k-clock", fs).hidden = true;
+  $(".k-err", fs).textContent = "";
+  placeHint(fs);
+}
+
+/** What is being looked up for a fieldset, so that the form can wait for it. */
+const looking = new Map();
+function lookUpLater(fs) {
+  clearTimeout(looking.get(fs)?.timer);
+  looking.delete(fs);
+  const text = $("[name=place]", fs).value, t = text.trim().toLowerCase(), numbers = /\d\D+\d/.test(latin(text));
+  if (!numbers && (t.length < 3 || placeMatches(text).length || places.some((p) => p.ne.startsWith(t) || p.en.toLowerCase().split(" ").some((w) => w.startsWith(t))))) return;
+  const job = {};
+  job.go = () => job.done ??= lookUp(fs, text).finally(() => { if (looking.get(fs) === job) looking.delete(fs); });
+  job.timer = setTimeout(job.go, 500);
+  looking.set(fs, job);
+}
+async function lookUp(fs, text) {
+  const out = $(".k-placehint", fs), still = () => $("[name=place]", fs).value === text && !pins.has(fs);
+  out.textContent = "ठाउँ खोजिँदै छ…";
+  try {
+    const thau = await import("./thau.js");
+    const { pin, countries } = await thau.lookUp(text);
+    if (!still()) return;
+    if (pin) { setPin(fs, { ...pin, name: pin.name ?? degrees(pin.lat, pin.lon) }); return; }
+    out.innerHTML = countries.length
+      ? `नक्सामा ठाउँ छान्नुहोस्: ${countries.map((c) => `<button type="button" class="k-openmap" data-cc="${c.cc}">${esc(c.ne)}</button>`).join(" ")}`
+      : `‘${esc(text.trim())}’ सूचीमा भेटिएन। <button type="button" class="k-openmap">नक्सामा छान्नुहोस्</button>`;
+  } catch {
+    if (still()) out.textContent = "ठाउँ खोज्न सकिएन। इन्टरनेट जडान जाँचेर फेरि लेख्नुहोस्।";
+  }
+}
+async function openMapFor(fs, cc) {
+  const out = $(".k-placehint", fs), pin = pins.get(fs), p = findPlace($("[name=place]", fs).value);
+  const before = out.innerHTML;
+  out.textContent = "नक्सा आउँदै छ…";
+  try {
+    const [{ openMap }] = await Promise.all([import("./naksa.js"), import("./thau.js")]);
+    const start = cc ? { cc } : pin?.cc ? pin : p ? { cc: "NP", lat: p.lat, lon: p.lon } : { cc: forms.map((f) => pins.get(f)?.cc).find(Boolean) };
+    await openMap(start, (at) => clockSentence(fs, at), (chosen) => setPin(fs, chosen));
+    out.innerHTML = before;
+  } catch {
+    out.textContent = "नक्सा आउन सकेन। इन्टरनेट जडान जाँचेर फेरि थिच्नुहोस्।";
+  }
 }
 
 // ---- calendar picker: one month at a time, in the chosen calendar.
@@ -362,11 +450,20 @@ for (const fs of forms) {
       if ($(".k-pop", fs)) closePickers(); else openPicker(fs);
       return;
     }
+    const map = e.target.closest(".k-mapbtn, .k-openmap");
+    if (map) { openMapFor(fs, map.dataset.cc); return; }
+    if (e.target.closest(".k-setclock")) {
+      $(".k-clock", fs).hidden = false;
+      placeHint(fs);
+      $("[name=off]", fs).focus();
+      return;
+    }
     const b = e.target.closest("button[data-cal], button[data-ampm]");
     if (!b) return;
     press(b.parentElement, b);
     if (b.dataset.cal) { fs.dataset.calTouched = "1"; dateHint(fs); if ($(".k-pop", fs)) openPicker(fs); }
     else { fs.dataset.ampmTouched = "1"; timeHint(fs); }
+    if (pins.has(fs)) placeHint(fs);
   });
   fs.addEventListener("input", (e) => {
     const name = e.target.name;
@@ -377,9 +474,9 @@ for (const fs of forms) {
     }
     if (name === "date") dateHint(fs);
     if (name === "tm") timeHint(fs);
-    if (name === "place") placeHint(fs);
+    if (name === "place") { pins.delete(fs); $("[name=off]", fs).value = ""; placeHint(fs); lookUpLater(fs); }
+    else if (pins.has(fs)) placeHint(fs); // its clock depends on the day and the hour
     if (name === "notime") $$(".k-time", fs).forEach((el) => { el.hidden = e.target.checked; });
-    if (name === "custom") { $(".k-custom", fs).hidden = !e.target.checked; $(".k-placepick", fs).hidden = e.target.checked; }
     $(".k-err", fs).textContent = "";
   });
 }
@@ -409,9 +506,9 @@ function clearPerson(fs) {
   press($(".k-cal", fs), $("[data-cal=bs]", fs));
   press($(".k-ampm", fs), $("[data-ampm=am]", fs));
   $$(".k-time", fs).forEach((el) => { el.hidden = false; });
-  $(".k-custom", fs).hidden = true;
-  $(".k-placepick", fs).hidden = false;
-  $$(".k-datehint,.k-timehint,.k-placehint", fs).forEach((h) => { h.textContent = ""; h.classList.remove("bad"); });
+  pins.delete(fs);
+  $$(".k-datehint,.k-timehint", fs).forEach((h) => { h.textContent = ""; h.classList.remove("bad"); });
+  placeHint(fs);
   $(".k-err", fs).textContent = "";
   delete fs.dataset.calTouched;
   delete fs.dataset.ampmTouched;
@@ -432,6 +529,7 @@ function save() {
       ...$$("input", fs).map((i) => [i.name, i.type === "checkbox" ? i.checked : i.value]),
       ["cal", isBsOn(fs) ? "bs" : "ad"],
       ["ampm", $("[data-ampm=pm]", fs).getAttribute("aria-pressed") === "true" ? "pm" : "am"],
+      ["pin", pins.get(fs)],
     ]));
     localStorage.setItem(STORE_KEY, JSON.stringify({ pair: Boolean(root.dataset.pair), state }));
   } catch { /* storage may be blocked */ }
@@ -455,8 +553,15 @@ function restore() {
     if (s.tm?.trim()) fs.dataset.ampmTouched = "1";
     else delete fs.dataset.ampmTouched;
     $$(".k-time", fs).forEach((el) => { el.hidden = s.notime; });
-    $(".k-custom", fs).hidden = !s.custom;
-    $(".k-placepick", fs).hidden = Boolean(s.custom);
+    // The earlier form kept a place outside the list as four typed numbers and names.
+    const lat = Number(latin(s.lat ?? "")), lon = Number(latin(s.lon ?? ""));
+    const pin = s.pin ?? (s.custom && s.lat && s.lon && Number.isFinite(lat + lon)
+      ? { lat, lon, name: s.placename || degrees(lat, lon), ...(s.off?.trim() ? {} : { zone: "Asia/Kathmandu" }) } : null);
+    if (pin) {
+      setPin(fs, pin);
+      $("[name=off]", fs).value = s.off ?? "";
+      if (s.off?.trim()) $(".k-clock", fs).hidden = false;
+    } else { pins.delete(fs); $("[name=off]", fs).value = ""; }
     dateHint(fs); timeHint(fs); placeHint(fs);
   });
   if (saved.pair) root.dataset.pair = "1";
@@ -537,6 +642,8 @@ function bhavaSvg(sav, firstSign) {
 
 const B = (s) => `<b>${esc(s)}</b>`;
 const placeName = (k) => k.input.place.name || "दिइएको ठाउँ";
+/** "काठमाडौंमा", "Chuncheon मा". */
+const bornIn = (k) => `${B(placeName(k))}${/[ऀ-ॿ]$/.test(placeName(k)) ? "" : " "}मा`;
 const possessive = (name) => (name ? `${B(name)}को` : "");
 const yearsOld = (fromIso, toIso) => (Date.parse(toIso) - Date.parse(fromIso)) / (365.25 * 86400000);
 
@@ -547,7 +654,7 @@ function chinaText(k, name) {
   const shakas = k.timeKnown ? [k.shaka]
     : [...new Set(dayCharts(k).map(({ chart: c }) => shakaYear(bs, c.planets.Sun.lon, c.planets.Moon.lon)))];
   const head = `विक्रम संवत् ${B(dv(bs.year))}, शाके ${shakas.map((y) => B(dv(y))).join(" वा ")} साल ${B(`${cal.monthNames[bs.month - 1]} ${dv(bs.day)}`)} गते`;
-  const who = name ? `${B(placeName(k))}मा ${possessive(name)} जन्म भयो।` : `${B(placeName(k))}मा जन्म भयो।`;
+  const who = name ? `${bornIn(k)} ${possessive(name)} जन्म भयो।` : `${bornIn(k)} जन्म भयो।`;
   if (!p) {
     const [y, m, d] = k.input.date.split("-").map(Number);
     const range = dayMoonRange(k.input.date, k.input.place);
@@ -763,8 +870,11 @@ ${pair ? `<section class="k-person" data-i="m" hidden>${milanHtml(people, groom)
   out.hidden = false;
 }
 
-$("#k-form").addEventListener("submit", (e) => {
+$("#k-form").addEventListener("submit", async (e) => {
   e.preventDefault();
+  // A place still being looked up comes first; otherwise nothing waits.
+  const jobs = [...looking.values()];
+  if (jobs.length) await Promise.all(jobs.map((job) => job.go()));
   if (root.dataset.pair && !filled(forms[1])) delete root.dataset.pair;
   const active = root.dataset.pair ? forms : forms.slice(0, 1);
   const people = [];

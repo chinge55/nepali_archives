@@ -1,0 +1,44 @@
+/* The birthplace map of /kundali/. Loaded with naksa.js, in the archive's own colours. */
+.k-map{--k-land:color-mix(in srgb,var(--accent) 7%,var(--bg));--k-coast:color-mix(in srgb,var(--accent) 55%,var(--fg));--k-border:color-mix(in srgb,var(--accent) 45%,var(--bg));
+ --k-river:color-mix(in srgb,#4a7c94 55%,var(--bg));--k-ink:var(--fg);--k-faint:color-mix(in srgb,var(--mut) 80%,var(--bg));
+ width:min(60rem,100vw);max-width:none;height:min(46rem,100dvh);max-height:none;margin:auto;padding:0;border:1px solid var(--line);border-radius:4px;
+ background:var(--bg);color:var(--fg);font-family:inherit;overflow:hidden}
+.k-map[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.k-map::backdrop{background:color-mix(in srgb,#000 45%,transparent)}
+@media(max-width:44rem){.k-map{width:100vw;height:100dvh;border:0;border-radius:0}}
+.k-map-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem 1rem;border-bottom:1px solid var(--line)}
+.k-map-top label{display:flex;align-items:center;gap:.7rem;min-width:0;color:var(--mut);font-size:.9rem}
+.k-map-top label span{flex:none}
+.k-map-top select{font:inherit;font-size:1rem;color:var(--fg);background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 22%,var(--bg));border-radius:4px;padding:.4rem .5rem .2rem;min-height:2.75rem;min-width:0;max-width:20rem;width:100%}
+.k-map-close{flex:none;font:inherit;font-size:.95rem;background:none;border:0;color:var(--link);text-decoration:underline;text-underline-offset:.22em;cursor:pointer;min-height:2.75rem;padding:0}
+@media(max-width:30rem){.k-map-top label span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+.k-land{position:relative;min-height:0;touch-action:none}
+.k-land canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.k-map.moving canvas{cursor:grabbing}
+.k-land canvas:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.k-pin{position:absolute;left:50%;top:50%;width:28px;height:38px;margin:-37px 0 0 -14px;pointer-events:none;transition:transform .12s}
+.k-pin path{fill:var(--accent);stroke:var(--bg);stroke-width:1.5}.k-pin circle{fill:var(--bg)}
+.k-map.moving .k-pin{transform:translateY(-7px)}
+@media(prefers-reduced-motion:reduce){.k-pin{transition:none}.k-map.moving .k-pin{transform:none}}
+.k-zoom{position:absolute;right:.8rem;bottom:.8rem;display:grid;border:1px solid var(--line);border-radius:4px;background:var(--bg);overflow:hidden}
+.k-zoom button{font:inherit;font-size:1.4rem;line-height:1;width:2.75rem;height:2.75rem;background:none;border:0;color:var(--fg);cursor:pointer}
+.k-zoom button+button{border-top:1px solid var(--line)}
+.k-zoom button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.k-map-wait{position:absolute;inset:auto 0 45%;text-align:center;margin:0;padding:0 1rem;color:var(--mut);pointer-events:none}
+.k-spot{padding:.8rem 1rem .5rem;border-top:1px solid var(--line)}
+.k-spot p{margin:0}
+.k-where{font-weight:600;line-height:1.6}
+.k-near{color:var(--mut);font-size:.88rem;line-height:1.6;min-height:1.6em}
+.k-map-end{display:flex;align-items:flex-end;gap:1rem;margin-top:.6rem}
+.k-map-end label{flex:1;min-width:0}
+.k-map-end label span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.k-map-end input::placeholder{color:color-mix(in srgb,var(--mut) 75%,var(--bg))}
+.k-map-end input{display:block;font:inherit;font-size:1rem;font-weight:400;color:var(--fg);background:color-mix(in srgb,var(--fg) 3%,var(--bg));border:1px solid color-mix(in srgb,var(--fg) 22%,var(--bg));border-radius:4px;padding:.55rem .75rem .35rem;min-height:2.9rem;width:100%;box-sizing:border-box}
+.k-map-end .k-submit{flex:none;padding-inline:1.1rem}
+.k-map .k-submit:disabled{opacity:.5;cursor:default}
+.k-credit{color:var(--mut);font-size:.72rem;line-height:1.6;margin-top:.5rem!important}
+.k-credit a{color:inherit}
+@media(max-width:44rem),(max-height:32rem){.k-map-end{gap:.6rem}}
+/* a phone on its side: words beside the map */
+@media(max-height:32rem) and (min-width:36rem){.k-map[open]{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 19rem}.k-map-top{grid-column:1/-1}.k-spot{border-top:0;border-left:1px solid var(--line);overflow:auto}
+ .k-map-end{flex-direction:column;align-items:stretch}}
