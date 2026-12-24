@@ -20,11 +20,9 @@
 .archive-page .home-sec h2 { margin: 0; border: 0; padding: 0; font-size: 1.65rem; }
 .home-sec > header > a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); font-size: .95rem; text-underline-offset: .25em; }
 /* Works given by living writers stand apart from the heritage, with a word on what they are. */
-.given { display: flex; align-items: center; gap: 1.4rem; margin-top: 1.6rem; }
-.given .tiles { display: flex; flex-wrap: wrap; flex: none; max-width: 70%; }
-.given li { width: 7.2rem; }
-.given h3 { margin: 0; font-size: 1.1rem; }
-.given p { margin: 0; font-size: .9rem; color: var(--mut); }
+.given { margin-top: 2.2rem; }
+.given h3 { margin: 0; font-size: 1.2rem; }
+.given p { margin: 0 0 .7rem; font-size: .9rem; color: var(--mut); }
 .home-sec .genre-intro { margin: 0 0 .7rem; font-size: .9rem; color: var(--mut); }
 .wmeta .by { margin-right: .8rem; }
 .catalogue-page .statlink { margin-top: 3.4rem; border-top: 1px solid var(--line); padding-top: 1rem; }

@@ -232,7 +232,7 @@ def write_home(site, page, assets, catalogue, drawings, covers):
     # The heritage first; every other group apart from it, with a word on what it is.
     people = "".join(
         f'<section id="authors-{key}" aria-label="{esc(title)}">{author_tiles(authors)}</section>' if key == "heritage" else
-        f'<section class="given" id="authors-{key}">{author_tiles(authors)}<div><h3>{esc(title)}</h3><p>{esc(intro)}</p></div></section>'
+        f'<section class="given" id="authors-{key}" aria-labelledby="given-{key}"><h3 id="given-{key}">{esc(title)}</h3><p>{esc(intro)}</p>{author_tiles(authors)}</section>'
         for key, title, intro, authors in catalogue.author_sections())
     named = {slug: name for name, slug in catalogue.collection_slugs.items() if name in catalogue.collections}
     books = [named[slug] for slug in HOME_BOOKS if slug in named] or sorted(
