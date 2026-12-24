@@ -187,6 +187,9 @@ author dir == `author.id`; `text.txt` non-empty in its `script` (Devanagari, or 
   months of the running Bikram Sambat year; `/patro/2083/` is a year alone (written for every year the data covers
   fully) and `/patro/YYYY-MM-DD/` one day in its month. Month lengths come from `horoscope/engine/data/bs-months.json`.
   A tithi that begins and ends between two sunrises is written as the second one of its day.
+  The buttons on the month beside the day turn it in place (`assets/site/patro.js`): it takes the other month from the
+  twelve below it or from the page of its year, says where a month of another year has its tithis from, and never moves
+  the page. Without the script the buttons are links to that month in its year.
 - **National patro** (`pipeline/sitegen/national.py`): a year in `horoscope/content/national/<year>.json` (2083 so far)
   is shown as the Nepal Panchanga committee printed it, festivals included, and the pages name it as the source. Never
   correct or add a festival there: it holds the print, letter for letter. Which days the month lists name beyond its
@@ -195,7 +198,7 @@ author dir == `author.id`; `text.txt` non-empty in its `script` (Devanagari, or 
   year is in `horoscope/engine/README.md`; the rules of the readings are in `pipeline/rashifal_rules.py`.
   Tests: `pipeline/tests/browser/patro.cjs`.
 - **Patro coverage**: `horoscope/content/panchanga-*.json` is committed, reviewed source
-  and wins for the dates it holds. Later dates, to the end of a Bikram Sambat year, are computed at build time by
+  and wins for the dates it holds. Later dates, to the end of the next Bikram Sambat year, are computed at build time by
   `horoscope/engine/compute.mjs` into the git-ignored `horoscope/content/computed/`,
   so the calendar no longer expires; never commit that folder. The engine mirrors
   `horoscope/pipeline/` and is regression-tested against the committed months

@@ -106,6 +106,87 @@ const shown = page => page.$eval('.pt-date time', n => n.dateTime);
       await Promise.all([page.waitForNavigation(), page.click('.seqnav .pv')]);
       assert.equal(await shown(page), today);
     });
+    for (const [width, from] of [[360, ''], [1280, ''], [360, today + '/'], [1280, today + '/']]) {
+      await test(`the month turns in place at ${width}px on /patro/${from && 'day/'}`, null, async page => {
+        await page.setViewport({width, height: 800});
+        await page.goto(new URL(from, url).href, {waitUntil: 'networkidle0'});
+        const address = page.url();
+        const state = () => page.evaluate(() => ({title: document.querySelector('.pt-sheet caption').firstChild.textContent.trim(),
+          span: document.querySelector('.pt-sheet caption span').textContent, tables: document.querySelectorAll('.pt-sheet table').length,
+          days: [...document.querySelectorAll('.pt-sheet td a')].map(a => new URL(a.href).pathname.slice(-11, -1)),
+          on: [...document.querySelectorAll('.pt-sheet [aria-current]')].map(a => new URL(a.href).pathname.slice(-11, -1)),
+          pv: getComputedStyle(document.querySelector('.pt-turn .pv')).visibility, nx: getComputedStyle(document.querySelector('.pt-turn .nx')).visibility,
+          now: getComputedStyle(document.querySelector('.pt-turn .now')).visibility, scroll: scrollY,
+          boxes: ['.pv', '.nx'].map(s => { const r = document.querySelector('.pt-turn ' + s).getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round); }),
+          note: (document.querySelector('.pt-sheet').lastElementChild.textContent.match(/राष्ट्रिय पञ्चाङ्ग/) || [''])[0],
+          wide: document.documentElement.scrollWidth - innerWidth}));
+        const press = async (selector, title) => {
+          await page.click('.pt-turn ' + selector);
+          await page.waitForFunction(t => document.querySelector('.pt-sheet caption').firstChild.textContent.trim() !== t, {timeout: 5000}, title);
+          return state();
+        };
+        await page.$eval('.pt-turn', n => n.scrollIntoView({block: 'center', behavior: 'instant'}));
+        const start = await state();
+        assert.deepEqual(start.on, [today]);
+        assert.ok(start.boxes.every(b => b[2] >= 44 && b[3] >= 44), 'large enough for a thumb');
+        // Forward to the last month the calendar has, then back again to the first.
+        let at = start, seen = [start];
+        while (at.nx === 'visible') { at = await press('.nx', at.title); seen.push(at); }
+        assert.ok(seen.length > 12, 'the calendar goes on through the next year');
+        while (at.pv === 'visible') { const last = at; at = await press('.pv', at.title); if (last.days[0] <= start.days[0]) seen.unshift(at); }
+        const all = seen.flatMap(s => s.days);
+        assert.deepEqual(all, Object.keys(days).filter(iso => iso >= all[0] && iso <= all.at(-1)).sort(), 'every day once, in order');
+        for (const s of seen) {
+          assert.equal(s.tables, 1);
+          assert.equal(s.wide, 0);
+          assert.deepEqual(s.boxes, start.boxes, 'the buttons keep their place');
+          assert.equal(s.scroll, start.scroll, 'the page stays where it was');
+          assert.deepEqual(s.on, s.days.includes(today) ? [today] : []);
+          assert.equal(s.title.split(' ').at(-1), days[s.days[0]].bs.slice(0, 4), s.title);
+          assert.equal(Boolean(s.note), days[s.days[0]].bs.slice(0, 4) !== days[today].bs.slice(0, 4), 'a month of another year names its source');
+          const [a, b] = [s.days[0].slice(0, 4), s.days.at(-1).slice(0, 4)].map(y => y.replace(/./g, d => '०१२३४५६७८९'[d]));
+          assert.equal((s.span.match(/[०-९]{4}/g) || []).join(), a === b ? a : `${a},${b}`, s.title);
+        }
+        assert.equal(page.url(), address, 'the reader is still on the same page');
+        // Back to today.
+        if (from) await Promise.all([page.waitForNavigation(), page.click('.pt-turn .now')]);
+        else {
+          assert.equal(start.now, 'hidden');
+          const back = await press('.now', at.title);
+          assert.deepEqual([back.title, back.days, back.now], [start.title, start.days, 'hidden']);
+        }
+        assert.deepEqual((await state()).on, [today]);
+        // A day of another month leads to its own page.
+        const next = await press('.nx', start.title);
+        await Promise.all([page.waitForNavigation(), page.click('.pt-sheet td a')]);
+        assert.equal(await shown(page), next.days[0]);
+      });
+    }
+    await test('the name of the month and its buttons never meet', null, async page => {
+      await page.goto(new URL(today + '/', url).href, {waitUntil: 'networkidle0'});
+      for (let turns = 0; turns < 12; turns++) {
+        for (const width of [320, 360, 414, 576, 577, 768, 832, 833, 1000, 1152, 1153, 1440]) {
+          await page.setViewport({width, height: 900});
+          const [gap, cut] = await page.evaluate(() => {
+            const caption = document.querySelector('.pt-sheet caption'), range = document.createRange();
+            const right = node => { range.selectNodeContents(node); return Math.max(...[...range.getClientRects()].map(r => r.right)); };
+            return [document.querySelector('.pt-turn').getBoundingClientRect().left - Math.max(right(caption.firstChild), right(caption.querySelector('span'))),
+              [...document.querySelectorAll('.pt-turn a')].some(a => a.scrollWidth > a.clientWidth)];
+          });
+          assert.ok(gap >= 6 && !cut, `${await page.$eval('.pt-sheet caption', n => n.textContent)} at ${width}px: ${gap}`);
+        }
+        const title = await page.$eval('.pt-sheet caption', n => n.firstChild.textContent);
+        await page.click('.pt-turn .nx');
+        await page.waitForFunction(t => document.querySelector('.pt-sheet caption').firstChild.textContent !== t, {timeout: 5000}, title);
+      }
+    });
+    await test('without scripts the buttons lead to the month in its year', null, async page => {
+      await page.setJavaScriptEnabled(false);
+      await page.goto(url, {waitUntil: 'networkidle0'});
+      await Promise.all([page.waitForNavigation(), page.click('.pt-turn .nx')]);
+      assert.match(page.url(), /\/patro\/\d{4}\/#m\d+$/);
+      assert.ok(await page.$(new URL(page.url()).hash));
+    });
     assert.ok(days[nextDay], 'tomorrow must be available for the stale-cache redirect');
     await test('a cached page redirects to the current dated calendar', nextDay, async page => {
       await page.waitForFunction(iso => location.pathname.endsWith('/' + iso + '/'), {}, nextDay);

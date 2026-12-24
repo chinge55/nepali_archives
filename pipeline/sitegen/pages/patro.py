@@ -132,6 +132,20 @@ class Patro:
         """The fasts and festivals to name below a month (national.py says which)."""
         return [text for text, main in self.days.get(iso, {}).get("parva", ()) if main]
 
+    def turn(self, year, month, up):
+        """The buttons that turn the month of a day: plain links to the year's page, which patro.js opens in place."""
+        links = []
+        for kind, label, step in (("pv", "अघिल्लो", -1), ("nx", "अर्को", 1)):
+            other, m = year + (month - 1 + step) // 12, (month - 1 + step) % 12 + 1
+            shown = other in self.years
+            name = self.calendar.names[m - 1]
+            links.append(f'<a class="{kind}" href="{up}{other if shown else self.years[0]}/#m{m}" aria-label="{label} महिना, {name}"'
+                         f'{"" if shown else " hidden"}><span>{name}</span></a>')
+        today = f'<a class="now" href="{up or "./"}"{"" if up else " hidden"}>आज</a>'
+        return (f'<nav class="pt-turn" aria-label="महिना बदल्नुहोस्" data-at="{year}-{month}" data-up="{up}" '
+                f'data-years="{" ".join(map(str, self.years))}" data-pagefind-ignore>{today}{"".join(links)}'
+                '<span class="pt-said" role="status"></span></nav>')
+
     def month(self, year, month, up, *, mark="", current="date", sheet=False):
         """One month as a leaf of a wall calendar: गते large, the AD day small, the tithi below."""
         first, length = self.calendar.first[year, month], self.calendar.length[year, month]
@@ -164,7 +178,8 @@ class Patro:
         rows = "".join(f'<tr>{"".join(cells[i:i + 7])}</tr>\n' for i in range(0, len(cells), 7))
         name = self.calendar.names[month - 1]
         kind = 'class="pt-leaflet pt-sheet"' if sheet else f'class="pt-leaflet" id="m{month}"'
-        return (f'<div {kind}><table class="pt-month">'
+        turn = self.turn(year, month, up) if sheet and self.years else ""
+        return (f'<div {kind}>{turn}<table class="pt-month">'
                 f'<caption>{name}{f" {devnum(year)}" if sheet else ""} <span>{span}</span></caption>\n'
                 f'<thead><tr>{"".join(f"<th scope=col>{w}</th>" for w in WEEK)}</tr></thead>\n<tbody>{rows}</tbody></table>'
                 + (f'\n<ul class="pt-feasts">{"".join(feasts)}</ul>' if feasts else "")
