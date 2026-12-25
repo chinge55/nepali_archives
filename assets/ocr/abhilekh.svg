@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 100">
+<path class="p" d="M12 40l14-2 3 60-14 1zM32 30h13v68H32zM68 36l15 1-2 61-14-1zM102 28h12v70h-12z"/>
+<path d="M15 50l12-1M16 88l12-1M32 42h13M32 86h13M69 48l14 1M67 86l14 1M102 40h12M102 88h12"/>
+<path class="a" d="M50 22l13-1 1 77-13 0z"/>
+<path class="on" d="M51 34l12-1M52 86h12"/>
+<path class="p" d="M87 46l12 0 0 52-12 0z"/>
+<path d="M87 56h12M87 88h12M118 98l9-60 11 2-8 58z"/>
+</svg>

@@ -90,13 +90,7 @@
 .seqnav .lbl { font-weight: 400; }
 .archive-page :is(.downloads, .report) a { display: inline-flex; align-items: center; min-height: 44px; }
 .archive-page :where(input, textarea)::placeholder { color: var(--mut); opacity: 1; }
-.archive-page .agent-boundary { border-left-width: 1px; }
-/* The workflow explanation uses the same quiet heading as the archive. */
-.archive-page .ocr-hero { padding: 0; border: 0; border-radius: 0; background: none; }
-.archive-page .ocr-hero::after { content: none; }
-.archive-page .ocr-hero h1 { font-size: 2.35rem; line-height: 1.5; letter-spacing: normal; }
 @media (max-width: 760px) {
-  .archive-page .ocr-hero h1 { font-size: 2rem; }
   .archive-page header.site { padding: .6rem 1.25rem .35rem; grid-template-columns: 1fr auto; gap: .2rem .8rem; }
   .archive-page header.site nav { grid-column: 1 / -1; grid-row: 2; width: 100%; justify-content: flex-start; }
   .archive-page header.site > .themebtn { grid-column: 2; grid-row: 1; }

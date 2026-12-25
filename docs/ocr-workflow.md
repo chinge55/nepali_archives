@@ -8,6 +8,43 @@ The source page image is always authoritative. OCR output and agent output are
 evidence used to make a faithful transcription; they are never authority to
 modernize spelling, punctuation, wording, or structure.
 
+## At a glance
+
+One real phrase, from Bhairav Aryal's काउकुती (printed page १४):
+
+| | | | | | |
+|---|---|---|---|---|---|
+| Print | झर्रो | वियाकरन | र | ‘सबदका | कन्तूर’ |
+| First OCR | **भर्रो** ✗ | वियाकरन | र | ‘सबदका | कन्तूर’ |
+| Second OCR | झर्रो | वियाकरन | र | ‘सबदका | **कन्त्र’** ✗ |
+| Archive | झर्रो | वियाकरन | र | ‘सबदका | कन्तूर’ |
+
+Each OCR missed a word that the other read, and the page image decided. The author's own spellings
+(वियाकरन, सबद) stay. Where ink hides a letter, as in `रह[?]`, nothing is guessed ([`gaps.md`](gaps.md)).
+
+```mermaid
+flowchart TD
+    S[Scan: 69 pages] --> O1[First OCR]
+    S --> O2[Second OCR]
+    O1 & O2 --> P1[What is inside?]
+    O1 & O2 --> P2[Are the pages in order?]
+    O1 & O2 --> P3[Is a work already here?]
+    P1 & P2 & P3 --> M[One plan: 12 works kept, 12 pages left out]
+    M --> H1{{Human approves the plan}}
+    H1 --> T[12 agents: the text, against the page]
+    H1 --> F[12 agents: the footnotes]
+    T & F --> Q[Check: 11 doubts]
+    Q -->|doubt, at most twice| V[Another agent looks again]
+    V --> Q
+    Q --> H2{{Human approves the exact files}}
+    H2 --> A[Archive: 5 unreadable places marked]
+```
+
+It is a graph, not a line: what stands on one level can run at the same time, and nothing opens before
+everything above it is done. The two OCRs differ in 1,292 of 14,618 words. The numbers are those of that one
+book (37 tasks). The same graph in pictures, for readers, is the site's
+[`/ocr/`](https://www.nepaliarchives.org/ocr/) page. Everything below is the exact contract.
+
 ## Contract versions
 
 | Contract | Version |

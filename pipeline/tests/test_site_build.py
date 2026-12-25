@@ -133,6 +133,7 @@ class FullBuildTests(unittest.TestCase):
             (self.root / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / name, self.root / name)
         shutil.copytree(ROOT / "assets" / "kundali", self.root / "assets" / "kundali", ignore=shutil.ignore_patterns("map"))
+        shutil.copytree(ROOT / "assets" / "ocr", self.root / "assets" / "ocr")
         world = self.root / "assets" / "kundali" / "map"  # a world of one small land
         world.mkdir()
         (world / "countries.json").write_text(json.dumps({"countries": [["NP", "Nepal", "नेपाल", ["Asia/Kathmandu"], [80, 26, 81, 27]]],

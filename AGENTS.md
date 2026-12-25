@@ -194,6 +194,11 @@ author dir == `author.id`; `text.txt` non-empty in its `script` (Devanagari, or 
   benchmark. The offline `chhanda_writer/pipeline/suggest.mjs --unreviewed` creates
   a candidate report without modifying metadata. Verify tags, filters and writer
   presets with `pipeline/tests/browser/prosody.cjs` after building the search index.
+- **OCR page** (`pipeline/sitegen/pages/ocr.py`, `assets/ocr/`): `/ocr/` tells how one real book went from scan to
+  archive, in our own drawings. The printed words are traced from its scan, the readings are what the two OCRs really
+  gave, and the numbers come from the records of its run: never invent or round them. If the workflow changes, change
+  `GRAPH` there and `docs/ocr-workflow.md` together. It is shown as a graph because it is one: a line drawn there is a
+  real dependency (the 12 double nodes are one work with its two agents). Tests hold the example against the text in the archive.
 - **Patro pages** (`pipeline/sitegen/pages/patro.py`): `/patro/` is today, its month, the राशिफल and all twelve
   months of the running Bikram Sambat year; `/patro/2083/` is a year alone (written for every year the data covers
   fully) and `/patro/YYYY-MM-DD/` one day in its month. Month lengths come from `horoscope/engine/data/bs-months.json`.
