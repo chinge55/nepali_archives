@@ -1,6 +1,6 @@
 {
  "rule": "Nepal Copyright Act 2059, s.14: life + 50 years from the death year. An author who died in year D is public domain from 1 January of D+51.",
- "updated": "2026-12-19",
+ "updated": "2026-12-27",
  "authors": [
   {
    "name": "भैरव अर्याल",
@@ -98,13 +98,38 @@
     {
      "url": "https://guthi.madanpuraskar.org/people/shankar-lamichhane/",
      "note": "Sahitya Ras author research"
+    },
+    {
+     "url": "",
+     "note": "Contents: \"नेपालका महाकविसाँग भेट : शंकर लामिछाने १५५\"; page 155: \"-शंकरप्रसाद\". Contents and page 28: \"सिंगारदान ... शंकरप्रसाद\"."
+    },
+    {
+     "url": "https://sahityaras.com/book/bimba-pratibimba/laxmiprasad-devkota/",
+     "note": "His book विम्ब-प्रतिविम्ब prints the same interview, ending \"प्रगति ३\" (in the archive: shankar_lamichhane/lakshmiprasad_debakota)."
+    },
+    {
+     "url": "https://sahityaras.com/book/bimba-pratibimba/hridayachandrasingh-pradhan/",
+     "note": "He is addressed as \"शङ्करप्रसाद !\" - \"म ?\" - \"दुवै, शङ्करप्रसाद कोइराला तथा शङ्करप्रसाद लामिछाने ।\" (प्रगति, पूर्णाङ्क ८)."
+    },
+    {
+     "url": "https://srrasta.blogspot.com/2008/01/blog-post_7102.html",
+     "note": "Blog \"नेपाली लेखकहरुको वैयक्तिक बिवरण\" (directory-style entries, names no source): \"नाम - शंकरप्रसाद लामिछाने\"; \"निधन - वि. सं. २०३२ माघ\"."
+    },
+    {
+     "url": "https://sahityaras.com/book/gauthaliko-gud/bhumika/",
+     "note": "Foreword of गौंथलीको गुँड: \"कैयन् कथा मैले बिर्सिसकेको रहेछु, कैयन् अझ सम्झिन पनि सकेको छैन\" - the collection, which has no सिंगारदान, is not complete."
     }
    ],
    "found_by": [
     "archive",
     "sahityaras-research"
    ],
-   "checked_on": "2026-12-19"
+   "checked_on": "2026-12-27",
+   "alt_names": [
+    "शंकरप्रसाद",
+    "शङ्करप्रसाद लामिछाने"
+   ],
+   "role_note": "Signed himself शंकरप्रसाद in the magazine प्रगति (interview with Devkota, no. 3, 2010 BS). The story 'सिंगारदान' in the same issue has the same signature but could also be by शङ्करप्रसाद (शङ्कर) कोइराला, who is in copyright: not attributed until other issues are seen."
   },
   {
    "name": "सुन्दरानन्द बाँडा",
@@ -9260,6 +9285,581 @@
     "pustakalaya-survey-2026-12"
    ],
    "checked_on": "2026-12-19"
+  },
+  {
+   "name": "भीमदर्शन रोका",
+   "name_roman": "Bhimdarshan Roka",
+   "alt_names": [
+    "भीमदर्शन रोक्का",
+    "Bheem Darshan Roka"
+   ],
+   "birth_ad": 1930,
+   "birth_bs": 1987,
+   "death_ad": 2003,
+   "death_bs": 2059,
+   "status": "in-copyright",
+   "public_domain_from": 2054,
+   "rights_basis": "Author died 2003 (वि.सं. 2059); Nepal's Copyright Act 2059 grants life + 50 years — protected until the end of 2053, public domain from 1 January 2054.",
+   "confidence": "high",
+   "role_note": "Poem 'कैयौं बाटोबाट आएको हुँ' (headed 'एक कविता', signed 'भीमदर्शन रोका बी०ए०'). Identity certain: his first poem is recorded as printed in प्रगति in 2010 BS.",
+   "evidence": [
+    {
+     "url": "https://www.onlinekhabar.com/2021/06/974588",
+     "note": "\"२०५९ साल चैत २४ गते काठमाडौंमा निधन भयो उनको।\" (7 April 2003); born \"१९८७ साल पुस ५ गते\"; poems in प्रगति from 2010 BS."
+    },
+    {
+     "url": "https://ne.wikipedia.org/wiki/भीमदर्शन_रोका",
+     "note": "\"(वि.सं. १९८७-२०५९)\"; \"उनको मृत्यु वि. सं. २०५९ चैत्र २४ गते हृदयघातबट भएको थियो\"; \"पहिलो नेपाली कविता वि. सं. २०१० मा प्रगति पत्रिकामा प्रकाशित\"."
+    },
+    {
+     "url": "https://id.loc.gov/authorities/names/no2002091328",
+     "note": "LoC authority: Rokā, Bhīmadarśana, 1930-."
+    }
+   ],
+   "found_by": [
+    "pragati-1-3-survey-2026-12"
+   ],
+   "checked_on": "2026-12-27"
+  },
+  {
+   "name": "भवानी भिक्षु",
+   "name_roman": "Bhawani Bhikshu",
+   "alt_names": [
+    "भिक्षु",
+    "भवानीप्रसाद गुप्ता",
+    "नोहरराम गुप्ता"
+   ],
+   "death_ad": 1981,
+   "death_bs": 2038,
+   "status": "in-copyright",
+   "public_domain_from": 2032,
+   "rights_basis": "Author died 1981 (वि.सं. 2038); Nepal's Copyright Act 2059 grants life + 50 years — protected until the end of 2031, public domain from 1 January 2032.",
+   "confidence": "high",
+   "role_note": "Poem 'अस्तित्वको रुदन' and essay 'नेपाली साहित्यमा प्रकृतिसित तादात्म्य', signed 'भिक्षु' / 'श्री भिक्षु'. Identity very likely: Bhawani Bhikshu was one of the writers who met at the editor's house (onlinekhabar 2022); no other Nepali writer of 1953 signing plain 'भिक्षु' was found.",
+   "conflicts": "Birth year: 1966 BS / 1909 AD (Nepali Wikipedia, LoC source note) or 1971 BS / 1914 AD (LoC heading, blog). The death date is not disputed.",
+   "evidence": [
+    {
+     "url": "https://ne.wikipedia.org/wiki/भवानी_भिक्षु",
+     "note": "\"भवानी भिक्षु (वि.सं.१९६६ जेठ २१ – २०३८ बैशाख ४ गते)\" (died 16 April 1981)."
+    },
+    {
+     "url": "https://id.loc.gov/authorities/names/n2012201954",
+     "note": "LoC authority: Bhikshu, Bhavānī, 1914-1981; source note \"b. 1909; d. 1981\"."
+    },
+    {
+     "url": "https://srrasta.blogspot.com/2008/06/blog-post_2588.html",
+     "note": "Blog \"नेपाली लेखकहरुको वैयक्तिक बिवरण\" (directory-style entries, names no source): \"निधन - वि. सं. २०३८, वैशाख ४ गते, काठमाडौ\"."
+    },
+    {
+     "url": "https://www.onlinekhabar.com/?p=1130900",
+     "note": "Lists भवानी भिक्षु among the writers photographed at the house of प्रगति editor बाँसकोटा."
+    }
+   ],
+   "found_by": [
+    "pragati-1-3-survey-2026-12"
+   ],
+   "checked_on": "2026-12-27"
+  },
+  {
+   "name": "श्यामदास वैष्णव",
+   "name_roman": "Shyamdas Vaishnav",
+   "alt_names": [
+    "श्यामदास",
+    "Shyam Das Baisnav"
+   ],
+   "birth_ad": 1924,
+   "birth_bs": 1981,
+   "death_ad": 2021,
+   "death_bs": 2078,
+   "status": "in-copyright",
+   "public_domain_from": 2072,
+   "rights_basis": "Author died 2021 (वि.सं. 2078); Nepal's Copyright Act 2059 grants life + 50 years — protected until the end of 2071, public domain from 1 January 2072.",
+   "confidence": "high",
+   "role_note": "Poem 'के काम !', signed only 'श्यामदास'. Identity probable (poet, Devkota's copyist, active in the same circle), not proven: no source was found that names this poem as his.",
+   "evidence": [
+    {
+     "url": "https://id.loc.gov/authorities/names/no2002081282",
+     "note": "LoC authority: \"born Vi. Saṃ. Sāuna 09, 1981 [July 23, 1924] ... passed away, Vi. Saṃ. Vaiśākha 03, 2078 [April 16, 2021]\" (from the book Gaṇeśakavi Śyāmadāsa Vaishṇava, 2024)."
+    },
+    {
+     "url": "https://thegorkhatimes.com/2021/04/17/poet-vaishnav-passes-away-at-97/",
+     "note": "Obituary, 17 April 2021, headline \"Poet Vaishnav passes away at 97\" (seen in search result only; the page itself could not be opened)."
+    },
+    {
+     "url": "https://ne.wikipedia.org/wiki/श्यामदास_वैष्णव",
+     "note": "Born 1981 BS; poetry collections; Devkota's assistant. No death date there."
+    }
+   ],
+   "found_by": [
+    "pragati-1-3-survey-2026-12"
+   ],
+   "checked_on": "2026-12-27"
+  },
+  {
+   "name": "वीरेन्द्र सुब्बा",
+   "name_roman": "Virendra Subba",
+   "alt_names": [
+    "वीरेन्द्र",
+    "बीरेन्द्र सुब्बा",
+    "Birendra Subba"
+   ],
+   "birth_ad": 1927,
+   "status": "unknown",
+   "confidence": "low",
+   "role_note": "Poem 'हे भाई ! म त आगोको हुँ बहँदो नदी'. The magazine's own page signs it '[वीरेन्द्र, दार्जीलिंग]', which points to the Darjeeling poet वीरेन्द्र सुब्बा; a biography says his progressive poems 'compare themselves to a river of fire'. Identity probable, not proven. NO DEATH DATE FOUND: treat as not allowed.",
+   "conflicts": "Phisṭā is dated 1978 by the blog and 1974 by the library catalogue, so activity after 1976 is not firmly shown.",
+   "evidence": [
+    {
+     "url": "https://learnwithme566e.blogspot.com/2021/04/biography-of-birendra-subba-nepali.html",
+     "note": "\"Birendra Subba was born on December 12, 1927 in Darjeeling\"; \"compare themselves to a river of fire\"; \"In 1978, two of his short plays, Fiesta and Tasbir, were published by Sajha Prakashan\". No death date. Weak source (blog)."
+    },
+    {
+     "url": "https://openlibrary.org/search?q=Virendra+Subba",
+     "note": "Catalogue: Mūla saḍakatira (1968), Phisṭā (1974)."
+    },
+    {
+     "url": "",
+     "note": "Magazine page 13: signature \"[वीरेन्द्र, दार्जीलिंग]\"."
+    }
+   ],
+   "found_by": [
+    "pragati-1-3-survey-2026-12"
+   ],
+   "checked_on": "2026-12-27"
+  },
+  {
+   "name": "माधवलाल कर्माचार्य",
+   "name_roman": "Madhavlal Karmacharya",
+   "alt_names": [
+    "M. L. Karmacharya"
+   ],
+   "status": "in-copyright",
+   "rights_basis": "Evidence of activity after 1976 (new books to 2004); in copyright.",
+   "confidence": "high",
+   "role_note": "Poems 'खरानीको थुप्रो' and review 'त्रिरत्न'. Identity certain: his own poetry collection of 2019 BS has the title 'खरानीको थुप्रो'. Death date not found; publishing long after 1976.",
+   "conflicts": "Birth: 1929 (LoC) or 10 Paush 1983 BS = December 1926 (blog).",
+   "evidence": [
+    {
+     "url": "https://id.loc.gov/authorities/names/n84102763",
+     "note": "LoC authority: Karmācārya, Mādhavalāla, 1929- (no death year)."
+    },
+    {
+     "url": "https://openlibrary.org/search?q=M%C4%81dhaval%C4%81la+Karm%C4%81c%C4%81rya",
+     "note": "New books in 1980, 1985, 1996, 1999, 2000, 2001, 2003 and 2004."
+    },
+    {
+     "url": "https://srrasta.blogspot.com/2008/06/blog-post_8337.html",
+     "note": "Blog \"नेपाली लेखकहरुको वैयक्तिक बिवरण\" (directory-style entries, names no source): born 10 Paush 1983 BS; \"खरानीको थुप्रो - कविता संग्रह - २०१९\"; no death date."
+    }
+   ],
+   "found_by": [
+    "pragati-1-3-survey-2026-12"
+   ],
+   "checked_on": "2026-12-27"
+  },
+  {
+   "name": "शरदकुमार 'अशांत'",
+   "name_roman": "Sharadkumar 'Ashant'",
+   "alt_names": [
+    "शरदकुमार 'अशान्त'"
+   ],
+   "status": "unknown",
+   "confidence": "low",
+   "role_note": "Story 'उसलाई हिस्टेरिया भयो'. Nothing found under this name in library authority files, Nepali Wikipedia, the writers' directory blog or web search. Lead only, NOT an identification: a शरदकुमार अमात्य co-founded the प्रगति पुस्तकालय in Kopundole in 2008 BS with the editor बाँसकोटा.",
+   "evidence": [
+    {
+     "url": "https://www.onlinekhabar.com/?p=1130900",
+     "note": "\"त्यो पुस्तकालयका संस्थापकहरु वासु रिसाल, शरदकुमार अमात्यका साथै नारायणप्रसाद बाँसकाेटा पनि थिए\" - does not connect him with the pen name."
+    }
+   ],
+   "found_by": [
+    "pragati-1-3-survey-2026-12"
+   ],
+   "checked_on": "2026-12-27"
+  },
+  {
+   "name": "जयनारायण गिरी",
+   "name_roman": "Jayanarayan Giri",
+   "alt_names": [
+    "Jaya Narayan Giri"
+   ],
+   "birth_ad": 1930,
+   "death_ad": 1982,
+   "status": "in-copyright",
+   "public_domain_from": 2033,
+   "rights_basis": "Author died 1982; protected until the end of 2032, public domain from 1 January 2033.",
+   "confidence": "medium",
+   "role_note": "Story 'बदलिएको जमाना'. Identity likely: the short-story writer of कसिङ्गर (2008 BS / 1951), one of the few known fiction writers of these very years; not checked whether this story is in his book. Physician.",
+   "evidence": [
+    {
+     "url": "https://id.loc.gov/authorities/names/no2003044261",
+     "note": "LoC authority: Girī, Jayanārāyaṇa, 1930-1982; from the 2003 edition of Kasiṅgara, cover p. 4: \"b. 1930; d. 1982; M.B.B.S.\" (medical degrees)."
+    },
+    {
+     "url": "https://ne.wikipedia.org/wiki/लघुकथा",
+     "note": "\"गिरीको 'कसिङ्गर' -२००८)\" among the first Nepali short-short-story books."
+    }
+   ],
+   "found_by": [
+    "pragati-1-3-survey-2026-12"
+   ],
+   "checked_on": "2026-12-27"
+  },
+  {
+   "name": "कृष्णप्रसाद चापागाईं",
+   "name_roman": "Krishnaprasad Chapagain",
+   "alt_names": [
+    "कृष्णप्रसाद चापागाई",
+    "कृष्णप्रसाद चापागाञी"
+   ],
+   "birth_ad": 1914,
+   "birth_bs": 1971,
+   "death_ad": 1978,
+   "death_bs": 2035,
+   "status": "in-copyright",
+   "public_domain_from": 2029,
+   "rights_basis": "Author died 1978 (वि.सं. 2035); Nepal's Copyright Act 2059 grants life + 50 years — protected until the end of 2028, public domain from 1 January 2029.",
+   "confidence": "medium",
+   "role_note": "Story 'बेसमझ'. Identity very likely: a story writer since 1997 BS with two story collections in 2008 BS. Only ONE source for the death, and it is only two years past the limit: worth a second source before a final 'no'.",
+   "evidence": [
+    {
+     "url": "https://srrasta.blogspot.com/2008/09/blog-post_5325.html",
+     "note": "Blog \"नेपाली लेखकहरुको वैयक्तिक बिवरण\" (directory-style entries, names no source): \"जन्म - वि.स. १९७१, भाद्र ... धादिङ, निधन - वि.स. २०३५, आश्विन, काठमाडौं\" (Sept-Oct 1978); \"टुक्राटुक्री-कथा संग्रह-वि.स. २००८\"."
+    }
+   ],
+   "found_by": [
+    "pragati-1-3-survey-2026-12"
+   ],
+   "checked_on": "2026-12-27"
+  },
+  {
+   "name": "केशवलाल कर्माचार्य",
+   "name_roman": "Keshavlal Karmacharya",
+   "death_ad": 1989,
+   "death_bs": 2046,
+   "status": "in-copyright",
+   "public_domain_from": 2040,
+   "rights_basis": "Author died 1989 (वि.सं. 2046); Nepal's Copyright Act 2059 grants life + 50 years — protected until the end of 2039, public domain from 1 January 2040.",
+   "confidence": "high",
+   "role_note": "Story 'महिलासंघको आम सभा'. Identity certain: his posthumous book is titled 'महिला सङ्घको आमसभा र अरू कथाहरू' (1992).",
+   "conflicts": "Birth: 1981 BS / 1924 (book cover, LoC) or Mangsir 1983 BS (blog). Death year agrees.",
+   "evidence": [
+    {
+     "url": "https://id.loc.gov/authorities/names/n89297558",
+     "note": "LoC authority: Karmācārya, Keśavalāla, 1924-1989; \"His Mahilā Saṅghako āmasabhā ra arū kathāharū, 1992 ... cover p. 4 (Vi. Saṃ. 1981-2046; B.A.)\"."
+    },
+    {
+     "url": "https://srrasta.blogspot.com/2008/09/blog-post_3048.html",
+     "note": "Blog \"नेपाली लेखकहरुको वैयक्तिक बिवरण\" (directory-style entries, names no source): \"निधन - वि.स. २०४६ भाद्र ११ गते, काठमाडौं\" (27 August 1989)."
+    }
+   ],
+   "found_by": [
+    "pragati-1-3-survey-2026-12"
+   ],
+   "checked_on": "2026-12-27"
+  },
+  {
+   "name": "बालचन्द्र शर्मा",
+   "name_roman": "Balchandra Sharma",
+   "alt_names": [
+    "बालचन्द्र शर्मा ढुङ्गाना",
+    "Bal Chandra Sharma"
+   ],
+   "birth_ad": 1919,
+   "birth_bs": 1976,
+   "death_ad": 1975,
+   "death_bs": 2032,
+   "status": "public-domain",
+   "public_domain_from": 2026,
+   "rights_basis": "Author died 1975 (वि.सं. २०३२); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2025 — public domain since 1 January 2026.",
+   "confidence": "high",
+   "role_note": "Criticism 'कवि व्यथितको काव्य साधना' (p. 54-). Identity near certain: historian, critic, politician; प्रगति 7 carried a portrait of him by Shankar Lamichhane as 'एम.ए., साहित्यरत्न, नेपाली राजनीतिक क्षेत्रका नेता, साहित्यिक तथा इतिहासकार'; he founded a party with केदारमान व्यथित, the subject of the essay, in 1952.",
+   "conflicts": "Day of death 6 or 7 Asar 2032 (20 or 21 June 1975) within one Wikipedia page; the year is not disputed.",
+   "evidence": [
+    {
+     "url": "https://ne.wikipedia.org/wiki/बालचन्द्र_शर्मा",
+     "note": "\"मृत्यु : वि.सं. २०३२ असार ७ ( जुन २१, १९७५ ) काठमाडौँ, नेपाल\"; further down the same page: \"वि.सं. २०३२ असार ६ (२० जुन १९७५) मा ५६ वर्षको उमेरमा हृदयघातबाट निधन\"."
+    },
+    {
+     "url": "https://id.loc.gov/authorities/names/n83183418",
+     "note": "LoC authority: Śarmā, Balacandra, 1919-1975; \"data from India (d. 1975)\", in a record made in 1983."
+    },
+    {
+     "url": "https://sahityaras.com/book/bimba-pratibimba/balchandra-sharma/",
+     "note": "Lamichhane's portrait from प्रगति ७ (in the archive as shankar_lamichhane/balachandra_sharma): identity of the magazine's contributor."
+    }
+   ],
+   "found_by": [
+    "pragati-1-3-survey-2026-12"
+   ],
+   "checked_on": "2026-12-27",
+   "archive_id": "balchandra_sharma"
+  },
+  {
+   "name": "चूडानाथ भट्टराय",
+   "name_roman": "Chudanath Bhattarai",
+   "alt_names": [
+    "चूडानाथ सर्वदर्शनाचार्य",
+    "चुडानाथ भट्टाराय सर्वदर्शनाचार्य",
+    "चूडानाथ भट्टराई"
+   ],
+   "birth_ad": 1918,
+   "birth_bs": 1975,
+   "status": "in-copyright",
+   "rights_basis": "Evidence of activity after 1976 (new books 1978-1984); in copyright.",
+   "confidence": "high",
+   "role_note": "Essay 'यति उपेक्षा किन ?', signed 'प्रो० चूडानाथ सर्वदर्शनाचार्य'. Identity certain: a book of his is catalogued under 'प्रो. चुडानाथ भट्टाराय सर्वदर्शनाचार्य'. Death date not found; publishing after 1976.",
+   "evidence": [
+    {
+     "url": "https://id.loc.gov/authorities/names/n81082057",
+     "note": "LoC authority: Bhattarai, Chudanath, b. 1918 (no death year)."
+    },
+    {
+     "url": "https://openlibrary.org/search?q=Chudanath+Bhattarai",
+     "note": "Books dated 1978 (Paśupati-pratyabhijñā), 1980, 1981 and 1984 (Tantra-sarvasva)."
+    },
+    {
+     "url": "https://srrasta.blogspot.com/2008/09/blog-post_8054.html",
+     "note": "Blog \"नेपाली लेखकहरुको वैयक्तिक बिवरण\" (directory-style entries, names no source): born Asar 1975 BS; \"शिक्षा सर्वदर्शनाचार्य\"; no death date."
+    },
+    {
+     "url": "https://dhamma.digital/books_writer/pro-chudanatha-bhatraya-sarvadarsanacharya/",
+     "note": "Author name with the title सर्वदर्शनाचार्य."
+    },
+    {
+     "url": "https://ne.wikipedia.org/wiki/ૐ",
+     "note": "Cites \"खप्तड स्वामी, सं. चूडानाथ भट्टराय, धर्मविज्ञान, सार संक्षेप, वि.सं.२०५१\"."
+    }
+   ],
+   "found_by": [
+    "pragati-1-3-survey-2026-12"
+   ],
+   "checked_on": "2026-12-27"
+  },
+  {
+   "name": "जनकलाल शर्मा",
+   "name_roman": "Janaklal Sharma",
+   "death_ad": 2000,
+   "death_bs": 2056,
+   "status": "in-copyright",
+   "public_domain_from": 2051,
+   "rights_basis": "Author died 2000 (वि.सं. 2056); Nepal's Copyright Act 2059 grants life + 50 years — protected until the end of 2050, public domain from 1 January 2051.",
+   "confidence": "high",
+   "role_note": "Essay 'कला' (p. 87). Identity very likely (essayist on art and culture, writing since 2008/9 BS).",
+   "conflicts": "Birth: 1978 BS or 1983 BS (Nepali Wikipedia explains the second as the school-register date).",
+   "evidence": [
+    {
+     "url": "https://ne.wikipedia.org/wiki/जनकलाल_शर्मा",
+     "note": "\"(वि.सं. १९८३-२०५६)\"; \"शर्माको वि.सं. २०५६ साल माघ १६ गते ... स्वर्गिय भए\" (30 January 2000)."
+    },
+    {
+     "url": "https://srrasta.blogspot.com/2008/09/blog-post_5639.html",
+     "note": "Blog \"नेपाली लेखकहरुको वैयक्तिक बिवरण\" (directory-style entries, names no source): books of 2036 and 2039 BS; first piece 2008/9 BS."
+    },
+    {
+     "url": "https://id.loc.gov/authorities/names/n82036101",
+     "note": "LoC authority: Sharma, Janak Lal, 1926- (death not recorded)."
+    }
+   ],
+   "found_by": [
+    "pragati-1-3-survey-2026-12"
+   ],
+   "checked_on": "2026-12-27"
+  },
+  {
+   "name": "देवेन्द्रराज उपाध्याय",
+   "name_roman": "Devendra Raj Upadhyay",
+   "alt_names": [
+    "देवेन्द्रराज",
+    "देवेन्द्रराज अर्जेल",
+    "Devendra Raj Upadhya"
+   ],
+   "birth_ad": 1926,
+   "birth_bs": 1983,
+   "status": "in-copyright",
+   "rights_basis": "Evidence of activity after 1976 (books of 1980, 1985, 1995); in copyright.",
+   "confidence": "medium",
+   "role_note": "Criticism 'प्रजातन्त्रोत्तर साहित्यमा तुलनात्मक अवनति', signed only 'देवेन्द्रराज'. Identity probable (writer, translator, editor of an essay collection सम्झना, later civil servant and diplomat), not proven. Death date not found; publishing after 1976.",
+   "evidence": [
+    {
+     "url": "https://id.loc.gov/authorities/names/n89267046",
+     "note": "LoC authority: Sabhyatāko dosān̐dhamā, 1995."
+    },
+    {
+     "url": "https://srrasta.blogspot.com/2008/06/blog-post_5431.html",
+     "note": "Blog \"नेपाली लेखकहरुको वैयक्तिक बिवरण\" (directory-style entries, names no source): \"साहित्यिक नाम - देवेन्द्रराज अर्जेल\", born Bhadra 1983 BS; गीता र प्रेरणा 2042 BS; translation of 1980; no death date."
+    },
+    {
+     "url": "https://sahityaras.com/book/bimba-pratibimba/bishweshworprasad-koirala/",
+     "note": "Lamichhane, प्रगति ५, names a critic of the magazine plainly as \"देवेन्द्रराज\"."
+    }
+   ],
+   "found_by": [
+    "pragati-1-3-survey-2026-12"
+   ],
+   "checked_on": "2026-12-27"
+  },
+  {
+   "name": "रत्नध्वज जोशी",
+   "name_roman": "Ratnadhwaj Joshi",
+   "alt_names": [
+    "Ratna Dhoj Joshi"
+   ],
+   "birth_ad": 1916,
+   "birth_bs": 1973,
+   "death_ad": 1987,
+   "status": "in-copyright",
+   "public_domain_from": 2038,
+   "rights_basis": "Author died 1987 (or 1989/90); protected until the end of 2037 at least, public domain from 1 January 2038 at the earliest.",
+   "confidence": "high",
+   "role_note": "Criticism 'दुइ प्रतिनिधि कवि'. Identity certain (leading critic of the period).",
+   "conflicts": "Death: 1987 (Nepālī lekhaka kośa through LoC) or 2046 BS = 1989/90 (blog). Both are after 1976.",
+   "evidence": [
+    {
+     "url": "https://id.loc.gov/authorities/names/n82043481",
+     "note": "LoC authority: Jośī, Ratnadhvaja, 1916-1987; \"Nepālī lekhaka kośa, 1999 (entry: Ratnadhvaja Jośī; b. 1916; d. 1987)\"."
+    },
+    {
+     "url": "https://srrasta.blogspot.com/2008/03/blog-post_5671.html",
+     "note": "Blog \"नेपाली लेखकहरुको वैयक्तिक बिवरण\" (directory-style entries, names no source): \"जन्मः वि.सं. १९७३, साउन ६ गते ... निधनः वि. सं. २०४६, ललितपुर\"."
+    }
+   ],
+   "found_by": [
+    "pragati-1-3-survey-2026-12"
+   ],
+   "checked_on": "2026-12-27"
+  },
+  {
+   "name": "ईश्वर बराल",
+   "name_roman": "Ishwar Baral",
+   "alt_names": [
+    "लीलानटेश्वर शर्मा बराल",
+    "L. S. Baral"
+   ],
+   "birth_ad": 1923,
+   "birth_bs": 1980,
+   "death_ad": 1997,
+   "death_bs": 2054,
+   "status": "in-copyright",
+   "public_domain_from": 2048,
+   "rights_basis": "Author died 1997 (वि.सं. 2054); Nepal's Copyright Act 2059 grants life + 50 years — protected until the end of 2047, public domain from 1 January 2048.",
+   "confidence": "high",
+   "role_note": "Review 'नेतृत्वको भोक'. Identity certain (critic; one of the writers around प्रगति).",
+   "evidence": [
+    {
+     "url": "https://ne.wikipedia.org/wiki/ईश्वर_बराल",
+     "note": "\"(विसं १९८० कार्तिक ९ – २०५४ कार्तिक २७)\"."
+    },
+    {
+     "url": "https://id.loc.gov/authorities/names/n83167312",
+     "note": "LoC authority: \"born in Bastipur village on October 25, 1923 ... died on November 12, 1997\"."
+    }
+   ],
+   "found_by": [
+    "pragati-1-3-survey-2026-12"
+   ],
+   "checked_on": "2026-12-27"
+  },
+  {
+   "name": "रामकृष्ण शर्मा",
+   "name_roman": "Ram Krishna Sharma",
+   "birth_ad": 1921,
+   "birth_bs": 1978,
+   "death_ad": 1986,
+   "death_bs": 2043,
+   "status": "in-copyright",
+   "public_domain_from": 2037,
+   "rights_basis": "Author died 1986 (वि.सं. 2043); Nepal's Copyright Act 2059 grants life + 50 years — protected until the end of 2036, public domain from 1 January 2037.",
+   "confidence": "high",
+   "role_note": "Review 'संझना'. Identity very likely: the critic of Kalimpong, later judge of the Calcutta High Court.",
+   "conflicts": "Birth 1921 (LoC n84122923, 1978 BS) or 1922 (Sahitya Akademi).",
+   "evidence": [
+    {
+     "url": "https://ne.wikipedia.org/wiki/रामकृष्ण_शर्मा",
+     "note": "\"रामकृष्ण शर्मा (१९७८-२०४३) कवि, समालोचक र निबन्धकार\"."
+    },
+    {
+     "url": "https://www.exoticindia.com/book/details/ram-krishna-sharma-makers-of-indian-literature-azh044",
+     "note": "Sahitya Akademi monograph: \"Ram Krishna Sharma (1922-1986) ... Rama Krishna Sharma, one of the foremost Nepali critics\"."
+    },
+    {
+     "url": "https://srrasta.blogspot.com/2008/03/blog-post_3306.html",
+     "note": "Blog \"नेपाली लेखकहरुको वैयक्तिक बिवरण\" (directory-style entries, names no source): \"निधन इ. १९८६ अप्रिल १५, कालिम्पोङ\" (other details of that entry look mixed with another person)."
+    },
+    {
+     "url": "https://id.loc.gov/authorities/names/n84122923",
+     "note": "LoC authority: Śarmā, Rāmakr̥shṇa, 1921- (author of Eka bisāuni, 1981)."
+    }
+   ],
+   "found_by": [
+    "pragati-1-3-survey-2026-12"
+   ],
+   "checked_on": "2026-12-27"
+  },
+  {
+   "name": "नारायणप्रसाद बाँसकोटा",
+   "name_roman": "Narayan Prasad Banskota",
+   "alt_names": [
+    "नारायण बाँसकोटा"
+   ],
+   "birth_bs": 1979,
+   "death_ad": 1996,
+   "death_bs": 2053,
+   "status": "in-copyright",
+   "public_domain_from": 2047,
+   "rights_basis": "Author died 1996 (वि.सं. 2053); Nepal's Copyright Act 2059 grants life + 50 years — protected until the end of 2046, public domain from 1 January 2047.",
+   "confidence": "high",
+   "role_note": "Editor of all 16 issues of प्रगति, author of its editorials (here 'साहित्य प्रचार होइन') and translator. Identity certain. His son Kamal Banskota co-edited प्रगति र नारायणप्रसाद बाँसकोटा (2022), which reprints covers, contents lists and editorials of all 16 issues.",
+   "evidence": [
+    {
+     "url": "https://www.onlinekhabar.com/?p=1130900",
+     "note": "\"जन्म १९७९ साल पौष शुक्ल चतुर्दशी\"; \"२०५३ साल भदौ ६ गते धरतीबाट चुँडेर लग्यो\" (22 August 1996); his Gita translation came out \"देहान्तको चार वर्षपछि २०५७ सालमा\"."
+    },
+    {
+     "url": "https://id.loc.gov/authorities/names/n2023243867",
+     "note": "LoC authority: editor of \"Pragati\" (no dates)."
+    }
+   ],
+   "found_by": [
+    "pragati-1-3-survey-2026-12"
+   ],
+   "checked_on": "2026-12-27"
+  },
+  {
+   "name": "शङ्कर कोइराला",
+   "name_roman": "Shankar Koirala",
+   "alt_names": [
+    "शङ्करप्रसाद कोइराला",
+    "Shankar Prasad Koirala"
+   ],
+   "birth_bs": 1987,
+   "status": "in-copyright",
+   "rights_basis": "Evidence of activity after 1976 (books to 1994); in copyright.",
+   "confidence": "high",
+   "role_note": "NOT a signed contributor of प्रगति ३. Recorded because he is the only other story writer called 'शङ्करप्रसाद' in those years: if the story 'सिंगारदान' were his, it would be in copyright. Death date not found; published until 1994 at least.",
+   "conflicts": "Birth: 1932 (LoC) or Kartik 1987 BS = 1930 (blog).",
+   "evidence": [
+    {
+     "url": "https://id.loc.gov/authorities/names/n81139624",
+     "note": "LoC authority: Koirala, Shankar, 1932-, also \"Koirala, Shankar Prasad\"."
+    },
+    {
+     "url": "https://srrasta.blogspot.com/2008/01/blog-post_4117.html",
+     "note": "Blog \"नेपाली लेखकहरुको वैयक्तिक बिवरण\" (directory-style entries, names no source): born Kartik 1987 BS, Dumja; novels and stories to 2041 BS; no death date."
+    },
+    {
+     "url": "https://openlibrary.org/authors/OL11408A/Shankar_Koirala",
+     "note": "Books of 1986, 1987, 1992 and 1994."
+    },
+    {
+     "url": "https://sahityaras.com/book/bimba-pratibimba/hridayachandrasingh-pradhan/",
+     "note": "प्रगति ८: \"दुवै, शङ्करप्रसाद कोइराला तथा शङ्करप्रसाद लामिछाने ।\""
+    }
+   ],
+   "found_by": [
+    "pragati-1-3-survey-2026-12"
+   ],
+   "checked_on": "2026-12-27"
   }
  ]
 }

@@ -60,6 +60,7 @@ AUTHORS = {
     "sundarananda_banda": ("सुन्दरानन्द बाँडा", "Sundarananda Banda", "c. 1783–after 1834"),
     "haridas": ("कवि हरिदास", "Kavi Haridas", "born c. 1843–1853"),
     "pahalman_singh_swar": ("पहलमानसिंह स्वाँर", "Pahalman Singh Swar", "1878–1934"),
+    "balchandra_sharma": ("बालचन्द्र शर्मा", "Balchandra Sharma", "1919–1975"),
     "agyat": ("अज्ञात", "Anonymous", ""),
 }
 
@@ -87,6 +88,7 @@ AUTHOR_GROUPS = {
     "sundarananda_banda": "heritage",
     "haridas": "heritage",
     "pahalman_singh_swar": "heritage",
+    "balchandra_sharma": "heritage",
     "agyat": "heritage",
 }
 
@@ -135,6 +137,7 @@ AUTHOR_SHORT = {
     "tarini_prasad_koirala": "कोइराला",
     "shambhuprasad_dhungyal": "ढुंग्याल",
     "pahalman_singh_swar": "पहलमान",
+    "balchandra_sharma": "बालचन्द्र",
     "sundarananda_banda": "सुन्दरानन्द",
     "gyandil_das": "ज्ञानदिल",
     "haridas": "हरिदास",

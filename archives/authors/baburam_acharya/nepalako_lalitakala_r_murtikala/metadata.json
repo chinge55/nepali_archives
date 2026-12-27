@@ -1,0 +1,49 @@
+{
+  "id": "nepalako_lalitakala_r_murtikala",
+  "title": "नेपालको ललितकला र मूर्तिकला",
+  "title_roman": "Nepalako Lalitakala ra Murtikala",
+  "subtitle": null,
+  "author": {
+    "id": "baburam_acharya",
+    "name": "बाबुराम आचार्य",
+    "name_roman": "Baburam Acharya"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha"
+  ],
+  "first_published": {
+    "bs": 2010,
+    "ad": 1953
+  },
+  "edition": null,
+  "publisher": "प्रगति (सम्पादक नारायण बाँसकोटा)",
+  "description": "Printed in the magazine प्रगति, year 1, no. 3 (भाद्र–आश्विन, वि.सं. २०१०), pp. ४५–५३. Transcribed from the page scan by two readers working apart, compared with each other and with two OCR readings; every difference was settled on the enlarged print. Period spellings and printer's slips are kept as printed.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1972; Nepal's Copyright Act 2059 grants life + 50 years."
+  },
+  "source": {
+    "name": "प्रगति, वर्ष १, अङ्क ३ (भाद्र–आश्विन २०१०), पृ. ४५–५३ — Tribhuvan University Central Library digital copy",
+    "url": "https://elibrary.tucl.edu.np/items/f1eb1828-4438-423d-a39c-691196dd4a56",
+    "pdf": "nepalako_lalitakala_r_murtikala.pdf",
+    "html": null
+  },
+  "pages": 9,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": "nepalako_lalitakala_r_murtikala.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-27",
+  "updated": "2026-12-27",
+  "summary": "काठमाडौँ उपत्यकामा पाइएका पत्थर र धातुका मूर्तिलाई प्राचीन, मध्यकालीन र अर्वाचीन कालमा बाँडेर मूर्तिकलाको उत्कर्ष र ह्रास केलाउने लेख। सुन्दर मूर्ति चोरिएर विदेश जाँदै गरेको कुरा पनि लेखकले उठाएका छन्।"
+}

@@ -256,6 +256,29 @@ Description and years:
 - <https://www.nepjol.info/index.php/nmies/article/download/85894/65371/246111>
 - <https://www.gorkhapatraonline.com/news/102150>
 
+## balchandra_sharma
+
+No drawing yet: the page shows the default one.
+
+Description and years:
+- <https://www.thahakhabar.com/detail/78689>
+- <https://ne.wikipedia.org/wiki/बालचन्द्र_शर्मा>
+- <https://nai.com.np/बाँचेका-मान्छे/बालचन्द्र-शर्मा-bal-chandra-sharma/>
+- <https://id.loc.gov/authorities/names/n83183418>
+- <https://kathmandupost.com/columns/2024/07/04/researching-early-twentieth-century-lives>
+- <https://sahityaras.com/book/bimba-pratibimba/balchandra-sharma/>
+- <https://archive.org/details/gfol-nepalko-aitihasik-roop-rekha-by-balchandra-sharma->
+- <https://deshsanchar.com/2024/07/13/936910/>
+- <https://openlibrary.org/authors/OL7367A>
+- <https://archive.org/details/adrd-nepali-shabda-kosh-editor-bal-chandra-sharma-langu>
+- <https://nepjol.info/index.php/nc/article/view/54127>
+- <https://thehimalayantimes.com/ampArticle/5679>
+- <https://english.nepalnews.com/s/issues/political-patronage-and-interference-erode-nepal-academys-research-mission-and-institutional-dignity/>
+- <https://ne.wikipedia.org/wiki/टङ्कप्रसाद_आचार्य_मन्त्रिपरिषद्>
+- <https://en.wikipedia.org/wiki/List_of_ambassadors_of_Nepal_to_Russia>
+
+His year of death is 2032 BS (1975) in all sources but one, which had 2033 (1976). The day differs (असार ६ or ७), so only the month is given.
+
 ## shilaj_baral
 
 Description: from this archive's own records of the works.

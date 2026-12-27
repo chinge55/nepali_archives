@@ -1,0 +1,50 @@
+{
+  "id": "lakshmiprasad_debakota",
+  "title": "लक्ष्मीप्रसाद देवकोटा",
+  "title_roman": "Lakshmiprasad Debakota",
+  "subtitle": null,
+  "author": {
+    "id": "hriday_chandra_sinh_pradhan",
+    "name": "हृदयचन्द्रसिंह प्रधान",
+    "name_roman": "Hridaya Chandra Singh Pradhan"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "samalochana"
+  ],
+  "first_published": {
+    "bs": 2010,
+    "ad": 1953
+  },
+  "edition": null,
+  "publisher": "प्रगति (सम्पादक नारायण बाँसकोटा)",
+  "description": "Printed in the magazine प्रगति, year 1, no. 3 (भाद्र–आश्विन, वि.सं. २०१०), pp. १२९–१४३. Transcribed from the page scan by two readers working apart, compared with each other and with two OCR readings; every difference was settled on the enlarged print. Period spellings and printer's slips are kept as printed. The page prints the author's name as हृदयचन्द्रसिंह; the poems by Devkota are quoted as this magazine prints them.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1960; long in the public domain (Nepal's Copyright Act 2059: life + 50 years)."
+  },
+  "source": {
+    "name": "प्रगति, वर्ष १, अङ्क ३ (भाद्र–आश्विन २०१०), पृ. १२९–१४३ — Tribhuvan University Central Library digital copy",
+    "url": "https://elibrary.tucl.edu.np/items/f1eb1828-4438-423d-a39c-691196dd4a56",
+    "pdf": "lakshmiprasad_debakota.pdf",
+    "html": null
+  },
+  "pages": 15,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": "lakshmiprasad_debakota.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-27",
+  "updated": "2026-12-27",
+  "summary": "देवकोटाको जीवनकालमै लेखिएको समालोचना। ‘मुनामदन’, ‘गरीब’, ‘यात्री’, ‘वीरता’ र ‘वन’ जस्ता रचनाका पङ्क्ति उद्धृत गर्दै लेखकले कविको कल्पना, गति र सङ्गीतबारे आफ्नो विचार राखेका छन्।"
+}
