@@ -34,6 +34,7 @@ class AssetBundle:
     archive_css: str
     catalogue_css: str
     search_js: str
+    near_js: str
     typing_version: str
     ui_js: str
     type_css: str
@@ -54,7 +55,9 @@ class AssetBundle:
             f.read_text(encoding="utf-8") for f in sorted((root / "assets" / "type").glob("*"))
             if f.suffix in {".js", ".json"} and f.name != "package.json"
         ))
+        near_js = read("near.js")
         search_js = read("search.js").replace("__TYPE_VERSION__", typing_version).replace(
+            "__NEAR_VERSION__", asset_version(near_js)).replace(
             "__GENRE_MAP__",
             json.dumps(
                 {genre: labels[0] for genre, labels in GENRE.items()},
@@ -67,6 +70,7 @@ class AssetBundle:
             archive_css=read("archive.css"),
             catalogue_css=read("catalogue.css"),
             search_js=search_js,
+            near_js=near_js,
             typing_version=typing_version,
             ui_js=read("ui.js"),
             type_css=read("type.css"),
@@ -116,7 +120,7 @@ def install_common_assets(context: BuildContext, assets: AssetBundle) -> None:
     for name, content in [
         ("style.css", css), ("archive.css", assets.archive_css),
         ("catalogue.css", assets.catalogue_css),
-        ("search.js", assets.search_js), ("ui.js", assets.ui_js),
+        ("search.js", assets.search_js), ("near.js", assets.near_js), ("ui.js", assets.ui_js),
     ]:
         (site / name).write_text(without_comments(name, content), encoding="utf-8")
     if context.reader_assistance:

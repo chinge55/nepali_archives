@@ -20,6 +20,7 @@ from .pages.patro import write_patro_page
 from .pages.prosody import write_prosody_pages
 from .pages.type_tool import write_type_page
 from .pages.works import write_work_pages
+from .lines import write_line_index
 from .search import write_search_data
 from .seo import write_sitemaps
 
@@ -56,6 +57,7 @@ def build(
         normalize_key=normalize_key,
         translit_word_keys=translit_word_keys,
     )
+    write_line_index(context)
     write_catalogue_pages(context, page, assets, catalogue)
     write_authors_page(context, page, assets, catalogue)
     write_author_pages(context, page, assets, catalogue)

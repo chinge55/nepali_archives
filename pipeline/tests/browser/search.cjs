@@ -95,6 +95,46 @@ const muna = '/authors/devkota/munamadan/';
     assert.equal(await p.$eval('#ft', el => el.textContent), '');
     assert.equal(await p.$eval('#results', el => el.textContent), '');
   });
+  const spelled = '/authors/motiram_bhatta/yi_sanai_umeradekhi/', large = [];
+  const watch = p => p.on('request', r => { if (r.url().includes('/pagefind/')) large.push(r.url()); });
+  await test('a line is found in another spelling, without the large index', async p => {
+    for (const line of ['इ सानै उमेर् देखि मन् हर्न लागे', 'यी सानै उमेरदेखि मन हर्न लागे', 'यि सानै उमेर्\u200cदेखि मन् हर्न लागे']) {
+      await search(p, line);
+      assert.equal(await first(p), spelled, line);
+      assert.equal(await p.$eval('.ftlink mark', el => el.textContent), 'यि सानै उमेर्\u200cदेखि मन् हर्न लागे', 'the print is quoted as it stands');
+      assert.equal(await p.$eval('#ft', el => el.textContent.includes('भेटिएन')), false);
+    }
+    await p.waitForSelector('#results a');
+    assert.equal(await p.$eval('#results a', el => new URL(el.href).pathname), spelled, 'its first words are its title');
+    assert.deepEqual(large, []);
+  }, watch);
+  await test('the reader is told when it is only the closest line, or nothing', async p => {
+    await search(p, 'कुन मन्दिरमा जान्छौ साथी');
+    assert.equal(await first(p), '/authors/devkota/yatri/');
+    assert.match(await p.$eval('#ft .ftmsg', el => el.textContent), /ठ्याक्कै यही हरफ भेटिएन/);
+    await search(p, 'विश्वकप फुटबलमा अर्जेन्टिना विजयी');
+    assert.equal(await p.$$eval('.ftlink', es => es.length), 0);
+  });
+  await test('without the small index the large one still answers', async p => {
+    await search(p, 'साग र सिस्नु'); assert.equal(await first(p), muna);
+  }, async p => {
+    await p.setRequestInterception(true);
+    p.on('request', r => r.url().includes('/khoj/') ? r.abort() : r.continue());
+  });
+  await test('a scoped line stays inside its scope', async p => {
+    await search(p, 'इ सानै उमेर् देखि मन् हर्न लागे');
+    assert.equal((await p.$$eval('.ftlink', es => es.map(e => new URL(e.href).pathname))).includes(spelled), false);
+  }, null, 'authors/devkota/');
+  await test('lines as readers write them: exact, own spelling, another copy, a word wrong', async p => {
+    const rows = fs.readFileSync(path.join(__dirname, 'search-lines.tsv'), 'utf8').trim().split('\n').map(l => l.split('\t'));
+    const missed = [];
+    for (const [kind, line, target] of rows) {
+      await search(p, line);
+      const links = await p.$$eval('.ftlink', es => es.slice(0, 3).map(e => new URL(e.href).pathname));
+      if (!links.some(l => l.startsWith(target))) missed.push(`${kind}: ${line}`);
+    }
+    assert.ok(missed.length <= 3, missed.join('\n'));
+  });
   let held;
   async function heldRequest() {
     for (let n = 0; n < 1500; n++) { if (held) return; await pause(20); }

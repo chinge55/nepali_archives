@@ -141,6 +141,8 @@ def audit_readers(site, sources=None):
     documents, chapters, redirects, closed_pages = {}, {}, [], set()
     fingerprints = defaultdict(list)
     reader_count = 0
+    lines = site / 'khoj/pages.json'
+    searched = set(json.loads(lines.read_text(encoding='utf-8'))['pages']) if lines.exists() else set()
     for path in sorted((site / 'authors').rglob('index.html')):
         rel = path.relative_to(site).as_posix()
         parts = path.relative_to(site).parts
@@ -155,6 +157,8 @@ def audit_readers(site, sources=None):
         page = path.read_text(encoding='utf-8')
         if head.adults_only:
             errors += [f'{rel}: {problem}' for problem in audit_adult_page(path, page, head, is_chapter)]
+            if path.parent.relative_to(site / 'authors').as_posix() + '/' in searched:
+                errors.append(f'{rel}: work for adults must stay out of the search for lines')
             # What the reader sees after the question gets the same checks as any other work.
             if path.with_name(SEALED).exists():
                 page = page.replace(f'data-sealed="{SEALED}">', 'data-pagefind-body>' + unseal(path.with_name(SEALED)))

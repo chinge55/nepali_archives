@@ -249,12 +249,17 @@
    var text=data.content||'',m=pattern.exec(text);
    var d=Object.assign({},data);d.phrase='';
    if(!m)return d;
-   var start=m.index+m[0].length-m[1].length,end=start+m[1].length;
+   var start=m.index+m[0].length-m[1].length;
+   return cite(d,text,start,start+m[1].length);
+ }
+ // Show the words of the print with a little of what stands around them.
+ function cite(d,text,start,end){
+   var phrase=text.slice(start,end);
    var left=Math.max(0,start-90),right=Math.min(text.length,end+140);
    if(left)while(left<start&&!/\s/.test(text.charAt(left)))left++;
    if(right<text.length)while(right<text.length&&!/\s/.test(text.charAt(right)))right++;
-   d.phrase=m[1];
-   d.excerpt=(left?'… ':'')+escapeHtml(text.slice(left,start))+'<mark>'+escapeHtml(m[1])+'</mark>'+escapeHtml(text.slice(end,right))+(right<text.length?' …':'');
+   d.phrase=phrase;
+   d.excerpt=(left?'… ':'')+escapeHtml(text.slice(left,start))+'<mark>'+escapeHtml(phrase)+'</mark>'+escapeHtml(text.slice(end,right))+(right<text.length?' …':'');
    return d;
  }
  var ftSeq=0;
@@ -272,7 +277,7 @@
    const pattern=phrasePattern(groups);
    return Promise.all(merged.slice(0,40).map(r=>r.data().then(d=>phraseResult(d,pattern))));
  }
- function titles(qn,qraw,my,pattern,prediction){
+ function titles(qn,qraw,my,pattern,prediction,like){
    if(SCOPE){domFilter(qn,qraw,pattern);return;}
    load(function(){
      if(my!==ftSeq)return;
@@ -283,11 +288,31 @@
        // a literal title (100) or author (94). Other readings beat typos.
        if(w.t===prediction)sc=Math.max(sc,93);
        else if(pattern&&pattern.test(w.t))sc=Math.max(sc,70);
+       if(like)sc=Math.max(sc,96*like(w.t));
        if(sc>0)hit.push([sc,w]);
      }
      hit.sort((a,b)=>b[0]-a[0]);
      renderWorks(hit.map(x=>x[1]));
    }).catch(function(){if(my===ftSeq)H.textContent='शीर्षक लोड भएन — फेरि खोज्नुहोस्।';});
+ }
+ // A line of a poem, in whatever spelling it is remembered (near.js). It needs a small part of what
+ // the large index loads, so a line in Nepali letters is looked up here alone. null: not available.
+ let nearPromise;
+ function nearLines(){
+   return nearPromise||=import(new URL(BASE+'near.js?v=__NEAR_VERSION__',location.href).href)
+     .catch(()=>{nearPromise=null;return null;});
+ }
+ function scopePaths(){
+   if(!SCOPE)return null;
+   return [...document.querySelectorAll('.lists .works li a.row-link')].map(a=>new URL(a.href).pathname.split('/authors/')[1]).filter(Boolean);
+ }
+ async function closestLines(groups,qn,qraw,my){
+   const m=await nearLines();
+   if(!m||my!==ftSeq)return null;
+   const forms=groups.slice(0,14).map(g=>g.slice(0,3)),line=forms.map(g=>g[0]).join(' ');
+   titles(qn,qraw,my,null,null,t=>m.titleLike(line,t));
+   const found=await m.find(line,{forms,within:scopePaths(),alive:()=>my===ftSeq}).catch(()=>null);
+   return found&&found.map(d=>Object.assign(cite({url:d.url,meta:{title:d.title}},d.text,d.start,d.end),{like:d.like}));
  }
  // The typing download is optional. A stalled import must not block a
  // no-match response indefinitely, and a later search can reuse the download.
@@ -305,6 +330,7 @@
    const assets=await optionalAssets(typing);
    if(!assets||my!==ftSeq)return [];
    const extended=expand(tokens,groups,assets);
+   groups.reading=extended;
    titles(qn,qraw,my,phrasePattern(extended),extended.map(g=>g[0]).join(' '));
    if(exact.length>=10||(exact.length&&tokens.length>1))return [];
    const extra=combinations(extended,24).filter(q=>!queries.includes(q)).slice(0,12);
@@ -323,6 +349,12 @@
    const typing=enhance?typingAssets():null;
    FT.setAttribute('aria-busy','true');
    try{
+     const nepali=!quoted&&tokens.length>0&&tokens.every(t=>isDev(t.word)),typed=tokens.map(t=>[t.word]);
+     if(nepali&&tokens.length>1){
+       const found=await closestLines(typed,qn,qraw,my);
+       if(my!==ftSeq)return;
+       if(found){renderFT(found.slice(0,10),found[0]);return;}
+     }
      const [pf,groups]=await Promise.all([pagefind(),Promise.all(tokens.map(archiveGroup))]);
      if(my!==ftSeq)return;
      if(!pf)throw new Error('Full-text index unavailable');
@@ -332,15 +364,21 @@
      const exact=pages.filter(d=>d.phrase);
      const other=quoted?[]:pages.filter(d=>!d.phrase);
      const original=exact.concat(other).slice(0,10);
-     if(original.length||!typing)renderFT(original);
-     if(!typing)return;
+     const seek=!exact.length&&!quoted;             // the closest lines may still come
+     if(original.length||!typing&&!seek)renderFT(original);
 
      // The optional model or extra searches can fail independently.
-     const verified=await supplement({pf,typing,tokens,groups,queries,exact,qn,qraw,my}).catch(()=>[]);
+     const verified=typing?await supplement({pf,typing,tokens,groups,queries,exact,qn,qraw,my}).catch(()=>[]):[];
+     if(my!==ftSeq)return;
+     const reading=groups.reading||groups;
+     let near=[];
+     // One word: the same word in the other spellings of the print comes after its own.
+     if(nepali&&exact.length<10)near=(await closestLines(typed,qn,qraw,my)||[]).filter(d=>d.like===1&&!exact.some(e=>e.url===d.url));
+     else if(seek&&!typed.every(([w])=>isDev(w))&&!verified.length&&reading.every(g=>g.length))near=await closestLines(reading,qn,qraw,my)||[];
      if(my!==ftSeq||FT.contains(document.activeElement))return;
-     if(verified.length||!original.length){
-       const urls=new Set(verified.map(d=>d.url));
-       renderFT(exact.concat(verified,other.filter(d=>!urls.has(d.url))).slice(0,10));
+     if(verified.length||near.length||!exact.length){
+       const more=verified.concat(near),urls=new Set(more.map(d=>d.url));
+       renderFT(exact.concat(more,other.filter(d=>!urls.has(d.url))).slice(0,10),!exact.length&&near[0]);
      }
    }catch{
      if(my!==ftSeq)return;
@@ -365,9 +403,10 @@
    var qp=ks.map(function(t){return 'pagefind-highlight='+encodeURIComponent(t);}).join('&');
    return url+(url.indexOf('?')<0?'?':'&')+qp;
  }
- function renderFT(ds){
+ // near: the first of the closest lines; the reader is told when it is not the line that was typed.
+ function renderFT(ds,near){
    if(!ds||!ds.length){FT.innerHTML='<p class=ftmsg>पाठभित्र केही फेला परेन।</p>';return;}
-   var h='<h2 class=fthead>पाठभित्र खोजी</h2><ul class=ftlist>';
+   var h='<h2 class=fthead>पाठभित्र खोजी</h2>'+(near&&near.like<1?'<p class=ftmsg>ठ्याक्कै यही हरफ भेटिएन। '+(near.like?'सबैभन्दा नजिकका यी हुन्:':'यी पाठमा यसका शब्द छन्:')+'</p>':'')+'<ul class=ftlist>';
    ds.forEach(function(d){
      var t=(d.meta&&d.meta.title)||d.url;
      h+='<li><a class=ftlink href="'+escapeHtml(d.phrase?d.url+(d.url.indexOf('?')<0?'?':'&')+'pagefind-highlight='+encodeURIComponent(d.phrase):hlUrl(d.url,d.excerpt))+'"><span class=fttitle>'+escapeHtml(t)+'</span><p class=ex>'+d.excerpt+'</p></a></li>';

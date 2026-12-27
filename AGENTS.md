@@ -101,6 +101,13 @@ author dir == `author.id`; `text.txt` non-empty in its `script` (Devanagari, or 
   part there, never on one page alone; the design is described in `DESIGN.md`. A place to enter is
   a tile, a work to read is a row. The works and books the home page suggests are `HOME_WORKS` and
   `HOME_BOOKS` in `config.py`.
+- **Search** (`assets/site/search.js`, `near.js`; `pipeline/sitegen/lines.py`): old poems are spelled differently from
+  book to book and site to site, so a line in Nepali letters is found in whatever spelling it is typed. Words are folded
+  (ह्रस्व/दीर्घ, ब/व, श/ष/स, हलन्त, इ/यि) for comparing only; texts and quotations always show the print. The build writes
+  a small index, `khoj/`, in pieces of some 12 KB; such a search never loads the large Pagefind index, which serves
+  single words, quoted searches and Roman typing. When a result is not the line that was typed, the page says so. The
+  folding stands in `lines.py` and `near.js` alike and a test compares them. `search.cjs` tries 60 real lines
+  (`search-lines.tsv`); figures are in `pipeline/tests/browser/search-benchmark.md`.
 - **Collections** (published anthologies, e.g. सुनको बिहान, लक्ष्मी निबन्ध सङ्ग्रह)
   are NOT made into a work — each member is a standalone work whose description names
   the collection. Don't duplicate a work already in the archive; add the collection

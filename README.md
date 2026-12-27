@@ -164,7 +164,8 @@ self-hosted (subset) Noto Serif Devanagari, dark/light toggle, and it browses wi
 (`sundari` ≡ `सुन्दरी`, via a build-time roman→Devanagari bridge), including mixed-script
 queries. Search preserves Nepali vowel signs, considers alternate Romanized spellings,
 and ranks matching phrases before scattered words. Double quotes limit full-text results
-to adjacent words. Highlighted excerpts deep-link to the matching passage. A build-time
+to adjacent words. A line in Nepali letters is found in other spellings too, through a small
+index of its own, so that it opens quickly on a slow connection. Highlighted excerpts deep-link to the matching passage. A build-time
 **stats page** (`/stats/`, "अभिलेख एक नजरमा") shows corpus graphs, a word cloud, and per-author signature words. The site is git-ignored and
 rebuilt by CI — `--archive-base <url>` makes downloads point at an external store instead of
 bundling them.

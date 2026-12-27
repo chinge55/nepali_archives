@@ -1,6 +1,30 @@
+# Lines in Nepali letters
+
+A search in Nepali letters used to need every word exactly as the archive prints it. Old poems are spelled differently
+in every book and on every site, so a line copied from elsewhere, or typed from memory, was usually not found. Since
+December 2026 `near.js` looks such a line up in a small index of folded words (`pipeline/sitegen/lines.py`), opens the
+likeliest pages and compares the whole line with the print by edit distance.
+
+The questions are lines of the archive in four forms: as printed; with one to three changes a reader makes (vowel
+length, ब/व, श/स, a dropped हलन्त, को or मा written apart); as they stood in an earlier copy taken from another site,
+where that differs; and with one word missing, added or replaced. Titles were changed in the same way. Ranking was tuned
+on one half of the works; the figures are from the other half. "Before" is from the first half, which was the only one
+measured with the old search.
+
+| Right work among the first three | Before | Now |
+| --- | ---: | ---: |
+| Line as printed | 97% | 100% |
+| Reader's own spelling | 14% | 100% |
+| Copied from another site | 29% | 100% |
+| One word wrong | 59% | 97% |
+| Title in another spelling | 83% | 97% |
+
+A first search on 3G (200 KB/s, 300 ms, a processor four times slower) loaded 1.9 to 3.2 MB in 11 to 18 seconds; it now
+loads 0.3 to 0.8 MB in 4 to 7 seconds, including the title list. These are constructed questions, not live traffic.
+
 # Roman passage search
 
-Archive search uses the typing engine to propose readings of Roman words. The search box keeps what the reader typed. Devanagari and number tokens stay literal. A search for `jarur sathi ma pagal` still finds the printed **जरूर साथी म पागल**, even when the typing editor prefers different spellings. A search for `jhan aago vayo` can now find **झन् आगो भयो**.
+Archive search uses the typing engine to propose readings of Roman words. The search box keeps what the reader typed. In such a query, Devanagari and number tokens stay literal. A search for `jarur sathi ma pagal` still finds the printed **जरूर साथी म पागल**, even when the typing editor prefers different spellings. A search for `jhan aago vayo` can now find **झन् आगो भयो**.
 
 The title list still responds immediately. After the search debounce, eligible Roman queries load the same versioned assets as the two editors. Exact Roman titles and authors take precedence over generated titles. The dictionary and Pagefind run independently of the typing engine, so the first archive results are available even if that download stalls.
 
