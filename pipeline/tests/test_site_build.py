@@ -505,8 +505,14 @@ class FullBuildTests(unittest.TestCase):
         self.assertNotIn('class="work-intro"', author_browse)
         self.assertNotIn('मूल पृष्ठ स्क्यान उपलब्ध', author_browse)
         self.assertIn('PDF उपलब्ध', author_browse)
-        for row in search["works"]:
-            self.assertTrue(row['d'])
+        # The descriptions stand apart from the titles, in the same order.
+        notes = [note for number in range(-(-len(search["works"]) // search["per"]))
+                 for note in json.loads((context.site / f"search-notes/{search['notes']}/{number}.json").read_text(encoding="utf-8"))]
+        self.assertEqual(len(notes), len(search["works"]))
+        for row, note in zip(search["works"], notes):
+            self.assertTrue(note)
+            self.assertNotIn("d", row)
+            self.assertTrue(0 < row["n"] <= len(note))
         self.assertEqual(find_broken_links(context.site), [])
 
     def test_structured_license_follows_the_recorded_rights_status(self):
@@ -635,7 +641,8 @@ class FullBuildTests(unittest.TestCase):
             self.assertNotIn('class="report"', html)
         self.assertFalse((parent / "text.txt").exists() or (parent / "reader.epub").exists())
         self.assertNotIn("long_work", (context.site / "sitemap.txt").read_text())
-        for page in ("index.html", "authors/test_author/index.html", "search-index.json"):    # no list points at it
+        for page in ("index.html", "authors/test_author/index.html", "search-index.json",    # no list points at it
+                     *(p.relative_to(context.site) for p in (context.site / "search-notes").rglob("*.json"))):
             self.assertNotIn("१८", (context.site / page).read_text(encoding="utf-8"), page)
         self.assertEqual(audit_site(context.site)[0], [])
         self.assertEqual(audit_readers(context.site, context.archives)[0], [])
@@ -686,7 +693,8 @@ class FullBuildTests(unittest.TestCase):
         self.assertTrue(before < question < after)
         self.assertNotIn("noindex", page)
         self.assertIn('data-pagefind-ignore="all"', page)
-        for quiet in (output / "index.html", output / "1/index.html", output.parent / "index.html", context.site / "search-index.json"):
+        for quiet in (output / "index.html", output / "1/index.html", output.parent / "index.html", context.site / "search-index.json",
+                      *(context.site / "search-notes").rglob("*.json")):
             for word in ("age-part", "age.js", "१८ वर्ष"):
                 self.assertNotIn(word, quiet.read_text(encoding="utf-8"), quiet)
         for page_path in output.rglob("index.html"):

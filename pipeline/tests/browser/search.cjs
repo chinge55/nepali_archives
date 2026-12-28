@@ -160,6 +160,35 @@ const muna = '/authors/devkota/munamadan/';
     held = null; await p.setRequestInterception(true);
     p.on('request', r => /search-index\.json/.test(r.url()) ? held = r : r.continue());
   });
+  const told = row => row.querySelector('.snip').textContent.includes('\u0964 ');
+  await test('a title brings the descriptions of the rows in view alone, and they push nothing away', async p => {
+    const notes = [];
+    p.on('response', r => { if (/search-notes/.test(r.url())) notes.push(r.url()); });
+    await p.setViewport({width: 390, height: 800});
+    await input(p, 'फूल'); await p.waitForSelector('#results li');
+    const tops = () => p.$$eval('#results li', rows => rows.map(r => r.getBoundingClientRect().top / 26));
+    const before = await tops();
+    await p.waitForFunction(() => { const r = document.querySelector('#results li .snip'); return r && !r.style.minHeight; }, {polling: 50});
+    await settled(p);
+    const after = await tops();
+    assert.ok(before.every((top, i) => i > 4 || Math.abs(top - after[i]) < 1.2), 'rows on the screen stay where they were');
+    const works = await p.evaluate(async () => (await (await fetch('/search-index.json')).json()).works);
+    assert.ok(works.every(w => w.n && !('d' in w)));
+    assert.ok(notes.length && notes.length <= 14, `${notes.length} pieces`);
+    // The others come before the reader does.
+    await p.evaluate(() => document.querySelector('#results li:last-child').scrollIntoView({behavior: 'instant'}));
+    await p.waitForFunction(() => !document.querySelector('#results li:last-child .snip').style.minHeight, {polling: 50});
+    assert.ok(await p.$eval('#results li:last-child', told));
+  });
+  await test('descriptions that do not come leave the title and the author', async p => {
+    await input(p, 'yatri'); await p.waitForSelector('#results li');
+    await p.waitForFunction(() => !document.querySelector('#results .snip').style.minHeight, {polling: 50});
+    assert.equal(await p.$eval('#results .snip', e => e.textContent), 'Laxmi Prasad Devkota');
+    await settled(p);
+  }, async p => {
+    await p.setRequestInterception(true);
+    p.on('request', r => r.url().includes('/search-notes/') ? r.abort() : r.continue());
+  });
   for (const asset of ['searchroman/s.json', 'pagefind/pagefind.js']) {
     let fail = true;
     await test(`failed ${asset} is visible and retry recovers`, async p => {

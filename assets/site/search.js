@@ -8,7 +8,7 @@
  if(FT){var sa=FT.getAttribute('data-scope-author'),sc=FT.getAttribute('data-scope-collection'),
    sg=FT.getAttribute('data-scope-genre'),sm=FT.getAttribute('data-scope-metre');
    if(sa||sc||sg||sm){SCOPE={};if(sa)SCOPE.author=sa;if(sc)SCOPE.collection=sc;if(sg)SCOPE.genre=sg;if(sm)SCOPE.metre=sm;}}
- var idx=null,indexPromise=null;
+ var idx=null,indexPromise=null,notes={};
  function norm(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();}
  function isDev(s){return /[\u0900-\u097f]/.test(s);}
 
@@ -78,7 +78,7 @@
    if(!indexPromise) indexPromise=fetch(BASE+'search-index.json').then(function(r){
      if(!r.ok)throw new Error('Title index unavailable'); return r.json();
    }).then(function(d){
-     idx=d.works; for(var k=0;k<idx.length;k++){var w=idx[k];
+     idx=d.works; notes={at:BASE+'search-notes/'+d.notes+'/',per:d.per}; for(var k=0;k<idx.length;k++){var w=idx[k]; w._i=k;
        w._r=norm(w.r);w._s=norm(w.s);w._c=norm(w.c);w._a=norm(w.a);w._ch=norm(w.ch);}
    }).catch(function(e){indexPromise=null;throw e;});
    return indexPromise.then(cb);
@@ -86,18 +86,32 @@
  function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
  var G=__GENRE_MAP__;
  function dev(n){return String(n).replace(/[0-9]/g,function(d){return '\u0966\u0967\u0968\u0969\u096a\u096b\u096c\u096d\u096e\u096f'[d];});}
+ // What a work is about comes in small pieces, for the rows on or near the screen, once the typing rests.
+ // Until then its place is kept, so that nothing moves under a finger.
+ function about(w){return w.d&&w.d.indexOf(w.a)?w.a+'\u0964 '+w.d:w.d||w.a;}
+ function room(w){return Math.ceil((w.a.length+w.n+2)*7.4/Math.min(R.clientWidth||R.parentNode.clientWidth,560))*1.65;}
+ function tell(row){
+   var w=idx[row.dataset.i],n=Math.floor(w._i/notes.per);
+   notes[n]=notes[n]||fetch(notes.at+n+'.json').then(function(r){if(!r.ok)throw Error(r.status);return r.json();})
+     .then(function(d){d.forEach(function(text,k){idx[n*notes.per+k].d=text;});}).catch(function(){delete notes[n];});
+   notes[n].then(function(){row.textContent=about(w);row.style.minHeight='';});
+ }
+ var inView=new IntersectionObserver(function(rows){rows.forEach(function(e){if(e.isIntersecting){inView.unobserve(e.target);tell(e.target);}});},{rootMargin:'300px'}),rest;
  var renderedRows;
  function renderWorks(list){
    var rows=list.slice(0,60).map(function(w){
-     var sub=w.d&&w.d.indexOf(w.a)?w.a+'\u0964 '+w.d:w.d||w.a;
+     var sub=about(w);
      var wm=(w.g&&G[w.g]?'<span class="chip g-'+w.g+'">'+G[w.g]+'</span>':'')+
             (w.f?'<span class=scan title="PDF उपलब्ध">PDF</span> ':'')+
             (w.m>89?dev(Math.round(w.m/60))+' घण्टा':dev(w.m||1)+' मिनेट');
      return '<li><a class=row-link href="'+BASE+w.p+'"><span class=wmeta>'+wm+'</span>'+w.t+(w.r?' <span class=r>'+w.r+'</span>':'')+
-            (sub?'<span class=snip>'+sub.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];})+'</span>':'')+'</a></li>';}).join('');
+            (sub?'<span class=snip'+(w.n&&!w.d?' data-i='+w._i+' style="min-height:'+room(w)+'em"':'')+'>'+escapeHtml(sub)+'</span>':'')+'</a></li>';}).join('');
    // Late suggestions should not reset focus in the existing title list.
    if(R.contains(document.activeElement))return;
-   if(renderedRows!==rows){R.innerHTML=rows;renderedRows=rows;}
+   if(renderedRows!==rows){
+     R.innerHTML=rows;renderedRows=rows;inView.disconnect();clearTimeout(rest);
+     rest=setTimeout(function(){R.querySelectorAll('[data-i]').forEach(function(row){inView.observe(row);});},250);
+   }
    H.textContent=dev(list.length)+' शीर्षक';
  }
 

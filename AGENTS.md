@@ -107,7 +107,9 @@ author dir == `author.id`; `text.txt` non-empty in its `script` (Devanagari, or 
   a small index, `khoj/`, in pieces of some 12 KB; such a search never loads the large Pagefind index, which serves
   single words, quoted searches and Roman typing. When a result is not the line that was typed, the page says so. The
   folding stands in `lines.py` and `near.js` alike and a test compares them. `search.cjs` tries 60 real lines
-  (`search-lines.tsv`); figures are in `pipeline/tests/browser/search-benchmark.md`.
+  (`search-lines.tsv`); figures are in `pipeline/tests/browser/search-benchmark.md`. Every first search loads the list of
+  titles (`search-index.json`), so it holds only what finds and names a work; the descriptions lie in `search-notes/`, in
+  pieces of 16, and come for the rows near the screen. A row keeps their place, so that nothing moves under a finger.
 - **Collections** (published anthologies, e.g. सुनको बिहान, लक्ष्मी निबन्ध सङ्ग्रह)
   are NOT made into a work — each member is a standalone work whose description names
   the collection. Don't duplicate a work already in the archive; add the collection
