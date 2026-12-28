@@ -242,7 +242,9 @@ author dir == `author.id`; `text.txt` non-empty in its `script` (Devanagari, or 
   from the year when unambiguous, places typed. Birth details stay in the
   browser unless the reader presses an explanation button, which says what it sends;
   those buttons appear only when the build has `--reader-endpoint`. The finished chart takes the place of the
-  form, which folds into one line. Help for reading it (`padhna.js`) says only what a word means or what stands in this
+  form, which folds into one line. The form opens without the engine, half of the page's weight: `engine()` in `app.js`
+  fetches it when somebody touches the form, and the button waits for it. Nothing the form needs may import the astronomy
+  (a test holds this). Help for reading it (`padhna.js`) says only what a word means or what stands in this
   very chart, never a prediction, and only when a house, a dotted word or "कसरी पढ्ने?" is pressed. Test:
   `pipeline/tests/browser/kundali.cjs`.
 - **Birthplace map** (`assets/kundali/thau.js`, `naksa.js`, `naksa.css`; `pipeline/sitegen/world_map.py`): any place on

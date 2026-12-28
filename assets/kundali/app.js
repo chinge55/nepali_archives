@@ -3,12 +3,7 @@
 // presses an explanation button (explain.js), which says what it sends.
 
 import { bsCalendar, devanagari as dv } from "./engine/bs-core.mjs";
-import {
-  dayCharts, dayMoonRange, DASHA_YEARS, GRAHA_NAME, GRAHA_SHORT, GRAHAS, gunMilan, gunMilanRange, kundali, manglikStatus, NAKSHATRA, nepalOffsetMinutes, RASHI,
-  runningDasha, shakaYear, untimedDasha,
-} from "./engine/kundali.mjs";
-import { summerTime, zoneOffsetMinutes } from "./engine/clock.mjs";
-import { BAND_NAME, lifeAreasOfDay, yogasOfDay } from "./engine/areas.mjs";
+import { nepalOffsetMinutes, summerTime, zoneOffsetMinutes } from "./engine/clock.mjs";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -29,6 +24,28 @@ const DIGNITY = {
 
 const root = $("#kundali");
 const base = new URL(".", import.meta.url);
+
+// The engine, with the astronomy in it, is half of what this page weighs. The form opens without it, and it
+// comes as soon as somebody touches the form. All that draws a chart below runs after engine().
+let dayCharts, dayMoonRange, DASHA_YEARS, GRAHA_NAME, GRAHA_SHORT, GRAHAS, gunMilan, gunMilanRange, kundali, manglikStatus, NAKSHATRA, RASHI,
+  runningDasha, shakaYear, untimedDasha, BAND_NAME, lifeAreasOfDay, yogasOfDay;
+const ENGINE = ["vendor/astronomy.mjs", "sky.mjs", "angas.mjs", "kundali.mjs", "areas.mjs"];
+let engineComing = null;
+const engine = () => engineComing ??= (async () => {
+  // Fetched side by side before they are imported: a browser finds modules one after another, and it keeps
+  // the failure of a module for as long as the page is open, but not that of a fetch.
+  await Promise.all(ENGINE.map(async (name) => {
+    const r = await fetch(new URL(`engine/${name}`, base));
+    if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
+    await r.arrayBuffer();
+  }));
+  const [chart, areas] = await Promise.all([import("./engine/kundali.mjs"), import("./engine/areas.mjs")]);
+  ({ dayCharts, dayMoonRange, DASHA_YEARS, GRAHA_NAME, GRAHA_SHORT, GRAHAS, gunMilan, gunMilanRange, manglikStatus, NAKSHATRA, RASHI,
+    runningDasha, shakaYear, untimedDasha } = chart);
+  ({ BAND_NAME, lifeAreasOfDay, yogasOfDay } = areas);
+  kundali = chart.kundali;
+})().catch((error) => { engineComing = null; throw error; });
+
 // Without these the page cannot work: say so and leave the form disabled.
 const [table, namakshar, placeData] = await Promise.all(
   ["engine/data/bs-months.json", "namakshar.json", "places.json"].map((p) => fetch(new URL(p, base)).then((r) => {
@@ -731,7 +748,7 @@ function bhavaHtml(k) {
 
 // A browser keeps the failure of a module it could not fetch, so a second try needs a new address.
 let helpTries = 0, helpModule = null;
-const readingHelp = () => helpModule ??= import(`./padhna.js${helpTries ? `?${helpTries}` : ""}`)
+const readingHelp = () => helpModule ??= engine().then(() => import(`./padhna.js${helpTries ? `?${helpTries}` : ""}`))
   .catch((error) => { helpTries++; helpModule = null; throw error; });
 
 const STATES = `<p class="k-note">उच्च राशिमा ग्रह सबैभन्दा बलियो र नीच राशिमा कमजोर मानिन्छ। वक्री ग्रह आकाशमा उल्टो सरिरहेको देखिन्छ। अस्त ग्रह सूर्यको नजिक भएर देखिँदैन।</p>`;
@@ -885,14 +902,20 @@ ${pair ? `<section class="k-person" data-i="m" hidden>${milanHtml(people, groom)
   out.hidden = false;
 }
 
+let writing = false;
 $("#k-form").addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (writing) return;
+  writing = true;
+  try { await write(); } finally { writing = false; }
+});
+async function write() {
   // A place still being looked up comes first; otherwise nothing waits.
   const jobs = [...looking.values()];
   if (jobs.length) await Promise.all(jobs.map((job) => job.go()));
   if (root.dataset.pair && !filled(forms[1])) delete root.dataset.pair;
   const active = root.dataset.pair ? forms : forms.slice(0, 1);
-  const people = [];
+  const given = [], people = [];
   for (const [i, fs] of active.entries()) {
     const r = readPerson(fs);
     if (r.error) {
@@ -901,9 +924,22 @@ $("#k-form").addEventListener("submit", async (e) => {
       $(`[name=${r.field}]`, fs)?.focus();
       return;
     }
+    given.push(r.value);
+  }
+  if (!kundali) {
+    // On a slow line the reader may be done before the engine is there.
+    const button = $(".k-submit", root), label = button.textContent;
+    $$(".k-err", root).forEach((n) => { n.textContent = ""; });
+    button.textContent = "चिना लेखिँदै छ…";
+    try { await engine(); } catch {
+      $(".k-err", forms.find((f) => !f.hidden)).textContent = "गणना गर्ने भाग ल्याउन सकिएन। इन्टरनेट जडान जाँचेर फेरि थिच्नुहोस्।";
+      return;
+    } finally { button.textContent = label; }
+  }
+  for (const [i, fs] of active.entries()) {
     let k;
     try {
-      k = kundali(r.value, { bsDate: cal.bsDate, namakshar });
+      k = kundali(given[i], { bsDate: cal.bsDate, namakshar });
     } catch {
       // Dates at the very edge of the calendar table, or a place where the
       // sun does not rise that day, cannot be worked out.
@@ -912,7 +948,7 @@ $("#k-form").addEventListener("submit", async (e) => {
       $("[name=date]", fs).focus();
       return;
     }
-    people.push({ ...r.value, k });
+    people.push({ ...given[i], k });
   }
   const previous = current;
   current = { people, groom: current?.groom ?? 0 };
@@ -930,7 +966,7 @@ $("#k-form").addEventListener("submit", async (e) => {
   $(".k-forget", root).hidden = false;
   fold(people);
   readingHelp().catch(() => {});
-});
+}
 
 $("#k-result").addEventListener("click", async (e) => {
   const tab = e.target.closest(".k-rtab");
@@ -966,8 +1002,8 @@ $("#k-result").addEventListener("click", async (e) => {
   }
 });
 
-// The reading help comes while the form is being filled in, so that working out the chart still asks for nothing.
-$("#k-form").addEventListener("input", () => readingHelp().catch(() => {}), { once: true });
+// The engine and the reading help come while the form is being filled in, so that working out the chart asks for nothing.
+for (const touch of ["focusin", "input"]) $("#k-form").addEventListener(touch, () => readingHelp().catch(() => {}), { once: true });
 
 // The chart is one stop for the keyboard; the arrows walk through its houses.
 $("#k-result").addEventListener("keydown", (e) => {
@@ -986,6 +1022,7 @@ $("#k-result").addEventListener("keydown", (e) => {
 if (restore()) {
   $(".k-forget", root).hidden = false;
   showPerson(0);
+  readingHelp().catch(() => {}); // everything is filled in: the button may be pressed at once
 }
 // The page ships the form disabled; only now can it be used, and the submit
 // handler above keeps it from ever being sent.

@@ -11,9 +11,12 @@ const pages = [
   ['patro/', 100000],
   ['collections/', 155000],
   ['kavita-lekhan/', 120000],
+  ['kundali/', 130000],
 ];
 // The verse writer is a tool: its help is script, but not more than this before somebody writes.
-const SCRIPTS = {'kavita-lekhan/': 31000};
+const SCRIPTS = {'kavita-lekhan/': 31000, 'kundali/': 26500};
+// The chart has styles of its own beside those of the site.
+const STYLES = {'kundali/': 11200};
 
 async function measure(browser, path, limit) {
   const page = await browser.newPage();
@@ -44,7 +47,7 @@ async function measure(browser, path, limit) {
   if (!process.env.REPORT_ONLY) {
     assert.equal(fonts, 2, 'Expect one variable font per script');
     assert.ok(total <= limit, path + ' exceeded initial byte budget');
-    assert.ok(css <= 9600, 'CSS byte budget exceeded');
+    assert.ok(css <= (STYLES[path] || 9600), 'CSS byte budget exceeded');
     if (!path) {
       // A visitor who only searches does not pay for the portraits and covers; they come when the reader nears them.
       const drawings = () => responses.filter(r => /\/(drawings|covers)\//.test(r.url())).length;
@@ -82,6 +85,7 @@ async function measure(browser, path, limit) {
     const reader = path.includes('chariko_bilap');
     assert.ok(js <= (SCRIPTS[path] || (reader ? 5200 : 11000)), 'JS byte budget exceeded');
     // Word lists, guides and the detector wait until they are asked for.
+    if (path === 'kundali/') assert.ok(!responses.some(r => /astronomy/.test(r.url())), 'the astronomy waits until the form is touched');
     if (path === 'kavita-lekhan/') assert.deepEqual(responses.map(r => new URL(r.url()).pathname).filter(name => /\/type\/|identify|writer-data/.test(name)), []);
     if (reader) {
       await page.waitForSelector('.ra-whole', {visible: true, timeout: 3000});

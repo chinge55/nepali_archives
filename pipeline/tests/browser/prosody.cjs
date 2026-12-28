@@ -160,8 +160,8 @@ const scenarios = [
     assert.equal(await page.$$eval('#chhanda-details li', n => n.length), 2);
     await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle0' }), page.click('#chhanda-details a[href*="#chhanda-vasanta-2"]')]);
     assert.match(await page.$eval('.ln:target', n => n.textContent), /याँहाँ बसेर कविता/);
-    await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle0' }), page.click('#chhanda-details a[href*="#chhanda-malini-1"]')]);
-    assert.match(await page.$eval('.ln:target', n => n.textContent), /यति दिन पछि मैले/);
+    await page.click('#chhanda-details a[href*="#chhanda-malini-1"]');   // within the same page: no navigation to wait for
+    await page.waitForFunction(() => /यति दिन पछि मैले/.test(document.querySelector('.ln:target')?.textContent));
     console.log('PASS: new metre families, uncertain exclusions and both Balaji stanza links');
   },
   async ({ page, go, pause, requests, checkMixed }) => {

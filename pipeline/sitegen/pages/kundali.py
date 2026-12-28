@@ -16,6 +16,7 @@ from ..text import devnum
 from ..world_map import world_map_available, write_world_map
 
 ENGINE_FILES = ["kundali.mjs", "clock.mjs", "areas.mjs", "angas.mjs", "sky.mjs", "bs-core.mjs", "vendor/astronomy.mjs", "data/bs-months.json"]
+FORM_ENGINE = ["bs-core.mjs", "clock.mjs"]  # all that the form itself needs
 PAGE_FILES = ["app.js", "padhna.js", "explain.js", "places.json", "kundali.css"]
 MAP_FILES = ["thau.js", "naksa.js", "naksa.css"]  # fetched only when the reader opens the map or names a place abroad
 
@@ -154,7 +155,8 @@ def write_kundali_page(context, page):
 </div>
 <script type="module" src="v-{version}/app.js" onerror="document.getElementById('k-fail').hidden=false"></script>"""
     # Modules and tables found one after another would each cost a slow line one more round trip.
-    preload = "".join(f'<link rel="modulepreload" href="v-{version}/engine/{name}">\n' for name in ENGINE_FILES if name.endswith(".mjs"))
+    # The rest of the engine, with the astronomy, comes when somebody touches the form (engine() in app.js).
+    preload = "".join(f'<link rel="modulepreload" href="v-{version}/engine/{name}">\n' for name in FORM_ENGINE)
     preload += "".join(f'<link rel="preload" as="fetch" crossorigin href="v-{version}/{name}">\n'
                        for name in ("engine/data/bs-months.json", "namakshar.json", "places.json"))
     html = page(

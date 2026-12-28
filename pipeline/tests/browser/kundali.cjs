@@ -36,7 +36,10 @@ const url = new URL('kundali/', process.env.ARCHIVE_TEST_URL || 'http://localhos
     assert.equal(await page.$$eval('.k-empty text:not(.n)', n => n.length), 12);
   });
   for (const width of [360, 1280]) test(`the chart takes the place of the form at ${width}px`, width, async (page, sent) => {
+    assert.ok(!sent.some(request => /astronomy|engine\/(?:kundali|areas|sky|angas)|padhna/.test(request)), 'the form opens without the engine');
     await person(page, 0, one);
+    await page.waitForNetworkIdle({ idleTime: 300 }); // the engine came when the form was touched
+    assert.equal(sent.filter(request => request.includes('astronomy')).length > 0, true);
     const asked = sent.length;
     await page.click('.k-submit');
     assert.equal(await visible(page, '#k-form'), false);
@@ -136,6 +139,43 @@ const url = new URL('kundali/', process.env.ARCHIVE_TEST_URL || 'http://localhos
     await press();
     await page.waitForFunction(() => /चौथो घर/.test(document.querySelector('.k-pair>.k-help').textContent));
     errors.splice(0, errors.length, ...errors.filter(e => !/Failed to load resource/.test(e)));
+  });
+  test('on a slow line the button waits for the engine, and writes one chart', 360, async page => {
+    let held;
+    await page.setRequestInterception(true);
+    page.on('request', request => (!held && request.url().includes('astronomy') ? held = request : request.continue()));
+    await person(page, 0, one);
+    await page.click('.k-submit');
+    await page.click('.k-submit');
+    assert.match(await page.$eval('.k-submit', n => n.textContent), /लेखिँदै/);
+    assert.equal(await visible(page, '#k-form'), true);
+    await held.continue();
+    await page.waitForSelector('#k-result:not([hidden]) .k-chart');
+    assert.equal(await page.$$eval('.k-given p span', n => n.length), 1);
+    await page.click('.k-edit');
+    assert.equal(await page.$eval('.k-submit', n => n.textContent), 'चिना लेख्नुहोस्');
+  });
+  test('an engine that cannot be fetched is told, and the next press brings it', 360, async (page, sent, errors) => {
+    await page.setRequestInterception(true);
+    let away = true;
+    page.on('request', request => (away && request.url().includes('/engine/') ? request.abort() : request.continue()));
+    await person(page, 0, one);
+    await page.click('.k-submit');
+    await page.waitForFunction(() => /ल्याउन सकिएन/.test(document.querySelector('.k-err').textContent));
+    assert.equal(await page.$eval('#k0-date', n => n.value), '2055/4/15', 'nothing typed is lost');
+    away = false;
+    await page.click('.k-submit');
+    await page.waitForSelector('#k-result:not([hidden]) .k-chart');
+    errors.splice(0, errors.length, ...errors.filter(e => !/Failed to load resource/.test(e)));
+  });
+  test('details kept from an earlier visit are written at once', 360, async page => {
+    await person(page, 0, one);
+    await page.click('.k-submit');
+    await page.waitForSelector('#k-result:not([hidden]) .k-chart');
+    await page.reload({ waitUntil: 'networkidle0' });
+    await page.click('.k-submit');
+    await page.waitForSelector('#k-result:not([hidden]) .k-chart');
+    assert.match(await page.$eval('.k-given p', n => n.textContent), /^आशा श्रावण १५, २०५५/);
   });
   test('a pair gets three tabs and the matching', 360, async page => {
     await person(page, 0, one);

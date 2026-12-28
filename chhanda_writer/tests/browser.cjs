@@ -53,6 +53,12 @@ async function write(page, text) {
   await page.keyboard.down('Control'); await page.keyboard.press('KeyA'); await page.keyboard.up('Control');
   await page.keyboard.sendCharacter(text); await pause(250);
 }
+// Word suggestions may still come in above a control: press it when it has stood in one place for a while.
+const still = (page, selector) => page.waitForFunction(selector => {
+  const { top } = document.querySelector(selector).getBoundingClientRect(), now = performance.now(), last = window.stood;
+  if (!last || last.top !== top) window.stood = { top, since: now };
+  return last?.top === top && now - last.since > 400;
+}, { polling: 50 }, selector);
 const text = page => page.$eval('#poem', node => node.value);
 const status = page => page.$eval('#beat', node => node.dataset.status);
 const say = page => page.$eval('#say', node => node.textContent);
@@ -451,7 +457,7 @@ const ready = page => page.waitForSelector('#chhanda-tool[data-ready=true]');
     await write(page, 'मन');
     await page.click('#look-open');
     assert.match(await page.$eval('#reading-choices', n => n.textContent), /“मन” को अन्तिम अ नबोल्ने/);
-    await page.click('#reading-choices input');
+    await still(page, '#reading-choices input'); await page.click('#reading-choices input');
     assert.equal(await text(page), 'मन');
     assert.equal(await marks(page, '#scansion button'), 1);
     await page.focus('#poem'); await page.keyboard.press('End'); await page.keyboard.sendCharacter(' वन'); await pause(250);

@@ -1,5 +1,14 @@
 // The clock a place kept on a day of the past, from the browser's own copy of the time zone database.
-// Nepal's clock history is in kundali.mjs (nepalOffsetMinutes).
+// The page needs it for the form, before the engine is there: nothing here may import the astronomy.
+
+/**
+ * Minutes east of UTC for a Nepal wall clock. Asia/Kathmandu: local mean time
+ * (+5:41:16) until 1920, +5:30 until the end of 1985, +5:45 from 1986-01-01.
+ */
+export function nepalOffsetMinutes(iso) {
+  if (iso < "1920-01-01") return 341 + 16 / 60;
+  return iso < "1986-01-01" ? 330 : 345;
+}
 
 const formats = new Map();
 

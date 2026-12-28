@@ -28,3 +28,18 @@ test("summer time is told from the year's other half, on both sides of the equat
 test("a clock the browser does not know is an error, never a guess", () => {
   assert.throws(() => at("Asia/Nowhere", "2000-01-01"), RangeError);
 });
+test("the form of /kundali/ opens without the astronomy, and the page knows all that the engine needs", async () => {
+  const { readFileSync } = await import("node:fs");
+  const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+  const needs = (name, seen = new Set()) => {
+    if (seen.has(name)) return seen;
+    seen.add(name);
+    for (const [, path] of read(`../${name}`).matchAll(/^(?:import|export) .*?from "\.\/(.+?)";/gms)) needs(path, seen);
+    return seen;
+  };
+  const app = read("../../../assets/kundali/app.js");
+  const form = [...app.matchAll(/^import .*?from "\.\/engine\/(.+?)";/gms)].flatMap(([, name]) => [...needs(name)]);
+  assert.deepEqual([...new Set(form)].sort(), ["bs-core.mjs", "clock.mjs"]);
+  const later = [...app.match(/const ENGINE = \[(.*?)\]/s)[1].matchAll(/"(.+?)"/g)].map(([, name]) => name);
+  assert.deepEqual([...later].sort(), [...needs("kundali.mjs", needs("areas.mjs"))].filter((name) => !form.includes(name)).sort());
+});
