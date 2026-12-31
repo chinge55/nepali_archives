@@ -114,8 +114,11 @@ async function start() {
       state.overrides = rebaseOverrides(state.text, updated, state.overrides); state.text = updated; picked = -1;
       selection = { start: startPos + text.length, end: startPos + text.length };
     });
-    poem.focus({ preventScroll: true }); poem.setSelectionRange(selection.start, selection.end); reveal();
+    back();
   }
+
+  // Back to the writing, at the place where it was left.
+  function back() { poem.focus({ preventScroll: true }); poem.setSelectionRange(selection.start, selection.end); reveal(); }
 
   // The line being written stays above the beat, and the beat above the keyboard.
   function reveal() {
@@ -354,7 +357,7 @@ async function start() {
   function choose(metre) {
     const id = metre?.id || FREE;
     if (id !== state.metre) action(() => { state.metre = id; picked = -1; });
-    poem.focus({ preventScroll: true }); poem.setSelectionRange(selection.start, selection.end); reveal();
+    back();
   }
   let chooser = null;
   // A family's own example may follow its second pattern: the beat shown beside a line is the beat of that line.
@@ -382,6 +385,10 @@ async function start() {
     render(); renderRoman();
   }
   for (const name of ['click', 'keyup', 'select']) poem.addEventListener(name, selectionChanged);
+  // The text may have changed while the cursor was elsewhere, which moves its place to the end.
+  poem.addEventListener('focus', () => {
+    if (poem.selectionStart !== selection.start || poem.selectionEnd !== selection.end) poem.setSelectionRange(selection.start, selection.end);
+  });
   poem.addEventListener('keydown', event => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') {
       event.preventDefault(); event.shiftKey ? travel(redo, undo) : travel(undo, redo);
@@ -466,7 +473,9 @@ async function start() {
         const converted = transliterateEdit('', state.text, selection.start, convertRoman, { range: dirtyRoman });
         state.overrides = rebaseOverrides(state.text, converted.text, state.overrides); state.text = converted.text;
         selection = { start: converted.caret, end: converted.caret }; dirtyRoman = null;
-        sync(); poem.setSelectionRange(selection.start, selection.end); render(); save();
+        sync(); render(); save();
+        // Setting the place takes the cursor along in some browsers: not while somebody searches for a metre.
+        if (document.activeElement === poem) poem.setSelectionRange(selection.start, selection.end);
       }
       renderRoman(); queueSuggestions();
     } catch {
@@ -540,7 +549,7 @@ async function start() {
   for (const name of view ? ['resize', 'scroll'] : []) view.addEventListener(name, keyboard);
   sync();
   chooser = attachChooser({ field: $('metre'), box: $('metres'), metres: METRES, search: createSearch(METRES, { measureOf }), shape: shapeOf, element,
-    current: chosenMetre, heard, select: choose, leave: () => poem.focus({ preventScroll: true }) });
+    current: chosenMetre, heard, select: choose, leave: back });
   render();
   if (romanEnabled() && /[A-Za-z]/.test(state.text)) loadTyping();
   $('boot-status').textContent = '';

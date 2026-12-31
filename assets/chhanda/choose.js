@@ -41,6 +41,7 @@ export function createSearch(metres, { measureOf }) {
 // The field in the first line of the sheet. The list lies over the sheet, scrolls inside itself, and closes again.
 export function attachChooser({ field, box, metres, search, shape, element, current, heard, select, leave }) {
   const rows = element('div', undefined, 'ch-rows');
+  rows.tabIndex = -1;   // a list that scrolls is a stop of the Tab key otherwise, and the cursor would vanish with it
   let shown = [], at = -1, open = false, sounding = null, opened = 0;
   function mark(next) {
     at = next;
@@ -107,6 +108,12 @@ export function attachChooser({ field, box, metres, search, shape, element, curr
   window.visualViewport?.addEventListener('resize', fit);
   // A press inside the list, on its scrollbar too, leaves the field its cursor.
   box.addEventListener('mousedown', event => event.preventDefault());
+  // A press beside the list, on nothing in particular, leads back to the line being written.
+  document.addEventListener('mousedown', event => {
+    if (!open || event.button || event.target === document.documentElement /* the page's scrollbar */ || box.contains(event.target)
+      || event.target.closest('a, button, input, textarea, label, summary')) return;
+    event.preventDefault(); shut(); leave();
+  });
   field.addEventListener('keydown', event => {
     if (event.isComposing) return;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -117,6 +124,7 @@ export function attachChooser({ field, box, metres, search, shape, element, curr
       event.preventDefault();
       if (at >= 0) done(shown[at]); else if (!field.value.trim()) done(null); else if (open) { shut(); leave(); }
     } else if (event.key === 'Escape') { shut(); leave(); }
+    else if (event.key === 'Tab' && !event.shiftKey) { event.preventDefault(); shut(); leave(); }
   });
   if (document.activeElement === field) start(); else shut();
   return { refresh() { if (!open) field.value = current()?.name || ''; } };

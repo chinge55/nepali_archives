@@ -11,7 +11,8 @@ const WORKERS = Number(process.env.WORKERS || Math.min(5, os.cpus().length)), sc
 let count = 0;
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'chhanda-browser-'));
 
-const test = (...scenario) => scenarios.push(scenario);
+// ONLY='cursor|words' runs the scenarios whose names match.
+const test = (...scenario) => { if (new RegExp(process.env.ONLY || '').test(scenario[0])) scenarios.push(scenario); };
 async function run(browser, name, fn, configure) {
   const context = await browser.createIncognitoBrowserContext();
   const page = await context.newPage(), errors = [], draftRequests = [];
@@ -150,6 +151,62 @@ const ready = page => page.waitForSelector('#chhanda-tool[data-ready=true]');
     await page.click('#metre'); await page.keyboard.press('Backspace'); await page.keyboard.press('Enter');
     assert.equal(await metre(page), 'muktachhanda');
   });
+  // Every way out of the search leads to the very place where the writer was, in sight, and writing goes on there.
+  const ways = {
+    'a row': async page => { await page.keyboard.type('malini'); await pause(80); await (await page.$('#metres [role=option]')).click(); },
+    Enter: async page => { await page.keyboard.type('malini'); await page.keyboard.press('Enter'); },
+    Escape: page => page.keyboard.press('Escape'),
+    Tab: page => page.keyboard.press('Tab'),
+    'Tab after a name': async page => { await page.keyboard.type('mal'); await page.keyboard.press('Tab'); },
+    'a press beside the list': async page => { const { x, y } = await page.$eval('.ch-top', n => { const r = n.getBoundingClientRect(); return { x: r.left + 3, y: r.top + 5 }; }); await page.mouse.click(x, y); },
+  };
+  for (const [place, lines] of [['in a line', 1], ['on a blank line', 3]]) test(`the cursor comes back from the search ${place}`, async page => {
+    await page.setViewport({ width: 1000, height: 700 });
+    await write(page, Array(7).fill('मेरो मन आज\nगाउँछ गीत\nसानो घर').join('\n\n'));
+    for (let i = 0; i < lines; i++) await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('Home');
+    const place = () => page.$eval('#poem', n => ({ active: document.activeElement.id, start: n.selectionStart, end: n.selectionEnd, open: !document.querySelector('#metres').hidden }));
+    const left = await place();
+    assert.equal((await text(page))[left.start] === '\n', lines === 3);
+    for (const [way, go] of Object.entries(ways)) {
+      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+      await page.click('#metre'); await pause(80); await go(page); await pause(120);
+      assert.deepEqual(await place(), left, way);
+      // No line of this text is wrapped, so its place follows from its number.
+      const seen = await page.evaluate(() => {
+        const n = document.querySelector('#poem'), style = getComputedStyle(n), high = parseFloat(style.lineHeight);
+        const top = n.getBoundingClientRect().top + parseFloat(style.paddingTop) + (n.value.slice(0, n.selectionStart).split('\n').length - 1) * high;
+        return { top, bottom: top + high, foot: document.querySelector('.ch-foot').getBoundingClientRect().top, scroll: scrollY };
+      });
+      assert.ok(seen.top >= 0 && seen.bottom <= seen.foot + 1, `${way}: ${JSON.stringify(seen)}`);
+    }
+    await page.keyboard.sendCharacter('झ'); await pause(120);
+    assert.equal((await text(page))[left.start], 'झ');
+  });
+  test('a new line is in sight above the beat before its first letter', async page => {
+    await page.setViewport({ width: 1000, height: 600 });
+    await choose(page, 'malini');
+    await write(page, Array(5).fill('मेरो मन आज\nगाउँछ गीत').join('\n'));
+    for (const key of ['Enter', 'Enter', 'ArrowUp', 'Enter']) {
+      await page.keyboard.press(key); await pause(150);
+      const seen = await page.evaluate(() => {
+        const n = document.querySelector('#poem'), style = getComputedStyle(n), high = parseFloat(style.lineHeight);
+        return { bottom: n.getBoundingClientRect().top + parseFloat(style.paddingTop) + n.value.slice(0, n.selectionStart).split('\n').length * high,
+          foot: document.querySelector('.ch-foot').getBoundingClientRect().top };
+      });
+      assert.ok(seen.bottom <= seen.foot + 1, `${key}: ${JSON.stringify(seen)}`);
+    }
+  });
+  test('words that arrive during the search leave the cursor where it is', async page => {
+    await page.click('#poem'); await page.keyboard.type('mero mann aja\ngauncha git');
+    for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowLeft');
+    await page.click('#metre'); await page.keyboard.type('mal');
+    await page.waitForSelector('#chhanda-tool[data-typing-ready=true]'); await pause(150);
+    assert.deepEqual(await page.evaluate(() => [document.activeElement.id, document.querySelector('#metre').value]), ['metre', 'mal']);
+    await page.keyboard.press('Tab'); await page.keyboard.sendCharacter('झ'); await pause(120);
+    assert.match(await text(page), /^मेरो मन .*\n\S+झ git$/);
+  }, page => page.setRequestInterception(true).then(() => page.on('request', request =>
+    setTimeout(() => request.continue().catch(() => {}), /\/type\//.test(request.url()) ? 1200 : 0))));
   test('the list first offers the metre that is heard in the written line', async page => {
     await write(page, 'म सात वर्षको थिएँ, अबोध बालकै थिएँ,');
     await page.click('#metre');

@@ -54,6 +54,16 @@ export function createMarks(textarea, copy, layer) {
     // Stale analysis must never decorate a newer draft.
     update(text, next) { marks = text === textarea.value ? next : []; schedule(); },
     clear() { marks = []; layer.replaceChildren(); },
-    caret(position) { return box(position, position)[0]; },
+    // Where the line of the cursor ends. Measured by a letter, because a place between two letters belongs to the line
+    // above when it is the first of its line, and has no box at all on a blank line: that one is counted from above.
+    caret(position) {
+      const text = node().data, broken = at => text[at] === '\n';
+      let at = position;
+      while (at > 0 && broken(at) && broken(at - 1)) at--;
+      const style = getComputedStyle(copy), line = parseFloat(style.lineHeight);
+      const bottom = !broken(at) ? box(at, at + 1)[0].bottom : at ? [...box(at - 1, at)].at(-1).bottom
+        : copy.getBoundingClientRect().top + parseFloat(style.paddingTop) + line;
+      return { bottom: bottom + (position - at) * line };
+    },
   };
 }
