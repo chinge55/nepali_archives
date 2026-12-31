@@ -125,6 +125,15 @@ const muna = '/authors/devkota/munamadan/';
     await search(p, 'इ सानै उमेर् देखि मन् हर्न लागे');
     assert.equal((await p.$$eval('.ftlink', es => es.map(e => new URL(e.href).pathname))).includes(spelled), false);
   }, null, 'authors/devkota/');
+  await test('a line of the most common words alone is found', async p => {
+    for (const line of ['त्यो पनि', 'म पनि', 'यो हो']) {
+      await search(p, line); assert.equal(await p.$eval('.ftlink mark', el => el.textContent), line);
+    }
+  });
+  await test('the page of a metre finds a line in every passage it links to', async p => {
+    await search(p, 'विहग-वध-कहानी कष्टले त्यो उतारी ।');
+    assert.equal(await first(p), '/authors/lekhnath_paudyal/tarun_tapasi/5/');
+  }, null, 'chhandas/malini/');
   await test('lines as readers write them: exact, own spelling, another copy, a word wrong', async p => {
     const rows = fs.readFileSync(path.join(__dirname, 'search-lines.tsv'), 'utf8').trim().split('\n').map(l => l.split('\t'));
     const missed = [];

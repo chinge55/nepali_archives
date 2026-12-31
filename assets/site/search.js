@@ -318,7 +318,7 @@
  }
  function scopePaths(){
    if(!SCOPE)return null;
-   return [...document.querySelectorAll('.lists .works li a.row-link')].map(a=>new URL(a.href).pathname.split('/authors/')[1]).filter(Boolean);
+   return [...document.querySelectorAll('.lists .works li a.row-link,.lists .prosody-passages a')].map(a=>new URL(a.href).pathname.split('/authors/')[1]).filter(Boolean);
  }
  async function closestLines(groups,qn,qraw,my){
    const m=await nearLines();

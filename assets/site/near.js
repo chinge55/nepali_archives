@@ -113,6 +113,7 @@ export async function find(line, {forms, within, alive}) {
   // The longest words are the rarest. What stands everywhere has no pages in the index and says nothing.
   const telling = tokens.filter(f => !m.common.includes(fold(f[0]))), long = telling.filter(f => size(f) > 2);
   const chosen = (long.length > 1 ? long : telling).slice(0, 5);
+  if (!chosen.length) return null;    // only words that stand everywhere: the large index knows where they stand together
   const inside = within && m.pages.map(p => within.some(w => p.startsWith(w)));
   const sums = new Map();
   let asked = 0;
