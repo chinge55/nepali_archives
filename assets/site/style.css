@@ -1,14 +1,14 @@
-:root{--bg:#fbfaf7;--fg:#1a1a1a;--mut:#6b675e;--line:#e3ded3;--link:#6a4b16;--accent:#8a5a00;
+:root{--bg:#fbfaf7;--over:#f4efe5;--fg:#1a1a1a;--mut:#6b675e;--line:#e3ded3;--link:#6a4b16;--accent:#8a5a00;
  --g-mahakavya:#7a3b2e;--g-khandakavya:#96522a;--g-upanyas:#6b6b2a;--g-katha:#8a4a55;--g-nibandha:#4e6472;
  --g-kavita:#8a5a00;--g-balkavita:#4e7345;--g-git:#6d4a6e;--g-gazal:#3f6f6a}
-@media(prefers-color-scheme:dark){:root{--bg:#15140f;--fg:#e7e3da;--mut:#9a948a;--line:#2c2a22;--link:#d8b15f;--accent:#e0b65f;
+@media(prefers-color-scheme:dark){:root{--bg:#15140f;--over:#232018;--fg:#e7e3da;--mut:#9a948a;--line:#2c2a22;--link:#d8b15f;--accent:#e0b65f;
  --g-mahakavya:#cf8a76;--g-khandakavya:#d69a6b;--g-upanyas:#b5b36a;--g-katha:#c9909a;--g-nibandha:#8fa9b8;
  --g-kavita:#e0b65f;--g-balkavita:#93b98a;--g-git:#b58ab4;--g-gazal:#86b3ae}}
 /* manual override — :root[...] (0,2,0) outranks the media query's :root (0,1,0), so it wins on any system theme */
-:root[data-theme=light]{--bg:#fbfaf7;--fg:#1a1a1a;--mut:#6b675e;--line:#e3ded3;--link:#6a4b16;--accent:#8a5a00;
+:root[data-theme=light]{--bg:#fbfaf7;--over:#f4efe5;--fg:#1a1a1a;--mut:#6b675e;--line:#e3ded3;--link:#6a4b16;--accent:#8a5a00;
  --g-mahakavya:#7a3b2e;--g-khandakavya:#96522a;--g-upanyas:#6b6b2a;--g-katha:#8a4a55;--g-nibandha:#4e6472;
  --g-kavita:#8a5a00;--g-balkavita:#4e7345;--g-git:#6d4a6e;--g-gazal:#3f6f6a}
-:root[data-theme=dark]{--bg:#15140f;--fg:#e7e3da;--mut:#9a948a;--line:#2c2a22;--link:#d8b15f;--accent:#e0b65f;
+:root[data-theme=dark]{--bg:#15140f;--over:#232018;--fg:#e7e3da;--mut:#9a948a;--line:#2c2a22;--link:#d8b15f;--accent:#e0b65f;
  --g-mahakavya:#cf8a76;--g-khandakavya:#d69a6b;--g-upanyas:#b5b36a;--g-katha:#c9909a;--g-nibandha:#8fa9b8;
  --g-kavita:#e0b65f;--g-balkavita:#93b98a;--g-git:#b58ab4;--g-gazal:#86b3ae}
 .g-mahakavya{--gc:var(--g-mahakavya)}.g-khandakavya{--gc:var(--g-khandakavya)}

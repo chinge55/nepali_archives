@@ -146,7 +146,7 @@
 .k-guide{font:inherit;color:var(--link);background:none;border:0;padding:.55rem .3rem;margin:-.55rem 0;cursor:pointer;text-decoration:underline;text-underline-offset:.25em}
 /* It stays in sight while the chart is, so that a press on the chart never needs a scroll to be answered. */
 .k-help{position:sticky;bottom:0;z-index:2;margin:.8rem 0 0;padding:.8rem 2.6rem .8rem .95rem;max-height:46vh;overflow-y:auto;overscroll-behavior:contain;
- background:color-mix(in srgb,var(--link) 5%,var(--bg));border-top:1px solid var(--accent);font-size:.95rem;line-height:1.8}
+ background:var(--over);border-top:1px solid var(--accent);font-size:.95rem;line-height:1.8}
 .k-help[hidden]{display:none}
 /* The help lies on the foot of the chart on a phone; where there is room it stands beside the chart, in the place of नवांश. */
 @media(max-width:36rem){#k-result .k-pair{display:block}#k-result .k-pair>*+*{margin-top:1.4rem}#k-result .k-pair>.k-help{margin-top:.8rem}}

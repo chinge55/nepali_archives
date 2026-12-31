@@ -37,7 +37,7 @@
   border: 1px solid var(--line); border-radius: 3px; box-shadow: 0 2px 8px rgb(0 0 0 / .09);
 }
 .ra-selection { padding: .3rem .8rem; min-height: 44px; color: var(--link); border-color: var(--accent); font-weight: 600; line-height: 1.5; box-shadow: 0 2px 6px rgb(0 0 0 / .14); }
-.ra-panel { display: flex; flex-direction: column; width: 21rem; overflow: auto; overscroll-behavior: contain; padding: .65rem .9rem .7rem; font-size: .9rem; line-height: 1.65; overflow-wrap: anywhere; }
+.ra-panel { display: flex; flex-direction: column; background: var(--over); width: 21rem; overflow: auto; overscroll-behavior: contain; padding: .65rem .9rem .7rem; font-size: .9rem; line-height: 1.65; overflow-wrap: anywhere; }
 .ra-panel > :not(.ra-answer) { flex-shrink: 0; }
 .ra-panel header { display: flex; justify-content: space-between; align-items: center; gap: .5rem; border-bottom: 1px solid var(--line); margin-bottom: .35rem; }
 .ra-panel header strong { font-weight: 500; font-size: .85rem; color: var(--mut); }

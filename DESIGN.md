@@ -99,6 +99,8 @@ Light-mode links use brown `#6a4b16`; dark-mode links use gold `#d8b15f`.
 Keep the existing genre colors on category titles in both themes. Header and
 body share the same paper background; avoid a contrasting masthead band.
 Hover surfaces mix seven percent of the current accent into the background.
+A drawer that lies over the page, such as the explanation or the help of the चिना, has a
+paper of its own (`--over`), a shade away from the page, so that one sees where it begins.
 
 ## Typography
 
