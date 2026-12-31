@@ -307,17 +307,21 @@ async function start() {
     if (openPanel === 'identify') askAgain(0);
     if (openPanel === 'guide') showGuide();
   }
+  const question = () => JSON.stringify([state.text, state.overrides, state.finalFlexible, state.metre]);
   function askAgain(wait = 200) {
-    const question = JSON.stringify([state.text, state.overrides, state.finalFlexible, state.metre]);
-    if (question === asked) return;
-    asked = question; clearTimeout(askTimer);
+    const mine = question();
+    if (mine === asked) return;
+    asked = mine; clearTimeout(askTimer);
+    // Written on in the meantime: the new text asks for itself, and nothing is drawn twice.
+    const over = () => { if (mine === asked && mine !== question()) asked = null; return mine !== asked; };
     const status = $('identify-status'), output = $('identify-results');
     if (!state.text.trim()) { status.textContent = 'पहिले एक–दुई हरफ लेख्नुहोस्। पूरा श्लोकबाट लय चिन्न सजिलो हुन्छ।'; output.replaceChildren(); return; }
     if (!wait) status.textContent = 'सुन्दै…';
     askTimer = setTimeout(async () => {
+      if (over()) return;
       try {
         const [{ showIdentification }, result] = await Promise.all([import(versioned('./identify-panel.js')), identify()]);
-        if (question !== asked) return;
+        if (over()) return;
         if (!result) { asked = null; askAgain(); return; }   // the list of metres listened in between
         showIdentification({ metres: METRES, ganas: GANAS, digits, element, sounds, current: currentMetre, status, output, select: choose,
           locate(from, to) {
@@ -325,7 +329,7 @@ async function start() {
             poem.focus({ preventScroll: true }); poem.setSelectionRange(from, to); render();
           } }, result, state.text);
       } catch {
-        if (question !== asked) return;
+        if (over()) return;
         asked = null; output.replaceChildren(); status.textContent = 'छन्द पहिचान खुल्न सकेन। बन्द गरेर फेरि खोल्नुहोस्।';
       }
     }, wait);
