@@ -76,6 +76,7 @@
    var endHover=function(e){
      if(e.pointerType==='mouse'){mouseOver=false;stopLogo();}
    };
+   brand.addEventListener('pointerleave',endHover);
    brand.addEventListener('pointercancel',endHover);
    brand.addEventListener('focus',function(){if(brand.matches(':focus-visible'))playLogo();});
    brand.addEventListener('blur',function(){if(!mouseOver)stopLogo();});

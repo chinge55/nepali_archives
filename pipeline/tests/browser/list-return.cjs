@@ -60,6 +60,15 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
       assert.equal(rules, mouse ? 1 : 0, name);
       await page.close();
     }
-    console.log('list return and page preparation passed');
+    // The logo moves only while the mouse is on it: nothing moves above a poem that is being read.
+    const page = await browser.newPage();
+    await page.goto(new URL('about.html', base).href, {waitUntil: 'load'});
+    await page.evaluate(() => { window.moves = 0; new MutationObserver(list => { window.moves += list.length; })
+      .observe(document.querySelector('.brand-mark'), {attributes: true, attributeFilter: ['style']}); });
+    await page.hover('.brand'); await page.waitForFunction(() => window.moves > 5);
+    await page.mouse.move(600, 500); await pause(200);
+    const moved = await page.evaluate(() => window.moves); await pause(2500);
+    assert.equal(await page.evaluate(() => window.moves), moved, 'the logo went on moving after the mouse had left');
+    console.log('list return, page preparation and the resting logo passed');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exit(1); });
