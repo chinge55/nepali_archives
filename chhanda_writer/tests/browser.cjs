@@ -372,6 +372,16 @@ const ready = page => page.waitForSelector('#chhanda-tool[data-ready=true]');
     await page.click('#undo'); assert.equal(await text(page), 'पहिलेको मस्यौदा');
     await page.click('#redo'); assert.equal(await text(page), 'नयाँ');
   });
+  // The browser fills the sheet itself after Back, and in a tab that a phone had put away.
+  test('Back brings the draft with its metre, and English words stay as they were', async page => {
+    await choose(page, 'malini'); await page.click('#roman-mode');
+    await write(page, 'hello वन ');
+    await page.goto(new URL('../about.html', url).href, { waitUntil: 'load' });
+    await page.goBack({ waitUntil: 'networkidle0' }); await ready(page); await pause(300);
+    assert.equal(await text(page), 'hello वन ');
+    assert.equal(await metre(page), 'malini');
+    assert.equal(await page.$eval('#roman-mode', n => n.checked), false);
+  });
   test('a new draft detects Roman typing and keeps Devanagari input unchanged', async page => {
     assert.equal(await page.$eval('#roman-mode', n => n.checked), true);
     await page.type('#poem', 'mero naam ');
@@ -756,7 +766,7 @@ const ready = page => page.waitForSelector('#chhanda-tool[data-ready=true]');
   });
   const total = scenarios.length;
   await Promise.all(Array.from({ length: WORKERS }, async () => {
-    const browser = await puppeteer.launch({ headless: 'new', args: ['--no-sandbox'] });
+    const browser = await puppeteer.launch({ headless: 'new', args: ['--no-sandbox', '--disable-features=BackForwardCache'] });
     try {
       while (scenarios.length) {
         const scenario = scenarios.shift();

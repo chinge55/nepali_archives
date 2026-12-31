@@ -516,19 +516,21 @@ async function start() {
   });
   $('roman-retry').addEventListener('click', loadTyping);
 
-  // On a slow connection somebody may have begun to write before this script came.
+  // On a slow connection somebody may have begun to write before this script came. After Back, or in a tab the
+  // phone had put away, the browser fills the sheet itself: then it is the stored draft, with all its choices.
   const early = state.text;
-  if (/[A-Za-z]/.test(early)) dirtyRoman = { start: 0, end: early.length };
+  let kept = false;
   try {
     const stored = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'), draft = stored && validProject(stored);
     if (draft && early && draft.text && draft.text !== early) {
       undo.push({ ...draft, selection: { start: draft.text.length, end: draft.text.length } });
       notice('अघिल्लो मस्यौदा पनि छ: ↶ थिच्दा फर्कन्छ।');
-    } else if (draft && !early) {
-      state = draft; selection = { start: state.text.length, end: state.text.length };
+    } else if (draft && (!early || draft.text === early)) {
+      state = draft; kept = true; selection = { start: state.text.length, end: state.text.length };
       if (state.text) $('draft-status').textContent = 'अघिल्लो मस्यौदा यहीँ छ। यही यन्त्रमा सुरक्षित रहन्छ।';
     }
   } catch { notice('अघिल्लो मस्यौदा खुल्न सकेन। लेख्न सकिन्छ; राखेको फाइल भए खोल्नुहोस्।'); }
+  if (/[A-Za-z]/.test(early) && !kept) dirtyRoman = { start: 0, end: early.length };
   const requestedMetre = new URL(location.href).searchParams.get('metre');
   if (METRES.some(metre => metre.id === requestedMetre) && requestedMetre !== state.metre) {
     remember(); state.metre = requestedMetre;
