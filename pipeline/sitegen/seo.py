@@ -67,6 +67,8 @@ def read_head(path):
             head.feed(line)
             if head.finished:
                 break
+        else:
+            head.close()    # Python 3.12 may still hold back the last lines of a short page
     return head
 
 
