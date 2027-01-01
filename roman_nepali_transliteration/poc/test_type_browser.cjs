@@ -189,6 +189,24 @@ const copy = async p => { await p.click('#copy'); await p.waitForFunction(() => 
     assert.equal(await p.$eval('#engmode',el => el.checked),false);
     assert.deepEqual(await p.$eval('#out',el => [el.selectionStart,el.selectionEnd]),[0,4]);
   });
+  // Field and switch stand on the page before its script, for seconds on a slow connection.
+  for (const [left, typed, expected] of [['', 'sathi', ['मेरो नाम ', 'sathi']], ['ho', 'sathi ', ['मेरो नाम हो साथी ', '']]])
+    test(`words typed before the script came join the stored draft (${typed.trim()}${left && ' after ' + left})`, async p => {
+      await input(p, 'mero naam ' + left); await pause(350);
+      const early = await p.browserContext().newPage(), held = []; let hold = true;
+      await early.setRequestInterception(true);
+      early.on('request', r => hold && /\/type\/app\.js/.test(r.url()) ? held.push(r) : r.continue());
+      const opened = early.goto(url, {waitUntil:'networkidle0'});
+      while (!held.length) await pause(50);
+      await early.waitForSelector('#out'); await early.bringToFront();
+      await early.click('#engmode'); await early.type('#inp', typed);
+      hold = false; for (const r of held) await r.continue();
+      await opened; await early.waitForSelector('#type-tool[data-ready=true]'); await pause(200);
+      assert.deepEqual([await output(early), await early.$eval('#inp', el => el.value)], expected);
+      assert.equal(await early.$eval('#engmode', el => el.checked), false);
+      await early.reload({waitUntil:'networkidle0'});
+      assert.deepEqual([await output(early), await early.$eval('#inp', el => el.value)], expected);
+    });
   test('conversion can be undone and redone', async p => {
     await input(p,'mero '); await p.click('#undo');
     assert.equal(await output(p),''); assert.equal(await p.$eval('#inp',el=>el.value),'mero');

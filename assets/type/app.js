@@ -121,11 +121,14 @@ function restore(state) {
   syncEditable(); render(); historyButtons();
 }
 function restoreDraft() {
+  // On a slow connection somebody may have begun to type, or pressed the switch, before this script came.
+  const early = $('inp').value, english = $('engmode').checked;
   try {
     const state = JSON.parse(localStorage.getItem(DRAFT_KEY));
     if (state?.version === 1 && typeof state.output === 'string' &&
         typeof state.pending === 'string' && typeof state.mode === 'boolean') {
-      restore(state);
+      const pending = early.startsWith(state.pending) ? early : [state.pending, early].filter(Boolean).join(' ');
+      restore({ ...state, pending, mode: state.mode && english });
       $('draftstatus').textContent = 'अघिल्लो पाठ फर्काइयो · Draft restored';
     }
   } catch {
