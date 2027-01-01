@@ -1,0 +1,65 @@
+{
+  "id": "din_r_nishako_nilo_dhakani",
+  "title": "दिन र निशाको नीलो ढकनी",
+  "title_roman": "Din R Nishako Nilo Dhakani",
+  "subtitle": null,
+  "author": {
+    "id": "devkota",
+    "name": "लक्ष्मीप्रसाद देवकोटा",
+    "name_roman": "Laxmi Prasad Devkota"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "पहिलो; २०६६",
+  "publisher": "नइ प्रकाशन",
+  "description": "From the collection परी. The title was given by the editor of the 2066 BS edition; the manuscript has none. Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/pari/dina-ra-nishako-nilo-dhakani/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "0d9317b7f80a2c09fc985198c1ef15b55cd1822f38191ca99e8d5140bb808845",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "48c555077945692ef67019564b663720464ed9076e6e9b6e6b0753328a1ca065",
+        "locator": "दिन र निशाको नीलो ढकनी · सुरक्षित HTML पाठ",
+        "note": "१६ + १४ मात्राको चाल सुनिन्छ, तर पछिल्लो खण्ड स्थिर छैन।"
+      }
+    ],
+    "review_note": "१६ + १४ मात्राको चाल सुनिन्छ, तर पछिल्लो खण्ड स्थिर छैन।"
+  }
+}

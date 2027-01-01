@@ -1,0 +1,68 @@
+{
+ "ground": "#5b7282",
+ "title": {
+  "box": [26, 14, 290],
+  "size": 112,
+  "align": "left",
+  "color": "#faf0e1"
+ },
+ "author": {
+  "box": [32, 150, 246],
+  "size": 24,
+  "align": "left",
+  "color": "#faf0e1"
+ },
+ "by": "शीर्षक निबन्ध: भैरव अर्याल",
+ "about": "अर्काले पाएको देख्दा हुने रिस र डाहलाई डाढो भनिन्छ। शीर्षक निबन्धमा भैरव अर्याल डालाको ‘डा’ र ढोक्सेको ‘ढो’ जोडेर यस शब्दको ठट्यौलो व्युत्पत्ति बनाउँछन् र देवतादेखि हामीसम्म कोही पनि डाढोबाट मुक्त छैन भन्दै हँसाउँछन्। २०३१ सालको यो पुस्तक धेरै लेखकको हास्यव्यङ्ग्य सङ्ग्रह हो; यस अभिलेखमा त्यसको यही एउटा निबन्ध छ।",
+ "about_en": "डाढो is envy: the anger felt at what somebody else has. In the title essay Bhairav Aryal invents a mock origin for the word from two bamboo baskets, डालो and ढोक्से, and laughs his way from the gods to ourselves to show that nobody is free of it. The book of 1975 is a humour anthology by several writers; the archive holds only this essay from it, and the cover draws this essay.",
+ "line": "यी वैषम्यले गर्दा मलाई के लाग्छभने डाला र ढोक्सेका वीच पनि चेतना हुँदो हो त सधैं एक अर्काको रूप भाव र प्रचार प्रभाव देखेर परस्परमा ङारङार र ङुरङुर अवश्य चल्दो हो ।",
+ "from": "bhairav_aryal/dadho",
+ "evidence": [
+  {
+   "shown": "The two baskets the title is made of: in the essay's joke, the डा of डालो and the ढो of ढोक्से join to make डाढो, envy",
+   "quote": "मेरो गाउँले विज्ञानअनुसार डालाको ‘डा’ र ढोक्सेको ‘ढो’ मिलेर डाढो शब्द बन्छ ।",
+   "from": "bhairav_aryal/dadho"
+  },
+  {
+   "shown": "Their shapes: the ढोक्से on the right with a small mouth and a big belly, the डालो on the left with a wide mouth and a small belly",
+   "quote": "ढोक्से सानो मुख र ठूलो पेटको एउटा विशेष किसिमको हुन्छभने डालो फराक मुख र सानो पेटको एउटा सर्वसाधारण ।",
+   "from": "bhairav_aryal/dadho"
+  },
+  {
+   "shown": "The two glaring and snarling at each other: ङारङार from the wide mouth, ङुरङुर through shut teeth from the small one. The essay imagines this quarrel, if baskets could feel",
+   "quote": "यी वैषम्यले गर्दा मलाई के लाग्छभने डाला र ढोक्सेका वीच पनि चेतना हुँदो हो त सधैं एक अर्काको रूप भाव र प्रचार प्रभाव देखेर परस्परमा ङारङार र ङुरङुर अवश्य चल्दो हो ।",
+   "from": "bhairav_aryal/dadho"
+  },
+  {
+   "shown": "Both woven from the same light and dark bamboo strips; what runs across in one stands upright in the other",
+   "quote": "डालो र ढोक्से दुबैको रचनातत्व वेतवाँस नै हो",
+   "from": "bhairav_aryal/dadho"
+  },
+  {
+   "shown": "Human faces on the baskets: the essay says that mankind, who made them, has taken over all their likeness and unlikeness, and that envy is one colour of it",
+   "quote": "यी विचरा बेतवाँस मार्का डाला र ढोक्सेको समानता र असमानताको संपूर्ण आदर्श यिनकै निर्माता मान्छे जातिले स्वयं जिम्मा लिएको पाइन्छ । यही महान् आदर्शको नौरङ्गी छटामध्ये एउटा डाढो पनि हो ।",
+   "from": "bhairav_aryal/dadho"
+  },
+  {
+   "shown": "The basket as a head: talk of ढोक्से-sized envies, the essay jokes, needs a skull that is itself a ढोक्से",
+   "quote": "तर यी ढोक्से डाढाको कुरा धेरै तन्काउन आफ्नो खोपडी पनि ढोक्से नै हुनुपर्छ ।",
+   "from": "bhairav_aryal/dadho"
+  },
+  {
+   "shown": "Each eyeing the other: in the essay A thinks B has more comfort than he has, and B thinks A has more contentment",
+   "quote": "‘क’ ले ख’ लाई आफूभन्दा सुख पाएको देख्छ ‘ख’ ले ‘क’ लाई आफूभन्दा सन्तोष पाएको देख्छ ।",
+   "from": "bhairav_aryal/dadho"
+  },
+  {
+   "shown": "Fire and smoke in the open tops of the heads: the restless heat (रगरगाहट) that envy brings into people's heads. The essay speaks of the feeling, not of a fire",
+   "quote": "डाढाले मान्छेका टाउकामा जुन रगरगाहट ल्याइदिइरहेको हुन्छ",
+   "from": "bhairav_aryal/dadho"
+  },
+  {
+   "shown": "The embers behind the weave: envy that seethes inside. The essay says it of the powers of the atom bomb and the sputnik, seething with envy of each other",
+   "quote": "एटम् र स्पुटनिकको पारस्परिक डाढोले मुर्मुरिएर",
+   "from": "bhairav_aryal/dadho"
+  }
+ ],
+ "choices": "Imagined, not in the text: (1) The faces. The essay only says that the baskets would snarl if they could feel; eyes, brows, noses, teeth and the look of each face are free drawing. They are types and portray no real person. (2) The fire, the smoke and the embers, which stand for envy; no basket burns in the essay. That the wide mouth flares openly while the narrow one smoulders is also imagined. (3) That the two stand pressed together. The essay puts the डालो to work everywhere and leaves the ढोक्से sitting against the wall. (4) The open weave: such baskets are woven closely, and the gaps are widened here so that the fire can be seen. (5) The weave pattern, the bound rims and the bowl shape of the डालो. The essay gives only the material and the proportions, and no picture of a ढोक्से was found to compare with. (6) The colours: the two browns of the bamboo and the blue-grey ground; the essay names no colour."
+}

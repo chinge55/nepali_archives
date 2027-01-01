@@ -1,0 +1,65 @@
+{
+  "id": "badal_sag_sabal_jabaph",
+  "title": "बादल सँग सवाल जवाफ",
+  "title_roman": "Badal Sag Sabal Jabaph",
+  "subtitle": null,
+  "author": {
+    "id": "devkota",
+    "name": "लक्ष्मीप्रसाद देवकोटा",
+    "name_roman": "Laxmi Prasad Devkota"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "पहिलो; २०२६",
+  "publisher": "झापा प्रकाशन",
+  "description": "From the collection छाँगासँग कुरा. Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/chagasanga-kura/badala-saga-savala-javapha/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "732c36a8c51b50cd13687098ef8b61803fd2c728a28f5492758f389baf3e237c",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "551b4bbc3a580ebd7ccf7d0a27c6812ad7e6b428dd0dd594ddd9737f79c6caed",
+        "locator": "बादल सँग सवाल जवाफ · सुरक्षित HTML पाठ",
+        "note": "सरसी नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+      }
+    ],
+    "review_note": "सरसी नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+  }
+}

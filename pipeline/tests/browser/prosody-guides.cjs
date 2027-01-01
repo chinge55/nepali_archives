@@ -38,7 +38,7 @@ const base = (process.env.PROSODY_TEST_URL || 'http://localhost:8262/').replace(
     const coverage = await page.evaluate(async base => {
       const parse = text => new DOMParser().parseFromString(text, 'text/html');
       const index = parse(await (await fetch(base + 'chhandas/')).text());
-      const links = Array.from(index.querySelectorAll('.shelf > a'), a => new URL(a.getAttribute('href'), base + 'chhandas/').href);
+      const links = Array.from(index.querySelectorAll('.lists .row-link'), a => new URL(a.getAttribute('href'), base + 'chhandas/').href);
       return Promise.all(links.map(async url => {
         const doc = parse(await (await fetch(url)).text());
         const panel = doc.querySelector('details.metre-guide'), example = panel.querySelector('.metre-example a');
@@ -46,13 +46,13 @@ const base = (process.env.PROSODY_TEST_URL || 'http://localhost:8262/').replace(
         const response = await fetch(target.href);
         const source = parse(await response.text());
         return !panel.open && panel.querySelector('summary').textContent === 'यस छन्दबारे र पढ्ने तरिका'
-          && !!doc.querySelector('.prosody-filters') && response.ok
+          && !!doc.querySelector('.listing .row-link') && response.ok
           && (!target.hash || !!source.getElementById(decodeURIComponent(target.hash.slice(1))));
       }));
     }, base);
-    assert.equal(coverage.length, 36);
+    assert.equal(coverage.length, require('../../../assets/chhanda/catalogue.json').metres.length + 1);   // and free verse
     assert.ok(coverage.every(Boolean));
-    console.log('PASS: all 36 guides start closed and link to existing source passages');
+    console.log('PASS: all guides start closed and link to existing source passages');
 
     await page.setViewport({width:375,height:900});
     for (const id of ['shardul','giti','ramal_musamman_mahzuf','muktachhanda']) {

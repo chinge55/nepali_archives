@@ -1,0 +1,49 @@
+{
+  "id": "banamali_nirakaralai_patr",
+  "title": "वनमाली निराकारलाई पत्र",
+  "title_roman": "Banamali Nirakaralai Patra",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "letter"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "पाल्पा साहित्य समाज, तानसेन",
+  "description": "A letter from Bhairav Aryal to वनमाली निराकार, dated २६ फागुन ०२७ (March 1971) at टंगाल, काठमाडौँ, printed in पत्र सञ्चयन (compiled by वनमाली निराकार, पाल्पा साहित्य समाज), pp. २५–२७. It quotes four paragraphs of his lost letter of १० बैशाख २०२५ on how he came to write हास्यव्यङ्ग्य (the हालखबर column 'हाँस्नु हुन्छ भने', दाताराम शर्मा, हाँसोको जातथर as his first such essay), and ends with a boxed postscript. Transcribed from the printed text; the facsimile of the handwritten closing lines at the top of p. २५ repeats the printed ending and is not transcribed. Kept as printed: 'मित्र' in 'लेखकभन्दा मित्र मेरो एउटा मान्छे बाँच्छ' (probably a misprint for भित्र), 'हास्यव्यग्ङ्यहरूमा', and the postscript date '१८/११/१०२७' (for ०२७).",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "पत्र सञ्चयन, सं. वनमाली निराकार, पाल्पा साहित्य समाज (पृ. २५–२७); E-Pustakalaya digitized copy (pustakalaya.org)",
+    "url": "https://pustakalaya.org/documents/detail/5d67f8f3-6140-494d-ba43-1b7da1b5f620/",
+    "pdf": "banamali_nirakaralai_patr.pdf",
+    "html": null
+  },
+  "pages": 3,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": "banamali_nirakaralai_patr.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-20",
+  "updated": "2026-12-20"
+}

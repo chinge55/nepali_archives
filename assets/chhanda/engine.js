@@ -5,8 +5,17 @@ const MARKS = new Set(Array.from('ािीुूृॄॢॣेैोौॅॆ�
 const LONG = new Set(Array.from('आईऊॠॡएऐओऔाीूॄॣेैोौ'));
 const MOD = new Set(Array.from('ंँः'));
 const JOIN = new Set(['\u200c', '\u200d']);
-const WORD = /[अ-हळऴक़-ॣािीुूृॄॅॆेैॉॊोौ्ँंः़\u200c\u200d]+/gu;
-const punctuation = /^[\s,;:!?\-–—…।॥|/“”‘’"'()[\]{}]*$/u;
+const LETTER = /[अ-हळऴक़-ॣािीुूृॄॅॆेैॉॊोौ्ँंः़\u200c\u200d]/u;
+const punctuation = /[\s,;:!?\-–—…।॥|/“”‘’"'()[\]{}]/u;
+// One lookup per letter: consonant 1, independent vowel 2, vowel sign 4, long 8, nasal or visarga 16, joiner 32,
+// part of a word 64, punctuation or space 128. Only the ranges a poem uses are filled, so the page starts quickly.
+const CLASS = new Uint8Array(0x2030);
+for (const [from, to] of [[0, 0x100], [0x900, 0x980], [0x2000, 0x2030]]) for (let c = from; c < to; c++) {
+  const ch = String.fromCharCode(c);
+  CLASS[c] = Number(CON.test(ch)) | VOWELS.has(ch) << 1 | MARKS.has(ch) << 2 | LONG.has(ch) << 3 | MOD.has(ch) << 4 | JOIN.has(ch) << 5 |
+    LETTER.test(ch) << 6 | punctuation.test(ch) << 7;
+}
+const is = (text, i, kind) => i < text.length && (CLASS[text.charCodeAt(i)] & kind) !== 0;
 export const weightName = w => w === 'G' ? 'गुरु' : 'लघु';
 export const digits = n => String(n).replace(/\d/g, c => '०१२३४५६७८९'[Number(c)]);
 
@@ -35,14 +44,14 @@ function parseWord(text, start, dropFinal) {
   while (i < text.length) {
     const begin = i;
     let onset = 0, implicit = false, vowel;
-    if (CON.test(text[i])) {
-      while (i < text.length && CON.test(text[i])) {
+    if (is(text, i, 1)) {
+      while (is(text, i, 1)) {
         onset++; i++;
         if (text[i] === '़') i++;
         if (text[i] !== '्') break;
         i++;
-        while (JOIN.has(text[i])) i++;
-        if (!CON.test(text[i] || '')) {
+        while (is(text, i, 32)) i++;
+        if (!is(text, i, 1)) {
           if (syllables.length) {
             const last = syllables.at(-1);
             last.end = start + i;
@@ -52,22 +61,22 @@ function parseWord(text, start, dropFinal) {
         }
       }
       if (!onset) continue;
-      if (MARKS.has(text[i])) vowel = text[i++];
+      if (is(text, i, 4)) vowel = text[i++];
       else { vowel = 'अ'; implicit = true; }
-    } else if (VOWELS.has(text[i])) vowel = text[i++];
+    } else if (is(text, i, 2)) vowel = text[i++];
     else {
-      if (!JOIN.has(text[i])) issues.push(`“${text[i]}” को स्वर वा जोडाइ स्पष्ट छैन।`);
+      if (!is(text, i, 32)) issues.push(`“${text[i]}” को स्वर वा जोडाइ स्पष्ट छैन।`);
       i++; continue;
     }
     let closed = false;
-    while (MOD.has(text[i]) || JOIN.has(text[i])) {
-      if ('ंः'.includes(text[i])) closed = true;
+    while (is(text, i, 48)) {
+      if (text[i] !== 'ँ' && is(text, i, 16)) closed = true;
       i++;
     }
-    const heavy = LONG.has(vowel) || closed;
+    const long = is(vowel, 0, 8), heavy = long || closed;
     syllables.push({ start: start + begin, end: start + i, onset, implicit,
       weight: heavy ? 'G' : 'L',
-      reasons: [closed ? 'अनुस्वार वा विसर्गका कारण गुरु।' : LONG.has(vowel) ? 'दीर्घ स्वर भएकाले गुरु।' : 'ह्रस्व स्वर भएकाले लघु।'] });
+      reasons: [closed ? 'अनुस्वार वा विसर्गका कारण गुरु।' : long ? 'दीर्घ स्वर भएकाले गुरु।' : 'ह्रस्व स्वर भएकाले लघु।'] });
   }
   const last = syllables.at(-1);
   const canDrop = syllables.length > 1 && last?.implicit && last.end === start + text.length;
@@ -81,16 +90,21 @@ function parseWord(text, start, dropFinal) {
 
 export function scan(text, overrides = {}) {
   const words = [], issues = [];
-  let end = 0;
-  for (const m of text.matchAll(WORD)) {
-    if (!punctuation.test(text.slice(end, m.index))) issues.push('नेपालीबाहेकका अक्षर वा अङ्कको छन्द जाँच गरिएको छैन।');
-    const key = `${m.index}:${m[0]}`;
-    const word = parseWord(m[0], m.index, overrides[key] === 'drop');
+  for (let i = 0; i < text.length;) {
+    if (!is(text, i, 64)) {
+      if (!is(text, i, 128) && !punctuation.test(text[i])) issues.push('नेपालीबाहेकका अक्षर वा अङ्कको छन्द जाँच गरिएको छैन।');
+      i++; continue;
+    }
+    const start = i;
+    while (is(text, i, 64)) i++;
+    const found = text.slice(start, i), key = start + ':' + found;
+    const word = parseWord(found, start, overrides[key] === 'drop');
     words.push({ ...word, key }); issues.push(...word.issues);
-    end = m.index + m[0].length;
   }
-  if (!punctuation.test(text.slice(end))) issues.push('नेपालीबाहेकका अक्षर वा अङ्कको छन्द जाँच गरिएको छैन।');
-  const syllables = words.flatMap(w => w.syllables.map(s => ({ ...s, reasons: [...s.reasons], word: w.text })));
+  const syllables = [];
+  for (const w of words) for (const s of w.syllables) {
+    syllables.push({ start: s.start, end: s.end, onset: s.onset, implicit: s.implicit, weight: s.weight, reasons: s.reasons.slice(), word: w.text });
+  }
   for (let i = 0; i < syllables.length; i++) {
     const s = syllables[i], next = syllables[i + 1];
     if (next?.onset >= 2 && /^\s*$/.test(text.slice(s.end, next.start))) {
@@ -209,7 +223,7 @@ export function suggestWords(text, start, end, metre, words, prefix = '', option
   const original = analyse(text, metre, options), results = [];
   const patterns = metrePatterns(metre, options.pada || 0);
   for (const word of words) {
-    if (prefix && !word.startsWith(prefix)) continue;
+    if (prefix && ![prefix].flat().some(beginning => word.startsWith(beginning))) continue;
     const inserted = lead + word + tail;
     const candidate = before + inserted + after;
     const scanned = scan(candidate, rebaseOverrides(text, candidate, options.overrides));

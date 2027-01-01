@@ -1,0 +1,52 @@
+{
+ "ground": "#f2701d",
+ "title": {
+  "box": [308, 12, 186],
+  "size": 72,
+  "align": "left",
+  "color": "#15120e"
+ },
+ "author": {
+  "box": [24, 444, 200],
+  "size": 29,
+  "align": "left",
+  "color": "#15120e"
+ },
+ "about": "भैरव अर्यालले दाताराम, वासुदेव र विद्यादेवसँग गरेको कुराकानी टेपबाट सारिएको यो पुस्तक होम सुवेदीले सम्पादन गरेका हुन्। त्यसमा अर्यालले सुनाएका दसमध्ये नौ कविता यहाँ छन्। एउटामा सफा खोलमुनि थाङ्ना भेटिन्छ, अर्कोमा सुगाहरू चाराका लागि गीत बेच्छन् र पढेलेखेका कतिपय मानिस नाराका लागि सबै थोक बेच्छन्। अरूमा बमको धाक, आफ्नै आँसु र आशा, अनि नाम हराएको एउटा मान्छेको सम्झना छ।",
+ "about_en": "The book is a conversation of Bhairav Aryal with Dataram, Vasudev and Vidyadev, copied from a tape and edited by Hom Subedi. Nine of the ten poems he recited in it are held here; the tenth, 'कारिन्दाको दिनचर्या', stands in the book of that name. In one, rags turn up under a spotless cover; in another, parrots sell songs for feed and some of the educated sell everything for slogans. The others hold the boast of the bomb, his own tears and hope, and the memory of a man whose name is lost.",
+ "line": "नव्य झैं लाग्ने भव्य झैं लाग्ने, / ओछ्यान रहेछ केवल खोल",
+ "from": "bhairav_aryal/khol",
+ "evidence": [
+  {
+   "shown": "The clean white cover of the poem 'खोल'",
+   "quote": "सेतो सुकिलो ओच्छ्यान पाई",
+   "from": "bhairav_aryal/khol"
+  },
+  {
+   "shown": "The cover pulled away",
+   "quote": "चिच्याउन लाग्छ च्यात्तै खोल",
+   "from": "bhairav_aryal/khol"
+  },
+  {
+   "shown": "Patched and stitched rags under the clean cover",
+   "quote": "ती सुकिला खोलहरू भित्र / कति थाङ्ना ती सिरक डसना",
+   "from": "bhairav_aryal/khol"
+  },
+  {
+   "shown": "The cow with straw in her mouth, the price for which she sells her milk",
+   "quote": "परालको निम्ति कलचौंडाको दूध बेच्छन् गाईहरू",
+   "from": "bhairav_aryal/bech_bikhan"
+  },
+  {
+   "shown": "The parrot with feed falling from its beak, the price for which it sells its song",
+   "quote": "चाराको निम्ति गीत बेच्छन् / मीठो बोल्ने सुगाहरू",
+   "from": "bhairav_aryal/bech_bikhan"
+  },
+  {
+   "shown": "The man in glasses with his hand over his mouth: one of the educated who stay mute and sell everything for slogans",
+   "quote": "नाराको निम्ति सब थोक बेच्छन् / पढलेखेका कति गुँगाहरू ।",
+   "from": "bhairav_aryal/bech_bikhan"
+  }
+ ],
+ "choices": "The face of Bhairav Aryal is the archive's own verified portrait with its features unaltered; his left hand and the sleeve are added. No poem says that he lifts the cover himself: the gesture stands for what his words do. In 'खोल' the cover lies on a hospital bed and a patient tears it; the picture shows neither the bed nor the patient, and the striped border of the cloth is added. The meeting of the cow, the parrot and the silent man under the cover is imagined, for they come from another poem than the bed. In that poem the animals sell one thing to be fed, while the educated man sells everything. 'Mute' is the poem's satire on educated people who do not speak out, so the man closes his mouth with his own hand. His face, glasses and hair, the markings of the cow, and all colours are invented. The cover joins two poems, 'खोल' and 'बेच बिखन'."
+}

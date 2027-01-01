@@ -1,0 +1,66 @@
+{
+  "id": "mech",
+  "title": "मेच",
+  "title_roman": "Mech",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita",
+    "poem"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "कौवा प्रकाशन",
+  "description": "From the collection भैरव भन्छन्. Recited by Aryal in a recorded conversation (माघ २५, २०३२).",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "भैरव भन्छन् (१), सं. होम सुवेदी (पृ. ९७) — कौवा प्रकाशन, वि.सं. २०३४; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "mech.pdf",
+    "html": null
+  },
+  "pages": 1,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": "mech.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-19",
+  "updated": "2026-12-19",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "0bd764c8401221790a2a1798c44b4eaf70b48df5f1813152c5e4e754193a43c4",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "mech.pdf",
+        "sha256": "d0445d702955665fc46eb58c21b97fdbc73fbac688f5bea278f8128135f3e7ba",
+        "locator": "मेच · छापिएको पाठ",
+        "note": "जम्मा पाँच हरफको कविता हो र हरफ ८ र १२ अक्षरका छन्। \"अडेस, विशेष, गतिशेष\" को तुक मिल्छ, तर यति छोटोमा कुनै छन्दको ताल देखिँदैन।"
+      }
+    ],
+    "review_note": "जम्मा पाँच हरफको कविता हो र हरफ ८ र १२ अक्षरका छन्। \"अडेस, विशेष, गतिशेष\" को तुक मिल्छ, तर यति छोटोमा कुनै छन्दको ताल देखिँदैन।"
+  }
+}

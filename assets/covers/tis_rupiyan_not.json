@@ -1,0 +1,91 @@
+{
+ "ground": "#a8d5c2",
+ "title": {
+  "box": [28, 10, 290],
+  "size": 54,
+  "align": "left",
+  "color": "#1a1c40"
+ },
+ "author": {
+  "box": [26, 657, 340],
+  "size": 27,
+  "align": "left",
+  "color": "#fdf1dc"
+ },
+ "about": "जुवामा जितेका तीस रुपियाँका नोटले केटाकेटीमै आफूलाई घमण्डी बनाएको र धाकमा परेका साथीहरूले पनि नरोकेको कुरा लेखक लाज र पछुतो मान्दै सम्झन्छन्। अरू निबन्धमा महँगी र चोरबजार, घर, माग्ने, सम्मानको भोक र लेखनका कुरा छन्; तीमध्ये कतिपयमा उनी समाजसँगै आफ्नै पनि गिल्ला गर्छन्।",
+ "about_en": "With shame and regret the writer remembers how thirty rupees in notes, won at gambling, made him arrogant as a boy, and how his friends, overawed, did nothing to stop him. The other essays turn to high prices and the black market, houses, beggars, the hunger for honour and the craft of writing, and in several of them he laughs at himself as well as at society.",
+ "line": "वास्तवमा वैभव साँच्चैको बडो खराब वस्तु नै रहेछ । असलमा त्यसको अस्तित्व नै रहेछ मानव-हृदयको खँदिलोपनलाई खाएर खोक्रो बनाउने धमिरा !",
+ "from": "hriday_chandra_sinh_pradhan/tis_rupiya_not",
+ "evidence": [
+  {
+   "shown": "Three notes in one hand, each marked १०: three tens make the thirty",
+   "quote": "यसैले पनि कि त्यस वेला मेरो कम्मरमा ददशका ३ नोट थिए ।",
+   "from": "hriday_chandra_sinh_pradhan/tis_rupiya_not"
+  },
+  {
+   "shown": "Termites that walk from the notes down the arm, and the chest eaten hollow like old wood",
+   "quote": "वास्तवमा वैभव साँच्चैको बडो खराब वस्तु नै रहेछ । असलमा त्यसको अस्तित्व नै रहेछ मानव-हृदयको खँदिलोपनलाई खाएर खोक्रो बनाउने धमिरा !",
+   "from": "hriday_chandra_sinh_pradhan/tis_rupiya_not"
+  },
+  {
+   "shown": "The puffed-up chest and the head thrown back",
+   "quote": "त्यस वेला म मनमनै गर्वले यति फुलेको थिएँ कि मानौँ म ३ लाखको मालिक थिएँ ।",
+   "from": "hriday_chandra_sinh_pradhan/tis_rupiya_not"
+  },
+  {
+   "shown": "The notes shown off to friends",
+   "quote": "आमाबाबुहरूलाई पनि नदेखाईकन साथीहरूलाई म ती ३० रुपियाँ नोट बराबर देखाउँथेँ ।",
+   "from": "hriday_chandra_sinh_pradhan/tis_rupiya_not"
+  },
+  {
+   "shown": "One hand at the waist, where the notes were otherwise kept hidden",
+   "quote": "साह्रै एकान्त भएपछि मात्र मेरो कम्मरबाट निस्केर तिनले मसँग बोल्न पाउँदथे ।",
+   "from": "hriday_chandra_sinh_pradhan/tis_rupiya_not"
+  },
+  {
+   "shown": "The dhoti, his dress in the country place where he stayed at that time",
+   "quote": "अलि गतिलो धोती लाउन पाए त्यहाँ बाबू बन्न पाइन्थ्यो । बस, म पनि त्यही धोती लाएर बाबू नै बनिरहन्थेँ ।",
+   "from": "hriday_chandra_sinh_pradhan/tis_rupiya_not"
+  },
+  {
+   "shown": "The bare upper body: in that place one cloth was enough",
+   "quote": "एउटा अँगोछा भए पुग्ने ठाउँ थियो ।",
+   "from": "hriday_chandra_sinh_pradhan/tis_rupiya_not"
+  },
+  {
+   "shown": "The boy of about fifteen, puffed up beside his friends",
+   "quote": "यस कारण हामीहरू गोडापन्ध्रेक वर्ष पुगेर पनि भरखर १२-१३ वर्षले छुन मात्र छोएका जस्ता थियौं ।",
+   "from": "hriday_chandra_sinh_pradhan/tis_rupiya_not"
+  },
+  {
+   "shown": "Two friends of his own age, short like him",
+   "quote": "मेरा सँगातीहरू पनि प्रायः सबै मेरै जोडा थिए ।",
+   "from": "hriday_chandra_sinh_pradhan/tis_rupiya_not"
+  },
+  {
+   "shown": "Two friends below him, gazing up, one in awe and one pleased",
+   "quote": "मेरा ती ३० रुपियाँ नोटको धाकले निकै ती मदेखि दब्दथे ।",
+   "from": "hriday_chandra_sinh_pradhan/tis_rupiya_not"
+  },
+  {
+   "shown": "The friends as hangers-on",
+   "quote": "साथसाथै म मेरा ती साथीहरूलाई पनि अबगाल दिन्छु, जो मेरा ती ३० रुपियाँ नोटको धाक र दबाबमा परेर बिनसित्तै कुकुर बनेर पछि लागी हिँडेका थिए ।",
+   "from": "hriday_chandra_sinh_pradhan/tis_rupiya_not"
+  },
+  {
+   "shown": "The same swelling in another essay of the book: after a win at gambling his face no longer fits in a large mirror",
+   "quote": "त्यसमा आफ्नो प्रतिबिम्ब देखेँ । मलाई बडो गजब लाग्यो, त्यो ऐनामा मेरो मुख एउटासम्म पनि राम्ररी नअटाएको मैले देखेँ ।",
+   "from": "hriday_chandra_sinh_pradhan/aina"
+  }
+ ],
+ "choices": [
+  "The author calls wealth a termite that eats the solid human heart hollow. The cover takes the metaphor literally: termites leave the notes, follow a mud trail down the arm and gnaw a hole through the boy, whose chest is drawn like a hollowed trunk with a few strips of wood left standing. Nothing of the kind happens in the essay.",
+  "The essay is told in the first person, and the boy stands for its narrator. His profile is a simple invented one, not a portrait of the author.",
+  "The essay says that he often showed the notes to his friends, but describes no single scene. The raised arm, the pose and the place are invented.",
+  "The two friends, their number, faces, cropped hair, coloured clothes and expressions are invented. The essay speaks only of friends of his own age who were overawed and followed him.",
+  "The bare upper body is inferred from the remark that one cloth was enough in that place; the essay itself mentions only the dhoti.",
+  "The essay gives the value of the notes but does not describe them. Their colour and pattern are invented, and १० is written large so that the value can be read. Nepal issued its first paper money in September 1945, some weeks after the essay was written, so the notes of his boyhood cannot have been Nepali ones.",
+  "The gambling, the watch he was saving for and his family are not shown.",
+  "The rings in the background recall the engraved lines of paper money and can be seen through the hole. They and all colours are free choices."
+ ]
+}

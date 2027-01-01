@@ -1,0 +1,72 @@
+{
+ "ground": "#f3dd3e",
+ "title": {
+  "box": [24, 10, 460],
+  "size": 58,
+  "align": "left",
+  "color": "#2b150c"
+ },
+ "author": {
+  "box": [200, 667, 280],
+  "size": 26,
+  "align": "right",
+  "color": "#fdf6d0"
+ },
+ "about": "‘जीवन-चङ्गा’ मा जीवन एउटा पातलो चङ्गा हो: मनको लटाई र सङ्कल्पको धागोको भरमा त्यो मोहको उर्लेको गङ्गामाथि फरफर उड्छ, र जुनसुकै बेला चुँडिन सक्छ। सङ्ग्रहका अरू कवितामा देवताको स्तुति, ऋतु र चाडको रमाइलो, सुगा, चातक र गौँथलीका बोली, अनि मातृभाषाको चिन्ता छ; मानिसको लोभ र घमण्डमाथि कतै हाँसो, कतै चेतावनी छ।",
+ "about_en": "In 'Jivan-Changa' (The Kite of Life) life is a thin kite: it flutters above the swollen river of delusion, held by the reel of the mind and the thread of resolve, and it can snap at any moment. The other poems of the collection praise the gods, enjoy the seasons and festivals, let a parrot, a chatak bird and a swallow speak, and worry about the mother tongue; at human greed and pride they now smile, now give warning.",
+ "line": "दुर्गम भै उर्लेकी तलतिर समतुल्य मोहकी गङ्गा । / फरफर गर्छ उपर यो जीवनमय पातलो चङ्गा ॥",
+ "from": "lekhnath_paudyal/jibanachangga",
+ "evidence": [
+  {
+   "shown": "The kite fluttering above, and the swollen river below it",
+   "quote": "दुर्गम भै उर्लेकी तलतिर समतुल्य मोहकी गङ्गा । / फरफर गर्छ उपर यो जीवनमय पातलो चङ्गा ॥",
+   "from": "lekhnath_paudyal/jibanachangga"
+  },
+  {
+   "shown": "The red paper of the kite: the poem says that its face is red",
+   "quote": "चङ्गाको मुखचाहीँ प्रवृत्तिमय रङ्गले लाल ।",
+   "from": "lekhnath_paudyal/jibanachangga"
+  },
+  {
+   "shown": "The black, restless tail",
+   "quote": "अलिअलि कालो आशा-पुच्छर, उसको छ चल्बले चाल ॥",
+   "from": "lekhnath_paudyal/jibanachangga"
+  },
+  {
+   "shown": "The waves that curl like fingers and snatch at the kite from below",
+   "quote": "तल गङ्गा-लहरीले लपक्क पार्ने बिछट्ट संशय छ ॥",
+   "from": "lekhnath_paudyal/jibanachangga"
+  },
+  {
+   "shown": "The two bridle threads of equal pull that meet in one knot: joy and sorrow",
+   "quote": "सुख दुखका कका छन्‌ खूब मिलेका दुवै टम्म ॥",
+   "from": "lekhnath_paudyal/jibanachangga"
+  },
+  {
+   "shown": "The thread",
+   "quote": "सङ्‌कल्पको छ धागो छुटी-रहेको लगातार ।",
+   "from": "lekhnath_paudyal/jibanachangga"
+  },
+  {
+   "shown": "The reel in the man's hands",
+   "quote": "मनमय घुम्छ लटाई फनफन फन्का पला पला मारी ।",
+   "from": "lekhnath_paudyal/jibanachangga"
+  },
+  {
+   "shown": "The man who holds the kite against the pull: the steady flyer the poem asks for",
+   "quote": "नभमा कौतुक गर्ने कुन होला धीर अविकारी ?",
+   "from": "lekhnath_paudyal/jibanachangga"
+  },
+  {
+   "shown": "The open, windy sky",
+   "quote": "शीतल सरसर बहने बीच गगनको सफा हावा । / जति पायो उति यसले खान्छ गजब चालले कावा ॥",
+   "from": "lekhnath_paudyal/jibanachangga"
+  },
+  {
+   "shown": "The whirlpool and the breaking waves, as in another poem of the collection where desire is a river in flood",
+   "quote": "पारी दुर्भावनाका पल-पल भुमरी, क्षोभका छाल मारी ।",
+   "from": "lekhnath_paudyal/bishramaghatako_pabitr_smriti"
+  }
+ ],
+ "choices": "The collection has no title poem. The cover rests on 'जीवन-चङ्गा', in which the whole of a life is told as the flight of a kite; a second poem, 'चुँडिएको चङ्गासित', speaks to a kite whose thread has snapped. The poem asks who the steady flyer might be and describes nobody: the man, his labeda, waistcoat and suruwal, his bare feet and the dark bank he stands on are imagined, and his face is turned away. He is not a portrait of the poet. That the waves close like the fingers of a hand is the artist's reading of the poem's fear that they will snatch the kite. The river is the poem's river of delusion, not the sacred Ganga, to whom the poet speaks elsewhere in the collection. Its green, the yellow of the sky, the foam, the creases in the paper and the three strips of the tail are invented. The poem ends by finding the dwelling of the Lord inside the subtle reel; that is not shown. The gods, the seasons and festivals, the birds and the mother tongue of the other poems are not shown."
+}

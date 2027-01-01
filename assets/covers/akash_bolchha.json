@@ -1,0 +1,117 @@
+{
+ "ground": "#10133f",
+ "title": {
+  "box": [30, 24, 440],
+  "size": 62,
+  "align": "left",
+  "color": "#fff1d6"
+ },
+ "author": {
+  "box": [30, 646, 440],
+  "size": 28,
+  "align": "left",
+  "color": "#fff1d6"
+ },
+ "about": "शीर्षक कवितामा आकाश आफैँ बोल्छ: ऊ आफूलाई शून्य भन्छ, तर सारा जगत् उसैभित्र छ, र शब्द फिँजाएर संसार पनि उही रच्छ। अरू कवितामा कवि जून, बिहान, साँझ र फागुनको शोभामा रमाउँछन्, सरस्वतीलाई सम्झन्छन् र घाँसमा लेटेरै मनको रथमा हावा देश पुग्छन्। फूलजस्तै छिट्टै ओइलाउने जिन्दगी, नारीको दुःख र अरूका लागि बाँच्ने मानवताको कुरा पनि यहाँ छ।",
+ "about_en": "In the title poem the sky itself speaks, playful and boastful: it calls itself empty, yet the whole world is inside it, and it makes that world by scattering words. In the other poems the poet delights in moonlight, dawn, dusk and spring, remembers Saraswati, and, lying in the grass, reaches the land of wind in the chariot of the mind. A life as brief as a flower's, women's suffering and living for others are here too.",
+ "line": "सब जगत ममा छन्– / छैन मै, हेर कस्तो ? ?",
+ "from": "devkota/akash_bolchha",
+ "evidence": [
+  {
+   "shown": "The blue sky itself, as the one who speaks",
+   "quote": "विष सरि रंग मेरो / नाम मेरो आकाश,",
+   "from": "devkota/akash_bolchha"
+  },
+  {
+   "shown": "A face made of things of the sky",
+   "quote": "सब जगत ममा छन्– / छैन मै, हेर कस्तो ? ?",
+   "from": "devkota/akash_bolchha"
+  },
+  {
+   "shown": "Words leaving the sky's mouth and turning into stars, a leaf, a blossom and birds",
+   "quote": "शब्दहरू फिंजाई / रच्छु संसार खूब ॥",
+   "from": "devkota/akash_bolchha"
+  },
+  {
+   "shown": "Stars in the night, on the sky's temple and in its breath",
+   "quote": "चमचमसित नाच्छन् / रत्नका रूप तारा,",
+   "from": "devkota/akash_bolchha"
+  },
+  {
+   "shown": "The red of the evening and the gold near the ground",
+   "quote": "उदय सुन र / सायंकालका लाल धारा ।",
+   "from": "devkota/akash_bolchha"
+  },
+  {
+   "shown": "Night as the sky's dark hair",
+   "quote": "घुम्टो छ केश जुन हो / निशिको अँध्यारो,",
+   "from": "devkota/sajh_pari"
+  },
+  {
+   "shown": "The sun going down, as the flush of the cheek",
+   "quote": "अब सूर्य हराए,",
+   "from": "devkota/jun_akash_bolcha"
+  },
+  {
+   "shown": "The bars of cloud across the setting sun",
+   "quote": "लाल फूल सरि बादल फुल्छ,",
+   "from": "devkota/jun_akash_bolcha"
+  },
+  {
+   "shown": "The full moon as the eye (the line gives the moon a round face; making the moon the sky's eye is the artist's idea)",
+   "quote": "ओठ-नाक पनि छन् मुख गोल,",
+   "from": "devkota/jun_akash_bolcha"
+  },
+  {
+   "shown": "The hare in the moon, as the pupil of the eye",
+   "quote": "एक जन्तु हलुका छ खरायो,",
+   "from": "devkota/jun_akash_bolcha"
+  },
+  {
+   "shown": "Birds in flight at dusk",
+   "quote": "पंखको चिरिबिरी / घर फिर्छ,",
+   "from": "devkota/jun_akash_bolcha"
+  },
+  {
+   "shown": "A person lying at ease in the grass",
+   "quote": "म वनमा / लेटी यसै घाँसमा ।",
+   "from": "devkota/haba_desh"
+  },
+  {
+   "shown": "The hand lifted towards what the sky gives (in the poem, the nectar of moonlight)",
+   "quote": "प्यूँन यो रस सधैं / छु नि प्यासा ॥",
+   "from": "devkota/jun_akash_bolcha"
+  },
+  {
+   "shown": "The leaf in the breath",
+   "quote": "पात हुन्छ / कलिलो रसदार ।",
+   "from": "devkota/jindagi_chhoto_chh"
+  },
+  {
+   "shown": "The five-petalled plum blossom in the breath",
+   "quote": "हेर ! अलुबखडा छ / अचम्म, / फूल-फूल धररा सब / टम्म ।",
+   "from": "devkota/phagun"
+  },
+  {
+   "shown": "The flower that droops before its day is over",
+   "quote": "सूर्य अस्त नहुँदै सब गल्छ, / वैलिएर सब सुक्दछ, ढल्छ ॥",
+   "from": "devkota/jindagi_chhoto_chh"
+  },
+  {
+   "shown": "The thorns on its stem",
+   "quote": "छन् तिखा उसभरी / अनि काँढा,",
+   "from": "devkota/jindagi_chhoto_chh"
+  },
+  {
+   "shown": "The single drop on the flower",
+   "quote": "आँसु झैं छ / जलको उसमाथि, / एक सानु कनिका / अति जाति ।",
+   "from": "devkota/jindagi_chhoto_chh"
+  },
+  {
+   "shown": "The drop falling (in the poem, a drop on a lotus stalk, as brief as life)",
+   "quote": "झल्ल-झल्ल छिन काँप्दछ, हिल्छ, / थर्थराउँछ र आखिर ढल्छ ॥",
+   "from": "devkota/jindagi_chhoto_chh"
+  }
+ ],
+ "choices": "The poem gives the sky a voice but no face; the leaning face, its smile and its nearness to the ground are the drawing's way of showing that voice. It is not a portrait of a god: the poem only compares the sky's colour to Shiva's throat. The dark hair of night comes from the fairy of dusk in साँझ : परी, and the moon with its hare and the setting sun from the poem जून; the cover joins them in one face, and making the moon its eye and the sun its flush is the artist's idea. In जून the clouds at sunset are red; here they are dark bars. The listener's blue shirt, dark trousers, crossed leg and the arm folded under the head are invented, and the figure is kept without features. The text does not name the kind of flower that droops, so it is of no particular species."
+}

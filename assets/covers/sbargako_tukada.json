@@ -1,0 +1,89 @@
+{
+ "ground": "#1f45a8",
+ "title": {
+  "box": [30, 16, 440],
+  "size": 74,
+  "align": "left",
+  "color": "#fdf0cf"
+ },
+ "author": {
+  "box": [126, 661, 240],
+  "size": 26,
+  "align": "center",
+  "color": "#fdf0cf"
+ },
+ "about": "शीर्षक कवितामा कवि संसारको बीचमा, पहाडको काखमा एउटा हरियो कुना माग्छन्, जहाँ झुप्रो, झर्ना, चराको बोली र हात चाट्न आउने दुई पाठा होऊन्, अनि त्यसैलाई आफ्नो सानो स्वर्ग भन्छन्। अरू कवितामा जुनेली रात, साँझको आकाश, किसानको खेत र साँखुको एउटा घरको आतिथ्यमा त्यस्तै आनन्द भेटिन्छ, र कतै मनमै रहेका सपनाको पीडा पनि छ।",
+ "about_en": "In the title poem the poet asks, in the middle of the world, for one small green corner in the lap of a hill, with a hut, a waterfall, birdsong and two young goats that come to lick his hands, and calls that his small heaven. The other poems find the same joy in moonlit nights, the evening sky, a farmer's field and the welcome of a house in Sankhu, and now and then grieve for dreams that stay in the mind and are never made real.",
+ "line": "चाटी दुवै हात सिरिङ्ग पारी, / निर्दोष आँखा मुखतर्फ हेर्ने ।",
+ "from": "devkota/sbargako_tukada",
+ "evidence": [
+  {
+   "shown": "Two goat kids licking both hands of the speaker and looking up into his face",
+   "quote": "पाठा दुई आँगन नाच गर्ने / झस्की, नझस्की दगुरेर चर्ने, / चाटी दुवै हात सिरिङ्ग पारी, / निर्दोष आँखा मुखतर्फ हेर्ने ।",
+   "from": "devkota/sbargako_tukada"
+  },
+  {
+   "shown": "The scene as the speaker himself sees it: only his two open hands are in the picture, held out as he asks for his corner",
+   "quote": "यस्तो कुना, यत्ति मलाई देऊ ।",
+   "from": "devkota/sbargako_tukada"
+  },
+  {
+   "shown": "The full moon looking on",
+   "quote": "त्यो दृश्यमा पुष्ट गरेर आँखा / हेरी रहेकी जुन पूर्णिमाको;",
+   "from": "devkota/sbargako_tukada"
+  },
+  {
+   "shown": "The green lap of the hill",
+   "quote": "पहाडको काख, सफा, हरीयो",
+   "from": "devkota/sbargako_tukada"
+  },
+  {
+   "shown": "The waterfall and stream, the single tree and the hut",
+   "quote": "झर्ना र झाडी, रुख एक, झुप्रो,",
+   "from": "devkota/sbargako_tukada"
+  },
+  {
+   "shown": "Flowers on the roof of the hut",
+   "quote": "छानाभरी फूल फुलिरहेको,",
+   "from": "devkota/sbargako_tukada"
+  },
+  {
+   "shown": "The tree in flower",
+   "quote": "बसी फुलेको रुखमाथि कोइली",
+   "from": "devkota/sbargako_tukada"
+  },
+  {
+   "shown": "The bulbul singing in the moonlight",
+   "quote": "बुल्बुल् बसी बोलि सुशील बोली / हवा भरी, भाव हजार भर्ने;",
+   "from": "devkota/sbargako_tukada"
+  },
+  {
+   "shown": "The water that comes down from the hill and runs through the middle of the picture, between the two hands",
+   "quote": "आनन्द खोला बिचमा बहूँला,",
+   "from": "devkota/sbargako_tukada"
+  },
+  {
+   "shown": "The deep blue of the sky, which the poem calls the blue heaven",
+   "quote": "देखून् निलो स्वर्गविषे मलाई",
+   "from": "devkota/sbargako_tukada"
+  },
+  {
+   "shown": "The whole view as one small piece of heaven on earth",
+   "quote": "यो स्वर्ग सानो, यहि एक भाग, / संसारको बीच मलाई देऊ;",
+   "from": "devkota/sbargako_tukada"
+  }
+ ],
+ "choices": [
+  "The title poem lists its pleasures one after another, some by day and some by night. The cover gathers a few of them into one moonlit moment; the koel, the cow, the dog, the cat, the rice plants and the young family it also names are left out.",
+  "The speaker's face is not shown. The two hands are his by the poem's own words, but they are not drawn from any likeness of the poet.",
+  "The hands serve two moments of the poem at once: being licked by the kids, and asking for the corner of land.",
+  "The markings, budding horns and ears of the kids are invented. Black, white and brown coats are all usual among the hill goats of Nepal.",
+  "The poem names a bulbul but does not describe it. The crest and the red mark under the tail follow the red-vented bulbul, which lives in Nepal.",
+  "The poem says that a koel sings in a flowering tree and a bulbul in the moonlight; the cover lets the bulbul sit in the flowering tree. The kind of tree and its pink flowers are invented.",
+  "The poem speaks only of a hut. The pale mud walls and the low thatched roof are a common old form of hill house, not a particular building.",
+  "Sky and water share one blue, as if the sky ran down into the valley. No line of the poem says this; the poem calls the sky the blue heaven.",
+  "The size of the moon and the closeness of the animals are exaggerated.",
+  "The course of the water between the hands is a symbol: the poem's stream of joy, in whose middle the speaker says he will flow.",
+  "The poems on the Taj Mahal, on Radha and on the art of poetry are not pictured."
+ ]
+}

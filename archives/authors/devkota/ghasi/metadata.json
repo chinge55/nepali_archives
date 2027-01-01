@@ -20,7 +20,7 @@
   },
   "edition": null,
   "publisher": null,
-  "description": "From the collection भिखारी (कवितासङ्ग्रह). पं. बदरीनाथद्वारा सम्पादित पद्यसङ्ग्रह बाट, भाषाका तत्कालीन मान्यता यथावत् राखी सारिएको।",
+  "description": "From the collection भिखारी (कवितासङ्ग्रह); जन्मोत्सव मुटुका थोपा. पं. बदरीनाथद्वारा सम्पादित पद्यसङ्ग्रह बाट, भाषाका तत्कालीन मान्यता यथावत् राखी सारिएको।",
   "rights": {
     "status": "public-domain",
     "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
@@ -67,12 +67,12 @@
   },
   "added": "2026-06-05",
   "updated": "2026-09-09",
-  "summary": "घाँस काटेर जीविका चलाउने श्रमिकको सरलता र श्रममा कविले मानवीय गरिमा, दुःख सहने शक्ति र समाजले नदेखेको सौन्दर्य भेट्छन्।",
+  "summary": "धारा-पाटी बनाउन घाँस बेचेर पैसा जोड्ने घाँसीको कुराले मन छोएपछि एक युवकले वनमा रामको गीत लेखेको प्रसङ्ग र नेपाली भाषाको ‘प्रथम ध्वनि’को गुणगान।",
   "prosody": {
     "status": "uncertain",
     "kind": "unresolved",
     "metres": [],
-    "text_sha256": "d8dc166809f01573328078af906cfcd4e0aac3c2fcc5b7a68bbe6086028567a6",
+    "text_sha256": "b00a97b94ae652576de92cff6bf1be8e5ae0ff472e56bc7dd7a0ffda54a84539",
     "reviewed": "2026-10-31",
     "evidence": [
       {

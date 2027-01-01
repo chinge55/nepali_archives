@@ -1,0 +1,66 @@
+{
+  "id": "chamar",
+  "title": "चमार",
+  "title_roman": "Chamar",
+  "subtitle": null,
+  "author": {
+    "id": "devkota",
+    "name": "लक्ष्मीप्रसाद देवकोटा",
+    "name_roman": "Laxmi Prasad Devkota"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "पहिलो; २०२४",
+  "publisher": "साझा प्रकाशन",
+  "description": "From the collection गाइने गीत. Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/gaine-git/chamara/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "sawai"
+    ],
+    "text_sha256": "c3430faf45a9e79c2223706e991db367c7807dc30ad1e1d7a86fa235900c19bc",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "26fd980b8e8366f81730c9cc452a4f699709c8fa08c965c717cce93237a5c7da",
+        "locator": "चमार · सुरक्षित HTML पाठ",
+        "note": "चार–चार अक्षरको तालमा ८ + ६ अक्षरको सवाई चाल चल्छ; छापामा कतै यी दुई खण्ड छुट्टै हरफमा छन्। केही हरफमा एक–दुई अक्षर घटबढ छन्।"
+      }
+    ]
+  }
+}

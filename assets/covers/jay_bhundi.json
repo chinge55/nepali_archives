@@ -1,0 +1,67 @@
+{
+ "ground": "#c8371d",
+ "title": {
+  "box": [10, 268, 430],
+  "size": 88,
+  "align": "center",
+  "color": "#fcefd2"
+ },
+ "author": {
+  "box": [20, 648, 460],
+  "size": 30,
+  "align": "center",
+  "color": "#1e1410"
+ },
+ "about": "शीर्षक निबन्ध भुँडीको स्तुतिजस्तो सुरु हुन्छ र हँसाउँदाहँसाउँदै अरूको भाग खाएर फुल्नेहरूलाई चिमोट्छ। अरू निबन्धमा नेता, ‘महापुरुष’, सहर र आफैँलाई ठूलो ठान्ने मान्छे पनि उस्तै हाँसोको निसानामा पर्छन्।",
+ "about_en": "The title essay begins as a mock hymn to the belly and, laughing, turns on those who swell by eating everyone else's share. In the other essays politicians, 'great men', the city and people who think too much of themselves become targets of the same laughter. The cover draws the title essay.",
+ "line": "सकेसम्म अरू साराको भाग आफ्नै भुँडीभित्र घोप्ट्याएर दुनियाँमा भुँडीवादको सिद्धान्त लागू गर्न हाँडीघोप्टे भुँडी सधैँ हाँडीजस्तै मुख बाइरहेको हुन्छ ।",
+ "from": "bhairav_aryal/jay_bhudi",
+ "evidence": [
+  {
+   "shown": "One huge belly that has swallowed what belonged to the others: the first of Aryal's four kinds, the \"upturned-pot\" belly",
+   "quote": "सकेसम्म अरू साराको भाग आफ्नै भुँडीभित्र घोप्ट्याएर दुनियाँमा भुँडीवादको सिद्धान्त लागू गर्न हाँडीघोप्टे भुँडी सधैँ हाँडीजस्तै मुख बाइरहेको हुन्छ ।",
+   "from": "bhairav_aryal/jay_bhudi"
+  },
+  {
+   "shown": "The wide open mouth of the big man",
+   "quote": "त्यो एउटा अक्षर ‘ओं’ होइन ‘आँ’ बन्छ ।",
+   "from": "bhairav_aryal/jay_bhudi"
+  },
+  {
+   "shown": "The title standing on the belly like praise of a deity: the essay is a mock hymn to it",
+   "quote": "भुँडी विश्वको सर्वोच्च देवी हुन्",
+   "from": "bhairav_aryal/jay_bhudi"
+  },
+  {
+   "shown": "The feeder on top, grinning with bared teeth: the third kind, which must show its teeth in every direction to get its food. He is not empty, so he has no hole",
+   "quote": "टाकनटुकन भुँडी । जसलाई नैवेद्य जुटाउन सत्रतिर दाह्रा ङिच्च्याई टाकनटुकन नगरी हुँदैन ।",
+   "from": "bhairav_aryal/jay_bhudi"
+  },
+  {
+   "shown": "The round holes in the five people below: the fourth kind, mostly empty",
+   "quote": "यिनको अतिरिक्त अर्को छ– ठन्डाराम भुँडी जो प्रायः खोक्रै रहन्छ ।",
+   "from": "bhairav_aryal/jay_bhudi"
+  },
+  {
+   "shown": "That these were emptied by the big bellies",
+   "quote": "हाँडीघोप्टे र घ्याम्पे भुँडीले खँगारेका यी ठन्डाराम भुँडीहरू यहाँ मात्र होइन, पृथ्वीको भुँडीभरि ‘ठाउँ न ठहर, धोको न रहर’ भै भकुन्डिरहेका छन् ।",
+   "from": "bhairav_aryal/jay_bhudi"
+  },
+  {
+   "shown": "The man with the drumstick: if the big bellies pick a quarrel among the \"fifteen percent\" who have girded themselves to provide the food, their long-tight bellies are bound to sound like madal and damaha. The essay names no such drummer; he is my figure for this sentence",
+   "quote": "तर नैवेद्यको जोरजामका लागि कसिएका ९५ प्रतिशत भुँडीहरूको माझमा निहुँ खोज्न लागे भने उनीहरूको जुगानुजुगदेखि टन्किएको भुँडीले मादल र दमाहाझैँ बज्नुपर्ने कुरा स्वतः सिद्ध भइसकेको छ ।",
+   "from": "bhairav_aryal/jay_bhudi"
+  },
+  {
+   "shown": "A hungry child (in the essay the children of every house open their mouths each morning; stopping the ears is my addition)",
+   "quote": "प्रत्येक बिहानै ‘कुखुरी काँ’ को साथै प्रत्येक घरका केटाकेटीहरू मुख बाइहाल्छन्– ‘आ’ !",
+   "from": "bhairav_aryal/jay_bhudi"
+  },
+  {
+   "shown": "A woman among those who suffer for the belly (in the essay old women and young wives wait for the men who left to find food; carrying is my addition)",
+   "quote": "अझै कैयौँ बुढिया र दुलही नानीहरू भुँडीको पूजासामा खोज्न निस्केका आफ्ना छोरा र दुलाहाहरूको प्रतीक्षामा आँखा तान्दै छन् ।",
+   "from": "bhairav_aryal/jay_bhudi"
+  }
+ ],
+ "choices": "My invention, not in the text: (1) The one scene that joins these passages. (2) That the empty ones carry the big belly on their hands and backs. The essay says they were emptied by it, not that they carry it. (3) That the giant belly belongs to one man. The essay also speaks of a giant belly of society made of all bellies together; that is a different image and the cover does not show it. (4) That the big man is fed by another. The essay's feeding as worship means every house feeding its own people. (5) The food: round balls with the size of the holes and the colour of the belly; the essay does not say what this belly eats. (6) The holes drawn literally, the red belly, the smile of the drummer, the child stopping its ears, all faces. All figures are types and portray no real person. The big man has thin limbs on purpose, so that the joke is on greed and not on a fat body. Dress is not described in the title essay and is a plain choice for Nepal about 1965: short wrapped lower cloth; long-sleeved closed blouse, waistcloth and skirt; buttoned coats, and trousers for the feeder. Nobody wears a sign of caste, party or office. The essay names both madal and damaha; I chose the damaha because it is played with a stick, and drew a bent stick (both bent and straight ones are recorded). The author's portrait is not used."
+}

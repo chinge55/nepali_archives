@@ -1,0 +1,65 @@
+{
+  "id": "bir_gan",
+  "title": "वीर गान",
+  "title_roman": "Bir Gan",
+  "subtitle": null,
+  "author": {
+    "id": "devkota",
+    "name": "लक्ष्मीप्रसाद देवकोटा",
+    "name_roman": "Laxmi Prasad Devkota"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "पहिलो; २०२६",
+  "publisher": "झापा प्रकाशन",
+  "description": "From the collection कटक. Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/katak/vira-gana/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "ccae4ee7529afae7f42b5b2140f4b1721f5bc33aac95c29489b642eac70dc3b2",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "a653105e712cf50d4397484f1a9b626b2e6aeda32ee56c5fea41579ea8d69fb0",
+        "locator": "वीर गान · सुरक्षित HTML पाठ",
+        "note": "पहिलो र तेस्रो खण्ड सवाईको चालमा छन्: वीरताको / टाकुरामा / एक दाज्यु / भाई। त्यसपछि \"हामी गोर्खाली\" जस्ता ५ अक्षरका र अन्त्यमा लगातार ७ अक्षरका हरफ आउँछन्, त्यसैले एउटै छन्द पूरै गीतमा चल्दैन।"
+      }
+    ],
+    "review_note": "पहिलो र तेस्रो खण्ड सवाईको चालमा छन्: वीरताको / टाकुरामा / एक दाज्यु / भाई। त्यसपछि \"हामी गोर्खाली\" जस्ता ५ अक्षरका र अन्त्यमा लगातार ७ अक्षरका हरफ आउँछन्, त्यसैले एउटै छन्द पूरै गीतमा चल्दैन।"
+  }
+}

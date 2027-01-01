@@ -9,6 +9,14 @@ Draft · 2026-10-30 · Scope: a writing assistant at `/kavita-lekhan/`, named
 with its query and fragment intact; keep the original browser draft storage key.
 Only the new URL is indexed. `/chhandas/` remains the separate कविता browsing page.
 
+**Free writing first, 2026-12-24:** heading and title are **कविता लेखन**. The page
+opens in free writing; the metre is looked up in the first line of the sheet instead
+of a dropdown, each with its line and its beat in ऽ and । signs. The beat of the
+line being written stands below the sheet; everything else opens when asked for.
+About 118 KB before the first word instead of 220 KB. On 3G one can write after half
+a second, and the help is there after 1.8 seconds. The current behaviour is described in
+[`chhanda_writer/rules.md`](../chhanda_writer/rules.md); what follows is history.
+
 **Writing interface revision, 2026-10-30:** keep one main writer with a
 Devanagari/Roman toggle and a metre dropdown. Roman conversion happens in the
 main writer. Show compact assistance for the active line; open examples,

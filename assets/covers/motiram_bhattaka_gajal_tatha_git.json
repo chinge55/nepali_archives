@@ -1,0 +1,81 @@
+{
+ "ground": "#a9cfe8",
+ "title": {
+  "box": [26, 526, 400],
+  "size": 52,
+  "align": "left",
+  "color": "#140a12"
+ },
+ "author": {
+  "box": [26, 657, 300],
+  "size": 26,
+  "align": "left",
+  "color": "#140a12"
+ },
+ "about": "यस सङ्ग्रहका तेत्तीस गजलमध्ये धेरैजसोमा एउटा प्रेमी रिसाउने र छकाउने प्रियालाई कहिले बिन्ती गर्छ, कहिले गुनासो, कहिले ठट्टा। पच्चीसौँ गजलमा मुटु छेडिँदा पनि ‘मोती’ ले उनको घाँटी छोड्दैन; मोती कविको आफ्नै नाम पनि हो। रामको भजन, विदेशी कोट र घडीको सोखबारे रमाइलो गजल, अनि विरह र देवीदर्शनका चार गीत पनि यहीँ छन्।",
+ "about_en": "In most of the thirty-three ghazals a lover speaks to a beloved who sulks, teases and slips away: now he begs, now he complains, now he jokes. In the twenty-fifth a pearl, though its heart is pierced, will not let go of her neck; Moti, 'pearl', is also the poet's own name. Beside these stand a hymn to Rama, a merry ghazal on the taste for foreign coats and watches, and four songs, among them two of women in sorrow and one of a visit to the goddess.",
+ "line": "मुटू छेड्दा पनी मोती न छोडी झुन्डिई प्रेम्‌ले, / गलै पक्रीरह्यो हेर्दै शकल् तिम्रो, मेरी प्यारी",
+ "from": "motiram_bhatta/m_dekhchhu_dilale",
+ "evidence": [
+  {
+   "shown": "The whole picture: a pearl on the string round the beloved's throat, pierced through the heart, that will not let go, hangs there for love, holds on to her neck and gazes at her face",
+   "quote": "मुटू छेड्दा पनी मोती न छोडी झुन्डिई प्रेम्‌ले, / गलै पक्रीरह्यो हेर्दै शकल् तिम्रो, मेरी प्यारी",
+   "from": "motiram_bhatta/m_dekhchhu_dilale"
+  },
+  {
+   "shown": "The hole and the thread: a true pearl is pierced because it is a true one. Moti, 'pearl', is also the name by which the poet signs his ghazals",
+   "quote": "असल दर्जा गरिन् मेरो हरीले, / असल् मोती यसैले छेडिएको",
+   "from": "motiram_bhatta/bina_manko"
+  },
+  {
+   "shown": "The pearl as a person: in the last couplet of this ghazal the poet speaks to himself as Moti",
+   "quote": "सुनीस् मोती, हरीको नाम ले आठै प्रहर्‌सम्मन्",
+   "from": "motiram_bhatta/bhala_saddhai"
+  },
+  {
+   "shown": "The crack in the pearl: one look from her breaks a heart into a thousand pieces",
+   "quote": "हेरिदैमा मन् पनी हज्जार टुक्रा ह्वैदिने,",
+   "from": "motiram_bhatta/yas_bakhatma_priti_garnu"
+  },
+  {
+   "shown": "The man in the pearl gazing upward: his eyes, tired of a thousand other things, want to see only her face",
+   "quote": "अघाया ई नजर् मेरा सधै हज्जार थोक् हेर्दा, / फकत् ई हेर्न चाहन्छन् शकल् तिम्रो, मेरी प्यारी",
+   "from": "motiram_bhatta/m_dekhchhu_dilale"
+  },
+  {
+   "shown": "The row of pearls at her throat: 'how slyly you treat me, Hari; you put on a pearl necklace and on top of that you strut'. Hari is his name for the beloved here, and the verb is feminine",
+   "quote": "क्या चलाकी गर्दछ्यौ मेरा उपर तिम्‌ले हरी, / मोति-माला लाउनू उस्‌माथि तन्तन् तन्कनू",
+   "from": "motiram_bhatta/byartha_tinle_aj"
+  },
+  {
+   "shown": "One pearl hanging at the throat: 'how well the pearl looked that swung at your neck'. In that ghazal it is now lost",
+   "quote": "क्या सुहाएको थियो मोती झुलेको घाँटिमा,",
+   "from": "motiram_bhatta/binti_ekai_palta"
+  },
+  {
+   "shown": "Her closed, half-laughing mouth, darkened by betel, as the lover remembers it",
+   "quote": "मुखभित्र पान चपाउनू, अलि हाँसि हाँसि हँसाउनू",
+   "from": "motiram_bhatta/dinako_pachas_t_ke"
+  },
+  {
+   "shown": "Her eyes outside the picture: one moment she casts a glance at him, the next she is hidden and gone",
+   "quote": "घडिमा नजर् मउपर् दियौ, घडिमा लुकेर कता गयौ,",
+   "from": "motiram_bhatta/maupar_kataksh"
+  },
+  {
+   "shown": "Her loosened hair on both sides: she comes with her locks spread out",
+   "quote": "जसै जुल्फि तिन्‌ले फिजारेर आये",
+   "from": "motiram_bhatta/malai_hijosamma"
+  }
+ ],
+ "choices": [
+  "The poem says that the pearl pierced through the heart holds on to her neck and gazes at her face. That the pearl has the arms, legs and head of a man, and that it is far larger than the other pearls, is the artist's way of showing it.",
+  "The man is a figure for the pearl of the poem and not a likeness of the poet, of whom the archive holds no verified portrait. He is drawn from the side, looking up at her. The moustache and the hair only mark him as a grown man and are not from the book.",
+  "The white sleeves and trousers and the bare feet are not described in the book.",
+  "The crack comes from another ghazal, which speaks of a heart and not of a pearl.",
+  "The woman is nobody in particular. That she is seen only from the lips down is a choice; the poem sets her face beside the lotus and the moon and names no feature of it. Her smile comes from another ghazal of the book.",
+  "The number and the size of the pearls are free. Her wrap with its border is imagined; the book does not mention one.",
+  "The colours are free: crimson for her skin, powder blue for his skin, for the shade on the pearls and for the cloth.",
+  "The hymn, the song of the goddess, the women's songs and the ghazal on foreign clothes are not pictured."
+ ]
+}

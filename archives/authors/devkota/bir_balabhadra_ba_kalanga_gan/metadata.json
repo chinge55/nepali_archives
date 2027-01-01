@@ -1,0 +1,65 @@
+{
+  "id": "bir_balabhadra_ba_kalanga_gan",
+  "title": "वीर बलभद्र वा कलंगा गान",
+  "title_roman": "Bir Balabhadra Ba Kalanga Gan",
+  "subtitle": null,
+  "author": {
+    "id": "devkota",
+    "name": "लक्ष्मीप्रसाद देवकोटा",
+    "name_roman": "Laxmi Prasad Devkota"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "पहिलो; २०२६",
+  "publisher": "झापा प्रकाशन",
+  "description": "From the collection कटक. Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/katak/vira-balabhadra-va-kalanga-gana/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "c69bbbb052d53f0cc4bd44a4ce3a7e4ec5be13270501b0273aabf3b8760ae0d3",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "d3ea18a6d8bfe8ad6bc8e3492a409b81741d2f974b033a894101386145576dfd",
+        "locator": "वीर बलभद्र वा कलंगा गान · सुरक्षित HTML पाठ",
+        "note": "तेस्रो खण्ड र अरू केही ठाउँमा आठ र छ अक्षरको सवाईको चाल छ: नालापानी / नालापानी / अग्लो एक / पहाड। तर पहिलो, चौथो, आठौं र नवौं खण्डका हरफ ४ देखि १२ अक्षरसम्म आफ्नै ढाँचामा छन्, त्यसैले पूरै गीत एउटै छन्दमा छैन।"
+      }
+    ],
+    "review_note": "तेस्रो खण्ड र अरू केही ठाउँमा आठ र छ अक्षरको सवाईको चाल छ: नालापानी / नालापानी / अग्लो एक / पहाड। तर पहिलो, चौथो, आठौं र नवौं खण्डका हरफ ४ देखि १२ अक्षरसम्म आफ्नै ढाँचामा छन्, त्यसैले पूरै गीत एउटै छन्दमा छैन।"
+  }
+}

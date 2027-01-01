@@ -1,0 +1,65 @@
+{
+  "id": "dhairya",
+  "title": "धैर्य",
+  "title_roman": "Dhairya",
+  "subtitle": null,
+  "author": {
+    "id": "devkota",
+    "name": "लक्ष्मीप्रसाद देवकोटा",
+    "name_roman": "Laxmi Prasad Devkota"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "पहिलो; २०६६",
+  "publisher": "नइ प्रकाशन",
+  "description": "From the collection परी. The title was given by the editor of the 2066 BS edition; the manuscript has none. Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/pari/dhairya/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "0c9e0a71dce2d0e85fde8f87e03743eff9eacf36e5f421bff8805a5f9cc72ee2",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "e407cfa490947faf33db5304d79a3021d77f2505032c4b976cb33febeac0c35b",
+        "locator": "धैर्य · सुरक्षित HTML पाठ",
+        "note": "१६ मात्राको टुक्रापछि छोटो टुक्रा आउँछ (रोग सताउँछ गर्न सफाइ / आशा राख्दछ प्राण)। तेस्रोदेखि पाँचौँ श्लोकसम्म १६+११ जस्तो छ, तर पहिलो श्लोकमा पछिल्लो टुक्रा ८–९ र दोस्रोमा १३–१४ मात्राको छ, त्यसैले पूरा कविताको एउटै छन्द भन्न मिलेन।"
+      }
+    ],
+    "review_note": "१६ मात्राको टुक्रापछि छोटो टुक्रा आउँछ (रोग सताउँछ गर्न सफाइ / आशा राख्दछ प्राण)। तेस्रोदेखि पाँचौँ श्लोकसम्म १६+११ जस्तो छ, तर पहिलो श्लोकमा पछिल्लो टुक्रा ८–९ र दोस्रोमा १३–१४ मात्राको छ, त्यसैले पूरा कविताको एउटै छन्द भन्न मिलेन।"
+  }
+}

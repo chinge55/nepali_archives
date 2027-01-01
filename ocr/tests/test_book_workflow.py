@@ -712,6 +712,46 @@ def test_record_promotion_rejects_fabricated_commit_data(root: Path) -> None:
     assert completed.commit_sha == valid_head
 
 
+def test_qa_ids_are_unique_per_blocking_reading(root: Path) -> None:
+    from archive_ocr.book_qa import build_qa_report
+
+    workflow, source = make_workflow(root)
+    run = workflow.create_run(source, "known_author", run_id="unique-qa")
+    complete_initial_planning(workflow, run.id)
+    approve_and_expand(workflow, run.id)
+
+    result = fixture_result(workflow, run.id, "reconcile_section_one")
+    result["uncertainties"] = [
+        {"page": 6, "category": "illegible", "detail": "first gap"},
+        {"page": 6, "category": "illegible", "detail": "second gap"},
+        {"page": 6, "category": "illegible", "detail": "note", "blocking": False},
+        {"page": 6, "category": "illegible", "detail": "third gap"},
+        {"page": 7, "category": "illegible", "detail": "other page"},
+    ]
+    complete(workflow, run.id, "reconcile_section_one", result)
+    complete(workflow, run.id, "footnotes_section_one")
+
+    ids = [
+        item.id for item in build_qa_report(workflow, run.id, 0).issues
+        if item.id.startswith("uncertain_")
+    ]
+    assert ids == [
+        "uncertain_section_one_6",
+        "uncertain_section_one_6_2",
+        "uncertain_section_one_6_3",
+        "uncertain_section_one_7",
+    ], ids
+    assert len(ids) == len(set(ids))
+
+
+def test_claim_tokens_never_look_like_options(root: Path) -> None:
+    workflow, source = make_workflow(root)
+    run = workflow.create_run(source, "known_author", run_id="token-run")
+    claim = workflow.claim_task(run.id, "preflight", "test-worker")
+    assert claim.claim_token.startswith("t"), claim.claim_token
+    assert not claim.claim_token.startswith("-")
+
+
 def main() -> None:
     with tempfile.TemporaryDirectory(prefix="book-workflow-test-") as temp:
         root = Path(temp)
@@ -726,6 +766,8 @@ def main() -> None:
         test_record_promotion_rejects_fabricated_commit_data(
             root / "record-promotion"
         )
+        test_qa_ids_are_unique_per_blocking_reading(root / "unique-qa")
+        test_claim_tokens_never_look_like_options(root / "token")
     print("OK: scanned-book workflow graph regression spec passes")
 
 

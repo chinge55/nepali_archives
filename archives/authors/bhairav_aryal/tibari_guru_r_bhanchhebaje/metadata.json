@@ -1,0 +1,64 @@
+{
+  "id": "tibari_guru_r_bhanchhebaje",
+  "title": "तिवारी गुरु र भान्छेबाजे",
+  "title_roman": "Tibari Guru R Bhanchhebaje",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "भैरव पुरस्कार गुठी",
+  "description": "From the collection दस औतार. The essay closes with the printed note of where it first appeared: (‘तितौरा र मस्यौरा’ को भूमिकाबाट). Written as Aryal's own preface to तितौरा र मस्यौरा, his selection of Bhimnidhi Tiwari's poems, which it quotes. Print damaged in the source is marked […] / [?] in the text; see text.gaps.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "दस औतार, भैरव अर्यालका हास्यव्यङ्ग्य (पृ. २८३–२८७) — भैरव पुरस्कार गुठी (२०६०; दोस्रो संस्करण २०६४); first edition कौवा प्रकाशन, २०३३; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "tibari_guru_r_bhanchhebaje.pdf",
+    "html": null
+  },
+  "pages": 5,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null,
+    "gaps": [
+      {
+        "status": "open",
+        "cause": "ink-loss",
+        "checked_in": "dash_autar.pdf (sha256 9051e6b7…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-1",
+        "marker": "[…]",
+        "context": "जति जागिर खाए […], पाउदानी",
+        "page": 2,
+        "folio": "२८४",
+        "extent": "Several aksharas after खाए are broken type; only fragments (roughly पा· and a faint हा…) survive; length uncertain.",
+        "conjecture": "OCR proposed 'पर्न हाल्छ ।'; the ink does not support it."
+      }
+    ]
+  },
+  "formats": {
+    "pdf": "tibari_guru_r_bhanchhebaje.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}

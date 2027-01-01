@@ -4,6 +4,7 @@ import {test} from 'node:test';
 import {createMetres} from '../../assets/chhanda/metres.js';
 import {analyse, metrePatterns, suggestWords} from '../../assets/chhanda/engine.js';
 import {problemRanges} from '../../assets/chhanda/underlines.js';
+import {beat} from '../../assets/chhanda/beat.js';
 
 const {metres: entries} = JSON.parse(readFileSync(new URL('../../assets/chhanda/catalogue.json', import.meta.url)));
 const {guides} = JSON.parse(readFileSync(new URL('../../assets/chhanda/guides.json', import.meta.url)));
@@ -12,9 +13,9 @@ const all = createMetres([...entries, {id:'muktachhanda',kind:'free-verse',name:
     example:guides[entry.id].example.lines.join('\n')})));
 const metre = id => all.find(m => m.id === id);
 
-test('all 35 named metres and free verse have an available writing mode', () => {
-  assert.equal(all.length, 36);
-  assert.equal(new Set(all.map(m => m.id)).size, 36);
+test('every named metre and free verse have an available writing mode', () => {
+  assert.equal(all.length, entries.length + 1);
+  assert.equal(new Set(all.map(m => m.id)).size, all.length);
   for (const entry of all) {
     assert.equal(entry.writer, entry.id);
     assert.ok(['pattern','count','guided'].includes(entry.mode));
@@ -79,7 +80,7 @@ test('count assistance never declares complete metre correctness', () => {
   const result = analyse(text,metre('anushtup'));
   assert.equal(result.status,'counted');
   assert.equal(result.targetCount,8);
-  assert.deepEqual(problemRanges(text,[{start:0,end:text.length}],[result]),[]);
+  assert.deepEqual(problemRanges(text,{start:0,end:text.length},result.status,beat(result,metre('anushtup'),false).cells),[]);
 });
 
 test('folk and free-verse writing have neutral counts and no false error underlines', () => {
@@ -88,7 +89,7 @@ test('folk and free-verse writing have neutral counts and no false error underli
     const result = analyse(text,metre(id));
     assert.equal(result.status,'guided');
     assert.equal(result.targetCount,null);
-    assert.deepEqual(problemRanges(text,[{start:0,end:text.length}],[result]),[]);
+    assert.deepEqual(problemRanges(text,{start:0,end:text.length},result.status,beat(result,metre(id),false).cells),[]);
     const response = suggestWords('',0,0,metre(id),['मन','वन'],'म');
     assert.deepEqual(response.results.map(row => row.word),['मन']);
   }
@@ -115,7 +116,7 @@ test('folk and matra readings keep complete words and the documented divisions',
   for (const row of reading('sawai')) {
     assert.deepEqual(row.map(part => analyse(part,metre('sawai')).syllables.length),[4,4,4,2]);
   }
-  for (const [id, counts] of [['vir',[16,15]],['sar',[16,12]],['arya',[12,18,12,15]]]) {
+  for (const [id, counts] of [['vir',[16,15]],['sar',[16,12]],['sarasi',[16,11]],['arya',[12,18,12,15]]]) {
     const parts = reading(id).flat();
     assert.deepEqual(parts.map(part => analyse(part,metre(id)).matras), counts.length === 2 ? counts.concat(counts) : counts);
     const draft = id === 'arya' ? parts : guides[id].example.lines;

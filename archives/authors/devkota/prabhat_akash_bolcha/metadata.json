@@ -1,0 +1,65 @@
+{
+  "id": "prabhat_akash_bolcha",
+  "title": "प्रभात",
+  "title_roman": "Prabhat",
+  "subtitle": null,
+  "author": {
+    "id": "devkota",
+    "name": "लक्ष्मीप्रसाद देवकोटा",
+    "name_roman": "Laxmi Prasad Devkota"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "पहिलो; २०२५",
+  "publisher": "झापा प्रकाशन",
+  "description": "From the collection आकाश बोल्छ. Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/akash-bolcha/prabhata/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "d7182bf484f5f41b87c7cb728e5375736fd01fd65ef11ebf2177707c660b56a0",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "e93fea2ceb2d95bf7f2bd4ba92fc34e20397b9fd5d28e7ac9fb925e3b68e6220",
+        "locator": "प्रभात · सुरक्षित HTML पाठ",
+        "note": "लघु गुरु गुरु को टुक्रा दोहोरिन्छ, भुजङ्गप्रयातको जस्तो चाल: थियो रा / त मुर्दा / मसी तु / ल्य झर्दा / अँध्यारो। तीन हरफ जोड्दा यस्ता पाँच टुक्रा (१५ अक्षर, २५ मात्रा) हुन्छन्; केही खण्डको अन्त्य (बल्यो सुन, बढ्यो दिन, बिहान) मात्र छोटो छ।"
+      }
+    ],
+    "review_note": "लघु गुरु गुरु को टुक्रा दोहोरिन्छ, भुजङ्गप्रयातको जस्तो चाल: थियो रा / त मुर्दा / मसी तु / ल्य झर्दा / अँध्यारो। तीन हरफ जोड्दा यस्ता पाँच टुक्रा (१५ अक्षर, २५ मात्रा) हुन्छन्; केही खण्डको अन्त्य (बल्यो सुन, बढ्यो दिन, बिहान) मात्र छोटो छ।"
+  }
+}

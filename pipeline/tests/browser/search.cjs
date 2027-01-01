@@ -24,6 +24,8 @@ async function first(p) { return p.$eval('.ftlink', el => new URL(el.href).pathn
 async function test(name, run, configure, route = '') {
   const context = await (browser.createBrowserContext ? browser.createBrowserContext() : browser.createIncognitoBrowserContext());
   const p = await context.newPage(), errors = [];
+  // Puppeteer 21 loses a tab that switches to a prerendered page; follow links the ordinary way.
+  await (await p.createCDPSession()).send('Page.setPrerenderingAllowed', {isAllowed: false});
   p.on('pageerror', e => errors.push(e.message));
   try {
     if (configure) await configure(p);
@@ -93,6 +95,55 @@ const muna = '/authors/devkota/munamadan/';
     assert.equal(await p.$eval('#ft', el => el.textContent), '');
     assert.equal(await p.$eval('#results', el => el.textContent), '');
   });
+  const spelled = '/authors/motiram_bhatta/yi_sanai_umeradekhi/', large = [];
+  const watch = p => p.on('request', r => { if (r.url().includes('/pagefind/')) large.push(r.url()); });
+  await test('a line is found in another spelling, without the large index', async p => {
+    for (const line of ['इ सानै उमेर् देखि मन् हर्न लागे', 'यी सानै उमेरदेखि मन हर्न लागे', 'यि सानै उमेर्\u200cदेखि मन् हर्न लागे']) {
+      await search(p, line);
+      assert.equal(await first(p), spelled, line);
+      assert.equal(await p.$eval('.ftlink mark', el => el.textContent), 'यि सानै उमेर्\u200cदेखि मन् हर्न लागे', 'the print is quoted as it stands');
+      assert.equal(await p.$eval('#ft', el => el.textContent.includes('भेटिएन')), false);
+    }
+    await p.waitForSelector('#results a');
+    assert.equal(await p.$eval('#results a', el => new URL(el.href).pathname), spelled, 'its first words are its title');
+    assert.deepEqual(large, []);
+  }, watch);
+  await test('the reader is told when it is only the closest line, or nothing', async p => {
+    await search(p, 'कुन मन्दिरमा जान्छौ साथी');
+    assert.equal(await first(p), '/authors/devkota/yatri/');
+    assert.match(await p.$eval('#ft .ftmsg', el => el.textContent), /ठ्याक्कै यही हरफ भेटिएन/);
+    await search(p, 'विश्वकप फुटबलमा अर्जेन्टिना विजयी');
+    assert.equal(await p.$$eval('.ftlink', es => es.length), 0);
+  });
+  await test('without the small index the large one still answers', async p => {
+    await search(p, 'साग र सिस्नु'); assert.equal(await first(p), muna);
+  }, async p => {
+    await p.setRequestInterception(true);
+    p.on('request', r => r.url().includes('/khoj/') ? r.abort() : r.continue());
+  });
+  await test('a scoped line stays inside its scope', async p => {
+    await search(p, 'इ सानै उमेर् देखि मन् हर्न लागे');
+    assert.equal((await p.$$eval('.ftlink', es => es.map(e => new URL(e.href).pathname))).includes(spelled), false);
+  }, null, 'authors/devkota/');
+  await test('a line of the most common words alone is found', async p => {
+    for (const line of ['त्यो पनि', 'म पनि', 'यो हो']) {
+      await search(p, line); assert.equal(await p.$eval('.ftlink mark', el => el.textContent), line);
+    }
+  });
+  await test('the page of a metre finds a line in every passage it links to', async p => {
+    await search(p, 'विहग-वध-कहानी कष्टले त्यो उतारी ।');
+    assert.equal(await first(p), '/authors/lekhnath_paudyal/tarun_tapasi/5/');
+  }, null, 'chhandas/malini/');
+  await test('lines as readers write them: exact, own spelling, another copy, a word wrong', async p => {
+    const rows = fs.readFileSync(path.join(__dirname, 'search-lines.tsv'), 'utf8').trim().split('\n').map(l => l.split('\t'));
+    const missed = [];
+    for (const [kind, line, target] of rows) {
+      await search(p, line);
+      const links = await p.$$eval('.ftlink', es => es.slice(0, 3).map(e => new URL(e.href).pathname));
+      if (!links.some(l => l.startsWith(target))) missed.push(`${kind}: ${line}`);
+    }
+    assert.ok(missed.length <= 3, missed.join('\n'));
+  });
   let held;
   async function heldRequest() {
     for (let n = 0; n < 1500; n++) { if (held) return; await pause(20); }
@@ -118,11 +169,41 @@ const muna = '/authors/devkota/munamadan/';
     held = null; await p.setRequestInterception(true);
     p.on('request', r => /search-index\.json/.test(r.url()) ? held = r : r.continue());
   });
+  const told = row => row.querySelector('.snip').textContent.includes('\u0964 ');
+  await test('a title brings the descriptions of the rows in view alone, and they push nothing away', async p => {
+    const notes = [];
+    p.on('response', r => { if (/search-notes/.test(r.url())) notes.push(r.url()); });
+    await p.setViewport({width: 390, height: 800});
+    await input(p, 'फूल'); await p.waitForSelector('#results li');
+    const tops = () => p.$$eval('#results li', rows => rows.map(r => r.getBoundingClientRect().top / 26));
+    const before = await tops();
+    await p.waitForFunction(() => { const r = document.querySelector('#results li .snip'); return r && !r.style.minHeight; }, {polling: 50});
+    await settled(p);
+    const after = await tops();
+    assert.ok(before.every((top, i) => i > 4 || Math.abs(top - after[i]) < 1.2), 'rows on the screen stay where they were');
+    const works = await p.evaluate(async () => (await (await fetch('/search-index.json')).json()).works);
+    assert.ok(works.every(w => w.n && !('d' in w)));
+    assert.ok(notes.length && notes.length <= 14, `${notes.length} pieces`);
+    // The others come before the reader does.
+    await p.evaluate(() => document.querySelector('#results li:last-child').scrollIntoView({behavior: 'instant'}));
+    await p.waitForFunction(() => !document.querySelector('#results li:last-child .snip').style.minHeight, {polling: 50});
+    assert.ok(await p.$eval('#results li:last-child', told));
+  });
+  await test('descriptions that do not come leave the title and the author', async p => {
+    await input(p, 'yatri'); await p.waitForSelector('#results li');
+    await p.waitForFunction(() => !document.querySelector('#results .snip').style.minHeight, {polling: 50});
+    assert.equal(await p.$eval('#results .snip', e => e.textContent), 'Laxmi Prasad Devkota');
+    await settled(p);
+  }, async p => {
+    await p.setRequestInterception(true);
+    p.on('request', r => r.url().includes('/search-notes/') ? r.abort() : r.continue());
+  });
   for (const asset of ['searchroman/s.json', 'pagefind/pagefind.js']) {
     let fail = true;
     await test(`failed ${asset} is visible and retry recovers`, async p => {
       await search(p, 'saag ra sisnu');
       await p.waitForSelector('.search-retry'); fail = false; await p.click('.search-retry');
+      await p.waitForFunction(() => !document.querySelector('.search-retry'), {timeout:30000});
       await settled(p); assert.equal(await first(p), muna);
     }, async p => {
       await p.setRequestInterception(true);
@@ -132,6 +213,17 @@ const muna = '/authors/devkota/munamadan/';
   await test('author scope keeps the matching work', async p => {
     await search(p, 'saag ra sisnu'); assert.equal(await first(p), muna);
     assert.ok((await p.$$eval('.ftlink', es => es.map(e => new URL(e.href).pathname))).every(u => u.startsWith('/authors/devkota/')));
+  }, null, 'authors/devkota/');
+  await test('an author search starts above the works and lists titles before hits in the texts', async p => {
+    const top = s => p.$eval(s, el => el.getBoundingClientRect().top);
+    assert.ok(await top('#q') < await top('.starts'));
+    await p.evaluate(() => scrollTo({top:9000, behavior:'instant'}));
+    assert.ok(await top('#q') >= 0 && await top('#q') < 60, 'the field leaves the screen');
+    await p.focus('#q');   // as a reader who types does; the list then moves to the first match
+    await search(p, 'yatri');
+    assert.ok(await top('.lists a.row-link[href="yatri/"]') < await top('.ftlink'));
+    const seen = await p.$$eval('.lists a.row-link', els => els.find(el => el.offsetHeight).getBoundingClientRect().top);
+    assert.ok(seen > 0 && seen < 800, 'the first match is off the screen');
   }, null, 'authors/devkota/');
   await test('another author scope excludes the work', async p => {
     await search(p, '"saag ra sisnu"'); assert.equal(await p.$$eval('.ftlink', es => es.length), 0);

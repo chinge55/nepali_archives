@@ -1,0 +1,65 @@
+{
+  "id": "masanako_ek_tukra_had",
+  "title": "मसानको एक टुक्रा हाड",
+  "title_roman": "Masanako Ek Tukra Had",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita",
+    "poem"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "कौवा प्रकाशन",
+  "description": "From the collection भैरव भन्छन्. Recited by Aryal in a recorded conversation (माघ २५, २०३२). He first breaks off after seven lines and starts again, and later notes aloud that a line was skipped; the text follows the complete recitation and omits the broken-off start and the remark.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "भैरव भन्छन् (१), सं. होम सुवेदी (पृ. १००–१०४) — कौवा प्रकाशन, वि.सं. २०३४; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "masanako_ek_tukra_had.pdf",
+    "html": null
+  },
+  "pages": 5,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": "masanako_ek_tukra_had.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-19",
+  "updated": "2026-12-19",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "free-verse",
+    "metres": [],
+    "text_sha256": "95705121562c8e0e77f4ceb36e3f1d37ecbf7f73f40d114d5fd246ed62382bab",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "masanako_ek_tukra_had.pdf",
+        "sha256": "d21c4685a82cbb643c6cf6dfa327f7ab6c822ca195b07ce5b1afb1d30a6132f6",
+        "locator": "मसानको एक टुक्रा हाड · छापिएको पाठ",
+        "note": "हरफको लम्बाइ भावअनुसार घटबढ हुन्छ; अक्षर, मात्रा वा तुकको कुनै स्थिर नाप भेटिँदैन।"
+      }
+    ]
+  }
+}

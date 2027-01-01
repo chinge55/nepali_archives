@@ -1,0 +1,65 @@
+{
+  "id": "hurika_patkar",
+  "title": "हुरीका पत्कर",
+  "title_roman": "Hurika Patkar",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita",
+    "poem"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "कौवा प्रकाशन",
+  "description": "From the collection भैरव भन्छन्. Recited by Aryal in a recorded conversation (माघ २५, २०३२): three short pieces under one title; the spoken cues between them are omitted.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "भैरव भन्छन् (१), सं. होम सुवेदी (पृ. ९८–९९) — कौवा प्रकाशन, वि.सं. २०३४; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "hurika_patkar.pdf",
+    "html": null
+  },
+  "pages": 2,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": "hurika_patkar.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-19",
+  "updated": "2026-12-19",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "free-verse",
+    "metres": [],
+    "text_sha256": "580fc0a706721d09466f5e90163a1966a59ad9f29af64d22aec8e69b2c8ad4f0",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "hurika_patkar.pdf",
+        "sha256": "d96ef54118270a713b918709ea2fc5fadfcb133b17e30609a9f34f5767d00cbe",
+        "locator": "हुरीका पत्कर · छापिएको पाठ",
+        "note": "हरफको लम्बाइ भावअनुसार घटबढ हुन्छ; अक्षर, मात्रा वा तुकको कुनै स्थिर नाप भेटिँदैन।"
+      }
+    ]
+  }
+}

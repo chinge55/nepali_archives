@@ -1,0 +1,82 @@
+{
+ "ground": "#6e3150",
+ "title": {
+  "box": [30, 16, 440],
+  "size": 62,
+  "align": "left",
+  "color": "#efe6dc"
+ },
+ "author": {
+  "box": [30, 650, 300],
+  "size": 28,
+  "align": "left",
+  "color": "#efe6dc"
+ },
+ "about": "भूमिकामा कवि जीवन दुई घडीको हो र अन्तिम अवस्थामा चाहिने हरिकै नाम हो भन्छन्; धेरै भजनको भाव पनि यही हो। कतै थाकेको, उमेर ढल्किएको मानिस आँसु र पछुताउ लिएर भवसागर पार लगाइदिन बिन्ती गर्छ। कतै बाहिरी भेष र कर्मकाण्डभन्दा सफा मनलाई ठूलो मानिन्छ, ईश्वरलाई आफ्नै भित्र खोज्न भनिन्छ, अनि धर्म, जात र धनी–गरिबको भेद अस्वीकार गरिन्छ।",
+ "about_en": "In his preface the poet says that life lasts two moments and that what is needed at the last is the name of Hari; many of the songs say the same. In some a tired, ageing man asks with tears and regret to be brought across the sea of worldly life. Others hold a clean heart above outward dress and ritual, tell people to look for God within themselves, and refuse distinctions of religion, caste and wealth. No song carries the title; the cover draws the song नयन-डुंगा टलपल गर्छ (no. 63).",
+ "line": "नयन-डुंगा टलपल गर्छ / आँसु-नीर छल्कन्छ",
+ "from": "bhimnidhi_tiwari/nayanadunga_talapal_garchha",
+ "evidence": [
+  {
+   "shown": "The eye that is a boat, tilted and shipping water, with its upper lid for the far side and its rim for the near one",
+   "quote": "नयन-डुंगा टलपल गर्छ",
+   "from": "bhimnidhi_tiwari/nayanadunga_talapal_garchha"
+  },
+  {
+   "shown": "Tears that fill the eye, pour over the rim and make the water it floats on",
+   "quote": "आँसु-नीर छल्कन्छ",
+   "from": "bhimnidhi_tiwari/nayanadunga_talapal_garchha"
+  },
+  {
+   "shown": "The swell and the wind that blows brow and spray: the storm is made of sighs",
+   "quote": "उच्छ्वासको आँधी चल्दछ",
+   "from": "bhimnidhi_tiwari/nayanadunga_talapal_garchha"
+  },
+  {
+   "shown": "The boatman with his pole, his mouth open in a call",
+   "quote": "नाथ ! बचाऊ माझीलाइ / उसको घाट पुर्‍याई",
+   "from": "bhimnidhi_tiwari/nayanadunga_talapal_garchha"
+  },
+  {
+   "shown": "The boatman standing where the pupil should be; the song says that the pupil is inside the eye and yet a man does not see it",
+   "quote": "आँखाभित्रै पुतली हुन्छ उ देख्तैन हरामी",
+   "from": "bhimnidhi_tiwari/ghataghat_antaryami"
+  },
+  {
+   "shown": "The marigold light in the eye, behind the back of the man who calls for a light: he looks outward, as the songs say people do",
+   "quote": "अन्तर्दृष्टि गरेर कहिले हेर्दैनौं हामी",
+   "from": "bhimnidhi_tiwari/ghataghat_antaryami"
+  },
+  {
+   "shown": "The light he asks for",
+   "quote": "मार्ग देखाऊ कि तिमी आई / ज्ञान-चिराँक जलाई",
+   "from": "bhimnidhi_tiwari/nayanadunga_talapal_garchha"
+  },
+  {
+   "shown": "The low, rayed light and its broken path across the water: the way is found at last in the final ray of the sun",
+   "quote": "बल्ल गोरेटो पाएँ रविको अंतिम किरणमा",
+   "from": "bhimnidhi_tiwari/asu_bahae_charanama"
+  },
+  {
+   "shown": "The water as the sea of worldly life, which has to be crossed",
+   "quote": "भवसागर तर्नू",
+   "from": "bhimnidhi_tiwari/nabadha_bhakti_ganu"
+  },
+  {
+   "shown": "Evening, and the crossing still ahead",
+   "quote": "घाम डुविसक्यो, साँझ परिसक्यो, तर्नुछ भव-जंघार",
+   "from": "bhimnidhi_tiwari/ajai_pugnuchh_hariko_dbar"
+  },
+  {
+   "shown": "White brow, white hair and beard, and the heavy folds of the lid: all the black hair has turned white and the skin is wrinkling",
+   "quote": "भौंरे केश, सफेद भए सब; चाउरी पर्दै चर्म गयो.",
+   "from": "bhimnidhi_tiwari/ab_ta_sajh_paryo"
+  },
+  {
+   "shown": "The boatman's thin back with its ribs showing: the singer calls his body a skeleton that he is tired of carrying",
+   "quote": "नाथ ! कति बोकूँ यो कंकाल ?",
+   "from": "bhimnidhi_tiwari/nath_kati_boku_yo_kankal"
+  }
+ ],
+ "choices": "Invention, not in the text: (1) The song names the eye-boat, the tears, the sighs, the boatman and the shore, and does not describe them; the shape of the wooden boat, the pole and the man's posture are imagined, and the shore he asks for is not shown. (2) The boatman stands in the place of the pupil, and the light is put into the eye behind him. The song asks the Lord to come and light a torch; that the light is already within comes from other songs of the book. (3) The age, white hair, beard and thin body come from songs in which the singer speaks of himself, not from the song about the boatman. The bare back and the cloth at the waist are imagined. (4) The evening light comes from other songs; the song about the boat gives no time of day. (5) The large eye and brow belong to nobody in particular. They are not a portrait of the author, and the boatman's face is kept dark without features. (6) The Lord to whom the songs are addressed is not pictured. The thunderbolt that the same song says strikes the heart is left out. The plum colour of skin and water is free."
+}

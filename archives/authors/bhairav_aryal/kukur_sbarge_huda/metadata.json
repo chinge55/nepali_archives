@@ -1,0 +1,65 @@
+{
+  "id": "kukur_sbarge_huda",
+  "title": "कुकुर स्वर्गे हुँदा",
+  "title_roman": "Kukur Sbarge Huda",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita",
+    "poem"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": null,
+  "description": "Re-typed web copy published by फित्कौली (fitkauli.com); the page names its source as: १० साउन ०३३, जोरपाटी. Dated १० साउन २०३३, जोरपाटी (site lead: written about two months before his death). Not checked against print; only evident typing and font-conversion errors are corrected.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "फित्कौली (fitkauli.com)",
+    "url": "https://www.fitkauli.com/poem-corner/poet-hut/142390/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "free-verse",
+    "metres": [],
+    "text_sha256": "36138ac05f4771ffd365b547b6c9e90b798180694ba289f88799c6114e7a55c5",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "4c7e1704d0a29d219cd2f8a880aa0519108279b7f2f718d2d2d379050a3eaa63",
+        "locator": "कुकुर स्वर्गे हुँदा · सुरक्षित HTML पाठ",
+        "note": "हरफको लम्बाइ भावअनुसार घटबढ हुन्छ; अक्षर, मात्रा वा तुकको कुनै स्थिर नाप भेटिँदैन।"
+      }
+    ]
+  }
+}

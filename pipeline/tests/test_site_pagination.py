@@ -39,6 +39,56 @@ class PaginationTests(unittest.TestCase):
         self.assertTrue(pages[0][1].endswith('इति प्रथम सर्ग'))
         self.assertTrue(pages[1][1].endswith('इति द्वितीय सर्ग'))
 
+    def test_untitled_opening_is_not_shown_under_the_next_chapter(self):
+        lost_start = "......साहु चिन्तामा देखिय । " * 200 + "\n\nइति पैह्लो अध्याय समाप्त भो."
+        rest = "\n\nदोश्रो अध्याय\n\n" + "क" * 4100 + "\n\nत्रितीय अध्याय\n\n" + "ख" * 4100
+        pages = paginate_work(lost_start + rest)
+        self.assertEqual([label for label, _ in pages], ["पैह्लो अध्याय", "दोश्रो अध्याय", "त्रितीय अध्याय"])
+        self.assertEqual(pages[0][1], lost_start)
+        self.assertEqual(paginate_work("मङ्गल पद्य । " * 200 + rest)[0][0], "आरम्भ")
+        # A short epigraph still opens the first chapter.
+        self.assertEqual(paginate_work("श्री गणेशाय नमः" + rest)[0][0], "दोश्रो अध्याय")
+
+    def test_untitled_opening_takes_its_first_printed_heading(self):
+        opening = "समर्पणको पद्य ।\n\n- मोतीराम\n\nप्रस्तावना\n\n" + "नान्दी । " * 100
+        text = opening + "\n\n[पहिलो अङ्क]\n\n" + "क" * 4100 + "\n\nदोस्रो अङ्क\n\n" + "ख" * 4100
+        self.assertEqual(paginate_work(text)[0][0], "प्रस्तावना")
+
+    def test_closing_line_of_an_act_is_not_a_heading(self):
+        text = ("[पहिलो अङ्क]\n\n" + "क" * 4100 + "\n\nपहिलो अङ्क तमाम"
+                + "\n\nदोस्रो अङ्क\n\n" + "ख" * 4100)
+        pages = paginate_work(text)
+        self.assertEqual([label for label, _ in pages], ["[पहिलो अङ्क]", "दोस्रो अङ्क"])
+        self.assertTrue(pages[0][1].endswith("पहिलो अङ्क तमाम"))
+
+    def test_joined_act_names_and_interludes_are_chapters(self):
+        body = "संवाद । " * 700
+        parts = ["प्रथमोंक", "तृतीयोंकको बिष्कम्भक", "पञ्चमोङ्क", "षष्ठोङ्कको प्रवेशक", "सप्तमोऽङ्कः"]
+        text = "\n\n".join(f"{name}\n\n{body}\n\n(इति {name})" for name in parts)
+        self.assertEqual([label for label, _ in paginate_work(text)], parts)
+
+    def test_number_only_chapters_need_a_complete_run(self):
+        body = "उपन्यासको पाठ । " * 400
+        def book(names):
+            return "भूमिका\n\nलेखकको कुरा ।\n\n" + "\n\n".join(f"{n}\n\n{body}" for n in names)
+        def labels(names):
+            return [label for label, _ in paginate_work(book(names), balance=True)]
+        self.assertEqual(labels(["१", "२", "३"]), ["भूमिका", "भाग १", "भाग २", "भाग ३"])
+        self.assertEqual(labels(["एक", "दुई", "तीन"]), ["भूमिका", "एक", "दुई", "तीन"])
+        # A gap means the numbers may not be chapters; keep dividing by size.
+        self.assertNotIn("चार", labels(["एक", "दुई", "चार", "पाँच", "छ", "सात", "आठ"]))
+        # Short works and numbered verses are never divided this way.
+        self.assertIsNone(paginate_work(book(["१", "२", "३"])))
+
+    def test_oversized_chapter_divides_at_its_printed_section_numbers(self):
+        section = "कथा । " * 4600
+        big = "\n\n".join(f"{n}\n\n{section}" for n in ["१", "२", "३", "४", "५", "६"])
+        text = "बाल काण्ड\n\n" + "क" * 5000 + "\n\nलङ्काकाण्ड\n\n" + big
+        pages = paginate_work(text)
+        self.assertEqual([label for label, _ in pages],
+                         ["बाल काण्ड", "लङ्काकाण्ड १–२", "लङ्काकाण्ड ३–४", "लङ्काकाण्ड ५–६"])
+        self.assertEqual("\n\n".join(content for _, content in pages[1:]).strip(), big.strip())
+
     def test_play_splits_at_printed_halves_without_losing_the_preface(self):
         preface = "दुई कुरा\n\n" + "लेखकको आफ्नै कुरा। " * 30
         first, second = "कृष्ण- संवाद। " * 400, "युवति- संवाद। " * 400

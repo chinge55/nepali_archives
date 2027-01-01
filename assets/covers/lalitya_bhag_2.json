@@ -1,0 +1,82 @@
+{
+ "ground": "#502b50",
+ "title": {
+  "box": [28, 15, 440],
+  "size": 58,
+  "align": "left",
+  "color": "#f4efec"
+ },
+ "author": {
+  "box": [256, 650, 230],
+  "size": 26,
+  "align": "right",
+  "color": "#f4efec"
+ },
+ "about": "‘कविको उन्निद्रता’मा निद्राका लागि छटपटाएका कवि अन्त्यमा जागै बसेर लेख्नु बेस ठान्छन्; लाटोकोसेरो पनि पहरैपिच्छे ‘जागजाग’ भन्छ। यही स्वर अरू कवितामा पनि छ: बूढो बटुवा सुतेका साथीलाई उठाउँछ, सय वर्ष सुतेको राष्ट्र बिउँझन्छ। परदेशमा कुल्ली बनेको छोरो र आमाका चिठी, बुढेसकालमा छाडिएको सुगाको विलाप, रातभर लामखुट्टेसँगको हाँसउठ्दो लडाइँ र मातृभूमिका गीत पनि यस भागमा छन्।",
+ "about_en": "In 'कविको उन्निद्रता' (The Poet's Sleeplessness) a man who has begged for sleep all night decides at last that it is better to stay awake and write, and wishes the whole world sleepless; an owl too calls \"wake, wake\" at every watch of the night. The same call is heard in several other poems of this volume: an old traveller rouses his sleeping companions, dawn draws off the dark, a nation wakes from a hundred years of sleep. Beside them stand the letters between a son who carries loads abroad and his mother, the lament of a parrot set free only when it is too old to fly, a mock-heroic night battle with mosquitoes, and songs of the motherland. No poem carries the title of the book; the cover draws this first one.",
+ "line": "यामैपिच्छे उठिकन सदा भन्छ त्यो जागजाग ॥",
+ "from": "lekhnath_paudyal/kabiko_unnidrata",
+ "evidence": [
+  {
+   "shown": "The owl: a footnote of the poem explains its bird as लाटोकोसेरो, the common word for an owl",
+   "quote": "[१] लाटोकोसेरो",
+   "from": "lekhnath_paudyal/kabiko_unnidrata"
+  },
+  {
+   "shown": "The lamp it lights, drawn as a flame in each eye, and its beak open in the cry it repeats at every watch of the night: wake, wake",
+   "quote": "बाली भुल्का बिहग[१] बिचरो यै कुराको चिराक / यामैपिच्छे उठिकन सदा भन्छ त्यो जागजाग ॥",
+   "from": "lekhnath_paudyal/kabiko_unnidrata"
+  },
+  {
+   "shown": "Two beams running from the eyes into the dark; in the same poem hope runs through the darkness along the light of the poet's own two eyes",
+   "quote": "आशाचाहीँ नयन युगका ज्योतिको तार-भित्र / घुस्री सारा घन तिमिरमा दौड गर्छे विचित्र ॥",
+   "from": "lekhnath_paudyal/kabiko_unnidrata"
+  },
+  {
+   "shown": "The sleeper, large as the land: the whole world sunk in sleep",
+   "quote": "डुब्नाले नै सकल दुनियाँ नीँदको मूढतामा",
+   "from": "lekhnath_paudyal/kabiko_unnidrata"
+  },
+  {
+   "shown": "The happy face of the sleeper, lost in a dream",
+   "quote": "त्यै स्वप्नामा सकल दुनियाँ मस्त भै खेल्न लाग्यो",
+   "from": "lekhnath_paudyal/kabiko_unnidrata"
+  },
+  {
+   "shown": "The sleeper as a giant with a glad face: the poem sets the nation, asleep for a hundred years, beside the giant Kumbhakarna",
+   "quote": "लङ्कामा अघि कुम्भकर्ण बलियो पूरा छ मैह्ना सुती … हाम्रो राष्ट्र त आज दुर्नियतिले निद्रा शये वर्षको / भोगी भर्खर ब्यूँझँदै छ मुखमा मुद्रा दिई हर्षको ॥",
+   "from": "lekhnath_paudyal/rashtrako_jagriti"
+  },
+  {
+   "shown": "Shut eyes and an open, snoring mouth, as among the porters asleep in a wayside shelter",
+   "quote": "त्यै भित्र नेत्र चिम्ली तरह-तरहले घुर्र घुर्ने झमेला",
+   "from": "lekhnath_paudyal/patima_dhakreko_pasaro"
+  },
+  {
+   "shown": "The mountain range that serves as his pillow",
+   "quote": "शय्या पृथ्वी, अतुल तकिया शैलमाला छ सार ।",
+   "from": "lekhnath_paudyal/kabiko_unnidrata"
+  },
+  {
+   "shown": "His head laid on the Himalaya as on a pillow: here the sleepers are \"we\", the nation",
+   "quote": "लाग्दा लट्ठ भई हिमाल तकिया हामी अड्याई शिर ।",
+   "from": "lekhnath_paudyal/rashtrako_jagriti"
+  },
+  {
+   "shown": "The night sky as a cloth canopy with the stars sewn on as sequins",
+   "quote": "नीलाऽऽकाशै विशद चँदुवा, तारका छन्‌ सितारा",
+   "from": "lekhnath_paudyal/kabiko_unnidrata"
+  },
+  {
+   "shown": "The black sheet drawn up to his chin: it is the darkness",
+   "quote": "लेटिन्‌ उस्मा प्रकृति तमको च्यादरु सर्र तानी",
+   "from": "lekhnath_paudyal/kabiko_unnidrata"
+  },
+  {
+   "shown": "Waking the sleeper, as another voice of this volume does, that of an old traveller calling his companions",
+   "quote": "मित्रवर्ग ! उठ लोचन खोल",
+   "from": "lekhnath_paudyal/budha_batubako_pratahkalin_ganthan"
+  }
+ ],
+ "choices": "In the poem the lamp is a figure of speech and the owl a small, pitied bird; giving it lamps for eyes, setting it on the sleeper's shoulder and making it larger than the mountains are the artist's own. So is its kind: the word names owls in general, and a round-headed, spotted, barred owl without ear tufts is shown. The poem says that Nature lies down on the earth with the mountains for a pillow and that all the world falls asleep; a single sleeping youth stands for them all and is not a portrait of the poet or of anyone else. His hair, his hand on the ridge, the peach light on his face and on the snow, and the colours plum, peach and silver grey are free."
+}

@@ -1,0 +1,67 @@
+{
+ "ground": "#cb3a29",
+ "title": {
+  "box": [30, 28, 240],
+  "size": 70,
+  "align": "left",
+  "color": "#fbedd3"
+ },
+ "author": {
+  "box": [30, 642, 260],
+  "size": 27,
+  "align": "left",
+  "color": "#fbedd3"
+ },
+ "about": "शीर्षक कवितामा काखमा घोप्टिएको बच्चाको कपाल मुसार्दै आमा भन्छिन्, “त्यो आउँछ”; तर त्यो यही बच्चा होला भन्ने उनको यौवनभरिको सपना थियो। सङ्ग्रहका अरू कवितामा प्रेम, प्रकृति, मृत्यु र परिवर्तनका स्वर छन्।",
+ "about_en": "In the title poem a mother strokes the hair of the child in her lap and promises that \"he\" will come; all her youth she had dreamed that this child would be the one. The other poems speak of love, nature, death and change.",
+ "line": "तर त्यो तिमी नै हौला भन्ने\nमेरो यौवनभरिको सपना थियो !",
+ "from": "gopalaprasad_rimal/amako_sapana",
+ "evidence": [
+  {
+   "shown": "The mother watching, past the child, for what is coming",
+   "quote": "म आमा हुँ, सारा सृजनशक्तिको मुख भएर\nम भन्न सक्तछु,\nत्यो आउँछ,",
+   "from": "gopalaprasad_rimal/amako_sapana"
+  },
+  {
+   "shown": "Her hand stroking the child's hair",
+   "quote": "मैले यसरी रोगीलाई झैँ तिम्रो कपाल\nमुसारिरहनुपर्ने छैन !",
+   "from": "gopalaprasad_rimal/amako_sapana"
+  },
+  {
+   "shown": "The child face down in her lap",
+   "quote": "त्यो आएपछि तिमी यसरी\nमेरो काखमा आएर घोप्टिने छैनौ;",
+   "from": "gopalaprasad_rimal/amako_sapana"
+  },
+  {
+   "shown": "The child's ear, the only feature shown: it is listening",
+   "quote": "सत्य कुरालाई तिमी यसरी\nचुम्बकिएर कथा सुनेझैँ सुन्ने छैनौ;",
+   "from": "gopalaprasad_rimal/amako_sapana"
+  },
+  {
+   "shown": "The storm, and the leaf that will follow it",
+   "quote": "हेरौला, त्यो हुरी भएर आउनेछ,\nतिमी पात भएर पछ्याउनेछौ !",
+   "from": "gopalaprasad_rimal/amako_sapana"
+  },
+  {
+   "shown": "Her hair blown back by the storm that is coming",
+   "quote": "हेरौला, त्यो हुरी भएर आउनेछ,\nतिमी पात भएर पछ्याउनेछौ !",
+   "from": "gopalaprasad_rimal/amako_sapana"
+  },
+  {
+   "shown": "Gold strokes entering from the right, no sun disc: the sun's first golden arrow shot at the dark",
+   "quote": "जब सूर्यले आफ्नो पहिलो सुनौलो तीर\nअन्धकारतिर हानेका मात्र के थिए–",
+   "from": "gopalaprasad_rimal/amako_bedana"
+  },
+  {
+   "shown": "Morning light on her face",
+   "quote": "त्यो बिहानको सूर्यझैँ उज्यालो छर्दै आउँछ ।",
+   "from": "gopalaprasad_rimal/amako_sapana"
+  }
+ ],
+ "choices": [
+  "The one who comes is deliberately not drawn. The poem never says who he is, so the cover shows only his wind and light.",
+  "The mother's face, her age, her green shawl, dark sleeve and the child's pale shirt are mine; the poems do not describe them. No ornament, caste mark or regional dress is shown.",
+  "The child's locks lifting toward the leaf, and the leaf shown already in the air, are mine: the poem puts both in the future.",
+  "The red sky is a colour of mood (dawn and revolt), not a time of day stated for the scene."
+ ]
+}

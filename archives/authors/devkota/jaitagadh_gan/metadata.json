@@ -1,0 +1,65 @@
+{
+  "id": "jaitagadh_gan",
+  "title": "जैतगढ गान",
+  "title_roman": "Jaitagadh Gan",
+  "subtitle": null,
+  "author": {
+    "id": "devkota",
+    "name": "लक्ष्मीप्रसाद देवकोटा",
+    "name_roman": "Laxmi Prasad Devkota"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "पहिलो; २०२६",
+  "publisher": "झापा प्रकाशन",
+  "description": "From the collection कटक. Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/katak/jaitagadha-gana/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "27edfff111ca7618f40268fec59a76308c364bbf47a107ecb241c1279b7d03e6",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "0ba41c3b2f260525eae631e9b9fc784ad8318140361506a21072aa651ddf3fac",
+        "locator": "जैतगढ गान · सुरक्षित HTML पाठ",
+        "note": "दुई छापिएका हरफ मिलेर उन्नाइस–बीस अक्षरको एउटा हरफ बन्छ, ४+५ र ४+३+३: आँग पार्छ / सिरिङ्ग सारा // भल्को उम्ली / मुटुको / त्रिशूली। पहिलो खण्डमा पछिल्लो भाग तीन ठाउँमा टुक्र्याएर छापिएको छ र ‘जय काली’ को हरफ अलि लामो छ।"
+      }
+    ],
+    "review_note": "दुई छापिएका हरफ मिलेर उन्नाइस–बीस अक्षरको एउटा हरफ बन्छ, ४+५ र ४+३+३: आँग पार्छ / सिरिङ्ग सारा // भल्को उम्ली / मुटुको / त्रिशूली। पहिलो खण्डमा पछिल्लो भाग तीन ठाउँमा टुक्र्याएर छापिएको छ र ‘जय काली’ को हरफ अलि लामो छ।"
+  }
+}

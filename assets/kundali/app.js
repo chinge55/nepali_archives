@@ -3,11 +3,7 @@
 // presses an explanation button (explain.js), which says what it sends.
 
 import { bsCalendar, devanagari as dv } from "./engine/bs-core.mjs";
-import {
-  dayCharts, dayMoonRange, DASHA_YEARS, GRAHA_NAME, GRAHA_SHORT, GRAHAS, gunMilan, gunMilanRange, kundali, manglikStatus, NAKSHATRA, RASHI,
-  runningDasha, shakaYear, untimedDasha,
-} from "./engine/kundali.mjs";
-import { BAND_NAME, lifeAreasOfDay, yogasOfDay } from "./engine/areas.mjs";
+import { nepalOffsetMinutes, summerTime, zoneOffsetMinutes } from "./engine/clock.mjs";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -15,6 +11,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const latin = (s) => String(s).replace(/[०-९]/g, (d) => "०१२३४५६७८९".indexOf(d)).trim();
 const STORE = "kundali-form-v1";
 const ORDINAL = ["पहिलो", "दोस्रो", "तेस्रो", "चौथो"];
+const HOUSE_ORDINAL = ["पहिलो", "दोस्रो", "तेस्रो", "चौथो", "पाँचौँ", "छैटौँ", "सातौँ", "आठौँ", "नवौँ", "दसौँ", "एघारौँ", "बाह्रौँ"];
 const AD_MONTHS = ["जनवरी", "फेब्रुअरी", "मार्च", "अप्रिल", "मे", "जुन", "जुलाई", "अगस्ट", "सेप्टेम्बर", "अक्टोबर", "नोभेम्बर", "डिसेम्बर"];
 const VARA = ["आइतबार", "सोमबार", "मङ्गलबार", "बुधबार", "बिहीबार", "शुक्रबार", "शनिबार"];
 const BHAVA = ["तनु", "धन", "सहज", "सुख", "सुत", "रिपु", "जाया", "आयु", "भाग्य", "कर्म", "लाभ", "व्यय"];
@@ -27,6 +24,28 @@ const DIGNITY = {
 
 const root = $("#kundali");
 const base = new URL(".", import.meta.url);
+
+// The engine, with the astronomy in it, is half of what this page weighs. The form opens without it, and it
+// comes as soon as somebody touches the form. All that draws a chart below runs after engine().
+let dayCharts, dayMoonRange, DASHA_YEARS, GRAHA_NAME, GRAHA_SHORT, GRAHAS, gunMilan, gunMilanRange, kundali, manglikStatus, NAKSHATRA, RASHI,
+  runningDasha, shakaYear, untimedDasha, BAND_NAME, lifeAreasOfDay, yogasOfDay;
+const ENGINE = ["vendor/astronomy.mjs", "sky.mjs", "angas.mjs", "kundali.mjs", "areas.mjs"];
+let engineComing = null;
+const engine = () => engineComing ??= (async () => {
+  // Fetched side by side before they are imported: a browser finds modules one after another, and it keeps
+  // the failure of a module for as long as the page is open, but not that of a fetch.
+  await Promise.all(ENGINE.map(async (name) => {
+    const r = await fetch(new URL(`engine/${name}`, base));
+    if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
+    await r.arrayBuffer();
+  }));
+  const [chart, areas] = await Promise.all([import("./engine/kundali.mjs"), import("./engine/areas.mjs")]);
+  ({ dayCharts, dayMoonRange, DASHA_YEARS, GRAHA_NAME, GRAHA_SHORT, GRAHAS, gunMilan, gunMilanRange, manglikStatus, NAKSHATRA, RASHI,
+    runningDasha, shakaYear, untimedDasha } = chart);
+  ({ BAND_NAME, lifeAreasOfDay, yogasOfDay } = areas);
+  kundali = chart.kundali;
+})().catch((error) => { engineComing = null; throw error; });
+
 // Without these the page cannot work: say so and leave the form disabled.
 const [table, namakshar, placeData] = await Promise.all(
   ["engine/data/bs-months.json", "namakshar.json", "places.json"].map((p) => fetch(new URL(p, base)).then((r) => {
@@ -205,17 +224,17 @@ function readPerson(fs) {
     time = t.time;
   }
   let place;
-  if ($("[name=custom]", fs).checked) {
-    // An empty offset means a place in Nepal: the engine then uses the clock
-    // Nepal kept on that date (local mean time, +5:30 until 1985, then +5:45).
-    const lat = Number(latin(v("lat"))), lon = Number(latin(v("lon"))), offText = v("off").trim(), off = Number(latin(offText));
-    if (!v("lat").trim() || !v("lon").trim() || !(Math.abs(lat) <= 66) || !(Math.abs(lon) <= 180) || (offText && !(Math.abs(off) <= 14))) return { error: "अक्षांश, देशान्तर र समय-अन्तर अङ्कमा लेख्नुहोस्।", field: "lat" };
-    place = { name: v("placename").trim() || null, latitude: lat, longitude: lon, ...(offText ? { offsetMinutes: Math.round(off * 60) } : {}) };
+  const pin = pins.get(fs);
+  if (pin) {
+    if (!(Math.abs(pin.lat) <= 66)) return { error: "यति उत्तर वा दक्षिणमा सूर्य सधैँ नउदाउने हुनाले चिना निकाल्न मिल्दैन।", field: "place" };
+    const offset = pinOffset(fs, pin, when.date, time ?? "12:00");
+    if (offset === null) return { error: "त्यस ठाउँको घडी UTC भन्दा कति घण्टा अगाडि थियो, अङ्कमा लेख्नुहोस् (जस्तै भारत ५.५)।", field: "off" };
+    place = { name: pin.name || null, latitude: pin.lat, longitude: pin.lon, ...(offset === undefined ? {} : { offsetMinutes: offset }) };
   } else {
     const p = findPlace(v("place"));
     const many = ambiguousPlace(v("place"));
     if (many) return { error: many, field: "place" };
-    if (!p) return { error: "सूचीबाट जन्मस्थान छान्नुहोस्। सूचीमा नभए ‘सूचीमा नभएको ठाउँ’ मा चिनो लगाउनुहोस्।", field: "place" };
+    if (!p) return { error: v("place").trim() ? "यो ठाउँ सूचीमा भेटिएन। ‘नक्सा’ थिचेर जन्मेको ठाउँमा पिन राख्नुहोस्।" : "जन्मस्थान लेख्नुहोस्, वा नक्सामा छान्नुहोस्।", field: "place" };
     place = { name: p.ne, latitude: p.lat, longitude: p.lon };
   }
   return { value: { name: v("name").trim(), date: when.date, time, place } };
@@ -260,10 +279,97 @@ function whenText({ from, until }) {
   return `${clockOf(from)} देखि ${clockOf(until)} सम्म`;
 }
 
+// ---- places beyond the list: a pin from the map, a city abroad or typed coordinates.
+// thau.js and naksa.js with the map's own files are fetched only when one of these is asked for.
+
+/** The pin of a person's fieldset: { lat, lon, cc, zone, name }. Typing another place takes it away. */
+const pins = new Map();
+const PLACE_HINT = $(".k-placehint", root).textContent;
+const degrees = (lat, lon) => `${dv(Math.abs(lat).toFixed(2))}° ${lat < 0 ? "द." : "उ."}, ${dv(Math.abs(lon).toFixed(2))}° ${lon < 0 ? "प." : "पू."}`;
+
+/** Minutes east of UTC for a pin; undefined leaves it to Nepal's own history; null when nobody can tell. */
+function pinOffset(fs, pin, date, time) {
+  const typed = $("[name=off]", fs).value.trim(), hours = Number(latin(typed));
+  if (typed) return Math.abs(hours) <= 14 ? Math.round(hours * 60) : null;
+  if (pin.zone === "Asia/Kathmandu") return undefined;
+  if (!pin.zone) return null;
+  try { return Math.round(zoneOffsetMinutes(pin.zone, date, time)); } catch { return null; } // no such clock in this browser
+}
+/** The clock of a place on the day of birth, set against Nepal's: "त्यस दिन त्यहाँको घडी नेपालभन्दा …". */
+function clockSentence(fs, pin) {
+  if (pin.zone === "Asia/Kathmandu") return "";
+  const when = readDate(fs);
+  if (when.error) return "जन्म मिति लेखेपछि त्यस दिनको घडी आफैँ मिलाइन्छ।";
+  const t = $("[name=notime]", fs).checked ? {} : readTime(fs), time = t.time ?? "12:00";
+  const offset = pinOffset(fs, pin, when.date, time);
+  if (offset === null) return "त्यहाँको घडी आफैँ लेख्नुहोस्।";
+  const gap = Math.round(offset - nepalOffsetMinutes(when.date)), h = Math.floor(Math.abs(gap) / 60), m = Math.abs(gap) % 60;
+  const words = [h && `${dv(h)} घण्टा`, m && `${dv(m)} मिनेट`].filter(Boolean).join(" ");
+  const summer = !$("[name=off]", fs).value.trim() && summerTime(pin.zone, when.date, time) ? " (गर्मीमा अघि सारिएको घडी)" : "";
+  return gap ? `त्यस दिन त्यहाँको घडी नेपालभन्दा ${words} ${gap > 0 ? "अगाडि" : "पछाडि"} थियो${summer}।` : `त्यस दिन त्यहाँको घडी नेपालसँग मिल्थ्यो${summer}।`;
+}
+
 function placeHint(fs) {
-  const out = $(".k-placehint", fs);
-  const p = findPlace($("[name=place]", fs).value);
-  out.textContent = p ? `${p.district}, ${dv(p.lat.toFixed(2))}° उ., ${dv(p.lon.toFixed(2))}° पू.` : ambiguousPlace($("[name=place]", fs).value) ?? "";
+  const out = $(".k-placehint", fs), text = $("[name=place]", fs).value, pin = pins.get(fs), p = findPlace(text);
+  const clock = pin ? clockSentence(fs, pin) : "";
+  if (!pin) $(".k-clock", fs).hidden = true;
+  if (pin) {
+    const field = $("[name=place]", fs); // a long name is told in full below its field
+    out.textContent = `${field.scrollWidth > field.clientWidth ? `${pin.name}। ` : ""}${degrees(pin.lat, pin.lon)}। ${clock}`;
+    if (clock && $(".k-clock", fs).hidden) {
+      if (pin.zone) out.insertAdjacentHTML("beforeend", ` <button type="button" class="k-setclock">घडी फरक थियो?</button>`);
+      else $(".k-clock", fs).hidden = false;
+    }
+  } else out.textContent = p ? `${p.district}, ${degrees(p.lat, p.lon)}` : ambiguousPlace(text) ?? (text.trim() ? "" : PLACE_HINT);
+}
+function setPin(fs, pin) {
+  pins.set(fs, pin);
+  $("[name=place]", fs).value = pin.name;
+  $("[name=off]", fs).value = "";
+  $(".k-clock", fs).hidden = true;
+  $(".k-err", fs).textContent = "";
+  placeHint(fs);
+}
+
+/** What is being looked up for a fieldset, so that the form can wait for it. */
+const looking = new Map();
+function lookUpLater(fs) {
+  clearTimeout(looking.get(fs)?.timer);
+  looking.delete(fs);
+  const text = $("[name=place]", fs).value, t = text.trim().toLowerCase(), numbers = /\d\D+\d/.test(latin(text));
+  if (!numbers && (t.length < 3 || placeMatches(text).length || places.some((p) => p.ne.startsWith(t) || p.en.toLowerCase().split(" ").some((w) => w.startsWith(t))))) return;
+  const job = {};
+  job.go = () => job.done ??= lookUp(fs, text).finally(() => { if (looking.get(fs) === job) looking.delete(fs); });
+  job.timer = setTimeout(job.go, 500);
+  looking.set(fs, job);
+}
+async function lookUp(fs, text) {
+  const out = $(".k-placehint", fs), still = () => $("[name=place]", fs).value === text && !pins.has(fs);
+  out.textContent = "ठाउँ खोजिँदै छ…";
+  try {
+    const thau = await import("./thau.js");
+    const { pin, countries } = await thau.lookUp(text);
+    if (!still()) return;
+    if (pin) { setPin(fs, { ...pin, name: pin.name ?? degrees(pin.lat, pin.lon) }); return; }
+    out.innerHTML = countries.length
+      ? `नक्सामा ठाउँ छान्नुहोस्: ${countries.map((c) => `<button type="button" class="k-openmap" data-cc="${c.cc}">${esc(c.ne)}</button>`).join(" ")}`
+      : `‘${esc(text.trim())}’ सूचीमा भेटिएन। <button type="button" class="k-openmap">नक्सामा छान्नुहोस्</button>`;
+  } catch {
+    if (still()) out.textContent = "ठाउँ खोज्न सकिएन। इन्टरनेट जडान जाँचेर फेरि लेख्नुहोस्।";
+  }
+}
+async function openMapFor(fs, cc) {
+  const out = $(".k-placehint", fs), pin = pins.get(fs), p = findPlace($("[name=place]", fs).value);
+  const before = out.innerHTML;
+  out.textContent = "नक्सा आउँदै छ…";
+  try {
+    const [{ openMap }] = await Promise.all([import("./naksa.js"), import("./thau.js")]);
+    const start = cc ? { cc } : pin?.cc ? pin : p ? { cc: "NP", lat: p.lat, lon: p.lon } : { cc: forms.map((f) => pins.get(f)?.cc).find(Boolean) };
+    await openMap(start, (at) => clockSentence(fs, at), (chosen) => setPin(fs, chosen));
+    out.innerHTML = before;
+  } catch {
+    out.textContent = "नक्सा आउन सकेन। इन्टरनेट जडान जाँचेर फेरि थिच्नुहोस्।";
+  }
 }
 
 // ---- calendar picker: one month at a time, in the chosen calendar.
@@ -361,11 +467,20 @@ for (const fs of forms) {
       if ($(".k-pop", fs)) closePickers(); else openPicker(fs);
       return;
     }
+    const map = e.target.closest(".k-mapbtn, .k-openmap");
+    if (map) { openMapFor(fs, map.dataset.cc); return; }
+    if (e.target.closest(".k-setclock")) {
+      $(".k-clock", fs).hidden = false;
+      placeHint(fs);
+      $("[name=off]", fs).focus();
+      return;
+    }
     const b = e.target.closest("button[data-cal], button[data-ampm]");
     if (!b) return;
     press(b.parentElement, b);
     if (b.dataset.cal) { fs.dataset.calTouched = "1"; dateHint(fs); if ($(".k-pop", fs)) openPicker(fs); }
     else { fs.dataset.ampmTouched = "1"; timeHint(fs); }
+    if (pins.has(fs)) placeHint(fs);
   });
   fs.addEventListener("input", (e) => {
     const name = e.target.name;
@@ -376,9 +491,9 @@ for (const fs of forms) {
     }
     if (name === "date") dateHint(fs);
     if (name === "tm") timeHint(fs);
-    if (name === "place") placeHint(fs);
+    if (name === "place") { pins.delete(fs); $("[name=off]", fs).value = ""; placeHint(fs); lookUpLater(fs); }
+    else if (pins.has(fs)) placeHint(fs); // its clock depends on the day and the hour
     if (name === "notime") $$(".k-time", fs).forEach((el) => { el.hidden = e.target.checked; });
-    if (name === "custom") { $(".k-custom", fs).hidden = !e.target.checked; $(".k-placepick", fs).hidden = e.target.checked; }
     $(".k-err", fs).textContent = "";
   });
 }
@@ -408,9 +523,9 @@ function clearPerson(fs) {
   press($(".k-cal", fs), $("[data-cal=bs]", fs));
   press($(".k-ampm", fs), $("[data-ampm=am]", fs));
   $$(".k-time", fs).forEach((el) => { el.hidden = false; });
-  $(".k-custom", fs).hidden = true;
-  $(".k-placepick", fs).hidden = false;
-  $$(".k-datehint,.k-timehint,.k-placehint", fs).forEach((h) => { h.textContent = ""; h.classList.remove("bad"); });
+  pins.delete(fs);
+  $$(".k-datehint,.k-timehint", fs).forEach((h) => { h.textContent = ""; h.classList.remove("bad"); });
+  placeHint(fs);
   $(".k-err", fs).textContent = "";
   delete fs.dataset.calTouched;
   delete fs.dataset.ampmTouched;
@@ -431,6 +546,7 @@ function save() {
       ...$$("input", fs).map((i) => [i.name, i.type === "checkbox" ? i.checked : i.value]),
       ["cal", isBsOn(fs) ? "bs" : "ad"],
       ["ampm", $("[data-ampm=pm]", fs).getAttribute("aria-pressed") === "true" ? "pm" : "am"],
+      ["pin", pins.get(fs)],
     ]));
     localStorage.setItem(STORE_KEY, JSON.stringify({ pair: Boolean(root.dataset.pair), state }));
   } catch { /* storage may be blocked */ }
@@ -454,8 +570,15 @@ function restore() {
     if (s.tm?.trim()) fs.dataset.ampmTouched = "1";
     else delete fs.dataset.ampmTouched;
     $$(".k-time", fs).forEach((el) => { el.hidden = s.notime; });
-    $(".k-custom", fs).hidden = !s.custom;
-    $(".k-placepick", fs).hidden = Boolean(s.custom);
+    // The earlier form kept a place outside the list as four typed numbers and names.
+    const lat = Number(latin(s.lat ?? "")), lon = Number(latin(s.lon ?? ""));
+    const pin = s.pin ?? (s.custom && s.lat && s.lon && Number.isFinite(lat + lon)
+      ? { lat, lon, name: s.placename || degrees(lat, lon), ...(s.off?.trim() ? {} : { zone: "Asia/Kathmandu" }) } : null);
+    if (pin) {
+      setPin(fs, pin);
+      $("[name=off]", fs).value = s.off ?? "";
+      if (s.off?.trim()) $(".k-clock", fs).hidden = false;
+    } else { pins.delete(fs); $("[name=off]", fs).value = ""; }
     dateHint(fs); timeHint(fs); placeHint(fs);
   });
   if (saved.pair) root.dataset.pair = "1";
@@ -470,6 +593,27 @@ $(".k-forget", root).addEventListener("click", () => {
   $(".k-forget", root).hidden = true;
 });
 
+// Once the chart stands, the form folds into one line of what was given, so
+// that the chart appears where the reader already is.
+function fold(people) {
+  const given = $(".k-given", root);
+  $("p", given).innerHTML = people.map(({ name, k }) => {
+    const { input } = k, bs = cal.bsDate(input.date); // the date as given: before sunrise the चिना itself counts one day less
+    const words = [`${cal.monthNames[bs.month - 1]} ${dv(bs.day)}, ${dv(bs.year)}`, input.time ? clockOf(input.time) : "समय थाहा छैन", placeName(k)];
+    return `<span>${name ? `<b>${esc(name)}</b> ` : ""}${esc(words.join(", "))}</span>`;
+  }).join("");
+  given.hidden = false;
+  $(".k-desk", root).hidden = true;
+  if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ block: "start", behavior: "instant" });
+  $("#k-result").focus({ preventScroll: true });
+}
+$(".k-edit", root).addEventListener("click", () => {
+  $(".k-given", root).hidden = true;
+  $("#k-result").hidden = true;
+  $(".k-desk", root).hidden = false;
+  $("[name=date]", forms.find((f) => !f.hidden)).focus({ preventScroll: true });
+});
+
 // ------------------------------------------------------------------ drawing
 
 const S = 320, q = S / 4, h2 = S / 2, t3 = 3 * S / 4;
@@ -482,9 +626,11 @@ const HOUSE = {
 const FRAME = `<rect class="o" x="1.5" y="1.5" width="${S - 3}" height="${S - 3}"/><rect x="6" y="6" width="${S - 12}" height="${S - 12}"/>`
   + `<path d="M6 6L${S - 6} ${S - 6}M${S - 6} 6L6 ${S - 6}M${h2} 6L${S - 6} ${h2}L${h2} ${S - 6}L6 ${h2}Z"/>`;
 
+const corners = (poly) => poly.map(([x, y]) => `${6 + x * (S - 12) / S},${6 + y * (S - 12) / S}`).join(" ");
 /** North Indian (Nepali) chart: houses fixed, sign numbers rotate. */
 function chartSvg(firstSign, signOf, { label, lagnaMark = true, small = false }) {
-  const o = [`<svg class="k-chart${small ? " sm" : ""}" viewBox="0 0 ${S} ${S}" role="img" aria-label="${esc(label)}">${FRAME}`];
+  // The houses of the main chart can be pressed (padhna.js); it looks the same as one that cannot.
+  const o = [`<svg class="k-chart${small ? " sm" : ""}" viewBox="0 0 ${S} ${S}" role="${small ? "img" : "group"}" aria-label="${esc(label)}">${FRAME}`], houses = [];
   for (const [h, [fx, fy]] of Object.entries(POS)) {
     const sign = (firstSign + Number(h) - 1) % 12;
     const x = fx * S, y = fy * S;
@@ -492,8 +638,11 @@ function chartSvg(firstSign, signOf, { label, lagnaMark = true, small = false })
     if (h === "1" && lagnaMark) names.unshift("ल");
     o.push(`<text class="n" x="${x}" y="${y - 14}">${dv(sign + 1)}</text>`);
     for (let i = 0; i < names.length; i += 3) o.push(`<text x="${x}" y="${y + 6 + (i / 3) * 19}">${names.slice(i, i + 3).join(" ")}</text>`);
+    if (small) continue;
+    const who = GRAHAS.filter((g) => signOf(g) === sign).map((g) => GRAHA_NAME[g]).join(", ");
+    houses.push(`<text class="h" x="${x}" y="${y + 4}" aria-hidden="true">${dv(h)}</text><polygon class="k-h" data-h="${h}" points="${corners(HOUSE[h])}" role="button" tabindex="${h === "1" ? 0 : -1}" aria-pressed="false" aria-label="${HOUSE_ORDINAL[h - 1]} घर, ${RASHI[sign]} राशि${who ? `, ${who}` : ""}"/>`);
   }
-  return o.join("") + "</svg>";
+  return o.join("") + houses.join("") + "</svg>";
 }
 
 function bhavaSvg(sav, firstSign) {
@@ -501,8 +650,7 @@ function bhavaSvg(sav, firstSign) {
   const lo = Math.min(...vals), hi = Math.max(...vals);
   const o = [`<svg class="k-chart k-bhava" viewBox="0 0 ${S} ${S}" role="img" aria-label="बाह्र भावका अष्टकवर्ग बिन्दु">`];
   for (const [h, poly] of Object.entries(HOUSE)) {
-    const pts = poly.map(([x, y]) => `${6 + x * (S - 12) / S},${6 + y * (S - 12) / S}`).join(" ");
-    o.push(`<polygon points="${pts}" style="fill-opacity:${(0.05 + 0.5 * (vals[h - 1] - lo) / Math.max(1, hi - lo)).toFixed(2)}"/>`);
+    o.push(`<polygon points="${corners(poly)}" style="fill-opacity:${(0.05 + 0.5 * (vals[h - 1] - lo) / Math.max(1, hi - lo)).toFixed(2)}"/>`);
   }
   o.push(FRAME);
   for (const [h, [fx, fy]] of Object.entries(POS)) {
@@ -514,7 +662,12 @@ function bhavaSvg(sav, firstSign) {
 // ------------------------------------------------------------------ text
 
 const B = (s) => `<b>${esc(s)}</b>`;
+/** A word whose meaning comes when it is pressed (padhna.js). */
+const W = (key, word) => `<button type="button" class="k-word" data-word="${key}" aria-expanded="false">${word}</button>`;
+const HELP = '<div class="k-help" role="status" hidden></div>';
 const placeName = (k) => k.input.place.name || "दिइएको ठाउँ";
+/** "काठमाडौंमा", "Chuncheon मा". */
+const bornIn = (k) => `${B(placeName(k))}${/[ऀ-ॿ]$/.test(placeName(k)) ? "" : " "}मा`;
 const possessive = (name) => (name ? `${B(name)}को` : "");
 const yearsOld = (fromIso, toIso) => (Date.parse(toIso) - Date.parse(fromIso)) / (365.25 * 86400000);
 
@@ -524,22 +677,22 @@ function chinaText(k, name) {
   // The शाके year turns at a new moon: without a time, that day can hold both.
   const shakas = k.timeKnown ? [k.shaka]
     : [...new Set(dayCharts(k).map(({ chart: c }) => shakaYear(bs, c.planets.Sun.lon, c.planets.Moon.lon)))];
-  const head = `विक्रम संवत् ${B(dv(bs.year))}, शाके ${shakas.map((y) => B(dv(y))).join(" वा ")} साल ${B(`${cal.monthNames[bs.month - 1]} ${dv(bs.day)}`)} गते`;
-  const who = name ? `${B(placeName(k))}मा ${possessive(name)} जन्म भयो।` : `${B(placeName(k))}मा जन्म भयो।`;
+  const head = `विक्रम संवत् ${B(dv(bs.year))}, ${W("shake", "शाके")} ${shakas.map((y) => B(dv(y))).join(" वा ")} साल ${B(`${cal.monthNames[bs.month - 1]} ${dv(bs.day)}`)} गते`;
+  const who = name ? `${bornIn(k)} ${possessive(name)} जन्म भयो।` : `${bornIn(k)} जन्म भयो।`;
   if (!p) {
     const [y, m, d] = k.input.date.split("-").map(Number);
     const range = dayMoonRange(k.input.date, k.input.place);
     const nak = range.nakshatra.map(B).join(" वा ");
     const rashi = range.rashi.map(B).join(" वा ");
     return `<p>${head} ${B(VARA[new Date(Date.UTC(y, m - 1, d)).getUTCDay()])}का दिन ${who}
- त्यस दिन चन्द्रमा ${nak} नक्षत्र${range.nakshatra.length > 1 ? "मध्ये एकमा" : "मा"} र ${rashi} राशिमा थिए।</p>
+ त्यस दिन चन्द्रमा ${nak} ${W("nakshatra", "नक्षत्र")}${range.nakshatra.length > 1 ? "मध्ये एकमा" : "मा"} र ${rashi} ${W("rashi", "राशि")}मा थिए।</p>
 <p class="k-note">जन्म समय नभएकाले लग्न र घडी-पला निकालिएका छैनन्; भाव चन्द्र राशिबाट गनिएका छन्।${range.rashi.length > 1 ? " त्यस दिन चन्द्रमाले राशि बदलेकाले चन्द्र राशि र नामाक्षर निश्चित भन्न सकिँदैन।" : ""}</p>`;
   }
   const charan = ORDINAL[k.planets.Moon.pada - 1];
-  const tithi = `${B(p.paksha + " पक्ष")}को ${B(p.tithi)} तिथि`;
-  return `<p>${head} ${B(p.vara)}, ${tithi}, ${B(p.nakshatra)} नक्षत्रको ${B(charan)} चरण, ${B(p.yoga)} योग र ${B(p.karana)} करणमा,
- सूर्योदयपछि ${B(dv(p.ghati))} घडी ${B(dv(p.pala))} पला बितेपछि ${B(RASHI[k.lagna.sign])} लग्नमा ${who}
- चन्द्र राशि ${B(k.moonRashi)}; नामको पहिलो अक्षर ${B(`‘${k.namakshar}’`)}।</p>${p.beforeSunrise
+  const tithi = `${B(p.paksha)} ${W("paksha", "पक्ष")}को ${B(p.tithi)} ${W("tithi", "तिथि")}`;
+  return `<p>${head} ${B(p.vara)}, ${tithi}, ${B(p.nakshatra)} ${W("nakshatra", "नक्षत्र")}को ${B(charan)} ${W("charan", "चरण")}, ${B(p.yoga)} ${W("yoga", "योग")} र ${B(p.karana)} ${W("karana", "करण")}मा,
+ सूर्योदयपछि ${B(dv(p.ghati))} ${W("ghadi", "घडी")} ${B(dv(p.pala))} पला बितेपछि ${B(RASHI[k.lagna.sign])} ${W("lagna", "लग्न")}मा ${who}
+ ${W("rashi", "चन्द्र राशि")} ${B(k.moonRashi)}; नामको ${W("akshar", "पहिलो अक्षर")} ${B(`‘${k.namakshar}’`)}।</p>${p.beforeSunrise
     ? '<p class="k-note">सूर्योदयअघिको जन्म भएकाले परम्पराअनुसार अघिल्लो दिनको बार र गते लेखिएको छ।</p>' : ""}`;
 }
 
@@ -552,8 +705,8 @@ function dashaHtml(k) {
     const a = Math.max(0, yearsOld(birth, m.start)), b = Math.min(span, yearsOld(birth, m.end));
     if (b <= 0 || a >= span) continue;
     const now = age >= a && age < b;
-    bars.push(`<div class="k-dseg${now ? " now" : ""}" style="left:${a}%;width:${b - a}%"><span>${GRAHA_NAME[m.lord]}</span></div>`);
-    if (b < span) ticks.push(`<span style="left:${b}%">${dv(Math.round(b))}</span>`);
+    bars.push(`<div class="k-dseg${now ? " now" : ""}" style="left:${a}%;width:${b - a}%">${b - a < 4 ? "" : `<span>${GRAHA_NAME[m.lord]}</span>`}</div>`);
+    if (b < span - 3) ticks.push(`<span style="left:${b}%">${dv(Math.round(b))}</span>`);
   }
   const marker = age >= 0 && age < span ? `<div class="k-dnow" style="left:${age}%"><span>अहिले, ${dv(Math.floor(age))} वर्ष</span></div>` : "";
   const run = runningDasha(k.dasha, todayIso);
@@ -563,7 +716,7 @@ function dashaHtml(k) {
   let nowText = "", caveat = "";
   if (k.timeKnown) {
     nowText = run
-      ? `<p>अहिले ${B(GRAHA_NAME[run.maha.lord])}को महादशा (${bsOf(run.maha.start)} – ${bsOf(run.maha.end)}) चलिरहेको छ। यसभित्र ${B(GRAHA_NAME[run.antar.lord])}को अन्तर्दशा ${bsOf(run.antar.end)} सम्म रहन्छ।</p>`
+      ? `<p>अहिले ${B(GRAHA_NAME[run.maha.lord])}को महादशा (${bsOf(run.maha.start)} – ${bsOf(run.maha.end)}) चलिरहेको छ। यसभित्र ${B(GRAHA_NAME[run.antar.lord])}को ${W("antar", "अन्तर्दशा")} ${bsOf(run.antar.end)} सम्म रहन्छ।</p>`
       : "";
   } else {
     // The noon Moon stands in for the unknown time: say how much that matters.
@@ -593,6 +746,13 @@ function bhavaHtml(k) {
 <p><b>बलियो:</b> ${list(sorted.slice(0, 3))}</p><p><b>कमजोर:</b> ${list(sorted.slice(-3).reverse())}</p></div></div>`;
 }
 
+// A browser keeps the failure of a module it could not fetch, so a second try needs a new address.
+let helpTries = 0, helpModule = null;
+const readingHelp = () => helpModule ??= engine().then(() => import(`./padhna.js${helpTries ? `?${helpTries}` : ""}`))
+  .catch((error) => { helpTries++; helpModule = null; throw error; });
+
+const STATES = `<p class="k-note">उच्च राशिमा ग्रह सबैभन्दा बलियो र नीच राशिमा कमजोर मानिन्छ। वक्री ग्रह आकाशमा उल्टो सरिरहेको देखिन्छ। अस्त ग्रह सूर्यको नजिक भएर देखिँदैन।</p>`;
+
 function tableHtml(k) {
   if (!k.timeKnown) return dayTableHtml(k);
   const rows = GRAHAS.map((g) => {
@@ -606,7 +766,7 @@ function tableHtml(k) {
   return `<details class="k-table"><summary>ग्रहको पूरा तालिका</summary><div class="k-scroll"><table>
 <thead><tr><th>ग्रह</th><th>राशि, अंश</th><th>नक्षत्र, चरण</th><th>भाव</th><th>नवांश</th><th>अवस्था</th></tr></thead>
 <tbody>${lag}${rows.join("")}</tbody></table></div>
-<p class="k-note">भाव लग्नबाट गनिएको। अयनांश: चित्रपक्ष (${dv(k.ayanamsa.toFixed(2))}°)।</p></details>`;
+${STATES}<p class="k-note">भाव लग्नबाट गनिएको। अयनांश: चित्रपक्ष (${dv(k.ayanamsa.toFixed(2))}°)।</p></details>`;
 }
 
 /**
@@ -623,7 +783,7 @@ function dayTableHtml(k) {
   return `<details class="k-table"><summary>ग्रहको पूरा तालिका</summary><div class="k-scroll"><table>
 <thead><tr><th>ग्रह</th><th>राशि</th><th>नक्षत्र</th><th>भाव</th><th>अवस्था</th></tr></thead>
 <tbody>${rows.join("")}</tbody></table></div>
-<p class="k-note">जन्म समय नभएकाले त्यस दिनभरि ग्रह जहाँ जहाँ पुगे, ती सबै / ले छुट्याएर देखाइएका छन्; अंश, चरण र नवांश दिइएका छैनन्। भाव चन्द्र राशिबाट गनिएको। अयनांश: चित्रपक्ष (${dv(k.ayanamsa.toFixed(2))}°)।</p></details>`;
+${STATES}<p class="k-note">जन्म समय नभएकाले त्यस दिनभरि ग्रह जहाँ जहाँ पुगे, ती सबै / ले छुट्याएर देखाइएका छन्; अंश, चरण र नवांश दिइएका छैनन्। भाव चन्द्र राशिबाट गनिएको। अयनांश: चित्रपक्ष (${dv(k.ayanamsa.toFixed(2))}°)।</p></details>`;
 }
 
 function manglikHtml(k, name) {
@@ -631,7 +791,7 @@ function manglikHtml(k, name) {
   const who = name ? `${esc(name)}को` : "यस";
   // Without a birth time there is no lagna, and the Moon may have changed sign that day.
   const noLagna = k.timeKnown ? "" : `<p class="k-note">जन्म समय नभएकाले लग्नबाट हेर्न सकिएन; चन्द्र र शुक्रबाट मात्र हेरिएको छ।</p>`;
-  const houses = (m) => `${m.label}बाट ${m.houses.map(dv).join(" वा ")} औँ`;
+  const houses = (m) => `${m.label}बाट ${m.houses.map((h) => HOUSE_ORDINAL[h - 1]).join(" वा ")}`;
   if (st.verdict === null) {
     return `<p>जन्म समय थाहा नभएकाले ${who} कुण्डलीमा मङ्गल दोष छ वा छैन भन्न सकिँदैन: त्यस दिन ग्रहले राशि बदलेकाले मङ्गल ${houses(st.from[0])} भावमा हुन सक्छ।</p>${noLagna}`;
   }
@@ -678,20 +838,21 @@ function explainButton(kind, label, area = "") {
 }
 
 function personHtml(k, name) {
+  const howto = `<p class="k-howto"><button type="button" class="k-guide">कसरी पढ्ने?</button> कुनै घर थिच्दा त्यसको अर्थ पनि देखिन्छ।</p>`;
   const charts = k.lagna
-    ? `<div class="k-pair"><figure>${chartSvg(k.lagna.sign, (g) => k.planets[g].sign, { label: "लग्न कुण्डली" })}<figcaption>लग्न कुण्डली</figcaption></figure>
-<figure class="k-small">${chartSvg(k.lagna.navamsha, (g) => k.planets[g].navamsha, { label: "नवांश कुण्डली", small: true })}<figcaption>नवांश</figcaption>
+    ? `<div class="k-pair"><figure>${chartSvg(k.lagna.sign, (g) => k.planets[g].sign, { label: "लग्न कुण्डली" })}<figcaption>लग्न कुण्डली</figcaption>${howto}</figure>${HELP}
+<figure class="k-small">${chartSvg(k.lagna.navamsha, (g) => k.planets[g].navamsha, { label: "नवांश कुण्डली", small: true })}<figcaption>${W("navamsha", "नवांश")}</figcaption>${HELP}
 <p class="k-note">ल लग्न, सू सूर्य, चं चन्द्र, मं मङ्गल, बु बुध, गु बृहस्पति, शु शुक्र, श शनि, रा राहु, के केतु। सानो अङ्क राशि हो।</p></figure></div>`
-    : `<div class="k-pair"><figure>${chartSvg(k.planets.Moon.sign, (g) => k.planets[g].sign, { label: "चन्द्र कुण्डली", lagnaMark: false })}<figcaption>चन्द्र कुण्डली (जन्म समय नभएकाले चन्द्र राशिलाई पहिलो घर मानिएको${dayMoonRange(k.input.date, k.input.place).rashi.length > 1 ? "; त्यस दिन चन्द्रमाले राशि बदलेकाले यो दिउँसो १२ बजेको हो, जन्म समयअनुसार घर एक कोठा सर्छन्" : ""})</figcaption></figure>
+    : `<div class="k-pair"><figure>${chartSvg(k.planets.Moon.sign, (g) => k.planets[g].sign, { label: "चन्द्र कुण्डली", lagnaMark: false })}<figcaption>चन्द्र कुण्डली (जन्म समय नभएकाले चन्द्र राशिलाई पहिलो घर मानिएको${dayMoonRange(k.input.date, k.input.place).rashi.length > 1 ? "; त्यस दिन चन्द्रमाले राशि बदलेकाले यो दिउँसो १२ बजेको हो, जन्म समयअनुसार घर एक कोठा सर्छन्" : ""})</figcaption>${howto}</figure>${HELP}
 <p class="k-note">सू सूर्य, चं चन्द्र, मं मङ्गल, बु बुध, गु बृहस्पति, शु शुक्र, श शनि, रा राहु, के केतु। सानो अङ्क राशि हो।</p></div>`;
-  return `<div class="k-scroll-text"><p class="k-om">॥ स्वस्ति श्री ॥</p>${chinaText(k, name)}<p class="k-om">॥ शुभम् ॥</p></div>
+  return `<div class="k-scroll-text"><p class="k-om">॥ स्वस्ति श्री ॥</p>${chinaText(k, name)}${HELP}<p class="k-om">॥ शुभम् ॥</p></div>
 ${explainButton("overview", "यो चिना सरल भाषामा बुझाइदिनुहोस्")}
 ${charts}
 <h2>जीवनका पक्ष</h2>${areasHtml(k)}
-<h2>जीवनको रेखा</h2>${dashaHtml(k)}
+<h2>जीवनको रेखा</h2><div class="k-say">${dashaHtml(k)}${HELP}</div>
 ${explainButton("period", "अहिलेको दशाबारे बुझाइदिनुहोस्")}
 ${k.ashtakavarga ? `<h2>बाह्र भाव</h2>${bhavaHtml(k)}` : ""}
-<h2>मङ्गल दोष</h2>${manglikHtml(k, name)}
+<div class="k-say"><h2>${W("mangal", "मङ्गल दोष")}</h2>${manglikHtml(k, name)}${HELP}</div>
 ${tableHtml(k)}`;
 }
 
@@ -741,11 +902,20 @@ ${pair ? `<section class="k-person" data-i="m" hidden>${milanHtml(people, groom)
   out.hidden = false;
 }
 
-$("#k-form").addEventListener("submit", (e) => {
+let writing = false;
+$("#k-form").addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (writing) return;
+  writing = true;
+  try { await write(); } finally { writing = false; }
+});
+async function write() {
+  // A place still being looked up comes first; otherwise nothing waits.
+  const jobs = [...looking.values()];
+  if (jobs.length) await Promise.all(jobs.map((job) => job.go()));
   if (root.dataset.pair && !filled(forms[1])) delete root.dataset.pair;
   const active = root.dataset.pair ? forms : forms.slice(0, 1);
-  const people = [];
+  const given = [], people = [];
   for (const [i, fs] of active.entries()) {
     const r = readPerson(fs);
     if (r.error) {
@@ -754,9 +924,22 @@ $("#k-form").addEventListener("submit", (e) => {
       $(`[name=${r.field}]`, fs)?.focus();
       return;
     }
+    given.push(r.value);
+  }
+  if (!kundali) {
+    // On a slow line the reader may be done before the engine is there.
+    const button = $(".k-submit", root), label = button.textContent;
+    $$(".k-err", root).forEach((n) => { n.textContent = ""; });
+    button.textContent = "चिना लेखिँदै छ…";
+    try { await engine(); } catch {
+      $(".k-err", forms.find((f) => !f.hidden)).textContent = "गणना गर्ने भाग ल्याउन सकिएन। इन्टरनेट जडान जाँचेर फेरि थिच्नुहोस्।";
+      return;
+    } finally { button.textContent = label; }
+  }
+  for (const [i, fs] of active.entries()) {
     let k;
     try {
-      k = kundali(r.value, { bsDate: cal.bsDate, namakshar });
+      k = kundali(given[i], { bsDate: cal.bsDate, namakshar });
     } catch {
       // Dates at the very edge of the calendar table, or a place where the
       // sun does not rise that day, cannot be worked out.
@@ -765,7 +948,7 @@ $("#k-form").addEventListener("submit", (e) => {
       $("[name=date]", fs).focus();
       return;
     }
-    people.push({ ...r.value, k });
+    people.push({ ...given[i], k });
   }
   const previous = current;
   current = { people, groom: current?.groom ?? 0 };
@@ -781,8 +964,9 @@ $("#k-form").addEventListener("submit", (e) => {
   }
   save();
   $(".k-forget", root).hidden = false;
-  $("#k-result").scrollIntoView({ behavior: "smooth", block: "start" });
-});
+  fold(people);
+  readingHelp().catch(() => {});
+}
 
 $("#k-result").addEventListener("click", async (e) => {
   const tab = e.target.closest(".k-rtab");
@@ -797,6 +981,17 @@ $("#k-result").addEventListener("click", async (e) => {
     sec.innerHTML = milanHtml(current.people, current.groom);
     return;
   }
+  const asked = e.target.closest(".k-h, .k-word, .k-guide, .k-help-close");
+  if (asked) {
+    const { k } = current.people[Number(asked.closest(".k-person").dataset.i)];
+    try { (await readingHelp()).help(asked, k, { reasonsHtml, today: todayIso }); }
+    catch {
+      const panel = $(".k-help", asked.closest(".k-scroll-text, .k-pair, .k-say"));
+      panel.textContent = "अर्थ ल्याउन सकिएन। इन्टरनेट जाँचेर फेरि थिच्नुहोस्।";
+      panel.hidden = false;
+    }
+    return;
+  }
   const btn = e.target.closest(".k-aibtn");
   if (btn) {
     const box = btn.closest(".k-ai");
@@ -807,9 +1002,27 @@ $("#k-result").addEventListener("click", async (e) => {
   }
 });
 
+// The engine and the reading help come while the form is being filled in, so that working out the chart asks for nothing.
+for (const touch of ["focusin", "input"]) $("#k-form").addEventListener(touch, () => readingHelp().catch(() => {}), { once: true });
+
+// The chart is one stop for the keyboard; the arrows walk through its houses.
+$("#k-result").addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { $(".k-help:not([hidden]) .k-help-close", root)?.click(); return; }
+  const house = e.target.closest(".k-h");
+  if (!house) return;
+  const step = { ArrowLeft: 1, ArrowDown: 1, ArrowRight: -1, ArrowUp: -1 }[e.key];
+  if (step) {
+    const next = $(`.k-h[data-h="${(Number(house.dataset.h) - 1 + step + 12) % 12 + 1}"]`, house.ownerSVGElement);
+    house.setAttribute("tabindex", "-1"); next.setAttribute("tabindex", "0"); next.focus({ preventScroll: true });
+  } else if (e.key === "Enter" || e.key === " ") house.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  else return;
+  e.preventDefault();
+});
+
 if (restore()) {
   $(".k-forget", root).hidden = false;
   showPerson(0);
+  readingHelp().catch(() => {}); // everything is filled in: the button may be pressed at once
 }
 // The page ships the form disabled; only now can it be used, and the submit
 // handler above keeps it from ever being sent.

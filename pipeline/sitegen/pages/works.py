@@ -5,13 +5,16 @@ import json
 from pathlib import Path
 import re
 import shutil
+from urllib.parse import quote
 
-from ..config import GENRE, PROSE_GENRES, SITE_URL
+from ..adults import AdultGate, closed_chapters, offers_files, without_files
+from ..config import CONTACT, GENRE, PROSE_GENRES, SITE_URL
 from ..introductions import work_intro
+from ..listing import page_head, reading_time, trail
 from ..text import devnum, esc, reader_sections, work_html
 from .pdf_reader import write_pdf_reader
-from .pdf_choices import BOOK_ICON, DOWNLOAD_ICON, edition_display_label, pdf_edition_picker
-from .prosody import passage_details, prosody_badge
+from .pdf_choices import edition_display_label, pdf_editions
+from .prosody import passage_notes, prosody_badge
 from prosody import annotation_anchors, published_metres, text_digest
 from devanagari_slug import romanize
 
@@ -45,6 +48,34 @@ RELATED_GROUPS = {
         },
     ),
 }
+
+
+LANGUAGE_NAMES = {"en": ("अङ्ग्रेजी", "अङ्ग्रेजीमा")}
+
+
+def language_attribute(meta):
+    """Mark a non-Devanagari work's own text with its language; site chrome stays Nepali."""
+    if meta.get("script", "Devanagari") == "Devanagari":
+        return ""
+    return f' lang="{esc(meta.get("language") or "und")}"'
+
+
+def companion_note(meta, other, other_slug, genre_name):
+    """One line linking an author's work with their own version in another language."""
+    href = f'../{esc(other_slug)}/'
+    if meta.get("companion_of"):
+        return (f'<p class="companion">नेपाली {esc(genre_name)}: '
+                f'<a href="{href}">{esc(other["title"])}</a></p>')
+    language = LANGUAGE_NAMES.get(other.get("language"), ("अर्को भाषा", ""))[0]
+    return (f'<p class="companion">{esc(meta["author"]["name"])}को {language} {esc(genre_name)}: '
+            f'<a href="{href}"{language_attribute(other)}>{esc(other["title"])}</a></p>')
+
+
+def report_line(title, route):
+    """Below a text: where to tell us of a mistake. The letter already names the page, so the reader only adds the line."""
+    subject, body = f"गल्ती: {title}", f"{SITE_URL}{route}\r\n\r\nगल्ती भएको हरफ:\r\n\r\nहुनुपर्ने:\r\n"
+    letter = f"mailto:{CONTACT}?subject={quote(subject)}&body={quote(body)}"
+    return f'<p class="report">गल्ती देख्नुभयो? <a href="{esc(letter)}">{CONTACT}</a> मा लेख्नुहोस्।</p>'
 
 
 def related_work_link(slug, meta, text, excerpt):
@@ -91,13 +122,32 @@ def related_navigation(author_slug, author_records):
 def write_work_pages(context, page, assets, catalogue):
     search_rows = []
     word_counts = Counter()
+    gate = AdultGate(context.root)
+    gate.install(context.site)
     for author_slug, author_records in catalogue.by_author.items():
         author_name = catalogue.author_info(
             author_slug, author_records[0][1]
         )[0]
         related = related_navigation(author_slug, author_records)
+        by_id = {work["id"]: meta for work, meta, _ in author_records}
+        companions = {}
+        for work, meta, _ in author_records:
+            if meta.get("companion_of") in by_id:
+                companions.setdefault(meta["companion_of"], []).append(work["id"])
+                companions.setdefault(work["id"], []).append(meta["companion_of"])
         for index, (work, meta, text) in enumerate(author_records):
-            word_counts.update(DEVANAGARI_WORD.findall(text))
+            adults = bool(meta.get("adults_only"))
+            if adults and not meta.get("notice"):
+                raise ValueError(f"{work['path']}: a work for adults needs a notice")
+            closed = closed_chapters(meta, text)
+            files_offered = offers_files(meta)
+            if not files_offered:
+                meta = without_files(meta)
+            if not adults:
+                counted = text
+                for _, _, chapter in closed:
+                    counted = counted.replace(chapter, "")
+                word_counts.update(DEVANAGARI_WORD.findall(counted))
             relative = Path(work["path"]).relative_to("archives")
             output = context.site / relative
             output.mkdir(parents=True, exist_ok=True)
@@ -105,6 +155,8 @@ def write_work_pages(context, page, assets, catalogue):
             up = "../" * depth
             collections = work.get("collection") or []
             introduction = work_intro(meta, collections)
+            summary = f'<p class="work-intro">{esc(meta["summary"].strip())}</p>' if (meta.get("summary") or "").strip() else ""
+            notice = f'<p class="notice">{esc(meta["notice"])}</p>\n' if meta.get("notice") and not adults else ""
             annotation = catalogue.extras[work["path"]]["prosody"]
             metre_ids = published_metres(annotation)
 
@@ -131,21 +183,23 @@ def write_work_pages(context, page, assets, catalogue):
             genre = meta["genre"][0] if meta["genre"] else ""
             verse = genre not in PROSE_GENRES
             genre_name = GENRE.get(genre, (genre, ""))[0] if genre else ""
-            meta_bits = [
-                (
-                    f'<a href="{up}authors/{author_slug}/#{genre}">'
-                    f"{esc(genre_name)}</a>"
-                    if genre_name
-                    else ""
-                )
-            ]
+            latin = meta.get("script", "Devanagari") == "Latin"
+            lang_attr = language_attribute(meta)
+            companion_html = "".join(
+                companion_note(meta, by_id[other], other, genre_name)
+                for other in companions.get(work["id"], [])
+            )
+            author_link = f'<a href="{up}authors/{author_slug}/">{esc(meta["author"]["name"])}</a>'
+            facts = [author_link]
+            if genre_name:
+                facts.append(f'<a href="{up}genres/{genre}/">{esc(genre_name)}</a>')
             for collection in collections:
-                meta_bits.append(
-                    f'सङ्ग्रह: <a href="{up}collections/'
-                    f'{catalogue.collection_slugs[collection]}/">'
-                    f"{esc(collection)}</a>"
-                )
-            meta_bits.append(prosody_badge(annotation, catalogue.metres, up))
+                facts.append(f'सङ्ग्रह: <a href="{up}collections/{catalogue.collection_slugs[collection]}/">{esc(collection)}</a>')
+            chhanda_fact = len(facts)
+            facts.append("")    # the metre, once its passages are located
+            if lang_attr and meta.get("language") in LANGUAGE_NAMES:
+                facts.append(LANGUAGE_NAMES[meta["language"]][1])
+            language = meta.get("language") or "" if lang_attr else ""
 
             formats = meta.get("formats", {})
             source_info = meta.get("source", {})
@@ -157,7 +211,7 @@ def write_work_pages(context, page, assets, catalogue):
                 None,
             )
             format_links = {}
-            for kind in ("pdf", "epub", "txt"):
+            for kind in ("pdf", "epub", "txt") if files_offered else ():
                 filename = formats.get(kind)
                 if not filename:
                     continue
@@ -185,63 +239,41 @@ def write_work_pages(context, page, assets, catalogue):
                     continue
                 edition_links.append((edition, direct))
 
-            download_links = [
-                f'<a href="{format_links[kind]}">{label}</a>'
-                for kind, label in [
-                    ("epub", "EPUB"),
-                    ("txt", "मूल पाठ (TXT)"),
-                ]
-                if kind in format_links
-            ]
-            pdf_button = ""
-            if pdf_filename:
-                direct_download = (
-                    f' <a class="pdfread" href="{format_links["pdf"]}" download>{DOWNLOAD_ICON} PDF डाउनलोड</a>'
-                    if "pdf" in format_links else ""
-                )
-                primary_label = edition_display_label(primary_edition) if primary_edition else "मूल पृष्ठ"
-                primary_href = "pdf/"
-                links = [
-                    f'<a class="pdfread" href="{primary_href}">{BOOK_ICON} {esc(primary_label)} हेर्नुहोस्</a>'
-                ]
-                for edition, direct in edition_links:
-                    if edition.get("file") == pdf_filename:
-                        continue
-                    eid = edition["id"]
-                    links.append(
-                        f'<a class="pdfread" href="pdf/{esc(eid)}/">{BOOK_ICON} {esc(edition_display_label(edition))} हेर्नुहोस्</a>'
-                        f' <a href="{direct}" download>{DOWNLOAD_ICON} PDF</a>'
-                    )
-                pdf_button = '\n  <p class="pdfacts">' + " ".join(links) + direct_download + "</p>"
-                file_base = (f'{context.archive_base.rstrip("/")}/{relative}/'
-                             if context.archive_base else "")
-                picker = pdf_edition_picker(meta, file_base=file_base)
-                if picker:
-                    pdf_button = "\n  " + picker
+            files = [(format_links["pdf"], "PDF")] if "pdf" in format_links else []
+            choices = pdf_editions(meta)
+            if len(choices) > 1:
+                direct_links = {edition["file"]: direct for edition, direct in edition_links}
+                files = [(direct_links.get(file) or format_links.get("pdf"), f"PDF: {esc(label)}")
+                         for file, _, label in choices if file in direct_links or file == pdf_filename and files]
+            files += [(format_links[kind], label) for kind, label in (("epub", "EPUB"), ("txt", "मूल पाठ (TXT)"))
+                      if kind in format_links]
+            download_links = [f'<a href="{href}"{" download" if label.startswith("PDF") else ""}>{label}</a>'
+                              for href, label in files]
 
-            def section_pdf_link(section_label):
+            def tools(*links, download=""):
+                """One quiet row between the head and the text; reader.js adds the explanation to it."""
+                links = "".join(f'<a href="{href}">{label}</a>' for href, label in links)
+                if download:
+                    links += f'<a href="{download}" download>PDF डाउनलोड</a>'
+                return f'<div class="browse-links tools">{links}</div>\n'
+
+            def section_pdf_links(section_label):
                 # The reader joins a printed heading/subtitle with an em dash.
                 # Compare that layout form without changing the source label.
                 def label_key(value):
                     return re.sub(r"\s+", " ", value.replace("\n", " — ")).strip()
-                links = []
-                seen = set()
-                for edition in editions:
+                found = {}    # viewer -> its link to the page where this section begins
+                for edition in sorted(editions, key=lambda edition: edition.get("file") != pdf_filename):
                     for section in edition.get("sections") or []:
                         labels = [section.get("label", "")] + section.get("aliases", [])
                         if not any(label_key(label) == label_key(section_label) for label in labels):
                             continue
-                        eid = edition.get("id") if edition.get("file") != pdf_filename else None
-                        href = "../pdf/" if not eid else f"../pdf/{esc(eid)}/"
-                        href += f'?page={int(section["page_start"])}'
-                        if href in seen:
-                            continue
-                        seen.add(href)
-                        links.append(
-                            f'<a class="pdfread" href="{href}">'
-                            f'{BOOK_ICON} {esc(edition_display_label(edition))} · {esc(section_label)}</a>'
-                        )
-                return '<p class="pdf-section">' + " ".join(links) + '</p>' if links else ""
+                        viewer = "../pdf/" if edition.get("file") == pdf_filename else f'../pdf/{esc(edition["id"])}/'
+                        found.setdefault(viewer, (f'{viewer}?page={int(section["page_start"])}',
+                                                  f"PDF: {esc(edition_display_label(edition))}"))
+                if len(found) == 1:
+                    return [(href, "PDF हेर्नुहोस्") for href, _ in found.values()]
+                return list(found.values())
 
             source_name = meta["source"].get("name") or ""
             source_url = meta["source"].get("url") or ""
@@ -279,9 +311,10 @@ def write_work_pages(context, page, assets, catalogue):
                         "@type": "Person",
                         "name": meta["author"]["name"],
                     },
-                    "inLanguage": "ne",
+                    "inLanguage": meta.get("language") or "ne",
                     "description": introduction,
                     "isAccessibleForFree": True,
+                    **({"isFamilyFriendly": False, "typicalAgeRange": "18-"} if adults else {}),
                     **({"license": "https://creativecommons.org/publicdomain/mark/1.0/"}
                        if meta.get("rights", {}).get("status") == "public-domain" else {}),
                     "url": SITE_URL + str(relative) + "/",
@@ -295,11 +328,12 @@ def write_work_pages(context, page, assets, catalogue):
                 rights_label = "लेखकद्वारा सार्वजनिक डोमेनमा समर्पित"
             text_status = "प्रुफरिड गरिएको" if meta.get("text", {}).get("proofread") else "प्रुफरिड गर्न बाँकी"
             downloads = (
-                '<p class="downloads">डाउनलोड: '
-                f'{" ".join(download_links) if download_links else "—"}<br>'
+                '<p class="downloads">'
+                + (f'डाउनलोड: {" ".join(download_links) if download_links else "—"}<br>' if files_offered else "") +
                 '<span style="font-size:.78rem">स्रोत: '
                 f"{source_html} · {rights_label} · {text_status}</span></p>"
             )
+            report = "" if adults else "\n  " + report_line(meta["title"], f"{relative}/")
             related_works = related.get(work["id"], "")
             sequence_nav = (f'<p class="return-to-author"><a href="{up}authors/{author_slug}/">'
                             f'← {esc(author_name)}का सबै कृति</a></p>'
@@ -309,6 +343,8 @@ def write_work_pages(context, page, assets, catalogue):
             revision = text_digest(text) if context.reader_endpoint else ""
 
             def reader_assets(prefix, section=""):
+                if adults:
+                    return gate.head(prefix)
                 if not context.reader_assistance:
                     return ""
                 base = prefix + "reader-assistance/"
@@ -319,8 +355,10 @@ def write_work_pages(context, page, assets, catalogue):
                         f'data-section="{section}" data-genre="{esc(genre)}" '
                         f'data-title="{esc(meta["title"])}" data-author="{esc(meta["author"]["name"])}"></script>\n')
 
-            rendered_text = work_html(text, verse, drama=genre == "natak")
-            sections = reader_sections(text, rendered_text)
+            rendered_text = work_html(text, verse, drama=genre == "natak", latin=latin)
+            sections = reader_sections(text, rendered_text, latin=latin)
+            if closed and not sections:
+                raise ValueError(f"{work['path']}: adults_chapters needs a work that is split into sections")
             targets = []
             for passage in (annotation or {}).get("passages", []):
                 path = str(relative) + "/"
@@ -331,26 +369,30 @@ def write_work_pages(context, page, assets, catalogue):
                     path += f"{matched[0].number}/"
                 targets.append({**passage, "url": path + "#chhanda-" + passage["id"]})
             catalogue.extras[work["path"]]["prosody_targets"] = targets
-            prosody_details = passage_details(annotation, targets, catalogue.metres, up)
+            facts[chhanda_fact] = prosody_badge(annotation, targets, catalogue.metres, up)
             if annotation and annotation.get("passages"):
-                rendered_text = work_html(text, verse, drama=genre == "natak", line_anchors=annotation_anchors(annotation, text))
+                rendered_text = work_html(text, verse, drama=genre == "natak", line_anchors=annotation_anchors(annotation, text),
+                                          line_notes=passage_notes(annotation, catalogue.metres, text), latin=latin)
+
+            head = (trail((up, "गृह"), (f"{up}authors/{author_slug}/", author_name)) + "<article>\n"
+                    + page_head(meta["title"], facts=facts, about=summary + companion_html, lang=language)
+                    + tools(*([("pdf/", "PDF हेर्नुहोस्")] if pdf_filename else []), download=format_links.get("pdf", "")) + notice
+                    + (gate.question(meta, genre_name, up) + '<div class="after-age" hidden>\n' if adults else ""))
+            after = "</div>\n" if adults else ""
+
+            def reading_body(folder, html, filters):
+                """The text on its page; that of a work for adults is packed beside it instead."""
+                kind = "verse" if verse else "prose"
+                if adults:
+                    return f'  <div class="work {kind}"{lang_attr} {gate.seal(folder, html)}></div>'
+                return f'  <div class="work {kind}"{lang_attr} data-pagefind-body>{filters}\n{html}\n  </div>'
 
             if not sections:
                 page_filters = filters + (metre_filters(metre_ids) if annotation and annotation["kind"] == "mixed" else "")
-                body = f"""<nav class="crumb" aria-label="पढाइको बाटो"><a href="{up}">गृह</a><span aria-hidden="true">/</span><a href="{up}authors/{author_slug}/">{esc(author_name)}</a></nav>
-<article>
-  <header class="page-heading">
-  <h1>{esc(meta['title'])}</h1>
-  <p class="byline"><a href="{up}authors/{author_slug}/">{esc(meta['author']['name'])}</a></p>
-  <p class="meta">{" · ".join(bit for bit in meta_bits if bit)}</p>
-  <p class="work-intro">{esc(introduction)}</p>
-  </header>{pdf_button}{prosody_details}
-  <div class="work {'verse' if verse else 'prose'}" data-pagefind-body>{page_filters}
-{rendered_text}
-  </div>
+                body = f"""{head}{reading_body(output, rendered_text, page_filters)}
   {related_works}
-  {downloads}
-</article>
+  {downloads}{report}
+{after}</article>
 {sequence_nav}"""
                 (output / "index.html").write_text(
                     page(
@@ -359,7 +401,7 @@ def write_work_pages(context, page, assets, catalogue):
                         desc=f"{full_title} — {introduction}",
                         css_depth=depth,
                         active="works",
-                        canon=str(relative) + "/",
+                        canon=str(relative) + "/", noindex=adults,
                         extra_head=(
                             '<script type="application/ld+json">'
                             f"{linked_data}</script>\n" + reader_assets(up)
@@ -370,22 +412,15 @@ def write_work_pages(context, page, assets, catalogue):
             else:
                 section_count = len(sections)
                 contents = "".join(
-                    f'<li><a href="{section.number}/">{esc(section.label)}</a></li>'
+                    f'<li><a href="{section.number}/"{lang_attr}>{esc(section.label)}</a>'
+                    f'<span class="wmeta">{reading_time(round(len(section.content.split()) / 200))}</span></li>'
                     for section in sections
                 )
-                contents_body = f"""<nav class="crumb" aria-label="पढाइको बाटो"><a href="{up}">गृह</a><span aria-hidden="true">/</span><a href="{up}authors/{author_slug}/">{esc(author_name)}</a></nav>
-<article>
-  <header class="page-heading">
-  <h1>{esc(meta['title'])}</h1>
-  <p class="byline"><a href="{up}authors/{author_slug}/">{esc(meta['author']['name'])}</a></p>
-  <p class="meta">{" · ".join(bit for bit in meta_bits if bit)}</p>
-  <p class="work-intro">{esc(introduction)}</p>
-  </header>{pdf_button}{prosody_details}
-  <p class="tochint">{devnum(section_count)} खण्डमा विभाजित — कुनै पनि खण्ड छानेर पढ्नुहोस् :</p>
-  <ol class="toc">{contents}</ol>
+                contents_body = f"""{head}  <h2 class="tochint">{devnum(section_count)} खण्ड</h2>
+  <ol class="toc works">{contents}</ol>
   {related_works}
-  {downloads}
-</article>
+  {downloads}{report}
+{after}</article>
 {sequence_nav}"""
                 (output / "index.html").write_text(
                     page(
@@ -394,7 +429,7 @@ def write_work_pages(context, page, assets, catalogue):
                         desc=f"{full_title} — {introduction}",
                         css_depth=depth,
                         active="works",
-                        canon=str(relative) + "/",
+                        canon=str(relative) + "/", noindex=adults,
                         extra_head=(
                             '<script type="application/ld+json">'
                             f"{linked_data}</script>\n" + reader_assets(up)
@@ -412,9 +447,8 @@ def write_work_pages(context, page, assets, catalogue):
                     local_ids = list(dict.fromkeys(target["metre"] for target in local_targets)) if annotation and annotation["kind"] == "mixed" else metre_ids
                     local_badge = ""
                     if local_ids:
-                        badge_label = "यस खण्डका अंश" if annotation["kind"] == "mixed" else "छन्द"
-                        links = " · ".join(f'<a href="{section_up}chhandas/{identifier}/">{esc(catalogue.metres[identifier]["name"])}</a>' for identifier in local_ids)
-                        local_badge = f'<p class="meta prosody-section" data-pagefind-ignore>{badge_label}: {links}</p>'
+                        links = ", ".join(f'<a href="{section_up}chhandas/{identifier}/">{esc(catalogue.metres[identifier]["name"])}</a>' for identifier in local_ids)
+                        local_badge = f'<span class="prosody-section">छन्द: {links}</span>'
                     local_filters = filters + (metre_filters(local_ids) if annotation and annotation["kind"] == "mixed" else "")
                     section_nav = [
                         (
@@ -434,19 +468,23 @@ def write_work_pages(context, page, assets, catalogue):
                             '<span class="lbl">अर्को</span>'
                             f"{esc(sections[section_index + 1].label)} →</a>"
                         )
-                    section_body = f"""<nav class="crumb" aria-label="पढाइको बाटो"><a href="{section_up}authors/{author_slug}/">{esc(author_name)}</a><span aria-hidden="true">/</span><a href="../">{esc(meta['title'])} (सूची)</a></nav>
-<article>
-  <header class="page-heading">
-  <h1>{esc(label)}</h1>
-  <p class="byline"><a href="../">{esc(meta['title'])}</a> · {esc(meta['author']['name'])} · {devnum(section_index + 1)}/{devnum(section_count)}</p>
-  {local_badge}
-  </header>
-  {section_pdf_link(label)}
-  <div class="work {'verse' if verse else 'prose'}" data-pagefind-body>{local_filters}
-{work_html(content, verse, drama=genre == "natak", line_anchors=annotation_anchors(annotation, content))}
-  </div>
-</article>
-<nav class="seqnav">{''.join(section_nav)}</nav>"""
+                    section_head = (
+                        trail((section_up, "गृह"), (f"{section_up}authors/{author_slug}/", author_name), ("../", meta["title"]))
+                        + "<article>\n"
+                        + page_head(label, facts=(f'<a href="../"{lang_attr}>{esc(meta["title"])}</a>',
+                                                  f"{devnum(section_count)} मध्ये खण्ड {devnum(section_index + 1)}", local_badge),
+                                    lang=language)
+                        + tools(*section_pdf_links(label))
+                        + (gate.question(meta, genre_name, section_up) + '<div class="after-age" hidden>\n' if adults else ""))
+                    section_text = work_html(content, verse, drama=genre == "natak", line_anchors=annotation_anchors(annotation, content),
+                                             line_notes=passage_notes(annotation, catalogue.metres, content), latin=latin)
+                    here = [chapter for _, _, chapter in closed if chapter in content]
+                    for chapter in here:
+                        section_text = gate.close_chapter(section_dir, section_text, work_html(chapter, verse, latin=latin), "verse" if verse else "prose")
+                    section_nav = f'<nav class="seqnav">{"".join(section_nav)}</nav>'
+                    section_body = f"""{section_head}{reading_body(section_dir, section_text, local_filters)}
+{section_nav + after if adults else report_line(f"{meta['title']}, {label}", f"{relative}/{section.number}/")}</article>
+{"" if adults else section_nav}"""
                     (section_dir / "index.html").write_text(
                         page(
                             f"{label} — {full_title}",
@@ -454,7 +492,7 @@ def write_work_pages(context, page, assets, catalogue):
                             desc=f"{full_title}को ‘{label}’ खण्ड। {introduction}",
                             css_depth=section_depth,
                             active="works",
-                            extra_head=reader_assets(section_up, section.number),
+                            noindex=adults, extra_head=reader_assets(section_up, section.number) + (gate.files(section_up) if here else ""),
                             canon=(
                                 str(relative)
                                 + f"/{section.number}/"

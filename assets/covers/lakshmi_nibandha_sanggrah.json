@@ -1,0 +1,62 @@
+{
+ "ground": "#2a4fc0",
+ "title": {
+  "box": [20, 600, 460],
+  "size": 55,
+  "align": "center",
+  "color": "#fff8e6"
+ },
+ "author": {
+  "box": [100, 662, 300],
+  "size": 26,
+  "align": "center",
+  "color": "#fff8e6"
+ },
+ "about": "यी निबन्धमा देवकोटा व्याख्यान दिनेभन्दा साथीसँग गफ गर्ने ढङ्गमा बोल्छन्: जुँघा, गधा र घडीदेखि फूल, नदी, आमाको मन, पहाडको जीवन र देशसम्म, मनले जे टिप्यो त्यसैसँग खेल्छन्। हाँसो र व्यङ्ग्यका बीचमा कतै करुणा छ, कतै सत्य, शिक्षा र धर्मको गम्भीर चिन्तन।",
+ "about_en": "In these essays Devkota speaks less like a lecturer than like a friend at the table: from moustaches, donkeys and clocks to flowers, rivers, a mother's heart, life in the hills and his country, he plays with whatever his mind picks up. Between the laughter and the satire there is pity, and there is serious thought about truth, education and religion.",
+ "line": "यो एक किसिमको मनको जालीले जगत्‌मा लहडी माछा मार्ने कला हो ।",
+ "from": "devkota/bhumika",
+ "evidence": [
+  {
+   "shown": "The net and the fish caught by its tail: in his preface the author calls the essay the art of catching whimsical fish in the world with the mind's net",
+   "quote": "यो एक किसिमको मनको जालीले जगत्‌मा लहडी माछा मार्ने कला हो ।",
+   "from": "devkota/bhumika"
+  },
+  {
+   "shown": "The net growing out of the man's hair: he says his brain is now a spider's web of his own, in which he may weave as he likes",
+   "quote": "अब मेरो आफ्नै माकुराजाले मगज छ ।",
+   "from": "devkota/shriganeshay_namah"
+  },
+  {
+   "shown": "The finger playing under the fish's chin: the essay, speaking for itself, says that it picks up a subject on a whim and plays with it",
+   "quote": "चट्ट एक विषय टिप्तछु लहडी तवरसँग र त्यससँग खेल्दछु",
+   "from": "devkota/shriganeshay_namah"
+  },
+  {
+   "shown": "The fish's grin: the essay says it was born only to laugh, to play and to enjoy itself, and is a joking companion",
+   "quote": "म त हाँस्न, खेल्न र रमाउन मात्र जन्मेको, म एउटा ठट्यौलो रसिलो साथी हुँ ।",
+   "from": "devkota/shriganeshay_namah"
+  },
+  {
+   "shown": "The fish's moustache, turned up at both ends: one of the kinds described in the essay on moustaches",
+   "quote": "जो जुँघा बटार्छन्‌ र माथितिर फर्काएर घुमाउँछन्",
+   "from": "devkota/jugha"
+  },
+  {
+   "shown": "The catch leaping through the air and not through water: the author says that in a government office he was flying his essays in the air",
+   "quote": "म स्वतन्त्रताको बगदादी कारपेटमा बसेर प्रबन्धरानीलाई हावामा उडाइरहेको थिएँ ।",
+   "from": "devkota/bhumika"
+  },
+  {
+   "shown": "The blue coat: the author's own, as he describes it in his essay on life in the hills",
+   "quote": "मेरो आँगमा ४० रु. को नीलो कश्मीराको कोट थियो",
+   "from": "devkota/pahadi_jiban"
+  },
+  {
+   "shown": "A picture that jokes and does not teach: the essay is table talk, not the lecture of a professor in spectacles",
+   "quote": "यो टेबिल-गफ हो, चश्मादार अध्यापकको व्याख्यान होइन",
+   "from": "devkota/bhumika"
+  }
+ ],
+ "choices": "The author's words about the mind's net are taken literally, and the rest is imagined: that the net grows from hair, that the fish is larger than the man, and that it has only its tail in the net, so that it may be caught or may be getting away. The essay on moustaches speaks of men and gives none to a fish; the moustache here stands for one of the subjects the author played with. The blue coat comes from another essay, about a journey in the hills. The preface says only 'a small net'; the weights on its edge are those of a throwing net. The man is seen from behind and is not a likeness of the author. His bare head, his haircut, the white collar and cuff, the yellow ground and the kind of fish are not from the book. The grave essays, on a mother's grief, on truth, education and religion, are not shown."
+}

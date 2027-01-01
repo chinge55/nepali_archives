@@ -1,61 +1,123 @@
-main{max-width:52rem}header.site,footer.site{max-width:52rem}
-.ch-heading{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:.5rem 0 1.2rem}.ch-heading h1{font-size:1.7rem;margin:0}.ch-edition{font-size:.65rem;color:var(--mut)}
-#chhanda-tool{--good:#377044;--bad:#ad473d;--wash:color-mix(in srgb,var(--fg) 3%,var(--bg));--copy-paper:#f8f2e4;--copy-rule:#718b9b30;--copy-margin:#b66b6554;--copy-grain:#80623c04;--copy-shadow:#5944290d;min-width:0}
-:root[data-theme=dark] #chhanda-tool{--good:#9ac59a;--bad:#f0a095;--copy-paper:#201e18;--copy-rule:#a1b4bd26;--copy-margin:#d5968852;--copy-grain:#e8cda003;--copy-shadow:#0002}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #chhanda-tool{--good:#9ac59a;--bad:#f0a095;--copy-paper:#201e18;--copy-rule:#a1b4bd26;--copy-margin:#d5968852;--copy-grain:#e8cda003;--copy-shadow:#0002}}
-#chhanda-tool button,#chhanda-tool input,#chhanda-tool textarea,#chhanda-tool select{font:inherit;color:var(--fg)}
-#chhanda-tool button,.ch-file-button{background:transparent;border:1px solid var(--line);border-radius:.4rem;padding:.25rem .6rem;min-height:40px;cursor:pointer;font-size:.75rem}
-#chhanda-tool button:hover,.ch-file-button:hover{border-color:var(--accent);background:var(--wash)}#chhanda-tool button:disabled{opacity:.35;cursor:default}#chhanda-tool :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.ch-editor-card{border:1px solid var(--line);border-radius:.2rem;min-width:0;background:var(--bg);box-shadow:0 .25rem 1rem var(--copy-shadow)}
-.ch-writer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem 1rem;border-bottom:1px solid var(--line)}
-.ch-metre-label{display:flex;align-items:center;gap:.6rem;font-size:.75rem;color:var(--mut)}#metre-select{background:var(--bg);border:0;max-width:14rem;padding:.25rem .5rem;min-height:40px;font-size:.85rem;cursor:pointer}
-.ch-mode{display:flex;align-items:center;gap:.45rem;font-size:.7rem;cursor:pointer;white-space:nowrap}.ch-mode input{appearance:none;width:2rem;height:1.15rem;border:1px solid var(--line);border-radius:1rem;position:relative;margin:0;cursor:pointer;background:var(--wash);flex:none}
-.ch-mode input:before{content:'';position:absolute;left:.15rem;top:.15rem;width:.75rem;height:.75rem;border-radius:50%;background:var(--mut)}.ch-mode input:checked{background:var(--accent);border-color:var(--accent)}.ch-mode input:checked:before{left:1rem;background:var(--bg)}
-/* One ruled sheet: the native textarea keeps its caret, wrapping and selection. */
-.ch-input-wrap{--copy-font:1.12rem;--copy-leading:2.4rem;--copy-top:1.4rem;--copy-edge:2.5rem;--copy-baseline:1.65rem;position:relative;min-width:0;overflow:hidden;background-color:var(--copy-paper);background-image:radial-gradient(ellipse at top left,#b98b4220,transparent 75%),radial-gradient(var(--copy-grain) .5px,transparent .8px);background-size:100% 100%,6px 7px}
-.ch-input-wrap::before{content:'';position:absolute;top:0;bottom:0;left:var(--copy-edge);border-left:1px solid var(--copy-margin);pointer-events:none}
-#poem{display:block;width:100%;border:0;border-radius:0;resize:vertical;background-color:transparent;background-image:linear-gradient(to bottom,var(--copy-rule) 1px,transparent 1px);background-size:100% var(--copy-leading);background-position:0 calc(var(--copy-top) + var(--copy-baseline));background-origin:border-box;background-attachment:local;min-height:43vh;height:22rem;max-height:65vh;padding:var(--copy-top) 1.4rem 1.4rem calc(var(--copy-edge) + .85rem);caret-color:var(--fg)}
-#chhanda-tool #poem{font-size:var(--copy-font);line-height:var(--copy-leading)}
-#poem::placeholder{color:var(--mut);opacity:1}#poem:focus-visible{outline:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 28%,transparent)}
-#poem,#poem-measure{white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;tab-size:8}
-#poem-measure{position:absolute;top:0;left:0;visibility:hidden;pointer-events:none;user-select:none;box-sizing:border-box;border:0}
-#poem-underlines{position:absolute;inset:0;overflow:hidden;pointer-events:none;user-select:none;z-index:1}
-.ch-problem-underline{position:absolute;height:2px;border-radius:3px;background:color-mix(in srgb,var(--bad) 70%,transparent);box-shadow:0 1px 2px color-mix(in srgb,var(--bad) 12%,transparent)}
-.ch-caption{font-size:.7rem;color:var(--mut);line-height:1.8;margin:.4rem 0}.ch-editor-live{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.3rem .8rem;padding:.3rem 1rem .6rem;min-height:2rem;font-size:.75rem;color:var(--mut)}
-#editor-live-status[data-status=match]{color:var(--good)}#editor-live-status[data-status=mismatch]{color:var(--bad)}#editor-live-pattern{font-size:.68rem;color:var(--mut)}
-.ch-editor-actions,.ch-action-group{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}.ch-editor-actions{justify-content:space-between;border-top:1px solid var(--line);padding:.4rem .8rem}
-#chhanda-tool #undo,#chhanda-tool #redo{border-color:transparent;font-size:1rem;min-width:40px;padding:.1rem .3rem}#draft-status{font-size:.62rem;margin-left:.2rem}#chhanda-tool #copy,#chhanda-tool #insert-word{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-.ch-file-menu{position:relative}.ch-file-menu>summary{list-style:none;padding:.1rem .6rem;font-size:1.2rem;cursor:pointer;min-width:40px;text-align:center}.ch-file-menu>summary::-webkit-details-marker{display:none}
-.ch-file-menu>div{position:absolute;right:0;top:2.5rem;z-index:10;display:flex;flex-direction:column;gap:.25rem;background:var(--bg);border:1px solid var(--line);border-radius:.5rem;padding:.5rem;min-width:12rem;box-shadow:0 .5rem 1.5rem #0001}
-.ch-file-menu button,.ch-file-menu .ch-file-button{text-align:left;white-space:nowrap}.ch-file-button{position:relative;display:flex;align-items:center}.ch-file-button input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.ch-file-button:focus-within{outline:2px solid var(--accent)}
-.ch-secondary-tools{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 1.1rem;position:relative;margin:.65rem 0}
-.ch-secondary-tools>details{display:contents}.ch-secondary-tools>details>summary,.ch-secondary-tools>.ch-text-button{font-size:.75rem;color:var(--mut);cursor:pointer;min-height:40px;align-content:center;padding:.25rem 0}
-/* Let the open panel body participate in the wrapping toolbar flex layout. */
-.ch-secondary-tools>details[open]::details-content{display:contents}
-#chhanda-tool .ch-text-button{border:0;padding:.25rem 0;color:var(--mut)}.ch-secondary-tools>details[open]>.ch-detail-body{order:2;flex:0 0 100%;border-top:1px solid var(--line);padding:.9rem 0;margin-top:.3rem;min-width:0}.ch-secondary-tools>details:not([open])>.ch-detail-body{display:none}
-.ch-section-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}#chhanda-tool h2{font-size:1.05rem;margin:.4rem 0}
-.ch-formula{display:flex;flex-wrap:wrap;gap:.65rem;font-size:.85rem;letter-spacing:.08em}.ch-formula span{white-space:nowrap}.ch-formula b{color:var(--accent);font-weight:600}.ch-flex{display:flex;gap:.45rem;align-items:center;font-size:.7rem;margin:.65rem 0}.ch-flex[hidden]{display:none}.ch-flex input{accent-color:var(--accent)}
-.ch-pada-tabs{display:flex;gap:.35rem;flex-wrap:wrap;margin:.4rem 0}.ch-pada-tabs:empty{display:none}#chhanda-tool .ch-pada{font-size:.7rem;min-height:36px;padding:.1rem .55rem}.ch-pada[aria-pressed=true]{border-color:var(--accent)}.ch-pada[data-status=match],#analysis-status[data-status=match]{color:var(--good)}.ch-pada[data-status=mismatch],#analysis-status[data-status=mismatch]{color:var(--bad)}
-#analysis-status{font-size:.85rem;margin:.4rem 0}.ch-scansion-wrap{overflow:auto;padding:.4rem 0 .65rem;scrollbar-width:thin}.ch-scansion{display:flex;gap:.3rem;min-width:max-content}
-.ch-slot{display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:2.35rem;gap:.2rem;border:1px solid var(--line);border-radius:.4rem;min-height:6rem;padding:.3rem}
-#chhanda-tool button.ch-slot{font-size:.85rem;padding:.3rem}.ch-slot.ch-mismatch,.ch-slot.ch-extra{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 6%,transparent)}.ch-slot.ch-missing{border-style:dashed;opacity:.65}.ch-slot.ch-flexible{border-style:dotted}.ch-slot.ch-pause{margin-right:.65rem}.ch-slot small{font-size:.57rem;color:var(--mut)}.ch-slot .ch-expected{font-size:.65rem;color:var(--mut);border-top:1px solid var(--line);width:100%;text-align:center}
-#reading-panel summary{font-size:.75rem;cursor:pointer;min-height:36px;align-content:center}.ch-reading-choices{display:flex;flex-wrap:wrap;gap:.6rem;margin:.5rem 0}.ch-reading-choices label{display:flex;gap:.4rem;align-items:center;font-size:.75rem}.ch-reading-choices select{background:var(--bg);border:1px solid var(--line);border-radius:.3rem;padding:.25rem;max-width:10rem}
-.ch-prefix-label{display:flex;align-items:center;gap:.7rem;font-size:.75rem}#word-prefix{background:var(--bg);border:1px solid var(--line);border-radius:.4rem;padding:.3rem .6rem;min-height:40px;width:12rem;max-width:65%}
-.ch-candidates{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}.ch-candidates[hidden]{display:none}.ch-candidates button{min-width:3rem}.ch-inline-candidates{margin:0;padding:.2rem 1rem .5rem;flex-wrap:nowrap;overflow-x:auto}.ch-inline-candidates button{flex:none}
-.ch-typing-status{font-size:.7rem;color:var(--mut);padding:0 1rem}.ch-typing-status:has(span:empty):has(button[hidden]){display:none}
-.ch-preview{border-left:3px solid var(--accent);background:var(--wash);padding:.6rem .8rem;margin:.7rem 0}.ch-preview p{font-size:.95rem;overflow-wrap:anywhere;margin:.3rem 0 .6rem}.ch-preview button{margin-right:.4rem}
-.ch-example{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:.7rem;padding:1.2rem;max-width:min(40rem,94vw);max-height:85vh}.ch-example::backdrop{background:#0006}.ch-example blockquote{white-space:pre-wrap;font-size:.95rem;line-height:2;margin:1rem 0}.ch-example p,.ch-help p{font-size:.8rem}.ch-help p{max-width:42rem}
-#notice:empty{display:none}.ch-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.ch-keyboard #poem{height:8rem;min-height:6rem;max-height:45vh}.ch-keyboard .ch-heading{display:none}
-@media(max-width:600px){.ch-heading h1{font-size:1.45rem}.ch-writer-toolbar{padding:.4rem .65rem;gap:.4rem}.ch-metre-label{gap:.2rem;font-size:.7rem}#metre-select{max-width:10.5rem;padding:.2rem;font-size:.75rem}.ch-mode{gap:.3rem;font-size:.63rem}.ch-input-wrap{--copy-font:1rem;--copy-leading:2.2rem;--copy-top:1.1rem;--copy-edge:.95rem;--copy-baseline:1.5rem}#poem{padding-right:.85rem;padding-left:calc(var(--copy-edge) + .65rem);min-height:40vh;height:20rem}.ch-editor-live{padding:.3rem .7rem .5rem;font-size:.7rem}.ch-editor-actions{padding:.35rem .5rem}#draft-status{font-size:.57rem}.ch-secondary-tools{gap:0 .9rem}.ch-secondary-tools>details>summary,.ch-secondary-tools>.ch-text-button{font-size:.7rem}}
-@media(max-width:360px){.ch-writer-toolbar{flex-wrap:wrap}.ch-mode{margin-left:auto}#draft-status{max-width:6rem;line-height:1.5}.ch-editor-actions{gap:.2rem}}
+/* कविता लेखन: one sheet on the archive's own paper. Colours, page head and links come from archive.css. */
+.writer { margin-top: .9rem; }
+.writer [hidden] { display: none; }
+.writer :is(button, summary) { font: inherit; color: var(--link); background: none; border: 0; border-radius: 0; margin: 0; padding: 0; min-height: 44px; cursor: pointer; }
+.writer :is(button, summary):hover { text-decoration: underline; text-underline-offset: .3em; }
+.writer button:disabled { color: var(--mut); opacity: .45; cursor: default; text-decoration: none; }
+.writer input[type=text], .writer #word-prefix { font: inherit; color: var(--fg); background: none; border: 0; border-bottom: 1px solid var(--mut); border-radius: 0; margin: 0; padding: .1rem .2rem; min-width: 0; }
+.archive-page .writer :is(#metre, #word-prefix):focus { outline: 0; border-color: var(--accent); box-shadow: 0 1px var(--accent); }
+.writer ::placeholder { color: var(--mut); opacity: 1; font-weight: 400; }
+.ch-quiet { margin: .2rem 0 0; color: var(--mut); font-size: .9rem; }
 
-/* Optional local metre identification. Keep the writing surface unchanged. */
-.ch-identify{border-block:1px solid var(--line);margin-top:.9rem;font-size:.82rem;line-height:1.75}
-.ch-identify summary{cursor:pointer;color:var(--accent);padding:.55rem 0;font-weight:600;overflow-wrap:anywhere}
-.ch-identify .ch-detail-body{padding-bottom:.75rem}
-.ch-identify p{margin:.25rem 0}
-.ch-identification{margin:.5rem 0;padding:.65rem .9rem;border-inline-start:3px solid var(--accent);background:var(--wash);overflow-wrap:anywhere}
-.ch-identification strong{font-size:1.05rem}
-#chhanda-tool .ch-locate{display:block;max-width:100%;color:var(--accent);text-align:start;border:0;padding:.35rem 0;text-decoration:underline;text-underline-offset:.22em;overflow-wrap:anywhere}
-.ch-stanza-list>div{display:flex;gap:.4rem;flex-wrap:wrap;max-height:12rem;overflow:auto;padding:.35rem}
-.ch-stanza-list button{max-width:100%;overflow-wrap:anywhere}
+.ch-sheet { border-block: 1px solid var(--line); background: color-mix(in srgb, var(--accent) 3%, var(--bg)); }
+.ch-sheet:focus-within { border-color: var(--accent); }
+.ch-top { position: relative; display: flex; align-items: center; gap: 0 .7rem; min-height: 48px; padding: 0 .9rem; border-bottom: 1px solid var(--line); }
+.writer #free[aria-pressed=true] { color: var(--fg); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .45em; }
+.ch-top label { margin-left: auto; color: var(--mut); font-size: .95rem; }
+#metre { flex: 0 1 19rem; line-height: 1.7; }
+.writer:not(.free) #metre { font-weight: 600; }
+.ch-found { position: absolute; z-index: 8; top: 100%; right: 0; width: min(100%, 36rem); background: var(--bg); border: 1px solid var(--line); box-shadow: 0 6px 18px color-mix(in srgb, var(--fg) 10%, transparent); }
+.ch-found p { margin: 0; padding: .35rem .9rem; border-bottom: 1px solid var(--line); color: var(--mut); font-size: .88rem; line-height: 1.6; }
+/* Four and a half rows: the half one says that there is more below. */
+.ch-rows { position: relative; max-height: 17.5rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.ch-rows > div { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 .9rem; align-items: baseline; padding: .35rem .9rem .45rem; border-top: 1px solid var(--line); line-height: 1.6; cursor: pointer; }
+.ch-rows > :first-child { border: 0; }
+.ch-rows b { color: var(--link); font-weight: 600; }
+.ch-line { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .95rem; }
+.ch-shape { grid-column: 1 / -1; color: var(--mut); font-size: .88rem; }
+.ch-shape.signs { letter-spacing: .14em; word-spacing: .25em; }
+.ch-rows > div:is(.at, :hover) { background: var(--wash); }
+.ch-rows > .at b { text-decoration: underline; text-underline-offset: .25em; }
+.ch-rows > [aria-selected=true] b { color: var(--fg); }
+
+/* The copy under the text gives the sheet its height and the marks their places: the text never scrolls inside. */
+.ch-page { position: relative; display: grid; }
+.ch-page > * { grid-area: 1 / 1; min-width: 0; }
+#poem, #poem-measure { width: 100%; min-height: 12.5rem; margin: 0; padding: 1rem 3.2rem 1.4rem .9rem; border: 0; font: inherit; font-size: 1.2rem; line-height: 2.1; letter-spacing: normal; white-space: pre-wrap; overflow-wrap: break-word; tab-size: 8; }
+#poem { height: 100%; color: var(--fg); background: none; resize: none; overflow: hidden; border-radius: 0; }
+.archive-page .writer #poem:focus { outline: 0; }
+#poem-measure { visibility: hidden; pointer-events: none; }
+#poem-underlines { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#poem-underlines > * { position: absolute; }
+.ch-problem-underline { height: 2px; background: var(--accent); opacity: .75; }
+.ch-end { right: .8rem; font-size: .85rem; font-style: normal; line-height: 1.5; color: var(--mut); }
+.ch-end.off { color: var(--accent); }
+
+/* What belongs to the line being written stays in sight, above a phone's keyboard too. */
+.ch-foot { position: sticky; z-index: 5; bottom: var(--keyboard, 0px); background: var(--bg); }
+#roman-choices { display: flex; gap: 0 1.3rem; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.writer #roman-choices button { color: var(--fg); font-size: 1.1rem; white-space: nowrap; }
+.writer #roman-choices button:first-child { font-weight: 600; }
+#roman-choices:not([hidden]) + #pulse .ch-say { display: none; }
+#pulse { padding: .4rem 0 .3rem; border-bottom: 1px solid var(--line); }
+#beat { display: flex; font-size: 1.05rem; line-height: 1.5; }
+#beat i { flex: 0 1 1.35rem; min-width: 0; font-style: normal; text-align: center; color: color-mix(in srgb, var(--mut) 55%, var(--bg)); border-bottom: 2px solid transparent; }
+#beat .in { color: var(--fg); font-weight: 600; }
+#beat .after { color: var(--mut); font-weight: 600; }
+#beat .off { color: var(--accent); font-weight: 600; border-color: currentColor; }
+#beat .next { color: var(--mut); border-color: currentColor; }
+#beat .rest { margin-right: .7rem; }
+.ch-say { display: flex; justify-content: space-between; align-items: center; gap: 0 1rem; }
+#say { margin: 0; font-size: .95rem; line-height: 1.55; }
+.writer #look-open { flex: none; min-height: 40px; font-size: .9rem; }
+
+#look { padding: .6rem 0 .5rem; border-bottom: 1px solid var(--line); }
+#scansion { display: flex; flex-wrap: wrap; gap: .2rem 0; }
+.writer #scansion button, #scansion > span { display: grid; justify-items: center; min-width: 2.1rem; min-height: 44px; padding: .1rem .25rem; line-height: 1.5; color: var(--fg); border-bottom: 2px solid transparent; }
+.writer #scansion button:hover { text-decoration: none; background: var(--wash); }
+#scansion small { color: var(--mut); font-size: .92rem; }
+.writer #scansion .off { border-color: var(--accent); }
+#scansion .off small { color: var(--accent); }
+#scansion > span { color: var(--mut); }
+#scansion [aria-pressed=true] { background: var(--wash); }
+#scansion .rest { margin-right: 1rem; }
+#syllable-detail { margin: .4rem 0; font-size: .95rem; }
+.ch-words { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .8rem; }
+.ch-words label { color: var(--mut); font-size: .9rem; }
+#word-prefix { width: 8rem; font-size: .95rem; }
+#word-choices { display: flex; flex-wrap: wrap; gap: 0 1.2rem; flex-basis: 100%; }
+#word-choices p { margin: .2rem 0; color: var(--mut); font-size: .9rem; }
+.ch-check { display: flex; align-items: center; gap: .55rem; min-height: 44px; font-size: .92rem; line-height: 1.5; cursor: pointer; }
+.ch-check input { flex: none; width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--accent); }
+#reading-choices { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+
+#notice, .ch-panel > p { margin: .5rem 0 0; font-size: .97rem; }
+#notice:empty { display: none; }
+.ch-panel { padding-bottom: .4rem; border-bottom: 1px solid var(--line); }
+.ch-panel button { margin-right: 1.2rem; }
+.ch-panel h2 { margin: .8rem 0 .2rem; }
+.ch-panel blockquote { margin: .6rem 0; padding: 0; font-size: 1.1rem; white-space: pre-line; }
+.ch-panel :is(ul, ol) { margin: .3rem 0; padding-left: 1.2rem; }
+.ch-identification { padding: .3rem 0 .6rem; font-size: .93rem; }
+.ch-identification p { margin: .2rem 0; }
+.ch-stanza-list > div button { display: block; min-height: 40px; text-align: left; }
+.writer .ch-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.3rem; margin: .2rem 0 0; font-size: .95rem; }
+.writer .ch-tools > button:is(#undo, #redo) { min-width: 36px; font-size: 1.25rem; text-align: left; }
+#redo { margin-left: -.7rem; }
+.ch-break { display: none; }
+.ch-file-menu { position: relative; }
+.ch-file-menu > summary { display: flex; align-items: center; list-style: none; }
+.ch-file-menu > summary::-webkit-details-marker { display: none; }
+.ch-file-menu > div { position: absolute; z-index: 9; top: 100%; left: -.8rem; display: grid; min-width: max-content; padding: .2rem .8rem; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 6px 18px color-mix(in srgb, var(--fg) 10%, transparent); }
+.ch-file-menu > div > * { text-align: left; }
+.ch-file-button { position: relative; display: flex; align-items: center; min-height: 44px; color: var(--link); cursor: pointer; }
+.ch-file-button:hover { text-decoration: underline; text-underline-offset: .3em; }
+.ch-file-button input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.ch-file-button:focus-within { outline: 2px solid var(--accent); }
+.ch-help { margin-top: .4rem; }
+.ch-help > summary { display: list-item; padding: .45rem 0; }
+.ch-help p { max-width: 66ch; margin: .3rem 0 .7rem; font-size: .95rem; }
+@media (max-width: 480px) {
+  .writer { margin-top: .6rem; }
+  .ch-top { gap: 0 .5rem; padding: 0 .6rem; }
+  .ch-rows > div { gap: 0 .6rem; padding-inline: .6rem; }
+  .ch-found p { padding-inline: .6rem; }
+  #poem, #poem-measure { padding-left: .6rem; padding-right: 2.4rem; font-size: 1.1rem; }
+  .ch-end { right: .4rem; }
+  #beat { font-size: .95rem; }
+  #beat .rest { margin-right: .45rem; }
+  .writer .ch-tools { gap: 0 1.05rem; font-size: .92rem; }
+  /* What is done with the text on one line, what is asked about the metre on the next. */
+  .writer:not(.free) .ch-break { display: block; flex-basis: 100%; }
+}
+@media print { .ch-top, .ch-foot, #look, .ch-panel, .writer > :not(.ch-sheet) { display: none; } }

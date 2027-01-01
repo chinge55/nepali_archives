@@ -1,0 +1,155 @@
+{
+  "id": "dadho",
+  "title": "डाढो",
+  "title_roman": "Dadho",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": 2031,
+    "ad": 1975
+  },
+  "edition": null,
+  "publisher": "कौवा प्रकाशन",
+  "description": "From the collection डाढो. Edited by वासुदेव शर्मा लुइँटेल, कौवा प्रकाशन, २०३१।१०।१० (पृ. २४–३०), where it is the title piece of a multi-author humour anthology (byline printed ‘भैरव अर्याँल’). Transcribed from the print, replacing an earlier web copy from फित्कौली, which dropped half a sentence on p. २९ and re-paragraphed and modernised the text. The type is worn: ी often lost the left end of its arch, and ो its stroke; such letters were restored where word and sense leave no choice. Print damaged in the source is marked [?] in the text; see text.gaps.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "डाढो, सं. वासुदेव शर्मा लुइँटेल (पृ. २४–३०) — कौवा प्रकाशन, वि.सं. २०३१; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": "https://pustakalaya.org/documents/detail/a5318dfa-c083-4983-982b-cf2aa16b03b7/",
+    "pdf": "dadho.pdf",
+    "html": null
+  },
+  "pages": 7,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null,
+    "gaps": [
+      {
+        "status": "open",
+        "checked_in": "डाढो (कौवा प्रकाशन, २०३१), E-Pustakalaya scan, 300 dpi render cut into strips; one transcriber, coordinator crop check of doubtful vowel signs",
+        "checked_on": "2026-12-19",
+        "id": "gap-1",
+        "marker": "[?]",
+        "context": "नि[?]सेले",
+        "page": 2,
+        "folio": "२५",
+        "cause": "ink-loss",
+        "extent": "A mid-dot is all that survives between नि and से.",
+        "conjecture": "The later web copy reads नित्सेले. Not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "डाढो (कौवा प्रकाशन, २०३१), E-Pustakalaya scan, 300 dpi render cut into strips; one transcriber, coordinator crop check of doubtful vowel signs",
+        "checked_on": "2026-12-19",
+        "id": "gap-2",
+        "marker": "[?]",
+        "context": "बाठ[?]का",
+        "page": 2,
+        "folio": "२५",
+        "cause": "ink-loss",
+        "extent": "Only an apostrophe-like stub after ठ.",
+        "conjecture": "The web copy reads बाठाका. Not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "डाढो (कौवा प्रकाशन, २०३१), E-Pustakalaya scan, 300 dpi render cut into strips; one transcriber, coordinator crop check of doubtful vowel signs",
+        "checked_on": "2026-12-19",
+        "id": "gap-3",
+        "marker": "[?]",
+        "context": "डाढ[?] सर्कन",
+        "page": 3,
+        "folio": "२६",
+        "cause": "ink-loss",
+        "extent": "A stray stub after ढ; the vowel sign is lost.",
+        "conjecture": "The web copy reads डाढ. Not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "डाढो (कौवा प्रकाशन, २०३१), E-Pustakalaya scan, 300 dpi render cut into strips; one transcriber, coordinator crop check of doubtful vowel signs",
+        "checked_on": "2026-12-19",
+        "id": "gap-4",
+        "marker": "[?]",
+        "context": "नक्कल[?]को",
+        "page": 3,
+        "folio": "२६",
+        "cause": "ink-loss",
+        "extent": "The vowel sign above/after ल is broken.",
+        "conjecture": "Probably नक्कलीको (web copy). Not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "डाढो (कौवा प्रकाशन, २०३१), E-Pustakalaya scan, 300 dpi render cut into strips; one transcriber, coordinator crop check of doubtful vowel signs",
+        "checked_on": "2026-12-19",
+        "id": "gap-5",
+        "marker": "[?]",
+        "context": "भन[?] सामान्यतम",
+        "page": 5,
+        "folio": "२८",
+        "cause": "ink-loss",
+        "extent": "Only a superscript mark after भन; no ू visible.",
+        "conjecture": "The web copy reads भनूँ. Not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "डाढो (कौवा प्रकाशन, २०३१), E-Pustakalaya scan, 300 dpi render cut into strips; one transcriber, coordinator crop check of doubtful vowel signs",
+        "checked_on": "2026-12-19",
+        "id": "gap-6",
+        "marker": "[?]",
+        "context": "डाढ[?]ले",
+        "page": 5,
+        "folio": "२८",
+        "cause": "ink-loss",
+        "extent": "A stub after ढ; the vowel sign is lost.",
+        "conjecture": "The web copy reads डाढाले. Not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "डाढो (कौवा प्रकाशन, २०३१), E-Pustakalaya scan, 300 dpi render cut into strips; one transcriber, coordinator crop check of doubtful vowel signs",
+        "checked_on": "2026-12-19",
+        "id": "gap-7",
+        "marker": "[?]",
+        "context": "पूँज[?]का",
+        "page": 7,
+        "folio": "३०",
+        "cause": "ink-loss",
+        "extent": "A gap with a speck between ज and का.",
+        "conjecture": "The web copy reads पूँजीको. Not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "डाढो (कौवा प्रकाशन, २०३१), E-Pustakalaya scan, 300 dpi render cut into strips; one transcriber, coordinator crop check of doubtful vowel signs",
+        "checked_on": "2026-12-19",
+        "id": "gap-8",
+        "marker": "[?]",
+        "context": "कति [?]",
+        "page": 7,
+        "folio": "३०",
+        "cause": "ink-loss",
+        "extent": "The sentence-final mark is a broken tall stroke.",
+        "conjecture": "Possibly ! or ।; the web copy has ।. Not confirmed by the ink."
+      }
+    ]
+  },
+  "formats": {
+    "pdf": "dadho.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-19"
+}

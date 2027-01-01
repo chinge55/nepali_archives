@@ -1,0 +1,77 @@
+{
+  "id": "alu",
+  "title": "आलु",
+  "title_roman": "Alu",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "भैरव पुरस्कार गुठी",
+  "description": "From the collection गलबन्दी. The essay closes with the printed note of the periodical it came from: ‘रत्नश्रीबाट’. Print damaged in the source is marked […] / [?] in the text; see text.gaps.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "गलबन्दी, भैरव अर्यालका हास्यव्यङ्ग्य (पृ. १५१–१५५) — भैरव पुरस्कार गुठी (२०६०; दोस्रो संस्करण २०६४); first edition कौवा प्रकाशन, २०२६; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "alu.pdf",
+    "html": null
+  },
+  "pages": 5,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null,
+    "gaps": [
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-1",
+        "marker": "[…]",
+        "context": "कटाइका, प[…]का भेदले",
+        "page": 3,
+        "folio": "१५३",
+        "cause": "ink-loss",
+        "extent": "A blank span about two aksharas wide after प, then a small fragment before का.",
+        "conjecture": null
+      },
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-2",
+        "marker": "[…]",
+        "context": "खाए पनि म[…] खाएको",
+        "page": 4,
+        "folio": "१५४",
+        "cause": "ink-loss",
+        "extent": "After म a speck, then a blank about one word wide before खाएको.",
+        "conjecture": null
+      }
+    ]
+  },
+  "formats": {
+    "pdf": "alu.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}

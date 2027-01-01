@@ -1,0 +1,66 @@
+{
+  "id": "nilakanthako_ananda_kanan",
+  "title": "नीलकण्ठको आनन्द कानन",
+  "title_roman": "Nilakanthako Ananda Kanan",
+  "subtitle": null,
+  "author": {
+    "id": "devkota",
+    "name": "लक्ष्मीप्रसाद देवकोटा",
+    "name_roman": "Laxmi Prasad Devkota"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "दोस्रो (भृकुटी एकेडेमिक पब्लिकेशन्स्‌बाट पहिलो); २०५५",
+  "publisher": "भृकुटी एकेडेमिक पब्लिकेशन्स्",
+  "description": "From the collection जन्मोत्सव मुटुका थोपा. Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/janmotsav-mutuka-thopa/nilakanthako-ananda-kanana/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "padakulak"
+    ],
+    "text_sha256": "729db1923c240a8319d3c96b46354ac66c4dc57421a2fc927e3f158ae262ae8b",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "ec14c0dd2034a8f1db10dd95a6835d555c2610ea3fb5e91cf4f6b100980cd2e7",
+        "locator": "नीलकण्ठको आनन्द कानन · सुरक्षित HTML पाठ",
+        "note": "पाउहरू चार–चार मात्राको तालमा १६ मात्राका छन्। केही पाउमा एक–दुई मात्रा घटबढ छन्।"
+      }
+    ]
+  }
+}

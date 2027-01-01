@@ -1,0 +1,87 @@
+{
+ "ground": "#06262b",
+ "title": {
+  "box": [30, 580, 440],
+  "size": 52,
+  "align": "center",
+  "color": "#fbeed2"
+ },
+ "author": {
+  "box": [30, 652, 440],
+  "size": 26,
+  "align": "center",
+  "color": "#fbeed2"
+ },
+ "about": "‘कुखुरो’ कवितामा कुखुरो आफैँ बोल्छ: रातले झारेका आँसु कनिकाझैँ टिपेर निलेँ र एकै कुर्लाइले अँध्यारोको सातो लिएँ। अरू कवितामा देवकोटा हिमाल, वर्षा र जूनसँग कुरा गर्छन्, प्रेम र वियोग गाउँछन्, अनि नेपालीलाई उठ्न बोलाउँछन्। सिस्नो, गधा र हुरी पनि यहाँ आफ्नै मुखले बोल्छन्। ‘पागल’ चतुर दुनियाँको झुट र अन्यायसँग रिसाउँछ, र भरिया, सार्की र ज्यापूको दुःखले समाजलाई प्रश्न गर्छ।",
+ "about_en": "In 'Kukhuro' the cock itself speaks: it picked up the tears that Night had wept, swallowed them like grains of broken rice, and with one cry scared the dark out of its wits. In the other poems Devkota talks with mountains, rain and moonlight, sings of love and separation, and calls on the Nepali people to rise. A nettle, a donkey and a storm also speak here in their own voices. The speaker of 'Pagal' is angry at the lies and injustice of a clever world, and the hardship of the porter, the leather worker and the Jyapu farmer asks society for an answer.",
+ "line": "रातले रोइरहिथिन् लाखन / जलदाना, / मैले कनिका जस्ता मानी टिपी निलेँ ती / नाना !",
+ "from": "devkota/kukhuro",
+ "evidence": [
+  {
+   "shown": "The falling drops: the tears that Night weeps",
+   "quote": "रातले रोइरहिथिन् लाखन / जलदाना,",
+   "from": "devkota/kukhuro"
+  },
+  {
+   "shown": "The cock swallowing those tears like grains; they go down its throat and gather in its breast",
+   "quote": "मैले कनिका जस्ता मानी टिपी निलेँ ती / नाना !",
+   "from": "devkota/kukhuro"
+  },
+  {
+   "shown": "The great closed eye in the dark sky: Night with her lids shut and water in her eyes",
+   "quote": "पलक निमीलित आज निशि, / प्रार्थना छन् सलिलदृशी !",
+   "from": "devkota/prarthanako_nishi"
+  },
+  {
+   "shown": "Drops coming through the lashes of that eye (the poem calls them lashes of cloud, and its two drops are stars)",
+   "quote": "दुइटा उडुकण ढुल्कन्छन् / बादलपरेला छिचली !",
+   "from": "devkota/prarthanako_nishi"
+  },
+  {
+   "shown": "The cock's red, from the star-fire it has swallowed",
+   "quote": "तारानलको अन्तर ज्वलनले / म भएँ रातो—",
+   "from": "devkota/kukhuro"
+  },
+  {
+   "shown": "The cock red as a tongue of flame, its comb and feathers cut like flames (the poem says this of the whole cock, not of the comb)",
+   "quote": "म भएँ रातो— / अग्नि शिखा झैँ—एक कुर्लनले",
+   "from": "devkota/kukhuro"
+  },
+  {
+   "shown": "The comb held high as a crest of victory",
+   "quote": "विजयसिउर यो शानि मेरो,",
+   "from": "devkota/kukhuro"
+  },
+  {
+   "shown": "The open beak, and the cry sent towards the horizon",
+   "quote": "पूर्व क्षितिजतिर फर्की लाएँ / बोलेँ तातो—",
+   "from": "devkota/kukhuro"
+  },
+  {
+   "shown": "The dark torn open on the right, with light behind it",
+   "quote": "अन्धकारको गो टाटो— / बाक्लो कुइरो फाट्यो !",
+   "from": "devkota/kukhuro"
+  },
+  {
+   "shown": "Red, blade-shaped feathers and red blades along the edge of the light",
+   "quote": "छिर्का परेका ललित र लाल / हे ! कमाल ! / ती हुन् मेरा विचारहरुका करवाल,",
+   "from": "devkota/kukhuro"
+  },
+  {
+   "shown": "The mound of earth on which the cock stands, and its being only a cock",
+   "quote": "बास माटीको ढिकुरो— / केवल कुखुरो !",
+   "from": "devkota/kukhuro"
+  },
+  {
+   "shown": "The nettle with its knotted stem, growing where nobody planted it",
+   "quote": "फस्टेँ, फैलेँ शिर ली हजारौँ, / उक्लने बलले डाँठ भो गाँठो,",
+   "from": "devkota/sisnoko_gunaso"
+  },
+  {
+   "shown": "The bristles along the nettle's stem",
+   "quote": "झूसे, पोहाला, छुच्चो भन्छन्,",
+   "from": "devkota/sisnoko_gunaso"
+  }
+ ],
+ "choices": "The collection has no title poem. The cover rests on 'कुखुरो', a short poem in which a cock tells how it swallowed the night's tears and broke the dark with one cry; it was chosen because night and daybreak return in many of the other poems. The poems of love, of satire and of labour are not shown. Night's closed eye comes from another poem, 'प्रार्थनाको निशि', and the nettle from 'सिस्नोको गुनासो'; bringing the three together in one scene is the artist's idea. The cock drinks and cries in the same moment here, while in the poem one follows the other. The poem calls the red streaks the swords of the cock's thoughts; the cover gives that shape to its feathers and to the edge of the dawn. The green and ivory feathers, the number of drops and the size of the nettle beside the cock are invented. The poet himself is not shown."
+}

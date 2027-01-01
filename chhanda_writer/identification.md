@@ -84,8 +84,8 @@ labels or reference passages.
 The panel shows qualitative evidence bands. Only a leading candidate with
 a score margin of at least 0.12 can rise above low. Strong evidence requires
 three direct pattern matches and a score of at least 0.65. Medium requires
-two matching units and at least 0.30. Short readings of गीति and पादाकुलक
-stay low until four matching units. Counts and folk gait never reach strong.
+two matching units and at least 0.30. गीति and the sung metres stay low
+until four matching units. Counts and folk gait never reach strong.
 
 For each offered first choice on the two- and four-line openings, the script
 estimates the band's agreement from other authors, adding one success and one
@@ -117,21 +117,13 @@ The interface avoids presenting these sample rates as a probability for a draft.
 - वियोगिनी and पुष्पिताग्रा use ordered odd/even templates, including
   two पाउ printed together. अनुष्टुप् tests the पथ्या cadence at positions
   five through seven. औपच्छन्दसिक also tests the र–य ending. गीति checks
-  12/18 pairs and can compare two printed 30-matra halves. पादाकुलक
-  checks four groups of four matras, including repeated 16+16 lines.
-  A guru cannot span a group boundary. In a quatrain with three direct
-  matches a fourth line with only the correct total adds weak evidence.
-- झ्याउरे tests 5+5+6 word breaks. The 14-syllable सवाई reading tests
-  4+4+4+2 or 4+4+3+3. Both require repeated phrasing. A short printed pair
-  can form one phrase even alongside full lines. A proposed dropped अ
-  must preserve the required breaks. Shorter सवाई variants remain open.
+  12/18 pairs and can compare two printed 30-matra halves.
+- सवाई (8+6), झ्याउरे (5+5+6), पादाकुलक (16), सार (16+12), सरसी (16+11) and
+  वीर (16+15) share one sung matcher, described below.
 - आर्या needs the ordered 12+18 and 12+15 halves, printed in two or four
   lines. The आर्या family checks the internal groups, including the short
   sixth group of the second half. A 30-matra opening alone is ambiguous.
   At least two local आर्या decisions are needed to flag a change of metre.
-  वीर needs 16+15 with a गुरु–लघु ending. सार tests 16+12 ending in two
-  गुरु. Both require an actual word break at 16. These are selected
-  readings, with other traditions and historical pronunciation left open.
 - Ranking uses weighted support per examined unit with discounts for joined
   lines and less specific evidence. The twelve-syllable उपजाति family needs
   evidence of इन्द्रवंशा to outrank consistent वंशस्थ. Local decisions with
@@ -220,3 +212,73 @@ are marked separately. Each stanza gives a zero-based index, a half-open
 UTF-16 range into the unmodified source, and up to three suggestions.
 The script writes only its report. Source evidence and editorial review
 are still required to publish a tag.
+
+## Complete review of 24 December 2026
+
+All 826 poetic works were measured again with a tolerant reading: old
+spelling, a light last syllable, conjuncts counted either way and vowels the
+poet shortens or lengthens for the metre. A poem is no longer left without a
+name for one departing syllable. The text itself is never changed.
+
+- Fifteen metres were added to the catalogue because poems of the archive use
+  them: रथोद्धता, स्रग्विणी, मल्लिका, संयुता, कनकमञ्जरी, दोधक, प्रहर्षिणी,
+  भुजङ्गसङ्गता, तामरस, मालती, माणवक, चन्द्रवर्त्म, सरसी and two forms of मुजारे.
+- A mixed work now lists every stretch of every metre, not selected samples.
+  Stretches of up to four unnamed lines are joined to the metre around them.
+- A counted metre (सवाई, झ्याउरे, पादाकुलक, सार, सरसी, वीर) is named only when
+  a separate reading of the poem and the count agree. The readers did not see
+  the scores. Known poems hidden among the sheets checked the readers: 36 of
+  44 matched, and no free verse was given a metre.
+- Reviewed works rose from 360 to 533. 292 stay open, each with a reason.
+
+Run with the enlarged review, the detector's first choice is right for 267
+of 272 single works in a fixed pattern (98%) and 75 of 135 in a counted metre
+(56%). It finds 580 of 590 located passages. It offers nothing for the 84
+free-verse works. All 192 whole-work suggestions of high confidence are right.
+Counted metres were therefore the part to improve, which the next section does.
+
+## The sung matcher
+
+A song is not written to an exact count. The earlier rules asked whether a line
+has exactly fourteen syllables with breaks at 4, 8 and 14. The sung matcher asks
+how much of the poem can be sung that way.
+
+- Every word gets a range of spoken lengths instead of one number. A final अ
+  and an अ inside a word (कामको, काम्को) may fall silent, and इ or उ may glide
+  into the vowel before it (गाउँ). In matras, a syllable that is heavy only
+  because of the next word's conjunct may stay light. Nothing in the draft changes.
+- One पाउ may stand on one, two or three printed lines. The matcher chooses the
+  reading of a stanza that explains most lines and leaves stray lines out. A
+  refrain that does not fit counts once, however often it returns. A danda,
+  slash or blank line is never read across.
+- A line that fits scores 1 (0.9 with silent letters), without its inner beat
+  0.8, and one syllable or matra away 0.5. सार must end in two गुरु, सरसी and
+  वीर in गुरु–लघु.
+- A name is offered only above the level that fewer than 3 in 1000 excerpts of
+  prose and free verse reach by accident. Short texts need nearly every line.
+  झ्याउरे also needs some lines (15%) that fit as written, because speech can
+  bend many songs towards 5+5+6.
+- When at least a quarter of the lines follow a fixed pattern in its exact
+  order, that pattern is preferred, since it also explains the count.
+
+The limits were set on one half of the counted poems, of the free verse and of
+400 prose excerpts cut into lines. The other half was opened once, at the end.
+
+| First suggestion | Earlier rules | Sung matcher |
+| --- | ---: | ---: |
+| Counted metres, development half | 44/72 | 65/72 |
+| **Counted metres, unseen half** | 31/63 | 54/63 |
+| Fixed patterns | 267/272 | 267/272 |
+| Located passages | 580/590 | 579/590 |
+| Free verse given a name | 0/84 | 0/84 |
+| Unseen prose given a name | 2/204 | 1/204 |
+
+The labels of the counted poems were themselves decided with a tolerant count
+next to independent readers, so these figures measure agreement with the
+archive's review and not with an outside authority.
+
+It is also faster. Each line is read once and all layouts are compared by
+subtracting running totals. Lines are joined without reading them again. A
+four-line draft takes about 0.4 ms instead of 1.1 and a hundred lines 6 ms
+instead of 20 on the same computer. `engine.js` returns the same scan as before
+on 54,422 lines of the archive.

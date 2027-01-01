@@ -69,7 +69,7 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
     await page.setViewport({width: 1280, height: 800});
     await visit('yatri');
-    const wholeControl = await page.$eval('article .page-heading > .ra-whole', button => ({
+    const wholeControl = await page.$eval('article > .tools > .ra-whole', button => ({
       label: button.textContent, height: button.getBoundingClientRect().height,
     }));
     assert.equal(wholeControl.label, 'पूरै कविताको व्याख्या');
@@ -122,7 +122,7 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     await waitState('success');
     assert.match(await read(), /श्रम/);
     assert.deepEqual(await page.$$eval('.ra-type', buttons => buttons.map(b => b.textContent)), ['सरल अर्थ', 'भावार्थ']);
-    await page.click('.byline');
+    await page.click('h1');
     assert.equal(await page.$('.ra-panel:not([hidden])'), null);
 
     for (const width of [768, 390, 320]) {
@@ -270,7 +270,7 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.equal(proof, 'verified-after-retry');
     const before = await page.$$eval('.work > .stanza', els => els.map(el => [el.textContent, el.clientHeight, el.clientWidth]));
     await page.setJavaScriptEnabled(false);
-    await page.reload();
+    await page.reload({waitUntil: 'networkidle0'});   // the font sets the heights
     assert.deepEqual(await page.$$eval('.work > .stanza', els => els.map(el => [el.textContent, el.clientHeight, el.clientWidth])), before);
     assert.equal(await page.$('.ra-whole, .ra-passage, .ra-panel'), null);
     assert.deepEqual(errors, []);

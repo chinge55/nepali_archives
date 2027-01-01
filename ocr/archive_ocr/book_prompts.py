@@ -9,6 +9,7 @@ resumable by a different tool, without an API key or a model API dependency.
 from __future__ import annotations
 
 import json
+import re
 from enum import Enum
 from pathlib import Path, PurePosixPath
 from typing import Any, Literal
@@ -282,6 +283,10 @@ class VerifiedIssue(ContractModel):
     verdict: Literal["source_correct", "repaired", "blocked"]
     explanation: str = Field(min_length=1)
     replacement_text: str | None = None
+    # For a repair: the reconciled section it applies to and the exact text it
+    # replaces there, so the repair can be applied without retyping it.
+    section_id: str | None = None
+    original_text: str | None = None
     page: int = Field(ge=1)
 
     @model_validator(mode="after")
@@ -290,6 +295,8 @@ class VerifiedIssue(ContractModel):
             raise ValueError("repaired issues require replacement_text")
         if self.verdict != "repaired" and self.replacement_text is not None:
             raise ValueError("replacement_text is only valid for repaired issues")
+        if self.verdict != "repaired" and self.original_text is not None:
+            raise ValueError("original_text is only valid for repaired issues")
         return self
 
 
@@ -352,6 +359,15 @@ numeral script. Put stanza/sloka numbers on their own lines only when printed;
 do not repair genuine printed lacunae or hallucinate numbers. Remove repeating
 page furniture, not literary text. Preserve footnote markers and bodies and
 resolve every supplied ensemble disagreement or report it as uncertainty.
+Layout of the result text:
+- The printed title goes in title_printed only; do not repeat it as the first
+  line of text.
+- Use the quotation marks the page prints (‘ ’ “ ”), never ASCII ' or ".
+- A closing credit (periodical, date, place, signature) is the final block,
+  one printed line per line, with no blank line inside it. When it is printed
+  in two columns, give the left column top to bottom, then the right column.
+- Damaged print is […] (missing text) or [?] (one unreadable character), with
+  an uncertainty naming the page; never guess the lost letters.
 """,
     AgentRole.footnote_sweep: """
 Inspect every assigned page bottom, margin, column boundary, and continuation.
@@ -363,7 +379,10 @@ footnote from OCR alone.
 Inspect only the supplied QA issue IDs against the named page images. Confirm
 the source, provide the smallest faithful replacement when repair is needed,
 or block when illegible. Printed numbering gaps are not errors. Do not polish
-nearby text or make unrequested edits.
+nearby text or make unrequested edits. For every repair, also give section_id
+and original_text: the exact text of the reconciled section being replaced,
+long enough to occur only once there. Evidence and uncertainties must cite
+only the assigned pages; report anything noticed elsewhere in your summary.
 """,
 }
 
@@ -418,6 +437,31 @@ def build_role_prompt(role: AgentRole | str, **kwargs: Any) -> str:
     """Convenience builder used by graph coordinators."""
     request = AgentPromptRequest(role=AgentRole(role), **kwargs)
     return build_prompt(request)
+
+
+_ASCII_QUOTES = re.compile("[\'\"]")
+_DEVANAGARI = re.compile("[\u0900-\u097F]")
+
+
+def contract_problems(result: ResultBase) -> list[str]:
+    """Layout rules checked when a new result is recorded (not on re-reads)."""
+    problems: list[str] = []
+    if isinstance(result, SectionResult):
+        blocks = [block.strip() for block in result.text.strip().split("\n\n")]
+        first = blocks[0].splitlines()[0].strip() if blocks and blocks[0] else ""
+        if first and first == result.title_printed.strip():
+            problems.append(
+                "text repeats the title; keep it in title_printed only")
+        devanagari = len(_DEVANAGARI.findall(result.text))
+        if devanagari > len(result.text) // 4 and _ASCII_QUOTES.search(result.text):
+            problems.append(
+                "text uses ASCII quotes; transcribe the printed ‘ ’ “ ”")
+    if isinstance(result, VerifierResult):
+        for issue in result.issues:
+            if issue.verdict == "repaired" and not (issue.section_id and issue.original_text):
+                problems.append(
+                    f"repair {issue.issue_id} needs section_id and original_text")
+    return problems
 
 
 def validate_result(role: AgentRole | str, payload: dict[str, Any]) -> ResultModel:

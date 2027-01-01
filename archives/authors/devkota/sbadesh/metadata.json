@@ -1,0 +1,66 @@
+{
+  "id": "sbadesh",
+  "title": "स्वदेश",
+  "title_roman": "Sbadesh",
+  "subtitle": null,
+  "author": {
+    "id": "devkota",
+    "name": "लक्ष्मीप्रसाद देवकोटा",
+    "name_roman": "Laxmi Prasad Devkota"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "पहिलो; २०६६",
+  "publisher": "नइ प्रकाशन",
+  "description": "From the collection परी. Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/pari/svadesha/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "sarasi"
+    ],
+    "text_sha256": "afe527540aab1dda243840f486de94a2a61fc4e488f156d0ca5e40af9a0ce18e",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "5fd42117245d2a8acd83a0731a800d2a65fb723d7c095fc6755786908c42904d",
+        "locator": "स्वदेश · सुरक्षित HTML पाठ",
+        "note": "१६ र ११ मात्राका खण्ड छुट्टाछुट्टै हरफमा छन् र पाउ प्रायः गुरु–लघुमा टुङ्गिन्छ। एक–दुई ठाउँमा एक मात्राको फरक छ।"
+      }
+    ]
+  }
+}

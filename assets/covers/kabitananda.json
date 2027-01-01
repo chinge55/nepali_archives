@@ -1,0 +1,109 @@
+{
+ "ground": "#06241c",
+ "title": {
+  "box": [20, 18, 460],
+  "size": 72,
+  "align": "center",
+  "color": "#f2eab4"
+ },
+ "author": {
+  "box": [60, 646, 380],
+  "size": 28,
+  "align": "center",
+  "color": "#f2eab4"
+ },
+ "about": "यस सङ्ग्रहका तीनवटा कविता मात्र यहाँ छन्। ‘बालक’ मा भत्केको पाटीमा नौ महिनाको शिशु मरिसकेकी आमाको दूध चुसिरहन्छ, र कवि ‘देख्ने को ?’ भनी सोध्छन्। ‘दागबत्ती !!!’ मा सात वर्षको छोराले मध्यरातमा आमाको चितामा दागबत्ती दिनुपर्छ, र ‘शरच्चन्द्र’ मा कवि जूनलाई साथी भनेर बोलाउँछन् र मानिस पनि त्यस्तै परोपकारी भइदिए हुन्थ्यो भन्छन्।",
+ "about_en": "Only three poems of this collection are here. In बालक (The Child) a nine-month-old in a ruined rest-house goes on sucking at the breast of his dead mother, and the poet asks who is there to see. In दागबत्ती !!! (Lighting the Pyre) a boy of seven has to light his mother's pyre at midnight, and in शरच्चन्द्र (Autumn Moon) the poet calls the moon his friend and wishes that people were as generous.",
+ "line": "देख्ने को ? नौ महीनाको एउटा बालक चुस्थ्यो दूध मृत माताको",
+ "from": "bhimnidhi_tiwari/balak",
+ "evidence": [
+  {
+   "shown": "A roof with its tiles gone and its rafters snapped, open to the night: the wayside rest-house (पाटी), seen from above through the hole",
+   "quote": "देखें मैले एउटा पाटी मार्ग छेउमा उभिएको ।",
+   "from": "bhimnidhi_tiwari/balak"
+  },
+  {
+   "shown": "The moonlight that comes in through the broken half of the roof and lies on the floor",
+   "quote": "जून र घाम निशि / दिन पस्ने आधा छाना भत्केको ।",
+   "from": "bhimnidhi_tiwari/balak"
+  },
+  {
+   "shown": "A dog asleep, with bald patches of mange",
+   "quote": "कुकुर सुतेका एक-कुनामा लूते !",
+   "from": "bhimnidhi_tiwari/balak"
+  },
+  {
+   "shown": "The beggar woman lying on the floor, one empty hand open",
+   "quote": "अन्य कुनामा भीखमंगी मरिरहेकी !",
+   "from": "bhimnidhi_tiwari/balak"
+  },
+  {
+   "shown": "The child at the breast of its dead mother. The poem closes each of its five parts with this image",
+   "quote": "नौ महीनाको एउटा बालक चुस्थ्यो दूध मृत माताको",
+   "from": "bhimnidhi_tiwari/balak"
+  },
+  {
+   "shown": "The rag around the child, in tatters",
+   "quote": "झुत्राझुत्रा तान्द्रातान्द्रा हा ! वस्त्रविशेष थियो उसको ।",
+   "from": "bhimnidhi_tiwari/balak"
+  },
+  {
+   "shown": "The child's tawny, matted hair",
+   "quote": "सारा लट्टा, / जमठ भएको कपिल कपाल थियो उसको ।",
+   "from": "bhimnidhi_tiwari/balak"
+  },
+  {
+   "shown": "The large tear below the child's eye",
+   "quote": "आँखाको डिलमंतिरचाहिं आँसु-थोपा / टप्केको ।",
+   "from": "bhimnidhi_tiwari/balak"
+  },
+  {
+   "shown": "The child on bent knees, a child who only crawls",
+   "quote": "बामे सर्दै बबुरो बालक",
+   "from": "bhimnidhi_tiwari/balak"
+  },
+  {
+   "shown": "The child's bare, thin body with the ribs showing. In the poem this is how the first light of dawn finds him",
+   "quote": "नग्न, कृशतनु, प्रायः मृत बालक",
+   "from": "bhimnidhi_tiwari/balak"
+  },
+  {
+   "shown": "The child looking out of the picture at whoever is looking in: the poem's question",
+   "quote": "देख्ने को ?",
+   "from": "bhimnidhi_tiwari/balak"
+  },
+  {
+   "shown": "Night as the hour of the picture",
+   "quote": "रात्री झन् झन् चढ्दै आयो",
+   "from": "bhimnidhi_tiwari/balak"
+  },
+  {
+   "shown": "The pool of light drawn round and pale like the full autumn moon, which the poet thanks for spreading coolness over the earth",
+   "quote": "तुरुन्त पृथ्वीभरमा छरीदियौ ।",
+   "from": "bhimnidhi_tiwari/sharachchandra"
+  },
+  {
+   "shown": "Mother and child lying in that round light as its dark mark. People call the mark on the moon a stain; the poet calls it a sign of pure love",
+   "quote": "'छ, दाग कालो उरमा कलङ्क हो ॥' / परन्तु मेरा हलुका विचारमा । / अवश्य त्यो पावन प्रेमचिन्ह हो ॥",
+   "from": "bhimnidhi_tiwari/sharachchandra"
+  },
+  {
+   "shown": "The mother's loose hair under her head: taken from the other dead mother of the book, on the pyre in दागबत्ती !!!",
+   "quote": "उ माथि एक लम्ब लाश लम्पसारमा थियो, / सफेद वस्त्र ओढनी, सिरान केशको थियो,",
+   "from": "bhimnidhi_tiwari/dagbatti"
+  }
+ ],
+ "choices": [
+  "Two poems are joined in one picture: the scene is that of बालक, and the round pale light also stands for the moon of शरच्चन्द्र. In बालक itself the moon is named only as light that enters through the broken roof.",
+  "The view from above, through the hole in the roof, is invented. The poet sees the rest-house from the roadside.",
+  "The poem follows the child from night to sunrise; the cover shows only the night.",
+  "The mother lying on her back with the child across her breast, her open hand, her other hand on her belly, and her face are invented. The poem says only that she lies dying in a corner and then that she is dead.",
+  "The mother's clothing is not described. She wears a plain torn garment, without ornaments or any mark of marriage, because the poem says nothing about them.",
+  "Mother, dog and roof are kept in greens and the living child alone in warm colours.",
+  "The dog and the woman lie in different corners in the poem; on the cover they are closer together, and one dog stands for several.",
+  "The fallen bits of tile, the cracks in the floor and the shape of the rafters and tiles are invented.",
+  "The owl, the jackals, the wind and the child's teeth, all in बालक, are left out.",
+  "The pyre, the river bank and the shaven boy of दागबत्ती !!! are left out: that funeral is told by a son who was there, and it is not joined here to another mother's death. Only the hair spread under the dead mother's head comes from that poem.",
+  "The other poems of the printed book are not in the archive and could not be taken into account."
+ ]
+}

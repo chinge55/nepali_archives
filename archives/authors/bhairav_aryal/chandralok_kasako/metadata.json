@@ -1,0 +1,64 @@
+{
+  "id": "chandralok_kasako",
+  "title": "चन्द्रलोक कसको ?",
+  "title_roman": "Chandralok Kasako",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "भैरव पुरस्कार गुठी",
+  "description": "From the collection जय भुँडी. The essay closes with its printed credit ‘मुकुट · माघ २०१९, ह्नैकन्तला’ — the periodical where it appeared, with date and place. Print damaged in the source is marked [?] in the text; see text.gaps.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "जय भुँडी, भैरव अर्यालका हास्यव्यङ्ग्य (पृ. ७०–७३) — भैरव पुरस्कार गुठी (२०६०; दोस्रो संस्करण २०६४); first edition रत्न पुस्तक भण्डार, २०२२; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "chandralok_kasako.pdf",
+    "html": null
+  },
+  "pages": 4,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null,
+    "gaps": [
+      {
+        "id": "gap-1",
+        "marker": "[…]",
+        "context": "प्रतिस्पर्धी […]म खन्द्र्यामखुन्द्रुम",
+        "page": 4,
+        "folio": "७३",
+        "cause": "broken-type",
+        "extent": "A blank before म about as wide as ला; no part of a letter is left.",
+        "conjecture": "Probably लाम (‘लाम खन्द्र्यामखुन्द्रुम’ stands one paragraph above); not confirmed by the print.",
+        "status": "open",
+        "checked_in": "chandralok_kasako.pdf (OLE Nepal digitized copy), native-resolution crop enlarged",
+        "checked_on": "2026-12-23"
+      }
+    ]
+  },
+  "formats": {
+    "pdf": "chandralok_kasako.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}

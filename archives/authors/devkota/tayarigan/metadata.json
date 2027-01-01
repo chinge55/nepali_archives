@@ -1,0 +1,65 @@
+{
+  "id": "tayarigan",
+  "title": "तयारी-गान",
+  "title_roman": "Tayarigan",
+  "subtitle": null,
+  "author": {
+    "id": "devkota",
+    "name": "लक्ष्मीप्रसाद देवकोटा",
+    "name_roman": "Laxmi Prasad Devkota"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "पहिलो; २०२६",
+  "publisher": "झापा प्रकाशन",
+  "description": "From the collection कटक. Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/katak/tayari-gana/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "598b6b857d8987e4493a69af851b2bce348c959956e9638426d76695c2d7be15",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "4b2b83af15adf790d58f39faba39d73d3e7ae313036fb2043af9ceda770793b7",
+        "locator": "तयारी-गान · सुरक्षित HTML पाठ",
+        "note": "हिँडाइको जस्तो छोटो ताल छ: जम्मा साठी / तोप // सेना तीस / हजार। ८+६ का जोडी केही खण्डमा मात्र छन्; अरू ठाउँमा ६+६, ७+७ र ५ अक्षरका पाउ मिसिएका छन्।"
+      }
+    ],
+    "review_note": "हिँडाइको जस्तो छोटो ताल छ: जम्मा साठी / तोप // सेना तीस / हजार। ८+६ का जोडी केही खण्डमा मात्र छन्; अरू ठाउँमा ६+६, ७+७ र ५ अक्षरका पाउ मिसिएका छन्।"
+  }
+}

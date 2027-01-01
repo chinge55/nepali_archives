@@ -1,0 +1,122 @@
+{
+ "ground": "#a5381c",
+ "title": {
+  "box": [34, 12, 260],
+  "size": 64,
+  "align": "left",
+  "color": "#f4cf93"
+ },
+ "author": {
+  "box": [30, 652, 340],
+  "size": 28,
+  "align": "left",
+  "color": "#f4cf93"
+ },
+ "about": "बिदा हुन लागेको एउटा हातले सानो छोराको हात अर्की आमाको काखमा राखिदिन्छ। एघारमध्ये पाँच कथामा मृत्यु नजिक देखेका बाबुआमाले आफ्ना छोराछोरी बाँच्नेको जिम्मा लगाउँछन्; कसैले त्यो नासो जोगाउँछन्, कसैले सक्दैनन्।",
+ "about_en": "The first wife, who had slipped away from her own house, is handed by the dying second wife the child she had always mothered. In five of the eleven stories a parent who sees death near puts a child in the keeping of someone who will live, and not everyone keeps the trust.",
+ "line": "त्यसपछि “दिदी, तपाईंको नासो !” भनेर लक्ष्मीले सुशीलको हात सुभद्राको काखमा राखिदिइन् ।",
+ "from": "guruprasad_mainali/naso",
+ "evidence": [
+  {
+   "shown": "The dying woman's hand laying the boy's hand in the other woman's lap",
+   "quote": "त्यसपछि “दिदी, तपाईंको नासो !” भनेर लक्ष्मीले सुशीलको हात सुभद्राको काखमा राखिदिइन् ।",
+   "from": "guruprasad_mainali/naso"
+  },
+  {
+   "shown": "Subhadra bent over the boy, weeping; tears falling on his hair",
+   "quote": "छोरालाई काखमा लिएर सुभद्रा रुन लागिन् ।",
+   "from": "guruprasad_mainali/naso"
+  },
+  {
+   "shown": "Her gaunt face, compassion held back rather than a cry; the frayed shawl",
+   "quote": "अत्यन्त दुब्ली, निदाउरी, मलिन, झुत्रा लुगा लगाएकी, मुखमण्डलमा असीम करुणा तथा संयम झल्किरहेको थियो ।",
+   "from": "guruprasad_mainali/naso"
+  },
+  {
+   "shown": "That she owns a shawl. The line is about hiding the bundle under her arm, not about her head",
+   "quote": "यस्तो अन्धकार रात्रिमा पनि कसैले देख्छ कि भनेर ओढ्नेले छोपेकी थिइन् ।",
+   "from": "guruprasad_mainali/naso"
+  },
+  {
+   "shown": "The ashen, wasted arm",
+   "quote": "सुकेर हाडछाला मात्र छ ।",
+   "from": "guruprasad_mainali/naso"
+  },
+  {
+   "shown": "The boy's eyes turned toward the arm and the mother we do not see",
+   "quote": "बालक पुत्र सुशील आमानेर बसेर यो चिर मातृवियोग हेरिरहेको थियो ।",
+   "from": "guruprasad_mainali/naso"
+  },
+  {
+   "shown": "The boy as a child of about three to five: some years pass after the wedding, and he is still fed by hand",
+   "quote": "तीन-चार वर्षपछिको कुरो हो । एक दिन घरमा बसेर सुभद्रा छोरालाई भात खुवाइरहेकी थिइन् ।",
+   "from": "guruprasad_mainali/naso"
+  },
+  {
+   "shown": "The boy still small when his mother falls ill",
+   "quote": "त्यस चिचिलो बालकको के गति होला ?",
+   "from": "guruprasad_mainali/naso"
+  },
+  {
+   "shown": "Dim lamplight ringed by darkening red",
+   "quote": "मधुरो बत्तीको धमिलो प्रकाशमा रोगीको कोठा स्मसानजस्तो देखिन्थ्यो ।",
+   "from": "guruprasad_mainali/naso"
+  },
+  {
+   "shown": "The light thinning out at its edges, the dying woman as the lamp",
+   "quote": "निभ्ने बेलाको बत्तीझैँ लक्ष्मीको मुख एक क्षणका निमित्त तेजोमय भयो ।",
+   "from": "guruprasad_mainali/naso"
+  },
+  {
+   "shown": "The boy at home against her breast: he always called her mother",
+   "quote": "सुभद्रालाई ‘आमा’ भन्थ्यो, आफ्नी आमालाई ‘दुलही’ भन्थ्यो",
+   "from": "guruprasad_mainali/naso"
+  },
+  {
+   "shown": "Vermilion in the parting: her husband is alive (custom, described in another story of the book)",
+   "quote": "कपालमा सिन्दूरको चहकिलो रातो रेखा",
+   "from": "guruprasad_mainali/chitako_jbala"
+  },
+  {
+   "shown": "Bangles on both women's wrists, both wives of a living man (custom, described in another story of the book)",
+   "quote": "हातमा बाला, घाँटीमा प्वाँलो लाएकी",
+   "from": "guruprasad_mainali/paralako_ago"
+  },
+  {
+   "shown": "A small boy's भोटो (described in another story of the book)",
+   "quote": "कृष्णको पेटे भोटोमा दुइटा गुज्जा",
+   "from": "guruprasad_mainali/abhagi"
+  },
+  {
+   "shown": "The same entrusting elsewhere in the book",
+   "quote": "कृष्ण बालक छ, त्यस अनाथमाथि दया गर्नुहोला !",
+   "from": "guruprasad_mainali/abhagi"
+  },
+  {
+   "shown": "The same entrusting elsewhere in the book",
+   "quote": "आउनुभो, छोरो जिम्मा लिनुहोस् ।",
+   "from": "guruprasad_mainali/bida"
+  },
+  {
+   "shown": "The same entrusting elsewhere in the book",
+   "quote": "यी नाबालख छोराछोरीको शरण लिइदिनुहोला !",
+   "from": "guruprasad_mainali/kartabya"
+  },
+  {
+   "shown": "The same entrusting elsewhere in the book",
+   "quote": "रामुलाई शोभाका जिम्मा लाएर रामुकी आमा नफर्कने बाटो लागिन् ।",
+   "from": "guruprasad_mainali/pratyagaman"
+  }
+ ],
+ "choices": [
+  "Subhadra's head is covered by her shawl: the text mentions the shawl only when it hides her bundle.",
+  "Subhadra's open hand under the boy's: the text says only that his hand was laid in her lap.",
+  "Two moments are joined: the hand being given, and Subhadra taking the boy into her lap and weeping directly afterwards.",
+  "Lakshmi's face and body are left outside the picture; only her arm enters.",
+  "The boy's age is not stated; three to five is our reading of the text.",
+  "The faces of Subhadra and Sushil, and all colours, are invented. The ash colour is kept for Lakshmi's arm, the tears and the whites of the boy's eyes.",
+  "The vermilion parting, the bangles of both women, the red blouse and the boy's side-tied shirt are not described for these characters; they follow custom for a married hill Brahmin household and, except the blouse, other stories in the book.",
+  "No bed, pillow, lamp or room is drawn. The husband and the servant Nauli, who are present in the scene, are left out.",
+  "The text says the boy has sores; they are not shown."
+ ]
+}

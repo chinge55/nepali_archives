@@ -1,0 +1,65 @@
+{
+  "id": "kisan_swargako_tukada",
+  "title": "किसान",
+  "title_roman": "Kisan",
+  "subtitle": null,
+  "author": {
+    "id": "devkota",
+    "name": "लक्ष्मीप्रसाद देवकोटा",
+    "name_roman": "Laxmi Prasad Devkota"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "पहिलो; २०६१",
+  "publisher": "साप-नेपाल",
+  "description": "From the collection स्वर्गको टुकडा. The editor of the 2061 BS edition modernised the spelling and replaced some Hindi words. Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/swargako-tukada/kisana/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "e51f2a7d334a37e186a596a9fd178b710614b6536752f077d0c5f94142df0b37",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "736ec5dc8a83d66ab45c71e9c3f438f89c1abda55b21cfab07a6de8e8e0ec503",
+        "locator": "किसान · सुरक्षित HTML पाठ",
+        "note": "गीतको ताल छ र धेरै जोडी १६ मात्रापछि ११ वा १२ मात्राका छन्: घाम छ चर्को / खेत छ साह्रो // फिक्री छैन तँलाई। तर सुरुका चार हरफ १२–१३ मात्राका, त्यसपछिका चार १६–१६ का र अरू कति जोडी घटबढ भएकाले एउटै नाम दिन मिल्दैन।"
+      }
+    ],
+    "review_note": "गीतको ताल छ र धेरै जोडी १६ मात्रापछि ११ वा १२ मात्राका छन्: घाम छ चर्को / खेत छ साह्रो // फिक्री छैन तँलाई। तर सुरुका चार हरफ १२–१३ मात्राका, त्यसपछिका चार १६–१६ का र अरू कति जोडी घटबढ भएकाले एउटै नाम दिन मिल्दैन।"
+  }
+}

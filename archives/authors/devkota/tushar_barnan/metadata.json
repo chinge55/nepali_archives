@@ -19,7 +19,7 @@
   },
   "edition": "पहिलो; २०५९",
   "publisher": "नेपाल सांस्कृतिक संघ",
-  "description": "Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "description": "Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages. The manuscript had insect holes; the words later editors composed for seven of them are left out and marked […].",
   "rights": {
     "status": "public-domain",
     "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
@@ -56,7 +56,100 @@
     "extraction_method": "html",
     "ocr_status": "born-digital",
     "proofread": false,
-    "quality": null
+    "quality": null,
+    "gaps": [
+      {
+        "id": "gap-1",
+        "status": "open",
+        "marker": "[…]",
+        "context": "तुहिनेश लिई मानों […]………",
+        "page": 3,
+        "folio": null,
+        "cause": "other",
+        "extent": "Hole eaten by insects in the manuscript; the edition fills it in brackets with three words composed by its editors.",
+        "conjecture": "The editors of the edition (Shyamdas Vaishnav and Bhimnath Ghimire, 2059 BS) print (उड्दा मार्ग विहङ्गम); their foreword says such words were composed to suit the sense.",
+        "checked_in": "sahityaras-tushar-barnan.pdf (sha256 dfc3c9c129a6…), typeset edition; the manuscript was not seen",
+        "checked_on": "2026-12-23"
+      },
+      {
+        "id": "gap-2",
+        "status": "open",
+        "marker": "[…]",
+        "context": "[…] त्यो उछिनीकन",
+        "page": 14,
+        "folio": null,
+        "cause": "other",
+        "extent": "Hole eaten by insects in the manuscript; the edition fills it in brackets with one word composed by its editors.",
+        "conjecture": "The editors of the edition (Shyamdas Vaishnav and Bhimnath Ghimire, 2059 BS) print (गति); their foreword says such words were composed to suit the sense.",
+        "checked_in": "sahityaras-tushar-barnan.pdf (sha256 dfc3c9c129a6…), typeset edition; the manuscript was not seen",
+        "checked_on": "2026-12-23"
+      },
+      {
+        "id": "gap-3",
+        "status": "open",
+        "marker": "[…]",
+        "context": "झर्ने […] के",
+        "page": 30,
+        "folio": null,
+        "cause": "other",
+        "extent": "Hole eaten by insects in the manuscript; the edition fills it in brackets with one word composed by its editors.",
+        "conjecture": "The editors of the edition (Shyamdas Vaishnav and Bhimnath Ghimire, 2059 BS) print (इनाम); their foreword says such words were composed to suit the sense.",
+        "checked_in": "sahityaras-tushar-barnan.pdf (sha256 dfc3c9c129a6…), typeset edition; the manuscript was not seen",
+        "checked_on": "2026-12-23"
+      },
+      {
+        "id": "gap-4",
+        "status": "open",
+        "marker": "[…]",
+        "context": "खसेका समुचा […] ॥",
+        "page": 30,
+        "folio": null,
+        "cause": "other",
+        "extent": "Hole eaten by insects in the manuscript; the edition fills it in brackets with one word composed by its editors.",
+        "conjecture": "The editors of the edition (Shyamdas Vaishnav and Bhimnath Ghimire, 2059 BS) print (बुचा); their foreword says such words were composed to suit the sense.",
+        "checked_in": "sahityaras-tushar-barnan.pdf (sha256 dfc3c9c129a6…), typeset edition; the manuscript was not seen",
+        "checked_on": "2026-12-23"
+      },
+      {
+        "id": "gap-5",
+        "status": "open",
+        "marker": "[…]",
+        "context": "सफेद […] पो",
+        "page": 30,
+        "folio": null,
+        "cause": "other",
+        "extent": "Hole eaten by insects in the manuscript; the edition fills it in brackets with one word composed by its editors.",
+        "conjecture": "The editors of the edition (Shyamdas Vaishnav and Bhimnath Ghimire, 2059 BS) print (शुद्ध); their foreword says such words were composed to suit the sense.",
+        "checked_in": "sahityaras-tushar-barnan.pdf (sha256 dfc3c9c129a6…), typeset edition; the manuscript was not seen",
+        "checked_on": "2026-12-23"
+      },
+      {
+        "id": "gap-6",
+        "status": "open",
+        "marker": "[…]",
+        "context": "छुर्छुरे पूषको […] ॥",
+        "page": 31,
+        "folio": null,
+        "cause": "other",
+        "extent": "Hole eaten by insects in the manuscript; the edition fills it in brackets with one word composed by its editors.",
+        "conjecture": "The editors of the edition (Shyamdas Vaishnav and Bhimnath Ghimire, 2059 BS) print (निशु); their foreword says such words were composed to suit the sense.",
+        "checked_in": "sahityaras-tushar-barnan.pdf (sha256 dfc3c9c129a6…), typeset edition; the manuscript was not seen",
+        "checked_on": "2026-12-23"
+      },
+      {
+        "id": "gap-7",
+        "status": "open",
+        "marker": "[…]",
+        "context": "हिमाल शिशुका […]",
+        "page": 32,
+        "folio": null,
+        "cause": "other",
+        "extent": "Hole eaten by insects in the manuscript; the edition fills it in brackets with one word composed by its editors.",
+        "conjecture": "The editors of the edition (Shyamdas Vaishnav and Bhimnath Ghimire, 2059 BS) print (कथा); their foreword says such words were composed to suit the sense.",
+        "checked_in": "sahityaras-tushar-barnan.pdf (sha256 dfc3c9c129a6…), typeset edition; the manuscript was not seen",
+        "checked_on": "2026-12-23"
+      }
+    ]
   },
   "formats": {
     "pdf": "sahityaras-tushar-barnan.pdf",
@@ -66,14 +159,14 @@
   },
   "added": "2026-09-08",
   "updated": "2026-09-09",
-  "summary": "बिहानको तुषारले घाँस, पात र फूलमा छरेका मोतीजस्ता थोपा घाममा बिलाउने दृश्य।",
+  "summary": "पुसको चिसो हावा र झरीपछि नेपालमा हिउँ परेर छाना, हाँगा, आँगन र टुँडिखेल सेतै भएको दृश्यलाई अनेक उपमामा उतार्ने लामो काव्य।",
   "prosody": {
     "status": "reviewed",
     "kind": "single",
     "metres": [
       "anushtup"
     ],
-    "text_sha256": "987a3335c8c0fd267be422b2b67ced97c7db8190e2852c4ff9677d9ba9635fbd",
+    "text_sha256": "a05a9095f202a04343146d00d33ea90be912c28717aa05b19179f6d06c54472c",
     "reviewed": "2026-10-31",
     "evidence": [
       {

@@ -1,0 +1,77 @@
+{
+ "ground": "#2492cf",
+ "title": {
+  "box": [28, 18, 250],
+  "size": 72,
+  "align": "left",
+  "color": "#fff3d4"
+ },
+ "author": {
+  "box": [228, 652, 250],
+  "size": 27,
+  "align": "right",
+  "color": "#fff3d4"
+ },
+ "about": "शीर्षक कविाले देशमा एउटा सुनको दिन उदाउने, चरा र मन्दिरका घण्टसँगै सबैको मन बिउँझने आशा सुनाउँछ। अरू कविामा किताब चरो बनेर उड्छ, पृथ्वी भकुण्डो बनेर गुड्छ र सानो मुसाले सिंहलाई पासोबाट छुटाउँछ; पैसा, दया र देशका कुरा पनि छन्।",
+ "about_en": "Rhymes for children in which the world rings and shines: a golden day, people say, will rise over the country, and birds, temple bells, flowers and hearts will all wake with it. Around the title poem stand a book that is a bird to ride on, the earth as a football, a lion freed by a mouse, a comic schoolmaster, thunder, drums and the cuckoo, and advice on money and kindness.",
+ "line": "सब मन्दिर घंट बजाउँछ रे",
+ "from": "devkota/sunako_bihan",
+ "evidence": [
+  {
+   "shown": "The golden morning, which gives the bell its colour and size",
+   "quote": "सुनको दिन एक उदाउँछ रे",
+   "from": "devkota/sunako_bihan"
+  },
+  {
+   "shown": "A temple bell being rung",
+   "quote": "सब मन्दिर घंट बजाउँछ रे",
+   "from": "devkota/sunako_bihan"
+  },
+  {
+   "shown": "A bird awake and calling, its beak open",
+   "quote": "चिडिया बिउँझेर कराउँछ रे",
+   "from": "devkota/sunako_bihan"
+  },
+  {
+   "shown": "The bird's two wings are the pages of an open book",
+   "quote": "कति सुन्दर हेर किताब-चरो / दुइ पंख फिजाउँछ यो बिचरो",
+   "from": "devkota/kitabacharo"
+  },
+  {
+   "shown": "Streaks of coloured cloud",
+   "quote": "रँगिला सब बादल छाउँछ रे",
+   "from": "devkota/sunako_bihan"
+  },
+  {
+   "shown": "Wind in the hair, the shirt and the grass",
+   "quote": "र हवा पनि बास उडाउँछ रे",
+   "from": "devkota/sunako_bihan"
+  },
+  {
+   "shown": "Strokes of light thrown out from the lip of the bell",
+   "quote": "जहाँ झिलमिलाउँदै किरणलाई छर्वर् गरी / झलल्ल छ उदाउँदो धपधपाउँदो बेसरी",
+   "from": "devkota/nepali_salai_batta"
+  },
+  {
+   "shown": "Green land under the morning light",
+   "quote": "झझल्ल कवि झाँगका रँग हरा खुला गर्दछन् ।",
+   "from": "devkota/nepali_salai_batta"
+  },
+  {
+   "shown": "The blue sky",
+   "quote": "नीलो कचौरासरिको अकाश",
+   "from": "devkota/saundaryaupasana"
+  },
+  {
+   "shown": "A child, to whom these poems speak",
+   "quote": "नच्यात्नु फूल नानि हो!",
+   "from": "devkota/pap_lagchha"
+  },
+  {
+   "shown": "The child's laughter and delight",
+   "quote": "सधैं रमाउनू जगत् / रमेर नित्य आश दी।।",
+   "from": "devkota/pap_lagchha"
+  }
+ ],
+ "choices": "The child who swings on the clapper is invented: in the title poem the temple bells ring on the golden day, and no child is named. The child stands for the children the book is written for and is not a portrait of anybody. Making the bell as large and as golden as the morning, and joining the calling bird of the title poem with the book-bird of another poem, are the artist's ideas. The shape, petal pattern and ribbed lip of the bell, the cloth tied to its clapper, the knotted shirt, the dark trousers and the bare feet are not described in the poems."
+}

@@ -6,10 +6,11 @@ See [`mission.MD`](./mission.MD) for the charter and [`CONTRIBUTING.md`](./CONTR
 Report credentials or personal-data exposure privately; see
 [`SECURITY.md`](./SECURITY.md).
 
-The [कविता लेखन assistant](https://www.nepaliarchives.org/kavita-lekhan/) offers
-syllable feedback, pronunciation controls and word suggestions. Open **छन्द
-पत्ता लगाउनुहोस्** to compare a draft with 31 named forms and inspect changes
-of metre across stanzas. Drafts stay in the browser. See the [writing
+The [कविता लेखन assistant](https://www.nepaliarchives.org/kavita-lekhan/) opens
+as an empty sheet for free writing. A metre can be looked up in the first line of
+the sheet by its name, its syllables, its beat (ऽ ।) or a line of verse; the page
+then shows the beat of the line being written, and offers fitting words. **यो कुन
+छन्द हो?** listens to a draft and names its metre. Drafts stay in the browser. See the [writing
 rules](chhanda_writer/rules.md) and [identification benchmark](chhanda_writer/identification.md).
 
 This repository is **source-only**: it holds the texts, their metadata, and the
@@ -112,6 +113,9 @@ Key fields:
 - `summary` — optional, reviewed one-line Nepali introduction for readers, separate from the literary text.
   Describe only what the work supports; preserve collection/source notes in `description`.
   Without a summary, the site states the author, genre, and known collection.
+- `notice` — optional quiet line in Nepali at the top of a work whose reading may feel uncomfortable; general, the same words for all, never naming what or where.
+- `adults_only` — `true` for a work only for readers of 18 and over; needs a `notice`. The site asks the age first and keeps the text out of pages, search, sitemap and downloads.
+- `adults_chapters` — for a long work that is open apart from single chapters, e.g. `[{"section": "सुन्दरकाण्ड", "chapter": "३"}]`. The question stands where the chapter begins; no list, contents page or search result mentions it. The site offers no files of such a work, and its scan is not kept in the repository: a downloaded file would no longer ask.
 
 ## Pipeline
 
@@ -160,7 +164,8 @@ self-hosted (subset) Noto Serif Devanagari, dark/light toggle, and it browses wi
 (`sundari` ≡ `सुन्दरी`, via a build-time roman→Devanagari bridge), including mixed-script
 queries. Search preserves Nepali vowel signs, considers alternate Romanized spellings,
 and ranks matching phrases before scattered words. Double quotes limit full-text results
-to adjacent words. Highlighted excerpts deep-link to the matching passage. A build-time
+to adjacent words. A line in Nepali letters is found in other spellings too, through a small
+index of its own, so that it opens quickly on a slow connection. Highlighted excerpts deep-link to the matching passage. A build-time
 **stats page** (`/stats/`, "अभिलेख एक नजरमा") shows corpus graphs, a word cloud, and per-author signature words. The site is git-ignored and
 rebuilt by CI — `--archive-base <url>` makes downloads point at an external store instead of
 bundling them.

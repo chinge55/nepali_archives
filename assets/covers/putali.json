@@ -1,0 +1,85 @@
+{
+ "ground": "#1f7f74",
+ "title": {
+  "box": [258, 78, 230],
+  "size": 64,
+  "align": "center",
+  "color": "#fcefcf"
+ },
+ "author": {
+  "box": [24, 650, 300],
+  "size": 27,
+  "align": "left",
+  "color": "#fcefcf"
+ },
+ "about": "झुसिल्किराको सपनाबाट पखेटा पाएर उडेकी पुतली आफूलाई ‘ठिटी म सानी’ भन्छे; ऊ फूलको रस चुस्दै नाच्छे र आफूलाई नछोप्न बिन्ती गर्छे। अरू कवितामा भँगेरी, पानी, इन्द्रधनु, छवटै ऋतु र आफ्नो देश छन्।",
+ "about_en": "The butterfly, risen from the dream of a caterpillar, calls herself a little girl; she dances from flower to flower and begs not to be caught. The other poems hold a sparrow, water, a rainbow, all six seasons and the poet's own country.",
+ "line": "ठिटी म सानी अनि रूपखानी ।",
+ "from": "devkota/putali",
+ "evidence": [
+  {
+   "shown": "सानी केटी र पुतली एउटै अनुहारमा: पुतली आफूलाई नै सानी ठिटी भन्छे",
+   "quote": "ठिटी म सानी अनि रूपखानी । / हूँ स्वर्गकी एक परी बयानी ।।",
+   "from": "devkota/putali"
+  },
+  {
+   "shown": "आँखाका लागि बनेको रूप",
+   "quote": "म डुल्छु सारा वन खेत बारी । / बनेर आँखाकन रूप भारी ।।१४।।",
+   "from": "devkota/putali"
+  },
+  {
+   "shown": "पखेटाका रङ्गीन पट्टी (रातो, पहेँलो, सेतो)",
+   "quote": "इन्द्रेनी जस्तो रंगरुप पाई । / उचालिए झैं म उडें रमाई ।।३।।",
+   "from": "devkota/putali"
+  },
+  {
+   "shown": "दुई पखेटाको सुनौलो धुलो, बालकको गाला र हावामा झरेको",
+   "quote": "सिँगारिएका कति रङ्ग जाति । / धुलो सुनौला दुइ पङ्खमाथि ।।",
+   "from": "devkota/putali"
+  },
+  {
+   "shown": "उड्दै गरेको पुतली, र त्यसको हावाले उठेको कपाल",
+   "quote": "म नाच्छु फुर्फुर्र घुमी फरक्क ।।",
+   "from": "devkota/putali"
+  },
+  {
+   "shown": "बालकले हात उठाएकी छैन, पुतली छोपेकी छैन",
+   "quote": "न छोप्न खोजे तर यत्ति बिन्ति ।।८।।",
+   "from": "devkota/putali"
+  },
+  {
+   "shown": "नछोई हेर्ने उही बिन्ती भँगेरीका लागि पनि",
+   "quote": "नछोपूँ भो बाबा त्यसकन फुका जीवन दिऊँ / हलूका आनन्दी फुरफुर भुवा हात नलिऊँ ।",
+   "from": "devkota/bhageri"
+  },
+  {
+   "shown": "रङ्गीन चोलो",
+   "quote": "छ शक्ति क्या हेर विचित्र नानी । / चोली रँगीलो लिनकी म ध्यानी ।।",
+   "from": "devkota/putali"
+  },
+  {
+   "shown": "हाँसो",
+   "quote": "फुका हँसीली रसिली विचर्छु",
+   "from": "devkota/putali"
+  },
+  {
+   "shown": "वसन्तको हरियो पृष्ठभूमि",
+   "quote": "म रङ्गीचङ्गी छु वसन्त छोरी ।",
+   "from": "devkota/putali"
+  },
+  {
+   "shown": "वसन्तको हावा",
+   "quote": "क्या हवाभर सुवास छ हर्र",
+   "from": "devkota/basantabela"
+  }
+ ],
+ "choices": [
+  "The meeting of this child and this butterfly is not a scene told in any poem. In पुतली the butterfly herself speaks and calls herself a little girl; the cover draws the two as one face.",
+  "The eye-spot standing exactly where the child's eye would be is the cover's idea; no poem mentions an eye-spot.",
+  "The butterfly is no particular species. Large hindwing eye-spots like this exist on the peacock pansy; the bands and colours are free, after the line about the rainbow.",
+  "The gap in the milk teeth is invented: a child who is herself changing.",
+  "The red of the cholo, its cream band and tie, and the braid bound with red thread are invented details in Nepali dress. The way the band crosses was checked against modern photographs, not photographs of the 1940s-50s.",
+  "She is a character, not a portrait of any real child or of the poet's family.",
+  "The cover does not show the darker or graver pieces (ढुङ्गा-बुहारी, साँचो) or the patriotic ones (आमा, के हो नेपाल भन्ने ?, सुनेको कथा)."
+ ]
+}

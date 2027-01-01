@@ -1,0 +1,66 @@
+{
+  "id": "ranipokhari",
+  "title": "रानीपोखरी",
+  "title_roman": "Ranipokhari",
+  "subtitle": null,
+  "author": {
+    "id": "devkota",
+    "name": "लक्ष्मीप्रसाद देवकोटा",
+    "name_roman": "Laxmi Prasad Devkota"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "पहिलो; २०६१",
+  "publisher": "साप-नेपाल",
+  "description": "From the collection स्वर्गको टुकडा. The editor of the 2061 BS edition modernised the spelling and replaced some Hindi words. Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/swargako-tukada/ranipokhari/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "shardul"
+    ],
+    "text_sha256": "5ec5771ee6464b62be2faec11a03f9712490e0cc520898469a08be5763a2c5b7",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "39f120fe8ddef8845ab2a9ee3dae3ef4b26b178a67ddcfa31d7c2f2afc2669fd",
+        "locator": "रानीपोखरी · सुरक्षित HTML पाठ",
+        "note": "हरेक पाउको लघु–गुरु शार्दूलविक्रीडितको ढाँचासँग मिल्छ।"
+      }
+    ]
+  }
+}

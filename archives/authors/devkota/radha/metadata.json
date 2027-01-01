@@ -1,0 +1,65 @@
+{
+  "id": "radha",
+  "title": "राधा",
+  "title_roman": "Radha",
+  "subtitle": null,
+  "author": {
+    "id": "devkota",
+    "name": "लक्ष्मीप्रसाद देवकोटा",
+    "name_roman": "Laxmi Prasad Devkota"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "पहिलो; २०६१",
+  "publisher": "साप-नेपाल",
+  "description": "From the collection स्वर्गको टुकडा. The editor of the 2061 BS edition modernised the spelling and replaced some Hindi words. Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/swargako-tukada/radha/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "8137dda8cbe259071121e5e32f0a7500c1af82abd27e03bec71cbb9119e60e95",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "1156991df0410a108fa115e9e9dd91362e909b8c62eb3d8936e3e423b691c06b",
+        "locator": "राधा · सुरक्षित HTML पाठ",
+        "note": "सोह्र मात्राको झल्को आउँछ: कलरव / मधुर बि / हान स / बेरै। तर हरफ १० देखि २४ मात्रासम्म घटबढ हुन्छन् र छोटा हरफको ठाउँ पनि निश्चित छैन, त्यसैले एउटै छन्द तोक्न सकिएन।"
+      }
+    ],
+    "review_note": "सोह्र मात्राको झल्को आउँछ: कलरव / मधुर बि / हान स / बेरै। तर हरफ १० देखि २४ मात्रासम्म घटबढ हुन्छन् र छोटा हरफको ठाउँ पनि निश्चित छैन, त्यसैले एउटै छन्द तोक्न सकिएन।"
+  }
+}

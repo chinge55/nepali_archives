@@ -26,9 +26,9 @@ python -m archive_ocr book init "/absolute/path/book.pdf" --author <author-id>
 python -m archive_ocr book status <run-id>
 python -m archive_ocr book ready <run-id> --limit <worker-slots>
 
-# Claim each coordinator node and substitute its returned token.
-python -m archive_ocr book claim <run-id> preflight --worker coordinator
-python -m archive_ocr book preflight <run-id> --token <claim-token>
+# Claim each coordinator node; --print-token prints only the token.
+TOKEN=$(python -m archive_ocr book claim <run-id> preflight --worker coordinator --print-token)
+python -m archive_ocr book preflight <run-id> --token="$TOKEN"   # "=" form: safe for any token
 python -m archive_ocr book claim <run-id> ocr --worker coordinator --lease 86400
 python -m archive_ocr book ocr <run-id> --token <claim-token>
 ```
@@ -103,6 +103,12 @@ footers, page numbers); keep danda । ॥, ! ? quotes, hyphens, avagraha ऽ; n
 modernize/translate. Margin श्लोक numbers: crop/upscale to read them.
 Return structured `{title/heading, first_n, last_n, text, notes}`; add a QA stage.
 
+The packet prompt also fixes the **layout of the result text**, and `book complete`
+refuses a result that breaks it: the printed title lives in `title_printed` only (not
+as the first line of `text`); quotes are the printed `‘ ’ “ ”`, never ASCII; a closing
+credit (periodical, date, place, signature) is the last block, one printed line per
+line with no blank line inside, **left column top to bottom, then right column**.
+
 **After reconciliation, always check per-section numbering contiguity (1..N).** Real
 manuscript lacunae (printed numbering that genuinely jumps) are faithful — preserve
 them and note in the description. Everything else is a transcription defect: re-run
@@ -122,11 +128,50 @@ Deterministic QA checks coverage, numbering, malformed numerals, dangling
 footnote markers, unresolved disagreements, suspicious text loss, and furniture.
 Risk creates a targeted verifier for only the affected pages. After two failed
 attempts, block for human adjudication rather than silently accepting text.
+When the print itself is missing (ink loss, tear), the outcome is a gap, not a
+guess: keep the `[…]` / `[?]` marker and write a `text.gaps` record at staging, per
+[`docs/gaps.md`](../../docs/gaps.md). Judge fine marks (ँ/ं, ङ dots, a "missing"
+letter) only on 4× word crops shown at true size — page images and wide strips are
+shrunk for viewing, and a small mark is not a gap.
 
 Claim the ready QA node, run `book qa <run-id> --round N --token <token>`, then run
 `book advance-qa <run-id> artifacts/qa-N-report.json`. This deterministically checks
 coverage, numbering, footnotes, suspicious loss, and furniture, then adds either a
 targeted verifier or staging nodes.
+
+A verifier must keep its evidence and uncertainties on its assigned pages (anything
+it notices elsewhere goes in its summary) and, for every repair, give `section_id`
+and the exact `original_text` it replaces, so `book materialize` can apply it. A
+verifier's verdicts are recorded as returned — never edit them; when the coordinator
+disagrees, say so in the decisions file and to the approver.
+
+### Crop check (after every section is reconciled)
+
+Reconcilers read shrunk page images, so marks a few pixels wide slip through: ँ vs ं,
+ब vs व, झ vs भ, ङ्क vs ङ्ग. On जय भुँडी this check caught about 20 errors that QA had passed.
+
+```bash
+python -m archive_ocr book crops <run-id>       # writes <run>/crops/
+```
+
+It aligns every reconciled section word by word with Tesseract's word boxes (a
+skeleton that ignores exactly those marks, so the words still pair up) and writes
+`diffs.json`, numbered contact sheets `sheet-<kind>-<n>.png` (words enlarged 3×,
+item id and page in the corner) and `index.md` listing each item as *reconciled ⇢
+Tesseract*. Kinds: `nasal`, `ba`, `jha`, `nga`, `mixed`, and `unaligned` (short runs
+that did not pair up but differ in those marks). Give the sheets with `index.md` to
+a reader with image input — the coordinator or a `strong_reader` agent — and decide
+each item **from the ink only**:
+
+- cup with a dot above a top matra = ँ; a plain dot = ं. Tesseract's nasal reading
+  is usually right; a reconciler's often is not.
+- worn व prints like ब (Tesseract reads ब); the ङ्क ligature is read as ङ्ग.
+- in some type, झ is drawn like भ; check the sheet before trusting either.
+- a printed oddity with clear ink stays as printed (कांमकुरो, परें); a speck that
+  does not match a letter's shape is not a letter.
+
+Record each change as a `fixes` entry `{"crop": <id>, "to": "<word>"}`; items left
+alone need no entry.
 
 If the agent session or available capacity ends, stop cleanly:
 
@@ -138,15 +183,46 @@ python -m archive_ocr book status <run-id>
 Expired claims are requeued; completed OCR and accepted results are not
 repeated.
 
-## 4. Stage each work
+## 4. Materialize the staged works from one decisions file
 
-`archives/authors/<author>/<slug>/` with `text.txt`, a per-work PDF (a `gs` slice for
-collection members, or the whole-book PDF for a single-work book — identical copies
-dedupe in git), and a schema-conformant `metadata.json`. Reusable helper pattern
-(`make_work`): set `genre` so `genre[0]` drives rendering (`nibandha`/`upanyas` =
-prose; else verse); `first_published.bs` from the colophon; `source.name` = the exact book, edition, and publisher wording supported by the scan's colophon; `source.pdf` = `<slug>.pdf`; `text.extraction_method="ocr"`,
-`ocr_status="ocr-done"`, `proofread=false`. Compute
-`title_roman`/slug via `pipeline/devanagari_slug.py`.
+Do not write a per-book staging script. Every change to a reconciled text goes in
+one decisions file (keep it next to the run, e.g. `<run>/artifacts/decisions.json`),
+and one command writes the whole staged tree:
+
+```bash
+python -m archive_ocr book materialize <run-id> <decisions.json>
+```
+
+The file (contract `book-materialize/v1`; full field list in
+`ocr/archive_ocr/book_materialize.py`) holds:
+
+- `fixes` — crop-check decisions, by crop id (or section + offset + from);
+- verifier repairs are applied automatically; a repair recorded without
+  `original_text` is written as a `replacements` entry and listed in `handled_repairs`;
+- `replacements` — exact `from` → `to` edits, each found exactly once;
+- `gaps` — `text.gaps` records per work (protocol: [`docs/gaps.md`](../../docs/gaps.md)),
+  each context found exactly once; `checked_in` says how the gaps were examined;
+- `titles` (a title differing from the plan, e.g. a nasal mark seen on a crop),
+  `notes` (description sentences after `From the collection X.`), `collection`,
+  `publisher`, `source_name` with `{pages}`, `folio_offset`, `pages_label`,
+  `genre` (e.g. `{"nibandha": ["nibandha", "essay"]}`), `date`.
+
+It applies fixes, then repairs, then replacements; turns any ASCII quotes curly; drops
+a first block equal to the title; writes `text.txt`, `metadata.json` (author block and
+rights basis from the author's existing works) and a `gs` page slice per work, plus the
+retained book scan. **The retained scan holds only public-domain pages**: by default the
+pages of the included sections. List any further public-domain pages, such as the
+author's own preface pages that are not a work, in the plan's `retained_pages`. Covers,
+modern editorial matter (other people's introductions, notes, publisher's pages) and
+digitizer credits never enter the archive; the whole file is copied only when every
+page qualifies. Covers will be drawn separately. Promotion accepts a reduced scan only
+when it matches the `retained-scan.json` record that materialize wrote for this source.
+It refuses an existing work id — for a work already in the archive,
+add the collection sentence to its description instead (do NOT duplicate it). Its
+output lists each work's last block so you can check credits and write `notes`.
+
+`genre[0]` drives rendering (`nibandha`/`upanyas`/`katha` = prose; else verse).
+Review `title_roman` (from `pipeline/devanagari_slug.py`); override in `title_roman`.
 
 - **Collection members**: description = `From the collection <name>.` (terse first
   sentence; rich text may follow). Match an existing collection's exact name to join
@@ -157,10 +233,13 @@ prose; else verse); `first_published.bs` from the colophon; `source.name` = the 
 
 ## 5. Approval gate 2, promote, and commit
 
-Write the proposed source tree only under `<run>/stage/archives/authors/...`, including
-`_source_books/<original>.pdf` plus every per-work source slice. Claim `stage`, then run
+`book materialize` has written the proposed source tree under `<run>/stage/`. **Check out
+the branch the book belongs on first** (e.g. a release branch): claim `stage`, then run
 `book stage <run> --token <token> --retained <target-original-pdf> --message <commit-message>`;
 it builds, validates, and completes the manifest while canonical paths remain untouched.
+The manifest records the checked-out branch; staging on `main`/`master` is refused unless
+you pass `--allow-default-branch`, and `promote` refuses to commit on any branch other
+than the recorded one.
 Inspect exact
 files, diffs, exclusions, QA, PDF slices, hashes, and commit allowlist:
 
@@ -190,8 +269,9 @@ dir name == `id`, author dir == `author.id`; `text.txt` non-empty Devanagari;
 `rights.status` ∈ {public-domain, permission-granted}; sections render right (verse/prose,
 headings, contiguous numbering). To eyeball rendering locally, optionally run
 `build_index.py` → `build_formats.py <dir>` → `build_site.py` and serve `site/` — but
-those outputs stay un-committed. Then commit per book (style: see git log; Co-Authored-By
-trailer). Record the commit SHA and **never push**. Use the `ship` skill only
+those outputs stay un-committed. `promote` makes the commit (style: see git log; no
+agent or model trailer — public history names roles, not tools). Record the commit SHA
+and **never push**. Use the `ship` skill only
 when the user separately requests deployment.
 
 **Stats page** (`pipeline/stats.py` → `site/stats/`, "अभिलेख एक नजरमा"): `build_site.py`

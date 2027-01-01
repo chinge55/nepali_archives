@@ -1,0 +1,113 @@
+{
+ "ground": "#170c0a",
+ "title": {
+  "box": [134, 244, 200],
+  "size": 60,
+  "align": "center",
+  "color": "#fff0c8"
+ },
+ "author": {
+  "box": [250, 658, 230],
+  "size": 27,
+  "align": "right",
+  "color": "#fff0c8"
+ },
+ "about": "पञ्चकका पाँच दिन जुवाको खालमा झुम्मिनेहरू निद्रा र साथी गुमाउँछन्, घरका गहना र भाँडाकुँडासमेत बेच्छन्; मोतीराम भट्ट त्यस खेलका दाउ रस लिएर सुनाउँछन्, जुवालाई धिक्कार्छन्, र अन्त्यमा संसारलाई नै खाल मानेर भक्ति र श्रद्धाको दाउ थाप्न भन्छन्। सँगैको अर्को पद्य ‘तीजको कथा सासु बुहारीको झगरा’ मा नयाँ फरिया, दर र व्रतको भोकबीच सासू र बुहारीको झगडा ठट्यौलो पारामा सुनाइएको छ।",
+ "about_en": "For the five days of Tihar men crowd round the gaming ring and lose their sleep and their friends, and sell the very ornaments and pots of the house. Motiram Bhatta tells the throws of the game with a player's relish, cries shame on it, and at the end calls the world itself a gaming ring, in which devotion and faith are the stake. The second poem tells, half in jest, of a mother-in-law and her daughters-in-law at Tij, between new cloth, the feast before the fast, and hunger.",
+ "line": "केही कम्‌ति भयो भन्या त गहना भाँडा कुँडा बेचन्या ॥",
+ "from": "motiram_bhatta/panchak_prapanch",
+ "evidence": [
+  {
+   "shown": "The game itself: men crowded head to head round one ring of play",
+   "quote": "पञ्चक्‌का दिनमा बजार घरमा जूवा बहुतै हुन्या ।",
+   "from": "motiram_bhatta/panchak_prapanch"
+  },
+  {
+   "shown": "Five men, for the five days and nights they spend at the ring, as if home were a wilderness",
+   "quote": "भर्‌दिन् रात् तहिं कट्छ पाँच दिनमा घर् वन्‌सरीको गरी ।",
+   "from": "motiram_bhatta/panchak_prapanch"
+  },
+  {
+   "shown": "The ring seen from the inside: the reader lies where the shells fall, because the poem calls the world itself a gaming ring",
+   "quote": "सन्‌सार् रूपी खालमा खेल्‌नु जूवा ।",
+   "from": "motiram_bhatta/panchak_prapanch"
+  },
+  {
+   "shown": "Cowries, just thrown, flying over the ring",
+   "quote": "पञ्जा जाग्‌छ अघोर दाउहरूमा कौडी खस्यो ताल् मर्‍यो ।",
+   "from": "motiram_bhatta/panchak_prapanch"
+  },
+  {
+   "shown": "The game of scattered cowries (chharuwa), called the king of games by the gamblers",
+   "quote": "राजा खेल् छरुवा भनेर सबमा भन्‌छन् जुवारीहरू ।",
+   "from": "motiram_bhatta/panchak_prapanch"
+  },
+  {
+   "shown": "The gaming ring drawn as a woman's necklace: when money runs short, the ornaments and the pots of the house are sold",
+   "quote": "केही कम्‌ति भयो भन्या त गहना भाँडा कुँडा बेचन्या ॥",
+   "from": "motiram_bhatta/panchak_prapanch"
+  },
+  {
+   "shown": "Below: the man with the red-rimmed, sleepless eyes; losing brings anger and heat and takes away sleep",
+   "quote": "दाम् हर्न्या रिस पाप ताप बढन्या निद्रा पिराई दिन्या ।",
+   "from": "motiram_bhatta/panchak_prapanch"
+  },
+  {
+   "shown": "The same man, caught between hope and dread: shall I win, or shall I lose",
+   "quote": "बुद्धी भ्रष्ट हुन्या म जित्‌छु कि त हेर् हार्छू भनी मारन्या ॥",
+   "from": "motiram_bhatta/panchak_prapanch"
+  },
+  {
+   "shown": "His fist, which cannot let go of the necklace",
+   "quote": "रन्‌को हुन्‌छ जबर् नथामि सकिने खेल् खेल्दछन् झन् अती ।",
+   "from": "motiram_bhatta/panchak_prapanch"
+  },
+  {
+   "shown": "Upper right: the strong thrower with his open hand",
+   "quote": "जबर छन हनैया ताहिं फेर् प्वाक्क मार्न्या ॥",
+   "from": "motiram_bhatta/panchak_prapanch"
+  },
+  {
+   "shown": "Lower right: the winner laughing with all his teeth (the line is spoken by the winner of a card game in the same poem)",
+   "quote": "मार्‍यां ! हेर ! भनेर पाँच पलमा पैसा सबैको हर्‍यो ।",
+   "from": "motiram_bhatta/panchak_prapanch"
+  },
+  {
+   "shown": "Left edge: the fifth man, asleep over the game",
+   "quote": "निद्राले दिन्‌छ धक्का तल उपर जरूर् रन्‌कनू पर्छ पक्का ॥",
+   "from": "motiram_bhatta/panchak_prapanch"
+  },
+  {
+   "shown": "The same fifth man, the sleeper, squeezed in at the side: a bystander who bets on the players (chyakhe)",
+   "quote": "जाग्यो फेर् दाउ छक्का अगल बगलमा च्याखेको हर्छ टक्का ।",
+   "from": "motiram_bhatta/panchak_prapanch"
+  },
+  {
+   "shown": "Upper left, and the hand that lifts the necklace: the keeper of the ring takes his cut like a kite",
+   "quote": "खाल्‌को बाल् कसि लिन्‌छ ताल् मरिगया ई चीलको चाल् हरी",
+   "from": "motiram_bhatta/panchak_prapanch"
+  },
+  {
+   "shown": "The light on the faces comes from a lamp, for which the keeper also takes money",
+   "quote": "बत्तीको अझ लिन्‌छ दाम् मन परी मार्छन् नि च्यात्‌चुत् गरी ।",
+   "from": "motiram_bhatta/panchak_prapanch"
+  },
+  {
+   "shown": "Night: for the five days nobody goes to bed; they wash their faces and eat at the ring",
+   "quote": "सुत्‌नू छैन विहान मुख् तहिं धुने खान्‌छन् बहुत् पेट् भरी ॥",
+   "from": "motiram_bhatta/panchak_prapanch"
+  }
+ ],
+ "choices": [
+  "The gaming ring drawn as a necklace is a symbol. The poem says that a player who runs short sells ornaments and household vessels; it does not name a necklace, or say that one was laid in the ring.",
+  "The necklace is of coral with gold beads and a gold pendant. Daniel Wright (History of Nepal, 1877) describes necklaces of coral or gold beads on the women of the country. The shape of the pendant is invented.",
+  "The view from the floor, looking up at the players, is the artist's. The poem gives no number of players: five stands for the five days.",
+  "The faces are invented types and portray nobody. None of them is the poet.",
+  "The hand that lifts the necklace shows the keeper's cut, which the poem compares with the ways of a kite. In the poem he takes money.",
+  "The head-dresses follow Wright's description of 1877: a small, closely rolled turban of dark cloth, a cap with braid, and a dark skull-cap with a turned-up border. The top-knot follows Henry Ambrose Oldfield, Sketches from Nipal (1880). The poem does not speak of dress.",
+  "Sixteen cowries are drawn, the number with which the game is played today. The poem does not give the number.",
+  "The lamp is not drawn; only its light is. Cards, dice, coins, betel and tobacco, which the poem also names, are left out.",
+  "The cover shows the title poem only. The Tij poem is not pictured.",
+  "The colours are free: lamplight on near-black, with one red."
+ ]
+}

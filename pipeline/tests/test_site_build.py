@@ -1,10 +1,12 @@
 import json
+import re
 import shutil
 import sys
 import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
+from urllib.parse import unquote
 
 
 PIPELINE = Path(__file__).resolve().parents[1]
@@ -14,6 +16,7 @@ sys.path.insert(0, str(PIPELINE))
 from check_site_links import find_broken_links
 from sitegen.builder import build
 from sitegen.context import BuildContext
+from sitegen.pages.kundali import ENGINE_FILES
 from sitegen.seo import audit_site
 from prosody import text_digest
 import hashlib
@@ -125,6 +128,19 @@ class FullBuildTests(unittest.TestCase):
         )
         horoscope = self.root / "horoscope" / "content"
         horoscope.mkdir(parents=True)
+        # The menu of every page leads to the चिना page, so the site under test needs its sources too.
+        for name in [f"horoscope/engine/{f}" for f in ENGINE_FILES] + ["horoscope/rashifal_templates.json"]:
+            (self.root / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / name, self.root / name)
+        shutil.copytree(ROOT / "assets" / "kundali", self.root / "assets" / "kundali", ignore=shutil.ignore_patterns("map"))
+        shutil.copytree(ROOT / "assets" / "ocr", self.root / "assets" / "ocr")
+        world = self.root / "assets" / "kundali" / "map"  # a world of one small land
+        world.mkdir()
+        (world / "countries.json").write_text(json.dumps({"countries": [["NP", "Nepal", "नेपाल", ["Asia/Kathmandu"], [80, 26, 81, 27]]],
+                                                          "often": ["NP"], "cities": []}), encoding="utf-8")
+        (world / "shapes.jsonl").write_text(json.dumps({"cc": "NP", "k": 1000, "a": [[80000, 26000, 1000, 0, 0, 1000, -1000, -1000]],
+                                                        "u": [["कास्की", [[0]]]], "r": []}) + "\n", encoding="utf-8")
+        (world / "towns.tsv").write_text("".join(f"NP\tTown {i}\t{26000 + i}\t{80000 + i}\t0\n" for i in range(320)), encoding="utf-8")
         anga = {"name": "परीक्षण", "ends": "2026-08-13T12:00"}
         panchanga = {
             "bs_str": "२०८३ साउन २८",
@@ -252,14 +268,13 @@ class FullBuildTests(unittest.TestCase):
         self.assertNotIn("kavita-lekhan/engine.js", reader)
         browse = (context.site / "chhandas/malini/index.html").read_text()
         self.assertIn("मालिनी छन्दका कविता", browse)
-        self.assertIn('data-scope-metre="malini"', browse)
-        self.assertIn('id="metre-author"', browse)
+        self.assertIn('<li><a class="row-link" href="../../authors/test_author/verse_work/">', browse)
         self.assertIn("../../kavita-lekhan/?metre=malini", browse)
         guide = browse.split('<details class="metre-guide" id="chhanda-parichaya">', 1)[1].split('</details>', 1)[0]
         self.assertIn("यस छन्दबारे र पढ्ने तरिका", guide)
         self.assertIn("आठौँ अक्षरपछि यति", guide)
         self.assertIn("../../kavita-lekhan/?metre=malini", guide)
-        self.assertLess(browse.index('id="chhanda-parichaya"'), browse.index('class="prosody-filters"'))
+        self.assertLess(browse.index('id="chhanda-parichaya"'), browse.index('class="listing"'))
         search = json.loads((context.site / "search-index.json").read_text())
         self.assertIn("मालिनी", next(w for w in search["works"] if w["t"] == "परीक्षण कविता")["ch"])
         self.assertEqual(find_broken_links(context.site), [])
@@ -308,12 +323,15 @@ class FullBuildTests(unittest.TestCase):
         ])
         context, _ = self.run_build("site-metre-mixed")
         contents = (context.site / "authors/test_author/long_work/index.html").read_text()
-        self.assertIn('href="#chhanda-details">मिश्रित</a>', contents)
-        self.assertIn('id="chhanda-details"', contents)
+        start = contents.index("<h1")
+        header = contents[start:contents.index("</header>", start)]
+        self.assertIn('id="chhanda-details"', header)    # the list opens where it is pressed, not below the text
+        self.assertIn('long_work/1/#chhanda-first"', header)
+        self.assertNotIn('href="#chhanda-details"', contents)
         browse = (context.site / "chhandas/malini/index.html").read_text()
         self.assertIn("long_work/1/#chhanda-first", browse)
         section = (context.site / "authors/test_author/long_work/1/index.html").read_text()
-        self.assertIn('id="chhanda-first"', section)
+        self.assertIn('id="chhanda-first" data-note="छन्द: मालिनी"', section)
         self.assertIn('data-v="malini"', section)
         self.assertNotIn('data-v="shardul"', section)
         self.assertIn("प्रथम सर्ग", section)
@@ -347,16 +365,26 @@ class FullBuildTests(unittest.TestCase):
         context, result = self.run_build("site-fixture")
         chhanda = (context.site / "kavita-lekhan/index.html").read_text(encoding="utf-8")
         self.assertIn('id="poem"', chhanda)
-        self.assertIn('<h1>छन्दमा कविता लेखन</h1>', chhanda)
-        self.assertIn('छन्दमा कविता लेखन — नेपाली अभिलेख', chhanda)
+        self.assertIn('<h1>कविता लेखन</h1>', chhanda)
+        self.assertIn('<title>कविता लेखन — नेपाली अभिलेख</title>', chhanda)
         self.assertIn('href="../kavita-lekhan/" class="on" aria-current="page">कविता लेखन</a>', chhanda)
         self.assertIn('href="chhanda.css?v=', chhanda)
         self.assertTrue((context.site / "kavita-lekhan/engine.js").is_file())
         definitions = json.loads((context.site / "kavita-lekhan/writer-data.json").read_text())["metres"]
-        self.assertEqual(len(definitions), 36)
+        catalogue = json.loads((ROOT / "assets/chhanda/catalogue.json").read_text(encoding="utf-8"))["metres"]
+        self.assertEqual(len(definitions), len(catalogue) + 1)    # and free verse
         self.assertEqual({m["id"] for m in definitions}, {m["writer"] for m in definitions})
         self.assertTrue(all(m["description"] and m["structure"] for m in definitions))
-        self.assertFalse((context.site / "kavita-lekhan/package.json").exists())
+        first = json.loads((context.site / "kavita-lekhan/metres.json").read_text())["metres"]
+        self.assertEqual({m["id"] for m in first}, {m["id"] for m in definitions})
+        self.assertEqual(first[-1]["id"], "muktachhanda")
+        for name in ("package.json", "guides.json", "catalogue.json"):
+            self.assertFalse((context.site / "kavita-lekhan" / name).exists(), name)
+        # What the page names in its head is what its script asks for: same address, one download.
+        version = re.search(r'app\.js\?v=(\w+)', chhanda)[1]
+        for name in ("engine.js", "metres.js", "beat.js", "choose.js", "inline.js", "underlines.js", "metres.json"):
+            self.assertIn(f'href="{name}?v={version}"', chhanda)
+            self.assertTrue((context.site / "kavita-lekhan" / name).is_file(), name)
         self.assertIn('rel="canonical" href="https://www.nepaliarchives.org/kavita-lekhan/"', chhanda)
         legacy = (context.site / "chhanda/index.html").read_text(encoding="utf-8")
         self.assertIn('<meta name="robots" content="noindex,follow">', legacy)
@@ -421,7 +449,7 @@ class FullBuildTests(unittest.TestCase):
         ).read_text(encoding="utf-8")
         home_browse = (context.site / "index.html").read_text(encoding="utf-8")
         # Every page shares navigation/accessibility; compact lists stay catalogue-only.
-        for route in ("index.html", "authors/index.html", "authors/test_author/index.html",
+        for route in ("index.html", "authors/test_author/index.html",
                       "genres/index.html", "collections/index.html", "chhandas/index.html"):
             html = (context.site / route).read_text(encoding="utf-8")
             self.assertIn('archive.css?v=', html, route)
@@ -434,7 +462,7 @@ class FullBuildTests(unittest.TestCase):
             self.assertIn('archive.css?v=', html, route)
             self.assertIn('id="main-content"', html, route)
         self.assertIn('<label for="q">', home_browse)
-        self.assertLess(home_browse.index('id="q"'), home_browse.index('class="browse-links"'))
+        self.assertLess(home_browse.index('id="q"'), home_browse.index('class="home-browse"'))
         search_source = (context.site / "search.js").read_text(encoding="utf-8")
         self.assertEqual(author_browse.count('<li><a class="row-link"'), 3)
         self.assertIn(
@@ -443,7 +471,7 @@ class FullBuildTests(unittest.TestCase):
             author_browse,
         )
         self.assertIn(
-            '<li><a class="row-link" href="authors/test_author/">',
+            '<li><a class="tile" href="authors/test_author/">',
             home_browse,
         )
         self.assertIn("<li><a class=row-link", search_source)
@@ -472,13 +500,19 @@ class FullBuildTests(unittest.TestCase):
         collections_page = (context.site / "collections/index.html").read_text()
         self.assertIn("सङ्ग्रह", collections_page)
         self.assertIn('href="collections/"', home_browse)
-        self.assertIn('class="card-intro"', home_browse)
-        self.assertIn('class="work-intro"', contents)
-        self.assertIn('class="work-intro"', author_browse)
+        # Pages describe a work only when a reviewed summary exists, never with filler.
+        self.assertNotIn('class="work-intro"', contents)
+        self.assertNotIn('class="work-intro"', author_browse)
         self.assertNotIn('मूल पृष्ठ स्क्यान उपलब्ध', author_browse)
         self.assertIn('PDF उपलब्ध', author_browse)
-        for row in search["works"]:
-            self.assertTrue(row['d'])
+        # The descriptions stand apart from the titles, in the same order.
+        notes = [note for number in range(-(-len(search["works"]) // search["per"]))
+                 for note in json.loads((context.site / f"search-notes/{search['notes']}/{number}.json").read_text(encoding="utf-8"))]
+        self.assertEqual(len(notes), len(search["works"]))
+        for row, note in zip(search["works"], notes):
+            self.assertTrue(note)
+            self.assertNotIn("d", row)
+            self.assertTrue(0 < row["n"] <= len(note))
         self.assertEqual(find_broken_links(context.site), [])
 
     def test_structured_license_follows_the_recorded_rights_status(self):
@@ -514,6 +548,10 @@ class FullBuildTests(unittest.TestCase):
             (directory / "text.txt").write_text("यो कविता हो।")
             index["works"].append({"id": "sample", "path": relative.as_posix()})
         index_path.write_text(json.dumps(index))
+        faces = self.root / "assets/authors"
+        faces.mkdir(parents=True, exist_ok=True)
+        for slug in ("heritage_fixture", "contributor_fixture", "test_author"):
+            (faces / f"{slug}.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120"/>')
         with patch.dict(AUTHOR_GROUPS, {"heritage_fixture": "heritage",
                                        "contributor_fixture": "contributions"}):
             context, result = self.run_build("author-groups")
@@ -523,22 +561,165 @@ class FullBuildTests(unittest.TestCase):
             for group, slug in [("heritage", "heritage_fixture"),
                                 ("contributions", "contributor_fixture"),
                                 ("other", "test_author")]:
+                link = (f'<h3><a href="{slug}/">' if path.startswith("authors/")
+                        else f'class="tile" href="authors/{slug}/"')
                 section = re.search(r'<section[^>]+id="authors-' + group
                                     + r'".*?</section>', html, re.S).group()
-                self.assertIn("authors/" + slug + "/", section)
-                self.assertEqual(html.count('class="row-link" href="'
-                                            + ("../" if path.startswith("authors/") else "")
-                                            + "authors/" + slug + '/"'), 1)
+                self.assertIn(link, section)
+                self.assertEqual(html.count(link), 1)
+        # The picture at the top of the authors page is of the heritage alone, and in every list it comes first.
+        top = (context.site / "authors/index.html").read_text().split('<section class="author-section"')[0]
+        self.assertIn('href="#heritage_fixture"', top)
+        self.assertNotIn("contributor_fixture", top)
+        self.assertNotIn("test_author", top)
+        poems = (context.site / "genres/kavita/index.html").read_text()
+        self.assertLess(poems.index("authors/heritage_fixture/"), poems.index("authors/contributor_fixture/"))
         contributed = (context.site / "authors/contributor_fixture/sample/index.html").read_text()
         inherited = (context.site / "authors/heritage_fixture/sample/index.html").read_text()
         self.assertIn("लेखकद्वारा सार्वजनिक डोमेनमा समर्पित", contributed)
         self.assertNotIn("लेखकद्वारा सार्वजनिक डोमेनमा समर्पित", inherited)
         author = (context.site / "authors/contributor_fixture/index.html").read_text()
         self.assertIn("कृति लेखकले सार्वजनिक डोमेनमा समर्पित", author)
+        # One short work needs neither a search box nor the script behind it.
+        self.assertNotIn('id="q"', author)
+        self.assertNotIn("search.js", author)
         # All groups remain in the common search index and retain valid routes.
         search = json.loads((context.site / "search-index.json").read_text())
         self.assertEqual(len(search["works"]), 5)
         self.assertEqual(find_broken_links(context.site), [])
+
+    def test_a_reader_can_report_a_mistake_below_every_text(self):
+        context, _ = self.run_build("report")
+        for route, title in (("verse_work", "गल्ती: "), ("long_work", "गल्ती: "), ("long_work/1", ", ")):
+            html = (context.site / "authors/test_author" / route / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(html.count('class="report"'), 1, route)
+            letter = unquote(re.search(r'class="report">.*?href="mailto:([^"]+)"', html).group(1))
+            self.assertTrue(letter.startswith("mail@nepaliarchives.org?subject=गल्ती: "), letter)
+            self.assertIn(title, letter.split("&amp;body=")[0])
+            self.assertIn(f"nepaliarchives.org/authors/test_author/{route}/\r\n", letter)
+            self.assertLess(html.index('class="work' if route != "long_work" else 'class="toc'), html.index('class="report"'))
+
+    def test_the_about_page_tells_what_is_not_yet_proofread(self):
+        context, _ = self.run_build("about")
+        html = (context.site / "about.html").read_text(encoding="utf-8")
+        self.assertRegex(html, "[०-९]+ मध्ये [०-९]+ कृति मूल स्रोतसँग")
+        self.assertIn('id="galti"', html)
+        self.assertNotIn("प्रत्येक कृति HTML", html)
+
+    def test_a_notice_is_one_quiet_line_at_the_top_of_its_work_only(self):
+        path = self.root / "archives/authors/test_author/long_work/metadata.json"
+        meta = json.loads(path.read_text(encoding="utf-8"))
+        path.write_text(json.dumps({**meta, "notice": "केही दृश्य <असहज> छन्।"}, ensure_ascii=False), encoding="utf-8")
+        context, _ = self.run_build("notice")
+        parent = context.site / "authors/test_author/long_work"
+        mark = '<p class="notice">केही दृश्य &lt;असहज&gt; छन्।</p>'
+        html = (parent / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(html.count(mark), 1)
+        self.assertLess(html.index(mark), html.index('<ol class="toc'))
+        marked = [page for page in context.site.rglob("index.html") if 'class="notice"' in page.read_text(encoding="utf-8")]
+        self.assertEqual(marked, [parent / "index.html"])    # not repeated on its sections, nowhere else
+        self.assertEqual((parent / "text.txt").read_text(encoding="utf-8"), (path.parent / "text.txt").read_text(encoding="utf-8"))
+
+    def test_a_work_for_adults_is_asked_about_first_and_stands_open_nowhere(self):
+        from check_reader_content import audit_readers
+        from sitegen.adults import SEALED, unseal
+        path = self.root / "archives/authors/test_author/long_work/metadata.json"
+        meta = json.loads(path.read_text(encoding="utf-8"))
+        path.write_text(json.dumps({**meta, "adults_only": True, "notice": "केही दृश्य असहज छन्।"}, ensure_ascii=False), encoding="utf-8")
+        context, _ = self.run_build("adults", reader_endpoint="http://127.0.0.1:8787/api/explain")
+        parent = context.site / "authors/test_author/long_work"
+        line = max(re.split(r"\n+", (path.parent / "text.txt").read_text(encoding="utf-8")), key=len)[:60]
+        for place in context.site.rglob("*"):
+            if place.is_file() and place.suffix in {".html", ".json", ".txt", ".xml", ".js"}:
+                self.assertNotIn(line, place.read_text(encoding="utf-8"), place)
+        holder = next(place for place in parent.rglob(SEALED) if line in unseal(place)).with_name("index.html")
+        for page in (parent / "index.html", parent / "1/index.html"):
+            html = page.read_text(encoding="utf-8")
+            self.assertIn('<meta name="robots" content="noindex', html)
+            self.assertIn('data-age="no"', html)
+            self.assertNotIn("data-endpoint", html)
+            self.assertNotIn('class="report"', html)
+        self.assertFalse((parent / "text.txt").exists() or (parent / "reader.epub").exists())
+        self.assertNotIn("long_work", (context.site / "sitemap.txt").read_text())
+        for page in ("index.html", "authors/test_author/index.html", "search-index.json",    # no list points at it
+                     *(p.relative_to(context.site) for p in (context.site / "search-notes").rglob("*.json"))):
+            self.assertNotIn("१८", (context.site / page).read_text(encoding="utf-8"), page)
+        self.assertEqual(audit_site(context.site)[0], [])
+        self.assertEqual(audit_readers(context.site, context.archives)[0], [])
+
+        holder.write_text(holder.read_text(encoding="utf-8").replace("</main>", line + "</main>"), encoding="utf-8")
+        self.assertTrue(any("stands open" in error for error in audit_readers(context.site, context.archives)[0]))
+
+    def test_the_pdf_of_a_work_for_adults_does_not_reach_the_site(self):
+        folder = self.root / "archives/authors/test_author/long_work"
+        meta = json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
+        for name in ("scan.pdf", "second.pdf"):
+            (folder / name).write_bytes(b"%PDF-1.4 fixture")
+        meta.update(adults_only=True, notice="केही दृश्य असहज छन्।", formats={**meta["formats"], "pdf": "scan.pdf"})
+        meta["source"] = {**meta["source"], "pdf": "scan.pdf", "pdf_editions": [{"id": "second", "file": "second.pdf", "label": "दोस्रो", "kind": "typeset"}]}
+        (folder / "metadata.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+        context, _ = self.run_build("adults-pdf")
+        output = context.site / "authors/test_author/long_work"
+        self.assertEqual([p.name for p in output.rglob("*.pdf")] + [p.name for p in output.glob("pdf")], [])
+        for page in output.rglob("index.html"):
+            self.assertNotIn(".pdf", page.read_text(encoding="utf-8"))
+        row = re.search(r'<a class="row-link" href="long_work/">.*?</a>', (context.site / "authors/test_author/index.html").read_text(encoding="utf-8")).group()
+        self.assertNotIn("PDF उपलब्ध", row)
+
+    def test_one_chapter_for_adults_is_closed_in_its_place_and_announced_nowhere(self):
+        from check_reader_content import audit_readers
+        from sitegen.adults import SEALED, unseal
+        folder = self.root / "archives/authors/test_author/long_work"
+        meta = json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
+        chapters = {number: f"अध्याय {word}को कथा यहाँ सुरु हुन्छ र लामो समयसम्म चल्छ। " * 40 for number, word in
+                    (("१", "पहिलो"), ("२", "दोस्रो"), ("३", "तेस्रो"))}
+        kanda = "\n\n".join(f"{number}\n\n{chapter.strip()}" for number, chapter in chapters.items())
+        (folder / "text.txt").write_text(f"बालकाण्ड\n\n{kanda}\n\nसुन्दरकाण्ड\n\n{kanda.replace('कथा', 'वर्णन')}\n", encoding="utf-8")
+        (folder / "scan.pdf").write_bytes(b"%PDF-1.4 fixture")
+        meta.update(genre=["katha"], formats={**meta["formats"], "pdf": "scan.pdf", "epub": "reader.epub"},
+                    adults_chapters=[{"section": "सुन्दरकाण्ड", "chapter": "२"}])
+        (folder / "metadata.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+        (folder / "reader.epub").write_bytes(b"fixture")
+        context, _ = self.run_build("adults-chapter", reader_endpoint="http://127.0.0.1:8787/api/explain")
+        output = context.site / "authors/test_author/long_work"
+        sealed, = output.rglob(SEALED)
+        self.assertEqual(sealed.parent.name, "2")
+        self.assertIn("अध्याय दोस्रोको वर्णन", unseal(sealed))
+        for place in context.site.rglob("*"):
+            if place.is_file() and place.suffix in {".html", ".json", ".txt", ".xml", ".js"}:
+                self.assertNotIn("अध्याय दोस्रोको वर्णन", place.read_text(encoding="utf-8"), place)
+        page = (output / "2/index.html").read_text(encoding="utf-8")
+        before, question, after = (page.index(part) for part in ("अध्याय पहिलोको वर्णन", 'class="age age-part"', "अध्याय तेस्रोको वर्णन"))
+        self.assertTrue(before < question < after)
+        self.assertNotIn("noindex", page)
+        self.assertIn('data-pagefind-ignore="all"', page)
+        for quiet in (output / "index.html", output / "1/index.html", output.parent / "index.html", context.site / "search-index.json",
+                      *(context.site / "search-notes").rglob("*.json")):
+            for word in ("age-part", "age.js", "१८ वर्ष"):
+                self.assertNotIn(word, quiet.read_text(encoding="utf-8"), quiet)
+        for page_path in output.rglob("index.html"):
+            for word in (".pdf", ".epub", "text.txt", "डाउनलोड"):
+                self.assertNotIn(word, page_path.read_text(encoding="utf-8"))
+        self.assertEqual([p.name for p in output.rglob("*") if p.is_file() and p.name not in ("index.html", SEALED)], [])
+        self.assertEqual(audit_site(context.site)[0], [])
+        self.assertEqual(audit_readers(context.site, context.archives)[0], [])
+
+        (output / "2/index.html").write_text(page.replace("</main>", unseal(sealed) + "</main>"), encoding="utf-8")
+        self.assertTrue(any("stands open" in error for error in audit_readers(context.site, context.archives)[0]))
+        (output / "2/index.html").write_text(page, encoding="utf-8")
+        (output / "scan.pdf").write_bytes(b"%PDF-1.4 fixture")
+        self.assertTrue(any("as a file" in error for error in audit_readers(context.site, context.archives)[0]))
+
+        (folder / "metadata.json").write_text(json.dumps({**meta, "adults_chapters": [{"section": "सुन्दरकाण्ड", "chapter": "९"}]}, ensure_ascii=False), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            self.run_build("adults-chapter-missing")
+
+    def test_a_work_for_adults_must_say_why(self):
+        path = self.root / "archives/authors/test_author/long_work/metadata.json"
+        meta = json.loads(path.read_text(encoding="utf-8"))
+        path.write_text(json.dumps({**meta, "adults_only": True}, ensure_ascii=False), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            self.run_build("adults-without-reason")
 
     def test_duplicate_chapter_heading_has_redirect_and_one_contents_entry(self):
         from check_reader_content import audit_readers
@@ -624,7 +805,68 @@ class FullBuildTests(unittest.TestCase):
         path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         context, _ = self.run_build("site-patro-transit")
         html = (context.site / "patro/index.html").read_text(encoding="utf-8")
-        self.assertIn("१८:०३ (२ दिनपछि)", html)
+        self.assertIn("२ दिनपछि बेलुका ६:०३ सम्म", html)
+
+    def test_patro_shows_every_day_of_the_year(self):
+        context, _ = self.run_build("site-patro-year")
+        html = (context.site / "patro/index.html").read_text(encoding="utf-8")
+        year = html.split('class="pt-year"', 1)[1].split("pt-key", 1)[0]
+        months = year.split("<table")[1:]
+        self.assertEqual([len(re.findall(r"<b[ >]", m)) for m in months],
+                         [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30])
+        self.assertEqual([re.search(r"<caption>(\S+)", m).group(1) for m in months][1], "ज्येष्ठ")
+        # Each date stands under its own weekday: भदौ १ २०८३ is a Monday, 17 August 2026.
+        self.assertIn('<tr><td></td><td><b>१</b><i>17</i></td>', months[4])
+        # A day without data is printed but leads nowhere, and a year with gaps has no page of its own.
+        self.assertEqual(re.findall(r'href="(2026[^"]+)"', year), ["2026-08-13/", "2026-08-14/"])
+        self.assertIn('href="2026-08-13/" aria-current="date"', year)
+        self.assertFalse((context.site / "patro/2083").exists())
+        # The national patro is made another way: a page with computed tithis says so.
+        for name in ("", "2026-08-13/"):
+            self.assertIn("हामीले\nगनेका हुन्", (context.site / "patro" / name / "index.html").read_text(encoding="utf-8"))
+
+    def test_patro_shows_the_national_patro_where_we_have_it(self):
+        folder = self.root / "horoscope/content/national"
+        folder.mkdir()
+        limbs = {"sunrise": "05:36", "sunset": "18:42", "nakshatra": ["मघा", "29:10"], "yoga": ["परिघ"],
+                 "karana": ["बव", "10:32"]}
+        (folder / "2083.json").write_text(json.dumps({
+            "year": 2083, "publisher": "परीक्षण समिति", "url": "https://example.org/patro",
+            "days": {
+                "2026-08-13": {**limbs, "tithi": ["शुक्ल चतुर्दशी", "08:15", "28:40"], "moon_rashi": ["सिंह"],
+                               "parva": [["भ.८:३१ देखि २०:५७ बजेसम्म", 0], ["रक्षाबन्धन", 1], ["पूर्णिमाव्रत", 1], ["दर्शश्राद्ध", 1], ["बाजुरा <मेला>", 0]]},
+                "2026-08-14": {**limbs, "tithi": ["कृष्ण प्रतिपदा", "28:01"], "moon_rashi": ["सिंह", "13:01"], "parva": []},
+            }}, ensure_ascii=False), encoding="utf-8")
+        context, _ = self.run_build("site-patro-national")
+        html = (context.site / "patro/index.html").read_text(encoding="utf-8")
+        # Both tithis with their ends; an hour past midnight belongs to the next day.
+        self.assertIn('<b class="full">२८</b>चतुर्दशी<br>पूर्णिमा<i>13</i>', html)
+        self.assertIn("बिहान ८:१५ सम्म<br>त्यसपछि शुक्ल पूर्णिमा, भोलिपल्ट बिहान ४:४० सम्म", html)
+        # The Moon's sign names its end from the day on which the print gives it.
+        self.assertIn("<b>सिंह</b> <span>भोलिपल्ट दिउँसो १:०१ सम्म</span>", html)
+        self.assertIn("<b>परिघ</b> <span></span>", html)
+        # The day tells all its festivals, the list of the month the main ones, neither the astrologer's hours.
+        # The fasts of every month are never set as festivals: they share one quiet line.
+        self.assertIn('<p class="pt-parva"><b>रक्षाबन्धन</b>, पूर्णिमाव्रत, दर्शश्राद्ध, बाजुरा &lt;मेला&gt;</p>', html)
+        self.assertIn('<li><a href="2026-08-13/"><b>२८</b> रक्षाबन्धन</a></li>', html)
+        self.assertIn('<p class="pt-fasts"><b>२८</b>&nbsp;पूर्णिमाव्रत र दर्शश्राद्ध</p>', html)
+        self.assertNotIn("भ.८:३१", html)
+        # The readings follow the same Moon, and the source is named and linked.
+        self.assertIn("चन्द्रमा सिंहबाट पहिलो स्थानमा", html)
+        self.assertIn('<a href="https://example.org/patro" rel="noopener">परीक्षण समितिको राष्ट्रिय पञ्चाङ्ग २०८३</a>', html)
+        self.assertNotIn("गनेका हुन्", html)
+
+    def test_patro_names_a_tithi_that_no_sunrise_meets(self):
+        path = self.root / "horoscope/content/panchanga-2026-08.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["days"]["2026-08-13"]["tithi"] = {"name": "शुक्ल चतुर्दशी", "ends": "2026-08-13T08:15"}
+        data["days"]["2026-08-14"]["tithi"] = {"name": "कृष्ण प्रतिपदा", "ends": "2026-08-14T06:00"}
+        path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        context, _ = self.run_build("site-patro-tithi")
+        html = (context.site / "patro/index.html").read_text(encoding="utf-8")
+        # The full moon falls between two sunrises: both tithis stand on the day, and so does the Moon.
+        self.assertIn('<b class="full">२८</b>चतुर्दशी<br>पूर्णिमा<i>13</i>', html)
+        self.assertIn("बिहान ८:१५ सम्म<br>त्यसपछि शुक्ल पूर्णिमा", html)
 
     def test_page_specific_assets_remain_scoped(self):
         context, _ = self.run_build("site-assets")

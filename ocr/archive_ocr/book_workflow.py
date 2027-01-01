@@ -260,6 +260,9 @@ class StageManifest(StrictModel):
     retained_book_scan: str | None = None
     validation_commands: list[list[str]] = Field(default_factory=list)
     commit_message: str
+    # Branch checked out when staged. Gate-2 approval covers it, and promotion
+    # refuses to commit on any other branch. None only in older manifests.
+    target_branch: str | None = None
     created_at: datetime = Field(default_factory=utcnow)
 
     @field_validator("run_id")
@@ -562,40 +565,47 @@ class BookWorkflow:
         return self.repo_root / "archives" / "authors"
 
     def known_author_ids(self) -> set[str]:
-        """Discover author IDs established by at least one valid work metadata."""
+        """Discover author IDs established by a work metadata or the display registry."""
         authors: set[str] = set()
-        if not self.authors_root.is_dir():
-            return authors
-        for metadata_path in self.authors_root.glob("*/*/metadata.json"):
-            try:
-                data = json.loads(metadata_path.read_text(encoding="utf-8"))
-                author_id = data.get("author", {}).get("id")
-            except (OSError, json.JSONDecodeError, AttributeError):
+        if self.authors_root.is_dir():
+            for metadata_path in self.authors_root.glob("*/*/metadata.json"):
+                try:
+                    data = json.loads(metadata_path.read_text(encoding="utf-8"))
+                    author_id = data.get("author", {}).get("id")
+                except (OSError, json.JSONDecodeError, AttributeError):
+                    continue
+                if (
+                    isinstance(author_id, str)
+                    and _SAFE_ID.fullmatch(author_id)
+                    and author_id == metadata_path.parents[1].name
+                ):
+                    authors.add(author_id)
+        # The display registry lets a brand-new author be onboarded before any of
+        # their works exist. It lived in build_site.py until that module was split
+        # by responsibility; read both so either layout resolves.
+        registries = (
+            self.repo_root / "pipeline" / "sitegen" / "config.py",
+            self.repo_root / "pipeline" / "build_site.py",
+        )
+        for registry in registries:
+            if not registry.is_file():
                 continue
-            if (
-                isinstance(author_id, str)
-                and _SAFE_ID.fullmatch(author_id)
-                and author_id == metadata_path.parents[1].name
-            ):
-                authors.add(author_id)
-        registry = self.repo_root / "pipeline" / "build_site.py"
-        if registry.is_file():
             try:
                 tree = ast.parse(registry.read_text(encoding="utf-8"))
-                for statement in tree.body:
-                    if not isinstance(statement, ast.Assign):
-                        continue
-                    if not any(
-                        isinstance(target, ast.Name) and target.id == "AUTHORS"
-                        for target in statement.targets
-                    ) or not isinstance(statement.value, ast.Dict):
-                        continue
-                    for key in statement.value.keys:
-                        if isinstance(key, ast.Constant) and isinstance(key.value, str):
-                            if _SAFE_ID.fullmatch(key.value):
-                                authors.add(key.value)
             except (OSError, SyntaxError, UnicodeError):
-                pass
+                continue
+            for statement in tree.body:
+                if not isinstance(statement, ast.Assign):
+                    continue
+                if not any(
+                    isinstance(target, ast.Name) and target.id == "AUTHORS"
+                    for target in statement.targets
+                ) or not isinstance(statement.value, ast.Dict):
+                    continue
+                for key in statement.value.keys:
+                    if isinstance(key, ast.Constant) and isinstance(key.value, str):
+                        if _SAFE_ID.fullmatch(key.value):
+                            authors.add(key.value)
         return authors
 
     def is_known_author(self, author_id: str) -> bool:
@@ -773,7 +783,8 @@ class BookWorkflow:
             if not self._is_ready(run, node):
                 raise InvalidTransition(f"node is not ready: {node_id}")
             now = utcnow()
-            token = secrets.token_urlsafe(24)
+            # Never start with '-': a CLI would read `--token -abc` as an option.
+            token = "t" + secrets.token_urlsafe(24)
             node.status = NodeStatus.claimed
             node.attempts += 1
             node.claimed_by = worker_id
@@ -897,6 +908,14 @@ class BookWorkflow:
                 and result.section_id != node.task.inputs.get("section_id")
             ):
                 raise InvalidTransition("result section_id does not match assignment")
+            # Layout rules are checked only when a result is recorded, so results
+            # already in finished runs stay valid when QA re-reads them.
+            from .book_prompts import contract_problems
+            problems = contract_problems(result)
+            if problems:
+                raise InvalidTransition(
+                    "result breaks the task contract: " + "; ".join(problems)
+                )
             if node.role == TaskRole.verify:
                 expected_issues = set(node.task.inputs.get("issue_ids", []))
                 returned_issues = {issue.issue_id for issue in result.issues}

@@ -1,0 +1,66 @@
+{
+  "id": "banako_gana",
+  "title": "वनको गाना",
+  "title_roman": "Banako Gana",
+  "subtitle": null,
+  "author": {
+    "id": "devkota",
+    "name": "लक्ष्मीप्रसाद देवकोटा",
+    "name_roman": "Laxmi Prasad Devkota"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "दोस्रो (भृकुटी एकेडेमिक पब्लिकेशन्स्‌बाट पहिलो); २०५५",
+  "publisher": "भृकुटी एकेडेमिक पब्लिकेशन्स्",
+  "description": "From the collection जन्मोत्सव मुटुका थोपा. Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/janmotsav-mutuka-thopa/vanako-gana/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "padakulak"
+    ],
+    "text_sha256": "acdb342ed9cbdf5c71d334a070ac99d22064c0d97b56277917694c800c7b84c3",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "be6c613a29f2b275ca50aa546ed9a265681b08fda2fc775b45083bcc794dec01",
+        "locator": "वनको गाना · सुरक्षित HTML पाठ",
+        "note": "१६ मात्राको पाउ प्रायः ८ + ८ गरी दुई हरफमा छापिएको छ। केही पाउमा एक–दुई मात्रा घटबढ छन्।"
+      }
+    ]
+  }
+}

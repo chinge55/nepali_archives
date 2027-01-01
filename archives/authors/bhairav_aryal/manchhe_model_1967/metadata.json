@@ -1,0 +1,49 @@
+{
+  "id": "manchhe_model_1967",
+  "title": "मान्छे मोडेल १९६७",
+  "title_roman": "Manchhe Model 1967",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "भैरव पुरस्कार गुठी",
+  "description": "From the collection गलबन्दी. The essay closes with the printed note of the periodical it came from: ‘रमझमबाट’.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "गलबन्दी, भैरव अर्यालका हास्यव्यङ्ग्य (पृ. १५६–१६१) — भैरव पुरस्कार गुठी (२०६०; दोस्रो संस्करण २०६४); first edition कौवा प्रकाशन, २०२६; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "manchhe_model_1967.pdf",
+    "html": null
+  },
+  "pages": 6,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": "manchhe_model_1967.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}

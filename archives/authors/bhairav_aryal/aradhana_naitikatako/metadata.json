@@ -1,0 +1,66 @@
+{
+  "id": "aradhana_naitikatako",
+  "title": "आराधना-नैतिकताको",
+  "title_roman": "Aradhananaitikatako",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita",
+    "poem"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": null,
+  "description": "Re-typed web copy published by फित्कौली (fitkauli.com); the page names its source as: कविता महाेत्सव पच्चीस वर्ष (२०४६). Dated c. २०२२. Not checked against print; only evident typing and font-conversion errors are corrected.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "फित्कौली (fitkauli.com)",
+    "url": "https://www.fitkauli.com/bhairav-smiles/151447/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "1c3717b83013745b2b30d94b5b739d7f4c3f55487425df303e337f5a21e45a54",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "e1672e4bdaf128abe71b7f22dd33290ff6efa11326ff4dfeb0028d3f613e008e",
+        "locator": "आराधना-नैतिकताको · सुरक्षित HTML पाठ",
+        "note": "हरेक हरफ पाँच–पाँच अक्षरका चार टुक्रामा चल्छ, जम्मा बीस, बीचमा ठूलो बिसाउनी: ढुङ्गा मुढामा / जडता घोटी / बुटा गुफामा / पशुता पोखी। लेखाइमा २० देखि २६ अक्षर देखिन्छन्; बोल्दा अन्त्यका अ हराउँछन्, तर ‘तिम्रो मेरो परिचय यहीं भो’ जस्ता केही टुक्रा लामा–छोटा नै रहन्छन्।"
+      }
+    ],
+    "review_note": "हरेक हरफ पाँच–पाँच अक्षरका चार टुक्रामा चल्छ, जम्मा बीस, बीचमा ठूलो बिसाउनी: ढुङ्गा मुढामा / जडता घोटी / बुटा गुफामा / पशुता पोखी। लेखाइमा २० देखि २६ अक्षर देखिन्छन्; बोल्दा अन्त्यका अ हराउँछन्, तर ‘तिम्रो मेरो परिचय यहीं भो’ जस्ता केही टुक्रा लामा–छोटा नै रहन्छन्।"
+  }
+}

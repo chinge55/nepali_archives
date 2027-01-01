@@ -111,7 +111,7 @@ def main():
         seg = clean_title(leaves[u]["title"]).replace(" / मुना मदन", "").strip()
         mm_parts.append(f"{seg}\n\n{leaves[u]['text'].strip()}")
     mm_text = "मुना मदन\n\nलक्ष्मीप्रसाद देवकोटा\n\n" + "\n\n\n".join(mm_parts)
-    mm_meta = base_meta("munamadan", "मुना मदन", ["khandakavya", "narrative-poem"],
+    mm_meta = base_meta("munamadan", "मुनामदन", ["khandakavya", "narrative-poem"],
         "Devkota's beloved khandakavya in jhyaure metre, in 18 titled sections; the most famous work in Nepali. Text from Kavita Kosh (born-digital); a scanned PDF edition is also preserved in this directory.",
         "https://kavitakosh.org/kk/मुना_मदन_/_लक्ष्मीप्रसाद_देवकोटा")
     write_work("munamadan", mm_text, mm_meta, keep_existing_source=True)

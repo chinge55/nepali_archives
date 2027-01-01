@@ -17,6 +17,7 @@ class PageHead(HTMLParser):
         self.descriptions = []
         self.canonicals = []
         self.noindex = False
+        self.adults_only = False
         self.chapter_redirect = False
         self.writer_redirect = False
         self.refresh = None
@@ -41,6 +42,8 @@ class PageHead(HTMLParser):
                 self.refresh = content
             if name == "description":
                 self.descriptions.append(content)
+            if name == "archive-reader" and content == "adults-only":
+                self.adults_only = True
             if name == "robots":
                 self.noindex |= bool({"noindex", "none"} & set(content.lower().replace(",", " ").split()))
         if tag == "link" and "canonical" in attrs.get("rel", "").lower().split():
@@ -64,6 +67,8 @@ def read_head(path):
             head.feed(line)
             if head.finished:
                 break
+        else:
+            head.close()    # Python 3.12 may still hold back the last lines of a short page
     return head
 
 

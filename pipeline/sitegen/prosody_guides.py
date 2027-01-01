@@ -22,6 +22,10 @@ def load_guides(root, metres):
         if patterns and (not groups or any(type(n) is not int or n < 1 for n in groups)
                          or any(sum(groups) != len(pattern) for pattern in patterns)):
             raise ValueError(f"Reading groups disagree with metre pattern: {identifier}")
+        # What the name of a metre means is told only where a dictionary says it.
+        meaning = guide.get("meaning")
+        if meaning is not None and (not meaning.get("text", "").strip() or urlsplit(meaning.get("source", "")).scheme != "https"):
+            raise ValueError(f"The meaning of a name needs a source: {identifier}")
         for reference in guide.get("references", []):
             if urlsplit(reference["url"]).scheme != "https" or not reference.get("label"):
                 raise ValueError(f"Invalid guide reference: {identifier}")
@@ -33,6 +37,10 @@ def load_guides(root, metres):
                 or any("".join(groups) != line for groups, line in zip(example["reading"], example["lines"]))):
             raise ValueError(f"Invalid reading example: {identifier}")
     return guides
+
+
+def name_meaning(guide):
+    return guide.get("meaning", {}).get("text", "")
 
 
 def _pattern_html(metre, guide):
@@ -91,12 +99,13 @@ def metre_guide(identifier, metre, guide, catalogue):
     patterns = _pattern_html(metre, guide)
     legend = ('<p class="metre-legend">ल = लघु (१ मात्रा), ग = गुरु (२ मात्रा)। '
               'यहाँ अक्षर भनेको उच्चारणको एकाइ हो।</p>') if metre["kind"] != "free-verse" else ""
-    references = " · ".join(f'<a href="{esc(ref["url"])}">{esc(ref["label"])}</a>' for ref in guide.get("references", []))
+    shown = guide.get("references", []) + ([{"url": guide["meaning"]["source"], "label": "नामको अर्थ · संस्कृत शब्दकोशहरू"}] if "meaning" in guide else [])
+    references = " · ".join(f'<a href="{esc(ref["url"])}">{esc(ref["label"])}</a>' for ref in shown)
     sources = f'<p class="metre-references">थप पढ्न: {references}</p>' if references else ""
     writer = (f'<p class="metre-write"><a class="prosody-write" href="../../kavita-lekhan/?metre={esc(metre["writer"])}">यस छन्दमा कविता लेख्नुहोस् →</a></p>'
               if metre.get("writer") else "")
     return ('<details class="metre-guide" id="chhanda-parichaya">'
             '<summary>यस छन्दबारे र पढ्ने तरिका</summary><div class="metre-guide-body">'
-            f'<p>{esc(guide["description"])}</p><p><b>बनोट:</b> {esc(guide["structure"])}</p>'
+            f'<p><b>बनोट:</b> {esc(guide["structure"])}</p>'
             f'{patterns}{legend}<h3>कसरी पढ्ने?</h3><ul>{reading}</ul>'
             f'{_example_html(identifier, guide, catalogue)}{sources}{writer}</div></details>')

@@ -1,0 +1,90 @@
+{
+ "ground": "#082a33",
+ "title": {
+  "box": [28, 20, 300],
+  "size": 55,
+  "align": "left",
+  "color": "#f7f5ea"
+ },
+ "author": {
+  "box": [232, 652, 245],
+  "size": 27,
+  "align": "right",
+  "color": "#082a33"
+ },
+ "about": "शीर्षक कवितामा कवि छाँगालाई फिँजको घोडा चढ्ने सवार र गीत गाउने उस्ताद भन्छन्, अनि त्यसको भाका सिकेर देश ढाक्ने गरी दियाला बाल्ने इच्छा गर्छन्। अरू कवितामा बादल सवालको जवाफ दिन्छ, रूख आफ्नो कथा सुनाउँछ; झार, गुलाफ, चरा र पहाडका कविता पनि छन्।",
+ "about_en": "In the title poem the poet calls the waterfall a rider on a horse of foam and a singing water-master, and wishes to learn its tune so that he can light torches across the whole country. In the other poems a cloud answers questions and a tree tells its own story; there are also poems on a weed, a rose, birds and mountains.",
+ "line": "यस्ता भाका / आधि घण्टा सिकूँ म, / बाली द्यूँला / देश ढाकी दियाला ॥",
+ "from": "devkota/chhagasag_kura",
+ "evidence": [
+  {
+   "shown": "The waterfall as a rider on a horse of foam",
+   "quote": "घोडा चढ्छस् / फींजको ए सवार !",
+   "from": "devkota/chhagasag_kura"
+  },
+  {
+   "shown": "The rider's hair, which is the water falling from the top edge",
+   "quote": "आकाशैको / धार झैं जन्मिएर, / यस्तो ऊँचा / टाकुरामा खसेर ।",
+   "from": "devkota/chhagasag_kura"
+  },
+  {
+   "shown": "The rider singing, with his arm flung out like a master singer",
+   "quote": "मीठा-मीठा / सोरमा गान गर्दै / गा ! गा ! जंगी / पानि-वस्ताद छाँगा,",
+   "from": "devkota/chhagasag_kura"
+  },
+  {
+   "shown": "The rider drawn as a hero of the hills",
+   "quote": "आकाशैको / वीर जस्तो पहाडी,",
+   "from": "devkota/chhagasag_kura"
+  },
+  {
+   "shown": "The horse springing out of the fall",
+   "quote": "बुर्लक्-बुर्लुक् / उफ्रिनामा मजा छ",
+   "from": "devkota/chhagasag_kura"
+  },
+  {
+   "shown": "The strands and splashes of white water",
+   "quote": "पानीका छन् / झर्भरे धेर हाँगा ।",
+   "from": "devkota/chhagasag_kura"
+  },
+  {
+   "shown": "The man who wants to learn the tune of the waterfall, and the burning torch in his hand",
+   "quote": "यस्ता भाका / आधि घण्टा सिकूँ म, / बाली द्यूँला / देश ढाकी दियाला ॥",
+   "from": "devkota/chhagasag_kura"
+  },
+  {
+   "shown": "The small lights on the hills: the country covered with torches",
+   "quote": "बाली द्यूँला / देश ढाकी दियाला ॥",
+   "from": "devkota/chhagasag_kura"
+  },
+  {
+   "shown": "Night, and water as pale as moonlight",
+   "quote": "झर्दछ झर्ना / ओढी जूनको / अमृत उपर्ना ।",
+   "from": "devkota/jharna_jhareko"
+  },
+  {
+   "shown": "The hills in the dark",
+   "quote": "रुन्छ रे पर्वत / धरधर राती ।",
+   "from": "devkota/jharna_jhareko"
+  },
+  {
+   "shown": "The weed swaying at the man's side",
+   "quote": "चलमल छ हवामा / चल्मले एक झार,",
+   "from": "devkota/euta_jhar"
+  },
+  {
+   "shown": "The drops of dew on the weed",
+   "quote": "झलमल त्यसमाथी / शीतको चल्छ दाना,",
+   "from": "devkota/euta_jhar"
+  }
+ ],
+ "choices": [
+  "The rider's face, his moustache and his open hand are invented. The poem only compares the waterfall to a hill hero and to Bhima. He is no god and nobody's portrait.",
+  "The poem also gives the waterfall a flashing sword. It is left out, so that the picture stays a conversation and the rider is not taken for Kalki.",
+  "The man is seen from behind because the poem's \"I\" has no face in the text. His plain shirt and short hair are invented.",
+  "The torch is a bundle of burning pine splinters, which is one meaning of दियालो. In his poem प्रमिथस the same author describes a दियालो split from a resinous tree.",
+  "In the poem the torches are a wish for later, after the tune has been learnt. The cover shows them already burning.",
+  "The title poem does not say that it is night, and it calls the waterfall dawn-coloured. The night comes from another poem of the book, झर्ना झरेको.",
+  "The horse bending its head to the man, the white drop inside the flame and the hills behind him are invented."
+ ]
+}

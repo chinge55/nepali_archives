@@ -1,0 +1,65 @@
+{
+  "id": "sajhasag",
+  "title": "साँझसँग",
+  "title_roman": "Sajhasag",
+  "subtitle": null,
+  "author": {
+    "id": "devkota",
+    "name": "लक्ष्मीप्रसाद देवकोटा",
+    "name_roman": "Laxmi Prasad Devkota"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "पहिलो; २०२४",
+  "publisher": "साझा प्रकाशन",
+  "description": "From the collection गाइने गीत. Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages. Blanks printed as “… … …” mark words the original copyist could not read in the manuscript (publisher’s printing note); they are retained, not filled.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/gaine-git/sajhasaga/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "ed42bf9c236cc6aee720d2460be1379d2749fa34e954515863a9b8e46d1b2fe9",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "4f5a368e780d5d55ed7307bd643217ddfa621ddd3d277ab4e1b182746bc9ecbb",
+        "locator": "साँझसँग · सुरक्षित HTML पाठ",
+        "note": "८ र ६ अक्षरका पाउ सवाईकै तालमा छन् (यत्तिकै हो / काम हाम्रो // गान झल्का / दिनु), तर क्रम उल्टिन्छ: पहिलो दुई खण्ड ८, ६, ६, ८ का छन् र पछिल्ला दुई अर्कै क्रमका। त्यसैले ८+६ को जोडी आधा कवितामा मात्र बन्छ।"
+      }
+    ],
+    "review_note": "८ र ६ अक्षरका पाउ सवाईकै तालमा छन् (यत्तिकै हो / काम हाम्रो // गान झल्का / दिनु), तर क्रम उल्टिन्छ: पहिलो दुई खण्ड ८, ६, ६, ८ का छन् र पछिल्ला दुई अर्कै क्रमका। त्यसैले ८+६ को जोडी आधा कवितामा मात्र बन्छ।"
+  }
+}

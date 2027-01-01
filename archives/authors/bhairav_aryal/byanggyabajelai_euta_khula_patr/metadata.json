@@ -1,0 +1,49 @@
+{
+  "id": "byanggyabajelai_euta_khula_patr",
+  "title": "व्यङ्ग्यबाजेलाई एउटा खुला पत्र",
+  "title_roman": "Byanggyabajelai Euta Khula Patr",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": 2028,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "भैरव पुरस्कार गुठी",
+  "description": "From the collection दस औतार. The essay closes with the printed note of where it first appeared: (‘भानु’ भानुविशेषाङ्क, वर्ष ८, किरण १८, २०२८ बाट).",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "दस औतार, भैरव अर्यालका हास्यव्यङ्ग्य (पृ. २५७–२६२) — भैरव पुरस्कार गुठी (२०६०; दोस्रो संस्करण २०६४); first edition कौवा प्रकाशन, २०३३; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "byanggyabajelai_euta_khula_patr.pdf",
+    "html": null
+  },
+  "pages": 6,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": "byanggyabajelai_euta_khula_patr.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}

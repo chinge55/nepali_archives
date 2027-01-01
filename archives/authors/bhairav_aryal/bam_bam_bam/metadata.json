@@ -1,0 +1,94 @@
+{
+  "id": "bam_bam_bam",
+  "title": "बम ! बस !! बम !!!",
+  "title_roman": "Bam Bas Bam",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita",
+    "poem"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "कौवा प्रकाशन",
+  "description": "From the collection भैरव भन्छन्. Recited by Aryal in a recorded conversation (माघ २५, २०३२); he says it was printed in गोरखापत्र (व्यंग्य-विनोद). The title prints ‘बस’ as its middle word; kept as printed. Three small-type spoken cues within the recitation are omitted. In this copy the first line is overwritten by hand and two later spots are damaged (see the gap records). Print damaged in the source is marked […] / [?] in the text; see text.gaps.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "भैरव भन्छन् (१), सं. होम सुवेदी (पृ. ९३–९५) — कौवा प्रकाशन, वि.सं. २०३४; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "bam_bam_bam.pdf",
+    "html": null
+  },
+  "pages": 3,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null,
+    "gaps": [
+      {
+        "status": "open",
+        "checked_in": "भैरव भन्छन्.pdf (sha256 179b8111…, OLE Nepal digitized copy), 300 dpi render, 3–4× crops; coordinator and independent verifier",
+        "checked_on": "2026-12-19",
+        "id": "gap-1",
+        "marker": "[…]",
+        "context": "[…]\nमहादेवजीले",
+        "page": 1,
+        "folio": "९३",
+        "cause": "other",
+        "extent": "The whole first printed line is covered by later handwriting; no printed letters are visible beneath it.",
+        "conjecture": "The handwriting reads ‘बम बम भोला भन्दै पहिले’; not confirmed by the print."
+      },
+      {
+        "status": "open",
+        "checked_in": "भैरव भन्छन्.pdf (sha256 179b8111…, OLE Nepal digitized copy), 300 dpi render, 3–4× crops; coordinator and independent verifier",
+        "checked_on": "2026-12-19",
+        "id": "gap-3",
+        "marker": "[?]",
+        "context": "भोला [?]सको अर्थ",
+        "page": 1,
+        "folio": "९३",
+        "cause": "broken-type",
+        "extent": "Only a hook-shaped fragment of the first akshara survives.",
+        "conjecture": "Probably यसको; not confirmed by the ink."
+      }
+    ]
+  },
+  "formats": {
+    "pdf": "bam_bam_bam.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-19",
+  "updated": "2026-12-19",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "5ed4519a32d26fc74fb00e97ee621aaeee4ceed14b338d9f050df63f0249acb4",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "bam_bam_bam.pdf",
+        "sha256": "74eb12442f36c4793a19cbb28ccb4d4ce2d3fadbd34d063c93beec00ed0f1ee0",
+        "locator": "बम ! बस !! बम !!! · छापिएको पाठ",
+        "note": "पादाकुलक नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+      }
+    ],
+    "review_note": "पादाकुलक नजिकको चाल सुनिन्छ, तर पूरै कवितामा नाप स्थिर रहँदैन।"
+  }
+}

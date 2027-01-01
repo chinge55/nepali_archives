@@ -1,6 +1,6 @@
 {
   "id": "munamadan",
-  "title": "मुना मदन",
+  "title": "मुनामदन",
   "title_roman": "Muna Madan",
   "subtitle": null,
   "author": {
@@ -87,14 +87,14 @@
   },
   "added": "2026-06-05",
   "updated": "2026-09-08",
-  "summary": "ल्हासा गएका मदन र उनलाई पर्खिरहेकी मुनाको कथामा प्रेम, विछोड र मानवीय करुणा बुनेको खण्डकाव्य।",
+  "summary": "ल्हासा गएका मदन र उनलाई पर्खिरहेकी मुनाको कथामा प्रेम, बिछोड र मानवीय करुणा बुनेको खण्डकाव्य।",
   "prosody": {
     "status": "reviewed",
     "kind": "single",
     "metres": [
       "jhyaure"
     ],
-    "text_sha256": "8e04063fcb82229d42a674ae0a743455beab321e73264c9a27283c23dbe8d310",
+    "text_sha256": "aa2c1e8597b511b1d057b78c088607f2c087f8ed33590bd885982e62a04de718",
     "reviewed": "2026-10-30",
     "evidence": [
       {

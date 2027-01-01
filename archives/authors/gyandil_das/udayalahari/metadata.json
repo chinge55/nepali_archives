@@ -1,0 +1,65 @@
+{
+  "id": "udayalahari",
+  "title": "उदयलहरी",
+  "title_roman": "Udayalahari",
+  "subtitle": null,
+  "author": {
+    "id": "gyandil_das",
+    "name": "ज्ञानदिल दास",
+    "name_roman": "Gyandil Das"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "2007 AD",
+  "publisher": "Sahitya Akademi (Sant Jnandildas by Kitab Singh Rai)",
+  "description": "A devotional poem in 109 numbered stanzas of four lines, dated वैशाख of the year thirty-four (वि.सं. १९३४) in stanza १०८. The poet teaches the inner search for God, compassion and the guru's word, and rebukes greed, animal sacrifice, the trade in astrology and the pride of the learned. Taken from the Sahitya Ras web copy of the edition of 2007 (Sant Jnandildas, Kitab Singh Rai); not checked against printed pages.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1883; long in the public domain (Nepal's Copyright Act 2059: life + 50 years)."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/udayalahari/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "a34f2067940af46969c01115800584640a24a3e2f4c9e0269497fd8c4aafd7e4",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "864fd719ce298442e582e831c10f51724ff1d716649b3c1c92d09495b2d156bb",
+        "locator": "उदयलहरी · सुरक्षित HTML पाठ",
+        "note": "बाह्र अक्षरको वरिपरिको भजनको हरफ बीचमा बिसाएर दुई टुक्रामा गाइन्छ, अघि छ र पछि पाँच–छ: साधुको सेवाले / चाँदै तरौला। अघिल्लो टुक्रा कतै आठ–नौ अक्षरसम्म तन्किन्छ (धन्ये भावीले लेषिदियो / पूर्व कमाई), त्यसैले लेखाइमा ११ देखि १५ अक्षर भेटिन्छन्।"
+      }
+    ],
+    "review_note": "बाह्र अक्षरको वरिपरिको भजनको हरफ बीचमा बिसाएर दुई टुक्रामा गाइन्छ, अघि छ र पछि पाँच–छ: साधुको सेवाले / चाँदै तरौला। अघिल्लो टुक्रा कतै आठ–नौ अक्षरसम्म तन्किन्छ (धन्ये भावीले लेषिदियो / पूर्व कमाई), त्यसैले लेखाइमा ११ देखि १५ अक्षर भेटिन्छन्।"
+  }
+}

@@ -14,12 +14,25 @@ from .book_workflow import (
 )
 
 
+DEFAULT_BRANCHES = frozenset({"main", "master"})
+
+
+def current_branch(repo_root: Path) -> str:
+    """The checked-out branch name; an empty string when HEAD is detached."""
+    return subprocess.run(
+        ["git", "branch", "--show-current"], cwd=repo_root, text=True,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True,
+    ).stdout.strip()
+
+
 def complete_stage(
     workflow: BookWorkflow,
     run_id: str,
     claim_token: str,
     retained_book_scan: str,
     commit_message: str,
+    *,
+    allow_default_branch: bool = False,
 ) -> StageManifest:
     run = workflow.load_run(run_id)
     stage_root = workflow.run_dir(run_id) / "stage"
@@ -54,6 +67,14 @@ def complete_stage(
             )
     if not entries:
         raise WorkflowError("staged author tree contains no source files")
+    branch = current_branch(workflow.repo_root)
+    if not branch:
+        raise WorkflowError("HEAD is detached; check out the branch this book is meant for")
+    if branch in DEFAULT_BRANCHES and not allow_default_branch:
+        raise WorkflowError(
+            f"refusing to stage on the default branch '{branch}': check out the "
+            "release branch this book belongs on, or pass --allow-default-branch"
+        )
     head = subprocess.run(
         ["git", "rev-parse", "HEAD"],
         cwd=workflow.repo_root,
@@ -70,6 +91,7 @@ def complete_stage(
         retained_book_scan=retained_book_scan,
         validation_commands=[["python3", "pipeline/validate.py"]],
         commit_message=commit_message,
+        target_branch=branch,
     )
     path = workflow.write_artifact(
         run_id, "artifacts/staging-manifest.json", manifest

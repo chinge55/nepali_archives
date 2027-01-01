@@ -1,0 +1,65 @@
+{
+  "id": "nisha_age",
+  "title": "निशा आगे…",
+  "title_roman": "Nisha Age",
+  "subtitle": null,
+  "author": {
+    "id": "devkota",
+    "name": "लक्ष्मीप्रसाद देवकोटा",
+    "name_roman": "Laxmi Prasad Devkota"
+  },
+  "language": "hi",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "पहिलो; २०६१",
+  "publisher": "साप-नेपाल",
+  "description": "From the collection स्वर्गको टुकडा. The editor of the 2061 BS edition modernised the spelling and replaced some Hindi words. The poem is in Hindi. Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/swargako-tukada/nisha-age/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "ca3072fe6501ab51eed73f294236fef1409ef14713738005ffd9748ee0b023f8",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "extracted/index.html",
+        "sha256": "34e292be85da597d543f64238edcd2e252d41228b1d71fa12892d5d512d7b907",
+        "locator": "निशा आगे… · सुरक्षित HTML पाठ",
+        "note": "लामा हरफ धेरैजसो सोह्र मात्राका छन्: बादल / टुकडे / झूल र / हे हैं। तर तिनका जोडी हरफ कतै ११–१२ र कतै १४ मात्रामा टुङ्गिन्छन् र सुरुका हरफ १३–१४ मै सकिन्छन्, त्यसैले एउटै छन्द तोक्न सकिएन। यो हिन्दीमा लेखिएको गीत हो।"
+      }
+    ],
+    "review_note": "लामा हरफ धेरैजसो सोह्र मात्राका छन्: बादल / टुकडे / झूल र / हे हैं। तर तिनका जोडी हरफ कतै ११–१२ र कतै १४ मात्रामा टुङ्गिन्छन् र सुरुका हरफ १३–१४ मै सकिन्छन्, त्यसैले एउटै छन्द तोक्न सकिएन। यो हिन्दीमा लेखिएको गीत हो।"
+  }
+}

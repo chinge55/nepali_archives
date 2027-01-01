@@ -1,0 +1,66 @@
+{
+  "id": "dhan",
+  "title": "धान",
+  "title_roman": "Dhan",
+  "subtitle": null,
+  "author": {
+    "id": "devkota",
+    "name": "लक्ष्मीप्रसाद देवकोटा",
+    "name_roman": "Laxmi Prasad Devkota"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "पहिलो; २०२४",
+  "publisher": "साझा प्रकाशन",
+  "description": "From the collection गाइने गीत. Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/gaine-git/dhana/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "sawai"
+    ],
+    "text_sha256": "1a9ccab6b34203a7eb6251f3548a4f3976b6b1c1678a8c0cb9614624cdf56be6",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "1062eceff4022b7f316cbd1c65f65e379dfea892a49159d2ffc6d65a02dd9f45",
+        "locator": "धान · सुरक्षित HTML पाठ",
+        "note": "चार–चार अक्षरको तालमा ८ + ६ अक्षरको सवाई चाल चल्छ; छापामा कतै यी दुई खण्ड छुट्टै हरफमा छन्। केही हरफमा एक–दुई अक्षर घटबढ छन्।"
+      }
+    ]
+  }
+}

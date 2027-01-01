@@ -1,10 +1,26 @@
+import json
 import shutil
 import tempfile
 import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-from pipeline.build_formats import build_epub, text_to_html_body
+from pipeline.build_formats import build_epub, process_work, text_to_html_body
+
+
+class NoticeTests(unittest.TestCase):
+    def test_a_notice_opens_the_download_edition_before_the_text(self):
+        with tempfile.TemporaryDirectory() as folder:
+            work = Path(folder)
+            (work / "text.txt").write_text("पहिलो अनुच्छेद", encoding="utf-8")
+            for notice in ("केही दृश्य असहज छन्।", None):
+                meta = {"title": "क", "author": {"name": "ख"}, **({"notice": notice} if notice else {})}
+                (work / "metadata.json").write_text(json.dumps(meta), encoding="utf-8")
+                process_work(work)
+                page = (work / "reader.html").read_text(encoding="utf-8")
+                self.assertEqual('class="notice"' in page, bool(notice))
+                if notice:
+                    self.assertLess(page.index(notice), page.index("पहिलो अनुच्छेद"))
 
 
 class TextToHtmlBodyTests(unittest.TestCase):

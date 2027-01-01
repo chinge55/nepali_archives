@@ -10,10 +10,9 @@ from pathlib import Path
 from devanagari_slug import slugify
 from prosody import FREE_VERSE, load_metres, published_metres, published_prosody, validate_prosody
 
-from .config import AUTHORS, AUTHOR_GROUPS, AUTHOR_SECTIONS, GENRE, GENRE_ORDER
+from .adults import offers_files
+from .config import AUTHORS, AUTHOR_GROUPS, AUTHOR_SECTIONS, GENRE_ORDER
 from .context import BuildContext
-from .introductions import GENRE_INTROS, work_intro
-from .text import devnum, esc
 
 
 WorkRecord = tuple[dict, dict, str]
@@ -45,56 +44,22 @@ class Catalogue:
         author = sample_meta["author"]
         return (author["name"], author.get("name_roman") or "", "")
 
+    @staticmethod
+    def author_group(author):
+        group = AUTHOR_GROUPS.get(author, "other")
+        return group if group in AUTHOR_SECTIONS else "other"
+
+    def author_rank(self, author):
+        """The writers of the heritage come before everybody else in every list, however many works each has."""
+        return list(AUTHOR_SECTIONS).index(self.author_group(author))
+
     def author_sections(self):
         """Partition authors once, retaining unclassified authors without guessing."""
         groups = {key: [] for key in AUTHOR_SECTIONS}
         for author in self.author_order:
-            group = AUTHOR_GROUPS.get(author, "other")
-            groups[group if group in groups else "other"].append(author)
+            groups[self.author_group(author)].append(author)
         return [(key, *AUTHOR_SECTIONS[key], authors)
                 for key, authors in groups.items() if authors]
-
-    def work_list_item(
-        self, work: dict, meta: dict, href: str, *, chip: bool = False, extra_html: str = ""
-    ) -> str:
-        extra = self.extras[work["path"]]
-        genre = meta["genre"][0] if meta["genre"] else ""
-        reading_time = (
-            "छोटो"
-            if extra["min"] == 0
-            else f"~{devnum(extra['min'])} मिनेट"
-        )
-        metadata = (
-            (
-                f'<span class="chip g-{genre}">'
-                f'{esc(GENRE.get(genre, (genre, ""))[0])}</span>'
-                if chip and genre
-                else ""
-            )
-            + f'<span class="rt">{reading_time}</span>'
-            + (
-                '<span class="scan" title="PDF उपलब्ध">PDF</span>'
-                if extra["pdf"]
-                else ""
-            )
-        )
-        return (
-            f'<li><a class="row-link" href="{href}">'
-            f'<span class="wmeta">{metadata}</span>{esc(meta["title"])}'
-            f'<span class="r">{esc(meta.get("title_roman") or "")}</span>'
-            f'<span class="work-intro">{esc(work_intro(meta, work.get("collection") or []))}</span></a>{extra_html}</li>'
-        )
-
-    def genre_cards(self, base: str) -> str:
-        cards = "".join(
-            f'<a class="card g-{genre}" href="{base}genres/{genre}/">'
-            f'<b>{esc(GENRE.get(genre, (genre, ""))[0])}</b>'
-            f'<span class="en">{esc(GENRE.get(genre, (genre, ""))[1])}</span>'
-            f'<span class="card-intro">{esc(GENRE_INTROS.get(genre, ""))}</span>'
-            f'<span class="n">{devnum(len(self.by_genre[genre]))} कृति</span></a>'
-            for genre in self.genres_present
-        )
-        return f'<div class="shelf genre-shelf">{cards}</div>'
 
 
 def collection_routes(names):
@@ -143,7 +108,7 @@ def load_catalogue(context: BuildContext) -> Catalogue:
         records.append((work, meta, text))
         extras[work["path"]] = {
             "min": round(len(text.split()) / 200),
-            "pdf": bool(meta.get("formats", {}).get("pdf")),
+            "pdf": bool(meta.get("formats", {}).get("pdf")) and offers_files(meta),
             "prosody": published_prosody(meta, text),
         }
 

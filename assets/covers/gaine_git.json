@@ -1,0 +1,62 @@
+{
+ "ground": "#cf5c37",
+ "title": {
+  "box": [32, 14, 300],
+  "size": 62,
+  "align": "left",
+  "color": "#fbedcb"
+ },
+ "author": {
+  "box": [105, 660, 310],
+  "size": 28,
+  "align": "center",
+  "color": "#fbedcb"
+ },
+ "about": "‘सागरभरि छाती चिरी’ मा पहाडबाट आएको गाइने तीन तारे सारङ्गी लिएर आँगन आँगन डुल्छ; अघि, आज र पछिका कुरा गाउँछ र मुठीभरि चामल माग्छ। अरू रचनामा खोला, चरा, शीतका थोपा, बिहान, शिशु र ईश्वर छन्; कतै गाऊँ गाऊँ लाग्छ, कतै रुँ रुँ।",
+ "about_en": "In ‘सागरभरि छाती चिरी’ a gaine (a travelling singer of the Gandharva community) comes down from the hills with a three-stringed sarangi, goes from yard to yard singing of what was, what is and what will be, and asks for a handful of rice. The other pieces hold a stream, birds, drops of dew, daybreak, a small child and God; in some the poet longs to sing, in others to weep.",
+ "line": "सागरभरि छाती चिरी पहाडबाट आएँ",
+ "from": "devkota/sagarabhari_chhati_chiri",
+ "evidence": [
+  {
+   "shown": "A singer of the hill roads, eyes closed, plays the sarangi he holds upright before his chest; it has the three strings the song gives it",
+   "quote": "तीन तारे सारङ्गी लिई क्षण भर गीत गाएँ",
+   "from": "devkota/sagarabhari_chhati_chiri"
+  },
+  {
+   "shown": "His shirt stands open and a sea breaks out of his chest; the green hills he has come down from are behind him",
+   "quote": "सागरभरि छाती चिरी पहाडबाट आएँ",
+   "from": "devkota/sagarabhari_chhati_chiri"
+  },
+  {
+   "shown": "The waves, one of them larger than the rest, that rise around the sarangi and the bow",
+   "quote": "लहरसँग मितेरी लाई मैले छन्द पाएँ",
+   "from": "devkota/sagarabhari_chhati_chiri"
+  },
+  {
+   "shown": "A small coloured bird sings with him from the head of the sarangi; in the song the singer calls himself this bird",
+   "quote": "आँगन आँगन डुलीडुली सानो रङ्गी चरी",
+   "from": "devkota/sagarabhari_chhati_chiri"
+  },
+  {
+   "shown": "Two houses with a road between the hills: the yards he goes to, one after another",
+   "quote": "आँगन आँगन डुलीडुली सानो रङ्गी चरी",
+   "from": "devkota/sagarabhari_chhati_chiri"
+  },
+  {
+   "shown": "Cream drops in the water, shaped like grains of rice: the song likens the rice he is given to pearls and to tears",
+   "quote": "मोति जस्तो चामल मुठी माग्न भरी भरी / शिशु बैँसै बृद्ध भन्छन् मेरो सरल गाना / मुठ्ठी मुठ्ठी भरी प्यारा आँशु जस्तै दाना",
+   "from": "devkota/sagarabhari_chhati_chiri"
+  },
+  {
+   "shown": "The dark, empty hollow of the sarangi, turned to the reader",
+   "quote": "सधैं भोको सारङ्गीमा / रूं रूँ दिने हाली ॥",
+   "from": "devkota/maile_bhanen_1"
+  },
+  {
+   "shown": "His mouth is wide open: a wish to sing that the poet himself cannot explain",
+   "quote": "किन मलाई गाऊँ गाऊँ लाग्यो ?",
+   "from": "devkota/gau_gau_lagyo"
+  }
+ ],
+ "choices": "The singer is an imagined man, not a portrait; his face, moustache, age and white cotton shirt are not described in the book. The sea is drawn as if it were really in his chest. The body of the sarangi follows instruments made in Nepal: one piece of wood, an open upper hollow, a narrow waist, skin over the lower part with a small slanted bridge on it, a simple bow. Such a sarangi usually has four strings; three are drawn, with three pegs, because the song says three. The kind of bird, the thatched houses, the road and the colours are also imagined."
+}

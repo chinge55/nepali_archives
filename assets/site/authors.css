@@ -1,0 +1,54 @@
+/* The authors page. Inlined into that page, so it needs no request of its own. */
+.page-authors { --page-width: 60rem; }
+.author-drawing { display: block; aspect-ratio: 5 / 6; }
+.author-drawing img { display: block; width: 100%; height: 100%; }
+/* On a fresh visit the drawings keep their place and wait until the letters have come,
+   and only the entries near the screen are laid out. */
+.quick .author-drawing { content-visibility: hidden; }
+.quick .author { content-visibility: auto; contain-intrinsic-size: auto 24rem; }
+
+/* Everyone whose face we know in one picture: shoulder to shoulder on one line. Places and sizes come with the page. */
+.gathering { margin-top: 1.6rem; border-bottom: 1px solid var(--fg); }
+.gathering ul { position: relative; list-style: none; margin: 0; padding: 0; }
+.quick .gathering ul { content-visibility: hidden; }
+.gathering li { position: absolute; inset-block: 0; }
+.gathering a { display: block; height: 100%; margin: 0; padding: 0; }
+.gathering picture { position: absolute; bottom: 0; pointer-events: none; transform-origin: bottom; transition: transform .15s ease; }
+.gathering img { display: block; width: 100%; height: auto; }
+.gathering a:is(:hover, :focus-visible) picture { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) { .gathering picture { transition: none; } }
+
+.author-section > header { margin: 4rem 0 0; }
+.archive-page .author-section h2 { margin: 0; }
+.author-section > header p { margin: 0; color: var(--mut); font-size: .9rem; }
+
+/* One author: the portrait stands on the rule, the words beside it, the works at the end. */
+.author { display: grid; grid-template: auto 1fr / 220px minmax(0, 1fr) 13rem; column-gap: 2.4rem; padding-top: 2.6rem; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+.author > .author-drawing { grid-row: 1 / 3; align-self: end; }
+.author > .author-drawing { width: 220px; }
+.author > header { grid-column: 2; }
+.author h3 { margin: 0; font-size: 1.7rem; line-height: 1.5; font-weight: 700; text-wrap: balance; }
+.author h3 a { text-decoration: none; }
+.author h3 a:hover { text-decoration: underline; }
+.author > header p { margin: 0; font-size: .85rem; color: var(--mut); }
+.author-note { grid-column: 2; margin: .7rem 0 1.8rem; font-size: 1rem; line-height: 1.85; text-wrap: pretty; }
+.author-works { grid-column: 3; grid-row: 2; list-style: none; margin: .7rem 0 1.8rem; padding: 0; font-size: .92rem; line-height: 1.6; }
+.author-works a { display: block; padding: .35rem 0; }
+.drawing-note { margin-top: 2.4rem; max-width: 65ch; font-size: .85rem; color: var(--mut); text-wrap: pretty; }
+
+@media (max-width: 900px) {
+  .author { grid-template: auto auto 1fr / 180px minmax(0, 1fr); column-gap: 1.6rem; }
+  .author > .author-drawing { width: 180px; }
+  .author > .author-drawing { grid-row: 1 / 4; }
+  .author-note { margin-bottom: .4rem; }
+  .author-works { grid-column: 2; grid-row: 3; margin: 0 0 1.4rem; display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+}
+@media (max-width: 600px) {
+  .quick .author { contain-intrinsic-size: auto 38rem; }
+  .author { grid-template: auto / 124px minmax(0, 1fr); column-gap: 1.1rem; }
+  .author > .author-drawing { width: 124px; grid-row: 1; }
+  .author > header { align-self: end; padding-bottom: .8rem; }
+  .author h3 { font-size: 1.35rem; }
+  .author > .author-note, .author > .author-works { grid-column: 1 / -1; grid-row: auto; }
+  .author > .author-drawing + header + .author-note { border-top: 1px solid var(--line); margin-top: 0; padding-top: .8rem; }
+}

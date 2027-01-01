@@ -1,0 +1,49 @@
+{
+  "id": "mapai",
+  "title": "मपाईं",
+  "title_roman": "Mapain",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "भैरव पुरस्कार गुठी",
+  "description": "From the collection जय भुँडी. The essay closes with the printed tag ‘सिंहनाद’, probably the periodical where it first appeared.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "जय भुँडी, भैरव अर्यालका हास्यव्यङ्ग्य (पृ. ६५–६९) — भैरव पुरस्कार गुठी (२०६०; दोस्रो संस्करण २०६४); first edition रत्न पुस्तक भण्डार, २०२२; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "mapai.pdf",
+    "html": null
+  },
+  "pages": 5,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": "mapai.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}

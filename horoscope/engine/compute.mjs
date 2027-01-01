@@ -3,11 +3,12 @@
 //
 // horoscope/content/panchanga-*.json is committed, reviewed source and stays
 // authoritative for the dates it holds. This script computes every later date
-// up to a horizon and writes it to horoscope/content/computed/, which is
+// up to a horizon, always to the end of a Bikram Sambat year because /patro/
+// shows the whole year and its buttons turn on into the next, and writes it to horoscope/content/computed/, which is
 // git-ignored build output that the site renderer reads alongside the
 // committed files. The calendar therefore never runs out.
 //
-//   node horoscope/engine/compute.mjs                 # day after committed data .. today + 60
+//   node horoscope/engine/compute.mjs                 # day after committed data .. end of the next BS year
 //   node horoscope/engine/compute.mjs --ahead 90
 //   node horoscope/engine/compute.mjs --from 2028-01-01 --through 2028-03-31
 //   node horoscope/engine/compute.mjs --print 2026-12-14   # one day to stdout, writes nothing
@@ -15,12 +16,15 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { adDate, bsDate } from "./bs.mjs";
 import { exportDay } from "./rashifal.mjs";
 import { addDays, nptToday } from "./sky.mjs";
 
 const CONTENT = fileURLToPath(new URL("../content/", import.meta.url));
 const MONTH_FILE = /^panchanga-\d{4}-\d{2}\.json$/;
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
+/** Longer than any Bikram Sambat year, so that today + AHEAD always lies in the next one. */
+export const AHEAD = 366;
 
 /** Last date present in the committed month files, or null when there are none. */
 export function lastCommittedDate(content = CONTENT) {
@@ -34,9 +38,9 @@ export function lastCommittedDate(content = CONTENT) {
 }
 
 /** The inclusive range to compute, or null when the committed data already covers the horizon. */
-export function planRange({ committedLast, today, ahead = 60, from, through }) {
+export function planRange({ committedLast, today, ahead = AHEAD, from, through }) {
   const start = from ?? (committedLast ? addDays(committedLast, 1) : today);
-  const end = through ?? addDays(today, ahead);
+  const end = through ?? addDays(adDate(bsDate(addDays(today, ahead)).year + 1, 1, 1), -1);
   return start > end ? null : { start, end };
 }
 
@@ -100,7 +104,7 @@ function main() {
   const range = planRange({
     committedLast: lastCommittedDate(),
     today: nptToday(),
-    ahead: options.ahead === undefined ? 60 : Number(options.ahead),
+    ahead: options.ahead === undefined ? AHEAD : Number(options.ahead),
     from: options.from,
     through: options.through,
   });

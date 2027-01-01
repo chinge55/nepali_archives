@@ -20,6 +20,7 @@
   "edition": "पहिलो; १९७६",
   "publisher": "पं. द्वारकानाथ उपाध्याय पौड्यालय",
   "description": "Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "notice": "यो कृति पढ्दा कतै असहज लाग्न सक्छ। यसमा लेखिएका सबै कुरालाई हामी प्रोत्साहन गर्दैनौँ।",
   "rights": {
     "status": "public-domain",
     "basis": "Author died 1966; public domain since 2016 (Nepal's Copyright Act 2059: life + 50 years)."
@@ -71,14 +72,14 @@
   },
   "added": "2026-09-08",
   "updated": "2026-09-09",
-  "summary": "सत्ययुग र कलियुगलाई पात्र बनाएर बदलिँदा आचार, धर्म र सामाजिक विकृतिमाथि व्यङ्ग्य गर्ने संवादात्मक काव्य।",
+  "summary": "बाटामा भेटिएका सत्ययुग र कलियुगको संवादमा कलिले आफ्नो राजका बेला भारतवर्षमा भएका लुटपाट, फुट र सामाजिक विकृतिदेखि अङ्ग्रेजी शासनसम्मको वृत्तान्त व्यङ्ग्यसहित सुनाउने काव्य।",
   "prosody": {
     "status": "reviewed",
     "kind": "single",
     "metres": [
       "vasanta"
     ],
-    "text_sha256": "37139553dd91a7992099da6efafb0fd0f13e2ed6e2b58fbafb6252e2765dbf30",
+    "text_sha256": "d2eb35d664c73bef5000af4ef8f3507ac97e44e32ab50ebd694364083b628705",
     "reviewed": "2026-10-31",
     "evidence": [
       {

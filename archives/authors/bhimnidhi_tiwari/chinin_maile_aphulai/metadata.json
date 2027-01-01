@@ -67,12 +67,12 @@
   },
   "added": "2026-09-18",
   "updated": "2026-09-19",
-  "summary": "आत्मपहिचान हराएको ‘म’ ले केशवसँग अस्तित्वका प्रश्न गर्छ।",
+  "summary": "आत्मपहिचान हराएको ‘म’ले केशवसँग अस्तित्वका प्रश्न गर्छ।",
   "prosody": {
     "status": "uncertain",
     "kind": "unresolved",
     "metres": [],
-    "text_sha256": "c231ae1413c1dec8f4da085e7d609787a05b00f403f2512a3163cbd9cd1a5924",
+    "text_sha256": "a4202eaea5c089a29a58d9fb31fdab2e810b6eb98abb3a9661e398b3539bb5f6",
     "reviewed": "2026-10-31",
     "evidence": [
       {

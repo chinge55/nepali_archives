@@ -6,6 +6,7 @@ from dataclasses import dataclass
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 
 from .config import GENRE
@@ -16,6 +17,16 @@ def asset_version(content: str) -> str:
     return hashlib.sha1(content.encode("utf-8")).hexdigest()[:8]
 
 
+def without_comments(name: str, source: str) -> str:
+    """Drop CSS comments, or whole-line JS comments: readers need not download them.
+
+    JS block comments stay: "/*" also occurs inside strings such as '/*/pdf/*'.
+    """
+    if name.endswith(".css"):
+        return re.sub(r"/\*.*?\*/\n?", "", source, flags=re.S)
+    return re.sub(r"^[ \t]*//.*\n", "", source, flags=re.M)
+
+
 @dataclass(frozen=True)
 class AssetBundle:
     css: str
@@ -23,6 +34,7 @@ class AssetBundle:
     archive_css: str
     catalogue_css: str
     search_js: str
+    near_js: str
     typing_version: str
     ui_js: str
     type_css: str
@@ -43,7 +55,9 @@ class AssetBundle:
             f.read_text(encoding="utf-8") for f in sorted((root / "assets" / "type").glob("*"))
             if f.suffix in {".js", ".json"} and f.name != "package.json"
         ))
+        near_js = read("near.js")
         search_js = read("search.js").replace("__TYPE_VERSION__", typing_version).replace(
+            "__NEAR_VERSION__", asset_version(near_js)).replace(
             "__GENRE_MAP__",
             json.dumps(
                 {genre: labels[0] for genre, labels in GENRE.items()},
@@ -52,10 +66,11 @@ class AssetBundle:
         )
         return cls(
             css=read("style.css"),
-            page_styles={key + "/": read(key + ".css") for key in ("ocr", "stats")},
+            page_styles={key + "/": read(key + ".css") for key in ("author", "authors", "chhandas", "ocr", "stats")},
             archive_css=read("archive.css"),
             catalogue_css=read("catalogue.css"),
             search_js=search_js,
+            near_js=near_js,
             typing_version=typing_version,
             ui_js=read("ui.js"),
             type_css=read("type.css"),
@@ -81,6 +96,9 @@ class AssetBundle:
     def search_version(self) -> str:
         return asset_version(self.search_js)
 
+    def search_script(self, up: str) -> str:
+        return f'<script src="{up}search.js?v={self.search_version}" defer></script>\n'
+
     @property
     def ui_version(self) -> str:
         return asset_version(self.ui_js)
@@ -99,11 +117,12 @@ def install_common_assets(context: BuildContext, assets: AssetBundle) -> None:
         if font_face.exists()
         else assets.css
     )
-    (site / "style.css").write_text(css, encoding="utf-8")
-    (site / "archive.css").write_text(assets.archive_css, encoding="utf-8")
-    (site / "catalogue.css").write_text(assets.catalogue_css, encoding="utf-8")
-    (site / "search.js").write_text(assets.search_js, encoding="utf-8")
-    (site / "ui.js").write_text(assets.ui_js, encoding="utf-8")
+    for name, content in [
+        ("style.css", css), ("archive.css", assets.archive_css),
+        ("catalogue.css", assets.catalogue_css),
+        ("search.js", assets.search_js), ("near.js", assets.near_js), ("ui.js", assets.ui_js),
+    ]:
+        (site / name).write_text(without_comments(name, content), encoding="utf-8")
     if context.reader_assistance:
         shutil.copytree(root / "assets" / "site" / "reader-assistance", site / "reader-assistance")
 
@@ -133,6 +152,7 @@ def install_common_assets(context: BuildContext, assets: AssetBundle) -> None:
         ("logo-pressed.png", "logo-pressed.png"),
         ("final-logo-dark.png", "logo-dark.png"),
         ("logo-pressed-dark.png", "logo-pressed-dark.png"),
+        ("still.svg", "logo-still.svg"),
         ("hover-mark.svg", "logo-hover-mark.svg"),
         ("hover-book.svg", "logo-hover-book.svg"),
     ]:

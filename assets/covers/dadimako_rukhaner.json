@@ -1,0 +1,102 @@
+{
+ "ground": "#23785a",
+ "title": {
+  "box": [30, 18, 450],
+  "size": 66,
+  "align": "left",
+  "color": "#f3e8cc"
+ },
+ "author": {
+  "box": [232, 655, 250],
+  "size": 27,
+  "align": "right",
+  "color": "#f3e8cc"
+ },
+ "about": "असारे बादलमुनि फुलेको दाडिमको रूखअगाडि उभिएर लेखक आफूलाई त्यही रूखसँग दाँज्छन् र सोध्छन् : ‘मैले छहारी के दिएको छु ? कसलाई ?’ सङ्ग्रहका अरू निबन्धमा उनी निद्रा, धुम्रपान, साँढे, दान, नर-नारी र नेपाली भाषाबारे कतै ठट्टा गर्दै, कतै गम्भीर भएर लेख्छन्।",
+ "about_en": "The writer stands before a crooked pomegranate tree flowering under the cloud of Asar, compares himself with it, and asks what shade he has given, and to whom. The tree gives shade, fruit and beauty without man's poison. In the other essays he writes, now joking, now serious, about sleep, smoking, bulls, giving, men and women, and the Nepali language.",
+ "line": "मैले छहारी के दिएको छु ? कसलाई ?",
+ "from": "devkota/dadimako_rukhaner",
+ "evidence": [
+  {
+   "shown": "The tree as a headless body on one foot, with many arms",
+   "quote": "एक खुट्टामा उभ्भिएर अनेक हाँगा हालेको गींड भएको मान्छे वा जनावर जस्तो देखिन्छ, वाणासुर राजाको प्रतिमूर्ति मालुम हुन्छ ।",
+   "from": "devkota/dadimako_rukhaner"
+  },
+  {
+   "shown": "What the tree gives: the flower held out to him, and the leafy arm that shades him",
+   "quote": "यो बोटस्वरूप तपस्वीमा दुःखसुखको तरफ मीठो राजीनामाका साथ करप्रसाद, फलधारण, लोचनरञ्जन, छायाप्रदान आदि जो अनेक गुण छन्",
+   "from": "devkota/dadimako_rukhaner"
+  },
+  {
+   "shown": "The tree is kind, not frightening: there is no poison in it",
+   "quote": "तर अनारको बोटको पैदावारीमा त्यो जहर छैन ।",
+   "from": "devkota/dadimako_rukhaner"
+  },
+  {
+   "shown": "The tree's arm round his shoulders (nature feeling for the restless, sad human soul)",
+   "quote": "वर्डस्वर्थ कविका भनाइमा प्रकृतिमा आत्मा छ र त्यो आत्माले मानिसतर्फ सहानुभूति दर्शाएर निजी सुन्दर सिर्जनाद्वारा आफ्नो शान्त, सङ्गीत मिठास र आनन्दतर्फ अशान्त, दुःखित मानव-आत्मालाई आकर्षण गर्न खोज्दछिन् र सम्बन्ध बाँद्धछिन् ।",
+   "from": "devkota/dadimako_rukhaner"
+  },
+  {
+   "shown": "Tree and man in one colour: he sees himself in it",
+   "quote": "धेरै कुरामा मसँग यसको सादृश्य देखिन्थ्यो ।",
+   "from": "devkota/dadimako_rukhaner"
+  },
+  {
+   "shown": "Two open red flowers and some buds, under the dark cloud of Asar",
+   "quote": "त्यो असारे बादलमनि रातो गिलाँसे फूल हालिरहेको छ । एउटा दुइटा—तर फूलहरू पनि बढिरहेका छन् ।",
+   "from": "devkota/dadimako_rukhaner"
+  },
+  {
+   "shown": "The flower as a glass cup with crumpled red silk; the pale glint on it",
+   "quote": "यसले रेशमको रुमालले छोपिएको लाल रसको गिलाँसे फूल-प्याला हालेर प्रशस्त मिठाससँग सेतो अमृत पिएको थियो ।",
+   "from": "devkota/dadimako_rukhaner"
+  },
+  {
+   "shown": "The crooked leg",
+   "quote": "यसका खुट्टा बाङ्गाटिङ्गा बनेका थिए ।",
+   "from": "devkota/dadimako_rukhaner"
+  },
+  {
+   "shown": "Leaves with insect holes",
+   "quote": "यसका पातहरूलाई अनेक कीराले हमला गरेर छिया-छिया पारेका थिए ।",
+   "from": "devkota/dadimako_rukhaner"
+  },
+  {
+   "shown": "A few thorns on the branches",
+   "quote": "भालारूप नोकिला, लामा काँडाहरू",
+   "from": "devkota/dadimako_rukhaner"
+  },
+  {
+   "shown": "The man standing before the tree, thinking",
+   "quote": "वर्डस्वर्थीय प्रवृत्तिले गर्दा म पनि बराबर रूखअगाडि उभ्भिएर विचारमा गर्न थाल्दछु ।",
+   "from": "devkota/dadimako_rukhaner"
+  },
+  {
+   "shown": "His empty hand behind his back",
+   "quote": "मैले छहारी के दिएको छु ? कसलाई ?",
+   "from": "devkota/dadimako_rukhaner"
+  },
+  {
+   "shown": "The coat",
+   "quote": "किन कश्मीराको कोट दोहोरो पायजामा !",
+   "from": "devkota/dadimako_rukhaner"
+  },
+  {
+   "shown": "The garden ground",
+   "quote": "उच्च हवालु जग्गा छानेर स्वर्गवासी पूज्य पिताज्यूबाट बनाइएको घरसामुन्ने एक बारी छ । त्यस बारीका डिलका तल अझ आर्को ठूलो बारी छ ।",
+   "from": "devkota/dadimako_rukhaner"
+  }
+ ],
+ "choices": [
+  "The arm round his shoulders and the flower held out to him are my images. Devkota says that nature feels for the sad soul and draws it to itself, and that the tree gives; he does not say that a branch touched him or gave him a flower.",
+  "The half-raised open hand, which neither touches nor picks the flower, and the empty hand behind his back are my way of showing his question. The essay does not describe his hands.",
+  "The face is turned away, so that no likeness is invented. The thick wavy hair, the large ear and the checked jacket follow the archive's own verified drawing (assets/authors/devkota.svg); the texts name only a coat of kashmira wool, not its colour, pattern or collar.",
+  "The text compares the tree with a man or an animal, and with King Banasura. I drew hands on its branches; hands are not named in the text.",
+  "He says he is as tall as the pomegranate. The tree is drawn taller, because it bends over him.",
+  "The essay calls the thorns long and sharp, and the tree poor and insect-bitten. I kept the thorns few and small and the crown leafy, so that the tree's giving is seen first.",
+  "The garden is that of his birthplace at Dillibazar. The essay moves from that garden to the tree without saying outright that the tree grows there.",
+  "No rain is drawn: the essay has a cloud but no rain falling. No fruit is drawn, because the tree is in flower.",
+  "The colours are chosen by me: warm bark, green garden, dark cloud, red flowers."
+ ]
+}

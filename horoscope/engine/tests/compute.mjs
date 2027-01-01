@@ -3,16 +3,16 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSyn
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { clearComputed, lastCommittedDate, planRange, writeRange } from "../compute.mjs";
+import { AHEAD, clearComputed, lastCommittedDate, planRange, writeRange } from "../compute.mjs";
 
-test("the range starts the day after the committed data and ends at the horizon", () => {
+test("the range starts the day after the committed data and ends with the Bikram Sambat year of the horizon", () => {
   assert.deepEqual(planRange({ committedLast: "2027-12-31", today: "2028-01-10", ahead: 60 }), {
     start: "2028-01-01",
-    end: "2028-03-10",
+    end: "2028-04-12",
   });
   assert.deepEqual(planRange({ committedLast: "2027-12-31", today: "2027-12-01", ahead: 60 }), {
     start: "2028-01-01",
-    end: "2028-01-30",
+    end: "2028-04-12",
   });
 });
 
@@ -20,10 +20,27 @@ test("nothing is computed while committed data covers the horizon", () => {
   assert.equal(planRange({ committedLast: "2027-12-31", today: "2026-12-15", ahead: 60 }), null);
 });
 
+test("when the horizon reaches the new year, the whole new year is computed", () => {
+  // 13 April 2027 is the last day of BS 2083: 60 days before it the year 2084 begins to show.
+  assert.equal(planRange({ committedLast: "2027-12-31", today: "2027-02-12", ahead: 60 }), null);
+  assert.deepEqual(planRange({ committedLast: "2027-12-31", today: "2027-02-13", ahead: 60 }), {
+    start: "2028-01-01",
+    end: "2028-04-12",
+  });
+});
+
+test("the calendar always holds the year after the running one, from its first day to its last", () => {
+  for (const [today, end] of [["2027-04-14", "2029-04-13"], ["2028-04-12", "2029-04-13"], ["2028-04-13", "2030-04-13"]]) {
+    const range = planRange({ committedLast: "2027-12-31", today });
+    assert.equal(range.end, end, today);
+  }
+  assert.ok(AHEAD >= 366);
+});
+
 test("without committed data the range starts today", () => {
   assert.deepEqual(planRange({ committedLast: null, today: "2030-05-05", ahead: 1 }), {
     start: "2030-05-05",
-    end: "2030-05-06",
+    end: "2031-04-14",
   });
 });
 

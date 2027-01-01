@@ -1,0 +1,65 @@
+{
+  "id": "dhrub_charit",
+  "title": "ध्रुव चरित",
+  "title_roman": "Dhruba Charit",
+  "subtitle": null,
+  "author": {
+    "id": "haridas",
+    "name": "कवि हरिदास",
+    "name_roman": "Kavi Haridas"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "मदन पुरस्कार पुस्तकालय",
+  "description": "कवि हरिदास's verse retelling of the story of Dhruva, in 42 numbered श्लोक, ending with the colophon 'इति श्री हरिदास कृतं भाषा ध्रुवचरितम्पूर्णम्'. The manuscript the edition follows has a lacuna: after श्लोक २१ the print has two dotted lines and the fragment '…रि जांचिन्', numbered २९, so श्लोक २२–२८ are missing; this is reproduced as printed and is not damage. In this typeface ी and ो are drawn with the same glyph, so those vowels are read from sense throughout; the word झञो (श्लोक १०) is a literal reading of clear print; it may also be read झञी (like). Edited by कमल दीक्षित, whose भूमिका is not included.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author born between 1900 and 1910 BS (about 1843–1853) and said to have lived to about 60, according to the 2015 BS edition; the manuscript is dated 1928 BS (1872). Long in the public domain (Nepal's Copyright Act 2059: life + 50 years)."
+  },
+  "source": {
+    "name": "ध्रुव चरित, सं. कमल दीक्षित (पृ. १–११); E-Pustakalaya digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "dhrub_charit.pdf",
+    "html": null
+  },
+  "pages": 11,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": "dhrub_charit.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-19",
+  "updated": "2026-12-19",
+  "prosody": {
+    "status": "uncertain",
+    "kind": "unresolved",
+    "metres": [],
+    "text_sha256": "4296dc417f1b627285235cb9643a46cbd9972c6db170e27d91659020f6d7e106",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "editorial-reading",
+        "file": "dhrub_charit.pdf",
+        "sha256": "5f549e218dd30fc52bd9a581fee86a970fed8b9ec3acec7ea1fd1f5495432fd9",
+        "locator": "ध्रुव चरित · छापिएको पाठ",
+        "note": "एघार अक्षरको वार्णिक छन्द स्वागता (ऽ।ऽ ।।। ऽ।। ऽऽ) को चाल हो: सृष्टिका / ल हरि / को जव / आयो। चौथो वा आठौं अक्षर धेरै ठाउँमा गुरु छ र केही हरफ बाह्र अक्षर भई लघु–गुरुमा टुङ्गिन्छन् (सुस्त सुस्त वावुका नजिकै गया)।"
+      }
+    ],
+    "review_note": "एघार अक्षरको वार्णिक छन्द स्वागता (ऽ।ऽ ।।। ऽ।। ऽऽ) को चाल हो: सृष्टिका / ल हरि / को जव / आयो। चौथो वा आठौं अक्षर धेरै ठाउँमा गुरु छ र केही हरफ बाह्र अक्षर भई लघु–गुरुमा टुङ्गिन्छन् (सुस्त सुस्त वावुका नजिकै गया)।"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "kabi_byathitako_kabya_sadhana",
+  "title": "कवि व्यथितको काव्य साधना",
+  "title_roman": "Kabi Byathitako Kabya Sadhana",
+  "subtitle": null,
+  "author": {
+    "id": "balchandra_sharma",
+    "name": "बालचन्द्र शर्मा",
+    "name_roman": "Balchandra Sharma"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "samalochana"
+  ],
+  "first_published": {
+    "bs": 2010,
+    "ad": 1953
+  },
+  "edition": null,
+  "publisher": "प्रगति (सम्पादक नारायण बाँसकोटा)",
+  "description": "Printed in the magazine प्रगति, year 1, no. 3 (भाद्र–आश्विन, वि.सं. २०१०), pp. ५४–५८. Transcribed from the page scan by two readers working apart, compared with each other and with two OCR readings; every difference was settled on the enlarged print. Period spellings and printer's slips are kept as printed.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1975 (वि.सं. २०३२); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2025 — public domain since 1 January 2026."
+  },
+  "source": {
+    "name": "प्रगति, वर्ष १, अङ्क ३ (भाद्र–आश्विन २०१०), पृ. ५४–५८ — Tribhuvan University Central Library digital copy",
+    "url": "https://elibrary.tucl.edu.np/items/f1eb1828-4438-423d-a39c-691196dd4a56",
+    "pdf": "kabi_byathitako_kabya_sadhana.pdf",
+    "html": null
+  },
+  "pages": 5,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": "kabi_byathitako_kabya_sadhana.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-27",
+  "updated": "2026-12-27",
+  "summary": "कवि व्यथितको काव्यमा प्रकृति, समाज र समाजवादी दृष्टिको सम्बन्ध केलाउने समालोचना। ‘छ्वास’का कविताले थोरै शब्द र इशाराबाट समाजको विषमता कसरी देखाउँछन् भन्ने यसमा चर्चा छ।"
+}

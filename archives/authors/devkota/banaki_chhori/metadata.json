@@ -1,0 +1,66 @@
+{
+  "id": "banaki_chhori",
+  "title": "वनकी छोरी",
+  "title_roman": "Banaki Chhori",
+  "subtitle": null,
+  "author": {
+    "id": "devkota",
+    "name": "लक्ष्मीप्रसाद देवकोटा",
+    "name_roman": "Laxmi Prasad Devkota"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "kavita"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "पहिलो; २०६६",
+  "publisher": "नइ प्रकाशन",
+  "description": "From the collection परी. The title was given by the editor of the 2066 BS edition; the manuscript has none. Transcribed from the identified Sahitya Ras source edition. Source wording and literary structure retained; not checked against printed pages.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1959; Nepal's Copyright Act 2059 grants life + 50 years, expiring 2009."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/pari/vanaki-chori/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "single",
+    "metres": [
+      "padakulak"
+    ],
+    "text_sha256": "283d34309c05e6a0c7babedb067103e4ab49acae95e89f5fd4539ddc504ad2f3",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "02e9137724f36abb905712bf9f0792fc57be70d1212cb41f9655a50bf94f2ec8",
+        "locator": "वनकी छोरी · सुरक्षित HTML पाठ",
+        "note": "पाउहरू चार–चार मात्राको तालमा १६ मात्राका छन्। केही पाउमा एक–दुई मात्रा घटबढ छन्।"
+      }
+    ]
+  }
+}

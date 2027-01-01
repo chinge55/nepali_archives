@@ -1,7 +1,7 @@
 {
   "id": "shukrabar_edhar_baje_rati",
-  "title": "शुक्रबार एधार बजे राती",
-  "title_roman": "Shukrabar Edhar Baje Rati",
+  "title": "शुक्रबार एघार बजे राती",
+  "title_roman": "Shukrabar Eghar Baje Rati",
   "subtitle": null,
   "author": {
     "id": "devkota",
@@ -51,14 +51,14 @@
     "status": "uncertain",
     "kind": "unresolved",
     "metres": [],
-    "text_sha256": "4ae494563ed2043fbe4c7f38483f3e9e427d6b4b460687b3fe1caaf4f16adb00",
+    "text_sha256": "146264468240621a56d8b47bab8ce4478bd5afa515095ba43679df489f47d1f3",
     "reviewed": "2026-10-31",
     "evidence": [
       {
         "basis": "editorial-reading",
         "file": "extracted/index.html",
         "sha256": "a17740185a2a70eae82fcb1286dd76d93161164117c1c25093be29f4163e25c4",
-        "locator": "शुक्रबार एधार बजे राती · सुरक्षित HTML पाठ",
+        "locator": "शुक्रबार एघार बजे राती · सुरक्षित HTML पाठ",
         "note": "आठ खण्डमा राती/जाती टेक र तुकान्त गीत-पद छन्; विस्तारित खण्डको निश्चित मात्रिक उपभेद खुल्दैन।"
       }
     ],

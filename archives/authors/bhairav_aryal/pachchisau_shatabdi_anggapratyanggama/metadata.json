@@ -1,0 +1,103 @@
+{
+  "id": "pachchisau_shatabdi_anggapratyanggama",
+  "title": "पच्चीसौँ शताब्दी अङ्गप्रत्यङ्गमा",
+  "title_roman": "Pachchisau Shatabdi Anggapratyanggama",
+  "subtitle": null,
+  "author": {
+    "id": "bhairav_aryal",
+    "name": "भैरव अर्याल",
+    "name_roman": "Bhairav Aryal"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "nibandha",
+    "essay"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": null,
+  "publisher": "भैरव पुरस्कार गुठी",
+  "description": "From the collection गलबन्दी. The essay closes with the printed note of the periodical it came from: ‘सगुनबाट’. Print damaged in the source is marked […] / [?] in the text; see text.gaps.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1976 (वि.सं. २०३३); Nepal's Copyright Act 2059 grants life + 50 years, expiring 2026 — public domain from 1 January 2027."
+  },
+  "source": {
+    "name": "गलबन्दी, भैरव अर्यालका हास्यव्यङ्ग्य (पृ. १६२–१६८) — भैरव पुरस्कार गुठी (२०६०; दोस्रो संस्करण २०६४); first edition कौवा प्रकाशन, २०२६; OLE Nepal digitized copy (pustakalaya.org)",
+    "url": null,
+    "pdf": "pachchisau_shatabdi_anggapratyanggama.pdf",
+    "html": null
+  },
+  "pages": 7,
+  "text": {
+    "extraction_method": "ocr",
+    "ocr_status": "ocr-done",
+    "proofread": false,
+    "quality": null,
+    "gaps": [
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-8",
+        "marker": "[?]",
+        "context": "फोई– “ट्य[?]मा जन्माइएकी",
+        "page": 7,
+        "folio": "१६८",
+        "cause": "broken-type",
+        "extent": "After ट्य one broken glyph (ब/व/च-like).",
+        "conjecture": "Probably ट्युबमा; not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-9",
+        "marker": "[?]",
+        "context": "मान्छे ह[?] र ? तपाईंजस्तै",
+        "page": 7,
+        "folio": "१६८",
+        "cause": "broken-type",
+        "extent": "Only ह with a faint mark survives.",
+        "conjecture": "Probably हुँ; not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-10",
+        "marker": "[?]",
+        "context": "जन्माइएकी त ह[?] नि ? फरक",
+        "page": 7,
+        "folio": "१६८",
+        "cause": "broken-type",
+        "extent": "Only ह with a faint mark survives.",
+        "conjecture": "Probably हुँ; not confirmed by the ink."
+      },
+      {
+        "status": "open",
+        "checked_in": "galbandi.pdf (sha256 8e7a7bb9…, OLE Nepal digitized copy), 300 dpi render, true-size crop; coordinator and independent verifier",
+        "checked_on": "2026-12-18",
+        "id": "gap-11",
+        "marker": "[?]",
+        "context": "।” मायाल[?] स्वरमा",
+        "page": 7,
+        "folio": "१६८",
+        "cause": "broken-type",
+        "extent": "The vowel sign under ल does not show.",
+        "conjecture": "Probably मायालु; not confirmed by the ink."
+      }
+    ]
+  },
+  "formats": {
+    "pdf": "pachchisau_shatabdi_anggapratyanggama.pdf",
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18"
+}

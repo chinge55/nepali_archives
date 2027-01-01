@@ -9,6 +9,7 @@
 
 import * as Astronomy from "./vendor/astronomy.mjs";
 import { karana, NAKSHATRA, nakshatra, RASHI, tithi, VARA, yoga } from "./angas.mjs";
+import { nepalOffsetMinutes } from "./clock.mjs";
 import { ayanamsa, mod360, sunTimesAt, tropicalLongitude } from "./sky.mjs";
 
 const DAY_MS = 86400000;
@@ -24,7 +25,7 @@ export const GRAHA_NAME = {
   Venus: "शुक्र", Saturn: "शनि", Rahu: "राहु", Ketu: "केतु",
 };
 export const GRAHA_SHORT = { Sun: "सू", Moon: "चं", Mars: "मं", Mercury: "बु", Jupiter: "गु", Venus: "शु", Saturn: "श", Rahu: "रा", Ketu: "के" };
-export { NAKSHATRA, RASHI };
+export { nepalOffsetMinutes, NAKSHATRA, RASHI };
 
 /** Lord of each sign, Aries first. */
 export const SIGN_LORD = ["Mars", "Venus", "Mercury", "Moon", "Sun", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Saturn", "Jupiter"];
@@ -57,15 +58,6 @@ export const DASHA_ORDER = ["Ketu", "Venus", "Sun", "Moon", "Mars", "Rahu", "Jup
 export const DASHA_YEARS = { Ketu: 7, Venus: 20, Sun: 6, Moon: 10, Mars: 7, Rahu: 18, Jupiter: 16, Saturn: 19, Mercury: 17 };
 
 // ---------------------------------------------------------------- time
-
-/**
- * Minutes east of UTC for a Nepal wall clock. Asia/Kathmandu: local mean time
- * (+5:41:16) until 1920, +5:30 until the end of 1985, +5:45 from 1986-01-01.
- */
-export function nepalOffsetMinutes(iso) {
-  if (iso < "1920-01-01") return 341 + 16 / 60;
-  return iso < "1986-01-01" ? 330 : 345;
-}
 
 /** The UTC instant of a wall-clock time "HH:MM" on `iso` at a place. */
 export function birthInstant(iso, time, place) {

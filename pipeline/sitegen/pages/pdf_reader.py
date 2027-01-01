@@ -1,7 +1,8 @@
 """Lazy, range-loading source-PDF reader pages."""
 
+from ..listing import page_head, trail
 from ..text import esc
-from .pdf_choices import pdf_edition_picker
+from .pdf_choices import pdf_editions
 
 
 def write_pdf_reader(
@@ -46,22 +47,20 @@ def write_pdf_reader(
             f'<details class="pdftoc"><summary>विषयसूची</summary>'
             f'<ol class="toc">{items}</ol></details>\n'
         )
-    file_base = (f'{context.archive_base.rstrip("/")}/{rel.as_posix()}/'
-                 if context.archive_base else local_up)
-    picker = pdf_edition_picker(
-        meta, reader_base=local_up + "pdf/", file_base=file_base, current_file=pdf_fn,
-    )
+    choices = pdf_editions(meta)
+    editions = "".join(
+        f'<a href="{local_up}{esc(folder)}"{" aria-current=page" if file == pdf_fn else ""}>{esc(name)}</a>'
+        for file, folder, name in choices)
+    if len(choices) > 1:
+        editions = f'<nav class="browse-links" aria-label="PDF संस्करण">{editions}</nav>\n'
+    else:
+        editions = ""
     title_full = f"{title} — {meta['author']['name']} — {label}"
     head = (f'<script src="{up}pdfjs/pdf.min.js"></script>\n'
             f'<style>{assets.pdf_reader_css}</style>\n')
     js = assets.pdf_reader_js.replace("__WORKER_URL__", f"{up}pdfjs/pdf.worker.min.js")
     back = "../" if edition_id is None else "../../"
-    body = f"""<nav class="crumb"><a href="{up}authors/{aslug_}/">← {esc(aname)}</a> · <a href="{back}">{esc(title)}</a></nav>
-<div class="pdftop">
-  <h1 class="pdfh1">{esc(title)} — {esc(label)}</h1>
-  <div class="pdfbar"><a class="pdfback" href="{back}">← पाठ पढ्नुहोस्</a><span id="pdfstatus" class="pdfstat"></span><span class="pdfzoom"><button id="pdfminus" type="button" aria-label="सानो">−</button><button id="pdfplus" type="button" aria-label="ठूलो">+</button></span></div>
-</div>
-{picker}
+    body = f"""{trail((up, "गृह"), (f"{up}authors/{aslug_}/", aname), (back, title))}{page_head(title, facts=() if editions else (esc(label),))}{editions}<div class="pdfbar"><a href="{back}">पाठ पढ्नुहोस्</a><a href="{pdf_url}" download>डाउनलोड</a><span id="pdfstatus" class="pdfstat"></span><span class="pdfzoom"><button id="pdfminus" type="button" aria-label="सानो">−</button><button id="pdfplus" type="button" aria-label="ठूलो">+</button></span></div>
 {section_toc}<div class="pdfviewport" tabindex="0" role="region" aria-label="मूल पृष्ठ — ठूलो बनाएपछि दायाँबायाँ सार्नुहोस्"><div id="pdfpages" class="pdfpages" data-url="{pdf_url}"></div></div>
 <noscript><p class="pdferr">PDF रिडरलाई JavaScript चाहिन्छ। <a href="{pdf_url}">सिधै PDF हेर्नुहोस्</a>।</p></noscript>
 <script>{js}</script>"""

@@ -128,7 +128,7 @@ test('folk readings require recurrent word breaks, preserving mixed line layouts
   const c = detected('sawai',draft);
   assert.equal(c.wrapped,2);
   assert.equal(c.exact,5);
-  assert.equal(c.examples[0].division,'4+4+4+2');
+  assert.equal(c.examples[0].division,'8+6');
   assert.equal(draft.slice(c.examples[0].start,c.examples[0].end),split);
   assert(!detected('sawai',split));
   assert(!detected('sawai',repeat('क'.repeat(14))));
@@ -140,6 +140,33 @@ test('folk readings require recurrent word breaks, preserving mixed line layouts
   assert(!detected('jhyaure',song));
   assert(detected('jhyaure',repeat(song,2)));
   assert(!detected('jhyaure',repeat('क'.repeat(16))));
+});
+
+test('a sung सवाई is recognised across printed lines, silent अ, glides and a refrain', () => {
+  // जङ्गलिनी, two stanzas: 8 and 6 spoken syllables on separate lines.
+  const song = ['मेरो आत्मा भञ्ज्याङमा','सूर्य थिए सुनमा ।','कान्तिपुरी झिल्मिलाइन्','गाइन् तिनले वनमा ॥','',
+    'मनमा सुत्ने चरा बोले','धेरै दिनका गुँडमा ।','मूर्ति तिनको देखिन्नथ्यो','बोल्थे तिनी कुनमा ॥'].join('\n');
+  const c = top(song);
+  assert.equal(c.metre,'sawai');
+  assert(c.readings > 0 && c.wrapped >= 3);
+  assert.equal(c.examples[0].pair,true);
+  assert.notEqual(c.reading?.word,'सूर्य','the final अ after a conjunct is spoken');
+  assert('rows' in c.examples[0] === false, 'only plain data leaves the worker');
+  assert.equal(top(song.replaceAll('\n\n','\nहे वन !\n\n') + '\nहे वन !').metre,'sawai');
+  assert.notEqual(top(song.split('\n').slice(0,2).join('\n'))?.metre,'sawai');
+});
+
+test('prose cut into lines of even length does not become a song', () => {
+  const words = 'आज बिहान म बजार गएको थिएँ र त्यहाँ एउटा पुरानो किताब भेटेँ जसमा कसैले आफ्नो नाम लेखेर छोडेको रहेछ अनि मैले त्यो किताब घर ल्याएर बेलुकी सबैलाई पढेर सुनाएँ तर कसैले पनि त्यो मान्छेलाई चिनेको रहेनछ'.split(' ');
+  for (const n of [3,4,5,6]) {
+    const lines = [];
+    for (let i = 0; i < words.length; i += n) lines.push(words.slice(i,i + n).join(' '));
+    assert.deepEqual(identify(lines.join('\n')).candidates, [], String(n));
+  }
+});
+
+test('सरसी keeps its short ending beside सार, and वीर beside पादाकुलक', () => {
+  for (const id of ['sarasi','sar','vir']) assert.equal(top(repeat(example(id),2)).metre,id);
 });
 
 test('an optional spoken reading must restore the actual folk pauses', () => {
@@ -171,7 +198,7 @@ test('वीर and सार need the caesura and ending, including the final-w
 
 test('आर्या distinguishes ordered halves and quarters from गीति and accidental totals', () => {
   const parts = ['अक्षर अक्षर भाँची,','कनि कृथि गरि खालि छन्दमा नाची',
-    'प्रतिभा नभये कसरी ?', 'लेखन् कन्था अगाडि सरी ।'];
+    'प्रतिभा नभये कसरी ?', 'लेखनु कन्था अगाडि सरी ।'];
   const first = parts.slice(0,2).join(' '), second = parts.slice(2).join(' ');
   const pair = first + '\n' + second;
   assert.equal(detected('arya',pair).examples[0].units,2);

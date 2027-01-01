@@ -1,0 +1,98 @@
+{
+  "id": "kalimahima",
+  "title": "कलिमहिमा",
+  "title_roman": "Kalimahima",
+  "subtitle": null,
+  "author": {
+    "id": "motiram_bhatta",
+    "name": "मोतीराम भट्ट",
+    "name_roman": "Motiram Bhatta"
+  },
+  "language": "ne",
+  "script": "Devanagari",
+  "genre": [
+    "khandakavya"
+  ],
+  "first_published": {
+    "bs": null,
+    "ad": null
+  },
+  "edition": "प्रथम; २०४५",
+  "publisher": "राष्ट्रिय युवा सेवा कोष (मोती ग्रन्थावली)",
+  "description": "मोतीराम भट्ट's satirical poem in 34 numbered stanzas on the कलियुग: false scholars and greedy Brahmans, thieves who pass for honest men, kings who look for wealth and do not protect their subjects, temples plundered, the Veda and धर्म lost. In the last stanza the poet names himself. The text is that of मोती ग्रन्थावली (राष्ट्रिय युवा सेवा कोष, वि.सं. २०४५) as given by Sahitya Ras; it has not been checked against the printed pages.",
+  "rights": {
+    "status": "public-domain",
+    "basis": "Author died 1896; long in the public domain (Nepal's Copyright Act 2059: life + 50 years)."
+  },
+  "source": {
+    "name": "Sahitya Ras (sahityaras.com)",
+    "url": "https://sahityaras.com/book/kalimahima/",
+    "pdf": null,
+    "html": "extracted/index.html"
+  },
+  "pages": null,
+  "text": {
+    "extraction_method": "html",
+    "ocr_status": "born-digital",
+    "proofread": false,
+    "quality": null
+  },
+  "formats": {
+    "pdf": null,
+    "txt": "text.txt",
+    "html": "reader.html",
+    "epub": "reader.epub"
+  },
+  "added": "2026-12-18",
+  "updated": "2026-12-18",
+  "prosody": {
+    "status": "reviewed",
+    "kind": "mixed",
+    "metres": [
+      "upajati",
+      "bhujanga",
+      "shardul"
+    ],
+    "text_sha256": "d478d70fa7dad6265a5cb0d99e7b62a5e96dda57494259727c65068ce1fde003",
+    "reviewed": "2026-12-24",
+    "evidence": [
+      {
+        "basis": "metrical-reading",
+        "file": "extracted/index.html",
+        "sha256": "dc09538befa33408c978107bb2dee1818290ef749c922aebdcf425a088e0947d",
+        "locator": "कलिमहिमा · सुरक्षित HTML पाठ",
+        "note": "कृतिका पद क्रमैले नापेर हरेक छन्दको सुरु र अन्त्य तोकिएको छ। पुरानो हिज्जे र उच्चारणका छुट जस्ताको तस्तै राखिएका छन्।"
+      }
+    ],
+    "passages": [
+      {
+        "id": "upajati-1",
+        "metre": "upajati",
+        "label": "सुरुदेखि",
+        "start": "एक् दन्तधारी अब विघ्न टारी ।",
+        "end": "क्यै छैन अर्को चिज भक्तलाई ॥"
+      },
+      {
+        "id": "bhujanga-1",
+        "metre": "bhujanga",
+        "label": "श्लोक २",
+        "start": "यवन्‌ले जसै आर्यका देश ढाक्या ।",
+        "end": "हरे धर्मलाई सबैले बगाया ॥"
+      },
+      {
+        "id": "shardul-1",
+        "metre": "shardul",
+        "label": "श्लोक २४",
+        "start": "जीत्या ई पृथिवी जसै यबनले नास् भो भरत् खण्डको ।",
+        "end": "जुन् हो बिल्कुल शास्त्र सार कलिमा निच् जातिमाहा गयो ॥"
+      },
+      {
+        "id": "upajati-2",
+        "metre": "upajati",
+        "label": "श्लोक ३४",
+        "start": "म मोतिराम् भट्ट भनेर नाऊँ ।",
+        "end": "सुद्धै पढुन् सज्जन चित्त लाई ॥"
+      }
+    ]
+  }
+}

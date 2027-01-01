@@ -1,0 +1,97 @@
+{
+ "ground": "#35a34a",
+ "title": {
+  "box": [28, 11, 440],
+  "size": 60,
+  "align": "left",
+  "color": "#fff7de"
+ },
+ "author": {
+  "box": [24, 634, 240],
+  "size": 28,
+  "align": "left",
+  "color": "#16201a"
+ },
+ "about": "भैरव अर्याल यहाँ भानुभक्तलाई स्वर्गमा चिठी लेख्छन्, लेखनाथको पात्र भोजन भट्टलाई ‘नमो नारायणः’ भन्छन्, र देवकोटा, रिमाल, भीमनिधि तिवारी, बाबुराम आचार्य, प्रेमराज शर्मा र शङ्कर लामिछानेलाई कतै ठट्टा गर्दै, कतै गम्भीर भएर चिनाउँछन्। अन्तिम पालो उनको आफ्नै हो: पानाको शिरमा ‘भैरव अर्याल’ लेखिएको छ, तल थोप्लाका खाली धर्का र साछीको ठाउँ मात्र छ।",
+ "about_en": "Bhairav Aryal writes a letter to Bhanubhakta in heaven, greets Lekhnath's character Bhojan Bhatta like a relative, and introduces Devkota, Rimal, Bhimnidhi Tiwari, Baburam Acharya, Premraj Sharma and Shankar Lamichhane, now joking, now in earnest. The last turn is his own: his name stands at the top of the page, and below it are only rows of dots and a place for a witness.",
+ "line": "साँच्चै, देवकोटा नेपाली साहित्यका ‘औतारी लामा’ हुन्; उनी कहिले ढ्याङ्ग्रो ठटाउँदै भोटेसेलो गाउँछन्, कहिले सारङ्गी रेट्तै ‘गाइनेगीत’, कहिले स्वयं पागल छु भन्छन्, कहिले गाउँछन् ‘हुरीको गीत’ ।",
+ "from": "bhairav_aryal/byanggyabinodi_debakota",
+ "evidence": [
+  {
+   "shown": "One man put together from strips of different people. Aryal calls Devkota, who appears now in one guise and now in another, the 'reincarnate lama' of Nepali letters; the cover plays with the same idea for the whole book",
+   "quote": "साँच्चै, देवकोटा नेपाली साहित्यका ‘औतारी लामा’ हुन्",
+   "from": "bhairav_aryal/byanggyabinodi_debakota"
+  },
+  {
+   "shown": "The joining itself: a story by Shankar Lamichhane, as Aryal retells it, makes one man out of two",
+   "quote": "विलियम फ्रैङ्क र हेनरी क्यापराको दुई व्यक्तित्वलाई एकैमा गाँसेर",
+   "from": "bhairav_aryal/shangkar_dai_r_phraingka_kyapara"
+  },
+  {
+   "shown": "The black cap with a knob on top, for the poet Bhanubhakta: the birke topi in which Aryal pictures him when he writes him a letter in heaven",
+   "quote": "बाजेको बिर्के टोपी र छड्के पछ्यौरासहितको एउटा काल्पनिक अनुहार सम्झेर बस्छु",
+   "from": "bhairav_aryal/byanggyabajelai_euta_khula_patr"
+  },
+  {
+   "shown": "One eye shut and one wide open, for Devkota: one eye looks inward, the other looks for what is real",
+   "quote": "एउटा आँखामा अन्तरवीक्षण र अर्कामा यथार्थान्वेषणशक्ति भएका देवकोटा",
+   "from": "bhairav_aryal/byanggyabinodi_debakota"
+  },
+  {
+   "shown": "The curly hair at the temples, also Devkota's",
+   "quote": "ठूलो निधार, मुन्द्रे कपाल",
+   "from": "bhairav_aryal/byanggyabinodi_debakota"
+  },
+  {
+   "shown": "The red face, for the editor Premraj Sharma",
+   "quote": "स्वस्थ, सुडौल शरीर, रातोपिरो अनुहार, खरो स्वभाव र विनयशील आत्माभिमान प्रेमराज शर्माका व्यक्तित्वका विशेषता थिए ।",
+   "from": "bhairav_aryal/sampadak_premaraj_sharma"
+  },
+  {
+   "shown": "The bee on the nose: Premraj Sharma took an interest in bee-keeping",
+   "quote": "मौरीपालन विधि र होमियोप्याथीमा उनले लिएको अभिरुचि पनि यसका प्रमाण हुन् ।",
+   "from": "bhairav_aryal/sampadak_premaraj_sharma"
+  },
+  {
+   "shown": "The white beard and the two front teeth, for the old historian Baburam Acharya",
+   "quote": "एक जुग पचाएर पाकेको दाह्री, सङ्कटविकटका सानाठूला दावानलमा खली खाएर खारिएको अनुहार, एक-दुइटा मात्र अगाडि बाँकी देखिने दाँत",
+   "from": "bhairav_aryal/kharadarabaje_r_itihasako_theli"
+  },
+  {
+   "shown": "The smile in that beard: he smiles as he takes a document from his coat to answer a hard question",
+   "quote": "मुसुक्क हाँस्तै आचार्यज्यूले आफ्नो कोटको भित्री बगलीबाट चिनाझैँ बेरिएको एउटा लामो पत्र निकाल्दै भन्नुभयो",
+   "from": "bhairav_aryal/kharadarabaje_r_itihasako_theli"
+  },
+  {
+   "shown": "The chest swelling out of its shirt, for Gopalprasad Rimal. The line is Rimal's own, quoted by Aryal as a sign of his love of Nepal: how big is our chest? As big as the Himal",
+   "quote": "हाम्रो छाती कत्रो हिमाल जत्रो",
+   "from": "bhairav_aryal/byanggyakar_rimal"
+  },
+  {
+   "shown": "The cook's arms, pan and ladle, for Bhimnidhi Tiwari. In the poem quoted here he calls himself the cook of the house; literature is what he cooks",
+   "quote": "म यो घरको भान्छे बाजे पकाउने मेरो काम ।",
+   "from": "bhairav_aryal/tibari_guru_r_bhanchhebaje"
+  },
+  {
+   "shown": "The pan and what splashes in it: the juice of life, fried in the pan of talent",
+   "quote": "श्रुति र अनुभूतिका नुन-भुटुनसाथ प्रतिभाको कराहीमा छड्काइएको जीवनरस नै साहित्यकारको परिकार हो ।",
+   "from": "bhairav_aryal/tibari_guru_r_bhanchhebaje"
+  },
+  {
+   "shown": "Hands peeling an onion, for Shankar Lamichhane, who went on peeling the onion of life as long as he lived",
+   "quote": "बाँचुन्जेल उनले जीवनकै प्याज छोडाइरहेको हामीले पढेका थियौँ ।",
+   "from": "bhairav_aryal/shangkar_dai_r_phraingka_kyapara"
+  },
+  {
+   "shown": "The heap of laddus, for Bhojan Bhatta, the sweet-loving character in Lekhnath Paudyal's play लक्ष्मीपूजा",
+   "quote": "मुखमा हर्दम् वैरन्छन् / लड्डू पेडा बम्बैसन्",
+   "from": "bhairav_aryal/lekhanathajyuko_bhojan_bhatta"
+  },
+  {
+   "shown": "The last strip, a blank form with rows of dots, where the author's name stands: the last piece of the book bears his name and is a blank form, with only a line for a witness",
+   "quote": "साछी .............................. अधिकारी",
+   "from": "bhairav_aryal/bhairab_aryal_marinasakekole_baki"
+  }
+ ],
+ "choices": "The man of paper strips is imagined and is nobody's likeness: each strip follows one of the eight people or characters the book writes about, and the ninth is the author's blank page, as in the nine pieces the archive holds. No god is shown; the title is the book's own play on the ten avatars. Not from the text: the wink as such, the bee sitting on the nose and the eye that looks at it, the button that bursts from Rimal's shirt, the coats, shirts and cuffs, the peel coming off the onion, the number of sweets, the magenta pen and the hand that holds it over the empty lines, and all colours except the red face and the white beard. The strips follow the look of the body from cap to lap, not the order of the pieces. The printed page has twenty-three dotted rows; three are drawn. The big nose and the wide laugh are the cover's own; the text speaks of a slight smile. The publisher's note in the book counts ten pieces: these eight, the author, and one called भिनाजु-भूत, which is not in the scan used here."
+}

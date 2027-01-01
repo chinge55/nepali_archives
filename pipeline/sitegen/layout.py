@@ -6,6 +6,40 @@ from .assets import AssetBundle
 from .config import SITE_NAME, SITE_TAGLINE, SITE_TAGLINE_EN, SITE_URL
 from .text import esc
 
+# On a fresh visit a long list first lays out only what is on screen, and the rest once the page
+# is idle, so the place kept for Back or reload is measured on true heights. Back, reload and
+# section links need those heights from the start, so they (and no-script) skip the quick step.
+# Safari does not hold the reader's place while heights change, so the script does it there.
+# The authors page uses the same step to let its letters arrive before its drawings, and the
+# home page to load its drawings only when the reader comes near them.
+QUICK_LIST = """(function(){var r=document.documentElement;
+if((performance.getEntriesByType('navigation')[0]||{}).type!=='navigate'||location.hash)return;
+r.classList.add('quick');
+function lift(){
+var a=scrollY&&!CSS.supports('overflow-anchor','auto')&&document.elementFromPoint(innerWidth/2,innerHeight/2),
+t=a&&a.getBoundingClientRect().top;
+r.classList.remove('quick');
+if(a)scrollBy(0,a.getBoundingClientRect().top-t);
+}
+addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){
+var t=document.querySelector('.authors');
+if(!t)return lift();
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();lift();}},{rootMargin:'99999px 0px 100px'}).observe(t);
+});});})()"""
+
+# The drawn covers of a list are fetched half a screen ahead of the reader, and not before the letters
+# have come. The browser's own rule for lazy pictures reaches much further, furthest on a slow line:
+# it asked for 36 covers where six were on the screen. Without this script that rule holds.
+NEAR_COVERS = """(function(){if(!window.IntersectionObserver)return;
+document.documentElement.classList.add('nearby');
+var due=[],o=new IntersectionObserver(function(l){l.forEach(function(e){if(!e.isIntersecting)return;
+o.unobserve(e.target);
+if(due)due.push(e.target);else show(e.target);
+});},{rootMargin:'50% 0px'});
+function show(c){c.classList.add('near');c.querySelector('img').loading='eager';}
+addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.tile .art').forEach(function(c){o.observe(c);});});
+addEventListener('load',function(){var d=due;due=0;d.forEach(show);});})()"""
+
 
 @dataclass(frozen=True)
 class PageRenderer:
@@ -30,6 +64,10 @@ class PageRenderer:
             f'<link rel="stylesheet" href="{up}catalogue.css?v={self.assets.catalogue_version}">\n'
             if catalogue else ""
         )
+        if catalogue or surface == "authors":
+            surface_css = f"<script>{QUICK_LIST}</script>\n{surface_css}"
+        if 'class="cover art"' in body:
+            surface_css = f"<script>{NEAR_COVERS}</script>\n{surface_css}"
         # Single-page styles stay out of the shared stylesheet and need no extra request.
         if canon in self.assets.page_styles:
             surface_css += f"<style>{self.assets.page_styles[canon]}</style>\n"
@@ -79,6 +117,7 @@ class PageRenderer:
                 ("type", "type/", "टाइप"),
                 ("chhanda", "kavita-lekhan/", "कविता लेखन"),
                 ("patro", "patro/", "पात्रो"),
+                ("kundali", "kundali/", "चिना"),
                 ("about", "about.html", "बारेमा"),
             ]
         )

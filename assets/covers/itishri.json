@@ -1,0 +1,87 @@
+{
+ "ground": "#facdc4",
+ "title": {
+  "box": [28, 528, 400],
+  "size": 112,
+  "align": "left",
+  "color": "#1c1319"
+ },
+ "author": {
+  "box": [34, 652, 300],
+  "size": 28,
+  "align": "left",
+  "color": "#1c1319"
+ },
+ "about": "पुस्तकको सुरुको सानो टिप्पणीमा लेखक इतिश्रीलाई समाप्ति होइन, अध्याय टुङ्गिएको जनाउ मात्र भन्छन् र त्यतिन्जेलको आफ्नो लेखाइलाई नेपाली लेख्न सिक्ने तरखर ठान्छन्। त्यसपछिका बाह्र निबन्धले बस कुर्ने जागिरे, उधारो उठाउन आउने साहू, कन्जुस, कवि, साथीभाइ र पदका भोकाहरूलाई हाँसोहाँसोमै केलाउँछन्, र एउटाले मन खिइँदै गए मान्छे कति सानो होला भनी सोध्छ।",
+ "about_en": "In the short note that opens the book the author says that इतिश्री is no admission of an end, only notice that a chapter has closed, and he calls all his writing so far a preparation for learning to write Nepali. The twelve essays that follow laugh their way through the clerk who waits for his bus, the shopkeeper who comes to collect his debt, misers, poets, friends and people hungry for office, and one of them asks how small people will become if their hearts go on wearing thin.",
+ "line": "प्रधानमन्त्री श्री ग्यास्टिक गुह्येकीराको हौदामाथि काँक्राका फूलको बडो टोप र सानो च्याउको छातामा निकै फुर्तिला देखिन्छन् ।",
+ "from": "bhairav_aryal/sambhabit_duniya",
+ "evidence": [
+  {
+   "shown": "A tiny Prime Minister, very pleased with himself, in a howdah on the back of a dung beetle, wearing a cucumber flower for a hat and holding a small mushroom for an umbrella. He is Gyastik of the land of Ik, in the author's daydream of a world where people have shrunk",
+   "quote": "प्रधानमन्त्री श्री ग्यास्टिक गुह्येकीराको हौदामाथि काँक्राका फूलको बडो टोप र सानो च्याउको छातामा निकै फुर्तिला देखिन्छन् ।",
+   "from": "bhairav_aryal/sambhabit_duniya"
+  },
+  {
+   "shown": "He is making a speech with his finger raised. In the daydream he promises every citizen five fingers' breadth of cloth, on ration, at a fair price",
+   "quote": "उनी भाषण गर्छन्– “अब पञ्चदिवसीय योजना सफल भएपछि पाँच-पाँच अङ्गुल लुगा प्रत्येक नागरिकले सुपथ मूल्यमा कोटामा पाउनेछ ।”",
+   "from": "bhairav_aryal/sambhabit_duniya"
+  },
+  {
+   "shown": "The large dark ball at the lower right, and the smaller ones beside it, are goat droppings. The daydream grows out of an old wives' tale: in the middle of the dark age people will have worn down until they are just big enough to lean on one",
+   "quote": "प्रलय हुनुअघि मध्यकलि आउँछ रे, र त्यस बेला मान्छे खिइँदा खिइँदा खिइँदा बड्कौँलामा अडेसा लाग्ने जत्रो भइसकेको हुन्छ रे !",
+   "from": "bhairav_aryal/sambhabit_duniya"
+  },
+  {
+   "shown": "The white-haired old woman who leans on the dropping with a baby in her lap",
+   "quote": "उनी बड्कौँलाको अडेसामा सजिलोसित बसेर बच्चा काखमा राख्तै भन्छिन्",
+   "from": "bhairav_aryal/sambhabit_duniya"
+  },
+  {
+   "shown": "Her white hair",
+   "quote": "एउटी सेतै फुलेकी फर्सीको बियाँजत्री बुढिया भित्र पसिन् ।",
+   "from": "bhairav_aryal/sambhabit_duniya"
+  },
+  {
+   "shown": "The baby is her newborn grandson, wrapped in a scrap of cloth",
+   "quote": "एउटा भुसुनोजत्रो बच्चालाई तुनाको एक छेउजत्रो डसनामा गुटमुट्याएर मलाई देखाउँदै भनिन्",
+   "from": "bhairav_aryal/sambhabit_duniya"
+  },
+  {
+   "shown": "The baby smiles",
+   "quote": "शिशु मुसुक्क हाँस्छ ।",
+   "from": "bhairav_aryal/sambhabit_duniya"
+  },
+  {
+   "shown": "The woman at the right edge is the narrator's wife, who shrinks before his eyes, leans on a dropping and smiles",
+   "quote": "एउटा बड्कौँलामा अडेसा लागेर मुसुक्क हाँस्छे ।",
+   "from": "bhairav_aryal/sambhabit_duniya"
+  },
+  {
+   "shown": "Her knitting: she is at work on a sweater when the daydream begins",
+   "quote": "अघिल्तिर स्विटर बुनिरहेकी आफ्नै स्वास्नी खुम्चिँदै पानीको गाग्रीजत्रै देखिन्छे",
+   "from": "bhairav_aryal/sambhabit_duniya"
+  },
+  {
+   "shown": "The line of ink that does not stop after the title. The author's opening note says that इतिश्री does not admit an end and only gives notice that a chapter has closed",
+   "quote": "इतिश्री समाप्तिको स्वीकृति होइन; अध्यायान्तको जनाउ मात्र हो ।",
+   "from": "bhairav_aryal/itishri_ustai_purane"
+  },
+  {
+   "shown": "The line staggers, as the author says of his own writing so far: he calls it mere preparation for learning to write Nepali",
+   "quote": "यतिन्जेलको मेरो लरखर खालि नेपाली लेख्न सिक्ने तरखर हो ।",
+   "from": "bhairav_aryal/itishri_ustai_purane"
+  },
+  {
+   "shown": "The pen. The author jokes that he has rubbed it for years and still does not know Nepali",
+   "quote": "तर यतिका वर्ष कलम घोट्ता पनि नेपाली जानिँदो रहेनछ",
+   "from": "bhairav_aryal/itishri_ustai_purane"
+  },
+  {
+   "shown": "The kind of pen, a fountain pen with a nib: the pen in the essay about waiting for a bus has a cap",
+   "quote": "एउटा तन्त्र जप्तै कलम टिप्थेँ; बिर्को उघारिनसक्तै अफिसको हाजिरकापी अगाडि पर्थ्यो",
+   "from": "bhairav_aryal/adha_ghanta"
+  }
+ ],
+ "choices": "Not in the text: (1) The meeting of two pieces. The Prime Minister on his beetle comes from the essay सम्भावित दुनियाँ, the pen and the staggering line from the author's opening note. The beetle's snout is drawn as the nib of a pen, so that the satirist's pen carries the great man while it writes; in the essay it is an ordinary dung beetle. (2) The beetle's weary look up at its rider. (3) The gathering. In the essay the two women leaning on droppings belong to an earlier scene than the speech; here they sit below it and pay it no attention, and the wife goes on knitting. (4) The Prime Minister is a character of the essay and portrays no real person; his face and moustache are invented. His dress is not described: a dark coat over a light daura is what a public man in Nepal wore in those years. The women's red clothes, the vermilion in the wife's parting, the saddle cloth and the form of the howdah are likewise additions. (5) Sizes are free: the people below are drawn a little smaller than the Prime Minister, and the spots on the mushroom and all colours are invented."
+}

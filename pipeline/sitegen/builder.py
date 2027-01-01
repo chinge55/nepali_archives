@@ -10,6 +10,8 @@ from .context import BuildContext, BuildStats
 from .layout import PageRenderer
 from .model import load_catalogue
 from .pages.about import write_about_page
+from .pages.author import write_author_pages
+from .pages.authors import write_authors_page
 from .pages.catalogue import write_catalogue_pages
 from .pages.chhanda_tool import write_chhanda_page
 from .pages.ocr import write_ocr_page
@@ -18,6 +20,7 @@ from .pages.patro import write_patro_page
 from .pages.prosody import write_prosody_pages
 from .pages.type_tool import write_type_page
 from .pages.works import write_work_pages
+from .lines import write_line_index
 from .search import write_search_data
 from .seo import write_sitemaps
 
@@ -54,7 +57,10 @@ def build(
         normalize_key=normalize_key,
         translit_word_keys=translit_word_keys,
     )
+    write_line_index(context)
     write_catalogue_pages(context, page, assets, catalogue)
+    write_authors_page(context, page, assets, catalogue)
+    write_author_pages(context, page, assets, catalogue)
     write_prosody_pages(context, page, assets, catalogue)
     write_about_page(context, page, catalogue)
     write_ocr_page(context, page)

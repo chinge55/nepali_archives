@@ -1,0 +1,83 @@
+{
+ "ground": "#123f38",
+ "title": {
+  "box": [28, 572, 440],
+  "size": 62,
+  "align": "left",
+  "color": "#fff1cf"
+ },
+ "author": {
+  "box": [30, 651, 300],
+  "size": 27,
+  "align": "left",
+  "color": "#fbc63f"
+ },
+ "about": "‘चिल्ला पातहरू’ कवितामा कवि रूखका पातलाई बच्चा भनेर बोलाउँछन् र सोध्छन्: यो चमक हावाले घसिदिएको तेलको हो कि आमाकी आमा पृथ्वीबाट उक्लेको दूधको? अरू कवितामा बिहान डाक्ने कुखुरो, मीनपचासको जाडो, भोलि आउने साउनको उमङ्ग, मातृभूमि र साइकल देखेर छक्क परेको मान्छेको हँस्यौली छन्; बितेका तीन बच्चाको सम्झना र ‘हाम्रो दोष’ जस्ता पीडाका कविता पनि छन्।",
+ "about_en": "In the title poem the poet calls the glossy leaves of a tree children and asks where their shine comes from: oil the wind has rubbed into their hair, or milk climbing up from the Earth, their mother's mother? The other poems hold a cock calling the morning, the cold of midwinter, the joy of the rains of Saun that come tomorrow, the motherland, and the comic wonder of a man who sees a bicycle; there are also poems of pain, such as the memory of three dead children and हाम्रो दोष (Our Fault).",
+ "line": "आमाको आमा पृथ्वीबाट / उक्लिरहेको सिर्कोंले के / फस्टिरहेका आँग चिल्ला ?",
+ "from": "devkota/chilla_pataharu",
+ "evidence": [
+  {
+   "shown": "The Earth as the tree's own mother, an old woman, the leaves' grandmother",
+   "quote": "आमाको आमा पृथ्वीबाट",
+   "from": "devkota/chilla_pataharu"
+  },
+  {
+   "shown": "Glossy leaves with children's faces: the poem speaks to the leaves as children",
+   "quote": "ए बच्चा हो ! भू-जिल्ल !",
+   "from": "devkota/chilla_pataharu"
+  },
+  {
+   "shown": "Round cheeks, small noses and soft chins: the poem calls the leaves infants",
+   "quote": "कुन बीउमा थ्यौ चिचिल्ला ?",
+   "from": "devkota/chilla_pataharu"
+  },
+  {
+   "shown": "Restless, laughing, wide-eyed leaves",
+   "quote": "चंचल, चंचल ! प्रफुल्ल !",
+   "from": "devkota/chilla_pataharu"
+  },
+  {
+   "shown": "Wind and golden drops of oil: the wind has oiled the leaves' hair and stroked it, so every leaf has combed, shining hair",
+   "quote": "हावादीले छ्याप छ्याप हाली / तेल, मुसारी तिम्रो केश, के",
+   "from": "devkota/chilla_pataharu"
+  },
+  {
+   "shown": "The tree, mother of the leaves, holding them up on her branches",
+   "quote": "रूख आमाले उर हल्ला' ?",
+   "from": "devkota/chilla_pataharu"
+  },
+  {
+   "shown": "Roots branching in the dark ground, where they take up the sap",
+   "quote": "खोस्री जराले रस डल्ला",
+   "from": "devkota/chilla_pataharu"
+  },
+  {
+   "shown": "The cream-white stream inside the root, the trunk and the branches: the sap, called mother's milk",
+   "quote": "आमाको स्तनको दूध चल्ला !",
+   "from": "devkota/chilla_pataharu"
+  },
+  {
+   "shown": "The same stream rising out of the Earth, behind her forearm, towards the leaves",
+   "quote": "उक्लिरहेको सिर्कोंले के / फस्टिरहेका आँग चिल्ला ?",
+   "from": "devkota/chilla_pataharu"
+  },
+  {
+   "shown": "The great sun behind them all, the Earth's mother",
+   "quote": "पृथ्वीकी आमा सूर्यलाई भन्छन्,",
+   "from": "devkota/chilla_pataharu"
+  }
+ ],
+ "choices": [
+  "No poem tells of an old woman carrying a tree. The title poem only names the Earth as the mother of the leaves' mother; the cover shows that kinship the way a grandmother carries a small child, tied on her back in a shawl. That her body becomes the ground is part of the same idea.",
+  "Her face, white hair, laugh, raised hand, nose stud, earring and bangles are invented. She stands for the Earth and is not a portrait of any person.",
+  "The red shawl with a yellow edge, its knot, and the dark green blouse with cream trim and plain dots are invented details in Nepali dress; the poem describes no clothes.",
+  "The poem gives the leaves hair, but not faces. Their faces, ears, red cheeks and moods are the cover's way of showing them as children.",
+  "One leaf is asleep. The poem asks whether the leaves are somebody's dream; it does not say that a leaf sleeps.",
+  "The tree is no particular species; the poem does not name one.",
+  "The dark green shared by the Earth, the trunk and the leaves' hair, and the yellow shared by the sun and the oil, are a choice of colour, not of the text.",
+  "The word हावादी is taken as the wind. The poem may also mean it as an elder sister (दिदी); the cover shows only the moving air.",
+  "The wall and the well named in the first line of the title poem are not shown, nor the nebula and the heavenly river of its last two stanzas.",
+  "The sorrowful and the bitter poems of the book (तीन स्वर्गवासी बच्चाको संझना, मीनपचास, सडेको सुकुल, हाम्रो दोष) are not shown on the cover."
+ ]
+}

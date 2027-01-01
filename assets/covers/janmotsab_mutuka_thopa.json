@@ -1,0 +1,81 @@
+{
+ "ground": "#f2a7a4",
+ "title": {
+  "box": [30, 16, 300],
+  "size": 62,
+  "align": "left",
+  "color": "#430d28"
+ },
+ "author": {
+  "box": [30, 648, 300],
+  "size": 27,
+  "align": "left",
+  "color": "#fff3e1"
+ },
+ "about": "‘जन्मोत्सव’ कवितामा पच्चीस वर्ष पुगेको ‘म’ आफ्नै जन्मदिनमा रुन्छ। बितेका वर्ष पानीघडीका थोपाझैँ झरेर चरा भई उडिसके; ऊ रुन सक्ने मन र नयाँ जागृति माग्छ। अरू रचनामा आँसु, प्रेम, वनका चराको बोली, सूर्य, एक घाँसीको कथा र संस्कृतमा रचिएको एउटा अभिनन्दन छन्।",
+ "about_en": "In the title poem a man who has reached twenty-five weeps on his own birthday. The years have fallen like the drops of a water clock and flown away as birds, and he asks for a heart that can weep and for a new awakening. The other pieces hold tears, love, the voices of forest birds, the sun, the tale of a grass-cutter and a Sanskrit poem of welcome.",
+ "line": "पच्चिस चिडिया भए रवाना / दुःख सुख गाई गगन फिरे,",
+ "from": "devkota/janmotsab",
+ "evidence": [
+  {
+   "shown": "Twenty-five small drops in a curve that turn into birds and fly off, one for each year (eleven drops, three half changed, eleven birds)",
+   "quote": "पानीघडीका पच्चिस दाना / मोति मोतिझैं टप्कि गिरे, / पच्चिस चिडिया भए रवाना",
+   "from": "devkota/janmotsab"
+  },
+  {
+   "shown": "Birds in two colours, pale and dark, for the joy and the sorrow they sing",
+   "quote": "दुःख सुख गाई गगन फिरे,",
+   "from": "devkota/janmotsab"
+  },
+  {
+   "shown": "The man who weeps on his birthday, his face hidden",
+   "quote": "अहा ! म रोएँ यसपाली / वर्ष, वर्षका स्मृतिमा सुन्दर, / मूक, भरीला आँशु खसाली !",
+   "from": "devkota/janmotsab"
+  },
+  {
+   "shown": "His bent, drawn-in body",
+   "quote": "थर थर काँपी अब रोएँ !",
+   "from": "devkota/janmotsab"
+  },
+  {
+   "shown": "The great drop that holds him: a tear",
+   "quote": "दुःख वादलको शीतल थोपा",
+   "from": "devkota/ashu"
+  },
+  {
+   "shown": "Tears as the drops of a feeling heart, the drops named in the title of the book",
+   "quote": "भावुक दिलका अरु अरु थोपा / टप टप सुन्दर टप्के ।।",
+   "from": "devkota/ghasi"
+  },
+  {
+   "shown": "The hand held out open and empty",
+   "quote": "रित्तो खाली पसारिएको निश्चित बढेको हात,",
+   "from": "devkota/m_magdin"
+  },
+  {
+   "shown": "The same hand asking, not only grieving",
+   "quote": "दे रून सक्ने दिल, गहमोति !",
+   "from": "devkota/janmotsab"
+  },
+  {
+   "shown": "New green leaves on a bare winter branch",
+   "quote": "हिउँदलाइ दे पल्लव श्रृंगार, / नव जागृतिको गर संचार,",
+   "from": "devkota/janmotsab"
+  },
+  {
+   "shown": "Dark below, and a rose sky breaking over it",
+   "quote": "फुट्दो प्रभात सरि रात अगाडि कालो ।",
+   "from": "devkota/mero_jiban"
+  }
+ ],
+ "choices": [
+  "No poem tells of a man inside a drop. The cover joins the tears, the falling years and the birthday in one image; his curled body also recalls a child before birth.",
+  "The water clock of the poem is not drawn; only its falling drops are.",
+  "The man is the speaker of the poem. His face is hidden, and he is not a portrait of the poet.",
+  "His clothes, a wine-coloured upper garment and pale trousers narrow at the ankle, are invented and kept plain; the poems do not describe them.",
+  "The leaf from which the drop hangs is of no particular tree, and the birds are of no particular kind.",
+  "The hand that passes through the wall of the drop is the cover's idea, after the prayer to be awakened that closes the poem.",
+  "The rose sky and the dark below come from another poem of the book, मेरो जीवन. The title poem speaks of a sun that has gone down to the western mountain, which is not shown.",
+  "The cover does not show the love poems (तिनी, मलाई), the grass-cutter of घाँसी or the Sanskrit poem of welcome."
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "ground": "#15201c",
+ "title": {
+  "box": [26, 8, 370],
+  "size": 54,
+  "align": "left",
+  "color": "#fbdd1c"
+ },
+ "author": {
+  "box": [20, 658, 300],
+  "size": 28,
+  "align": "center",
+  "color": "#15201c"
+ },
+ "about": "‘रोज रोज दर्शन पाउँछु’ मा डिट्ठा र विचारीले भोलि भोलि भन्दै टारिरहँदा भानुभक्त आफ्नो दुःख हाँसोमा सुनाउँछन्: रातभर लामखुट्टे गाउँछन्, उपियाँ नाच्छन् र उनी बसेर हेर्छन्। अरू श्लोकमा खेतको झगडा, सानो भएको टोपी, थालको भुटेको मकै, पासाको हार, औषधि बनाउने विधि, कान्तिपुरीको बयान र हरि भज्ने अर्ती छन्; रोजका कुरा पनि उनी छन्दमै भन्छन्।",
+ "about_en": "In ‘रोज रोज दर्शन पाउँछु’ the court officials keep putting Bhanubhakta off until tomorrow, and he turns his misery into a joke: all night the mosquitoes sing, the fleas dance, and he sits and watches. The other verses hold a quarrel over a field, a cap that came too small, a plate of roasted maize, a day lost at dice, the recipe for an ointment, a praise of Kathmandu and calls to remember Hari; even the business of every day he puts into metre.",
+ "line": "लाम्खुट्टेहरु गाउँछन् इ उपियाँ नाच्छन् म हेर्छु बसी।",
+ "from": "bhanubhakta_acharya/roj_roj_darshan",
+ "evidence": [
+  {
+   "shown": "A huge mosquito in full song: mouth open, eye closed, one leg held to the side of its head and another beating time in the air. Behind it, a man seated with his back to us, watching",
+   "quote": "लाम्खुट्टेहरु गाउँछन् इ उपियाँ नाच्छन् म हेर्छु बसी।",
+   "from": "bhanubhakta_acharya/roj_roj_darshan"
+  },
+  {
+   "shown": "Three fleas dancing in a row along the mosquito's long mouthpart",
+   "quote": "लाम्खुट्टेहरु गाउँछन् इ उपियाँ नाच्छन् म हेर्छु बसी।",
+   "from": "bhanubhakta_acharya/roj_roj_darshan"
+  },
+  {
+   "shown": "The fleas dressed as hired dancers, with skirts and bands of bells at the ankle, under a black night: the verse says, in irony, that he watches a dance all night without spending anything",
+   "quote": "रात् भर् नाच् पनि हेर्छु खर्च नगरी ठूला चयन्मा म छु।",
+   "from": "bhanubhakta_acharya/roj_roj_darshan"
+  },
+  {
+   "shown": "A bedbug sitting beside the man like an old friend, one leg around his waist: in the verse mosquitoes, fleas and bedbugs are his companions",
+   "quote": "लामखुट्टे उपियाँ उडुस् इ सँगि छन् इन्कै लहड्मा बसी।",
+   "from": "bhanubhakta_acharya/roj_roj_darshan"
+  },
+  {
+   "shown": "The man's open, raised hand and tilted head: the verse claims to be enjoying itself, while the same poem ends with a ruined house and officials who only say tomorrow",
+   "quote": "रात् भर् नाच् पनि हेर्छु खर्च नगरी ठूला चयन्मा म छु। … बोल्छन् ता ख्याल् गर्या झैं अनि पछि दिनदिन् भन्दछन् भोलि भोली। … भोली भोली हुँदैमा सब घर बितिगो बक्सियोस् आज झोली।",
+   "from": "bhanubhakta_acharya/roj_roj_darshan"
+  },
+  {
+   "shown": "The sacred thread across his back: he calls himself the grandson of the Brahmin Shrikrishna of Tanahun",
+   "quote": "पाहाड्को अति बेस देश् तनहुँमा श्रीकृष्ण ब्राह्मण् थिया, … तिन्को नाति म भानुभक्त भनि हुम् यो जानि चिह्नी लिया।।",
+   "from": "bhanubhakta_acharya/ma_bhanubhakta"
+  },
+  {
+   "shown": "The tuft of hair at the crown, worn by Brahmins of the time. The word is in the verse about a cap sent for a child, which was too small and only covered the tuft",
+   "quote": "माथ्‌मा राख्‌ता त सानै भइगयछ अहो ! क्या भयो टूपि छोपी ।",
+   "from": "bhanubhakta_acharya/birke_topi_pathau_bhani_khabar"
+  }
+ ],
+ "choices": "The size of the insects, the skirts and ankle bells of the fleas, the mosquito's mouthpart used as a stage, and the singer's gestures are imagined. The poem does not say that the man scratches his back, what he wears or what the place looks like; the bare back, the thread, the tuft and the white dhoti follow the usual dress of a hill Brahmin of about 1850. He is seen from behind because there is no proof of what Bhanubhakta's face was like. The yellow light, the green and the red are the artist's colours. The collection has no title piece; the cover rests on ‘रोज रोज दर्शन पाउँछु’."
+}
