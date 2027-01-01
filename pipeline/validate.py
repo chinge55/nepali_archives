@@ -32,6 +32,7 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 AUTHORS = ROOT / "archives" / "authors"
 SCHEMA = json.loads((ROOT / "metadata.schema.json").read_text(encoding="utf-8"))
+VALIDATOR = jsonschema.validators.validator_for(SCHEMA)(SCHEMA)     # one for all works: validate() would look at the schema anew each time
 
 SLUG_RE = re.compile(r"^[a-z0-9_-]+$")
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
@@ -178,9 +179,7 @@ def validate_authors(authors: Path = AUTHORS) -> tuple[int, int, list[str]]:
             err("metadata.json must contain an object")
             continue
 
-        try:
-            jsonschema.validate(m, SCHEMA)
-        except jsonschema.ValidationError as e:
+        if e := jsonschema.exceptions.best_match(VALIDATOR.iter_errors(m)):
             err(f"metadata fails schema: {e.message} (at /{'/'.join(map(str, e.path))})")
 
         # slug / id conventions: dir name == id == [a-z0-9_-]; author dir == author.id
