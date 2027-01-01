@@ -42,6 +42,7 @@ pipeline/
   from_html.py             # Stage 1c: a scraped HTML page    -> text.txt   (--selector for any theme)
   kavitakosh_crawl.py      # Stage 1d: crawl a Kavita Kosh author/work tree
   kavitakosh_build.py      # Stage 1d: assemble a crawled tree into work dirs
+  import_book.py           # Stage 1e: take in a scanned book that was read and proofread elsewhere
   build_index.py           # archives/index.json from every metadata.json
   build_formats.py         # text.txt -> reader.html / reader.epub
   build_site.py            # stable CLI entry point for the static-site build
@@ -121,8 +122,9 @@ Key fields:
 
 **Stage 1 (source → `text.txt`)** depends on the source: `extract.py` (PDF text layer,
 Poppler) · `ocr.py` (image-only scans; conda env `archive_env` with Tesseract `nep`) ·
-`from_html.py` (a scraped page; `beautifulsoup4`) · `kavitakosh_*` (Kavita Kosh trees). For a
-folder of scanned book PDFs, see the `process-book-archive` skill.
+`from_html.py` (a scraped page; `beautifulsoup4`) · `kavitakosh_*` (Kavita Kosh trees). Whole scanned
+books are read outside this repository, with any tool, and come in through `import_book.py`: see
+[`docs/ocr-workflow.md`](docs/ocr-workflow.md).
 
 ```bash
 python3 pipeline/extract.py archives/authors/devkota/munamadan      # PDF text layer

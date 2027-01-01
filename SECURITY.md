@@ -4,9 +4,8 @@ Please do not open a public issue for a suspected credential, private key, or
 personal-data exposure. Report it privately to mail@nepaliarchives.org with
 the affected path or commit and enough detail to reproduce the finding.
 
-The current public source tree intentionally documents the archive workflow, DAG,
-capability tiers, validation rules, and agent task boundaries. It does not
-publish:
+The current public source tree intentionally documents the archive workflow, its
+graph, and its validation rules. It does not publish:
 
 - API keys, credentials, or private keys;
 - concrete agent vendors, model identifiers, or account arrangements;

@@ -1,12 +1,14 @@
-# Scanned-book agentic OCR workflow
+# From a scanned book to the archive
 
-This is the provider-neutral reproduction specification for the Nepali Archives
-scanned-book workflow. It describes the execution contract, not a particular AI
-vendor, product, model name, account, or payment arrangement.
+How a printed book becomes text in this archive: what whoever reads it must keep to, what they hand over, and how the
+archive takes it in. It names no AI vendor, product, model, account or price, and needs none in particular.
 
-The source page image is always authoritative. OCR output and agent output are
-evidence used to make a faithful transcription; they are never authority to
-modernize spelling, punctuation, wording, or structure.
+The page image is always right. What an OCR or an agent writes is evidence for a faithful transcription, never a reason
+to modernize spelling, punctuation, wording or structure.
+
+**The software that reads the pages is not part of this repository.** Any program, or a patient person, can do that work.
+The archive only asks that it was done as described here, and that it arrives in the form below. The software we used until
+January 2027 is in the history of this repository, in the folder `ocr/`.
 
 ## At a glance
 
@@ -43,173 +45,101 @@ flowchart TD
 It is a graph, not a line: what stands on one level can run at the same time, and nothing opens before
 everything above it is done. The two OCRs differ in 1,292 of 14,618 words. The numbers are those of that one
 book (37 tasks). The same graph in pictures, for readers, is the site's
-[`/ocr/`](https://www.nepaliarchives.org/ocr/) page. Everything below is the exact contract.
+[`/ocr/`](https://www.nepaliarchives.org/ocr/) page. What follows holds for every book.
 
-## Contract versions
+## What holds for every book
 
-| Contract | Version |
+| Step | What must come out of it |
 |---|---|
-| Persistent graph state | `graph_version: 1` |
-| Agent task/result packet | `book-agent/v1` |
-| Approved structure plan | `book-plan/v1` |
-| Deterministic QA report | `book-qa/v1` |
+| Read | Two different OCRs, or two people, read every page on their own. Where they differ is where to look first; where they agree they can still both be wrong |
+| Plan | Every page has a kind. Every text has its first and last page, its author, and a decision: kept or left out, and why. The printed page numbers were read from the pages, so that a shuffled scan shows. Works the archive already has are named |
+| **First yes** | A person approves exactly this plan: rights, order of the pages, what is left out |
+| Write | One reader for each whole text, never for a fixed number of pages cut without regard to the text, against the page images |
+| Doubt | Every doubtful place is decided from the ink, enlarged, by somebody who did not write the text. Footnotes are looked for on their own. What nobody can read stays marked |
+| **Second yes** | A person approves exactly the texts that are handed over, with everything that is still in doubt in front of them |
 
-The executable definitions live in:
+If a plan or a text changes after a yes, the yes no longer holds for it. Work that can run side by side may; without
+several readers the steps are done one after another, each with a fresh eye. What counts is that nobody checks their own work.
 
-- [`ocr/archive_ocr/book_workflow.py`](../ocr/archive_ocr/book_workflow.py) — persistent graph and approval gates
-- [`ocr/archive_ocr/book_graph.py`](../ocr/archive_ocr/book_graph.py) — approved-plan expansion and bounded QA branches
-- [`ocr/archive_ocr/book_prompts.py`](../ocr/archive_ocr/book_prompts.py) — typed agent task/result contracts
-- [`ocr/archive_ocr/book_cli.py`](../ocr/archive_ocr/book_cli.py) — command-line interface
+### Faithful, and when to stop
 
-## Executor requirements
+- Stanza and verse numbers are written down only where they are printed. That a number should follow is no evidence.
+- Jumps in the printed numbering and holes in a manuscript stay as they are.
+- Running titles and page numbers are left out; the author's own notes and prefaces stay.
+- What is missing in the print is `[…]` or `[?]`, never a guess: [`gaps.md`](gaps.md).
+- What is still unclear after a second look goes to a person. It is never accepted in silence.
+- A finished book is not a proofread one: `text.proofread` stays `false` until the whole text was held against the source again.
 
-An implementation needs:
+## What is handed over: `na-book/1`
 
-1. This repository and its `ocr/` Python environment.
-2. A local PDF renderer and Nepali OCR installation accepted by `book ocr`.
-3. An agent executor that can run a self-contained task packet in an isolated
-   context and write the typed result only to the packet's `result_path`.
-4. An approver able to inspect and hash-bind the two gate artifacts.
+One folder. Names of texts have only Latin letters, digits, `-` and `_`.
 
-Parallel execution is optional. A system without parallel agents can run ready
-packets sequentially in fresh contexts; the semantic task boundaries and
-independent checks must stay the same.
+| File | What it holds |
+|---|---|
+| `book.package.json` | the list, see below |
+| `NAME.txt` | the text, UTF-8: a blank line between paragraphs or stanzas, one line for each line of verse. The title is not in it |
+| `NAME.json` | what is known about this text, see below |
+| `NAME.pdf` | the pages this text stands on, and no others, in the order of the book |
+| `book.pages.pdf` | the pages of all the texts together |
 
-The logical capabilities are:
+Covers, other people's prefaces and notes, and the pages of whoever made the scan are in none of the PDFs.
 
-- `strong_reader`: difficult visual reading, structure analysis, full-section
-  reconciliation, and targeted verification.
-- `fast_reader`: bounded folio, catalogue/deduplication, and footnote sweeps.
-
-Concrete runtime bindings are deliberately outside this specification.
-
-## Exact execution graph
-
-```mermaid
-flowchart TD
-    INIT[book init] --> PREFLIGHT[preflight]
-    PREFLIGHT --> OCR[ocr]
-
-    OCR --> STRUCTURE[plan_structure]
-    OCR --> FOLIOS[plan_folios]
-    OCR --> DEDUPE[plan_dedupe]
-
-    STRUCTURE --> MERGE[merge_structure]
-    FOLIOS --> MERGE
-    DEDUPE --> MERGE
-    MERGE --> GATE1[approve_structure]
-    GATE1 --> EXPAND[book expand]
-
-    EXPAND --> RECONCILE[reconcile_section, one per included section]
-    EXPAND --> FOOTNOTES[footnotes_section, one per included section]
-    RECONCILE --> QA0[qa_0]
-    FOOTNOTES --> QA0
-
-    QA0 --> D0{ready_to_stage?}
-    D0 -->|yes| STAGE[stage]
-    D0 -->|no| VERIFY1[verify_1]
-    VERIFY1 --> QA1[qa_1]
-    QA1 --> D1{ready_to_stage?}
-    D1 -->|yes| STAGE
-    D1 -->|no| VERIFY2[verify_2]
-    VERIFY2 --> QA2[qa_2]
-    QA2 --> D2{ready_to_stage?}
-    D2 -->|yes| STAGE
-    D2 -->|no| BLOCK[stop: human correction required]
-
-    STAGE --> VERIFY_STAGE[book verify-stage]
-    VERIFY_STAGE --> GATE2[approve_promotion]
-    GATE2 --> PROMOTE[promote]
-    PROMOTE --> SOURCES[text.txt, metadata.json, source PDFs, local commit]
+```json
+{
+  "form": "na-book/1",
+  "source": {"file": "kitab.pdf", "sha256": "…", "pages": 69},
+  "book": {"title": "नमुना", "byline": "फलानो लेखक"},
+  "works": [{"name": "euta-katha", "title": "एउटा कथा", "kind": "prose", "pages": [7, 8, 9]}],
+  "files": {"euta-katha.txt": "sha256 of the file", "book.pages.pdf": "…"}
+}
 ```
 
-`book init`, `book expand`, and `book verify-stage` are graph-driving commands,
-not persisted task nodes. All other rectangular identifiers in the diagram are
-persisted nodes; the decision diamonds are transitions derived from a typed QA
-report.
+`works` stands in the order of the book. `kind` is prose, verse, drama, mixed or null. Pages are those of the scan, from 1.
+`files` names every file but this one. `book` may be null, for single pieces out of a magazine. Other keys are allowed and are
+not looked at.
 
-## Node and artifact contract
+`NAME.json`, with the same page numbers; only `gaps` is required:
 
-| Node or command | Requirement | Principal result |
-|---|---|---|
-| `book init` | Fingerprint the source and create resumable state | Persistent run graph |
-| `preflight` | Check source shape, checksum, author, and archive conflicts | Preflight report |
-| `ocr` | Reuse or produce 300-DPI page images and local ensemble OCR | Page/OCR evidence |
-| `plan_structure` | Classify every page; identify works, sections, rights exclusions, and front matter | Typed structure evidence |
-| `plan_folios` | Read physical folio order and map printed pages to PDF pages | Typed folio evidence |
-| `plan_dedupe` | Compare proposed works with the archive and catalogue metadata | Typed deduplication evidence |
-| `merge_structure` | Reconcile all three planning artifacts | `book-plan/v1` artifact |
-| `approve_structure` | Bind approval to the exact plan SHA-256 | Gate 1 approval |
-| `book expand` | Create two independent tasks for each included semantic section | `reconcile_*`, `footnotes_*`, `qa_0` |
-| `reconcile_*` | Read the complete semantic section against page images | Typed section transcription |
-| `footnotes_*` | Independently inspect every page bottom in that section | Typed footnote sweep |
-| `qa_0` … `qa_2` | Deterministically check coverage, numbering, footnotes, OCR disagreements, furniture, and suspicious loss | `book-qa/v1` report |
-| `verify_1`, `verify_2` | Re-read only the pages and issues named by QA | Typed verification result |
-| `stage` | Materialize the proposed source-only tree outside canonical archive paths | Staging manifest |
-| `book verify-stage` | Validate paths, hashes, schema, PDF references, baseline, and expected operations | Verified manifest |
-| `approve_promotion` | Bind approval to the exact staging-manifest SHA-256 | Gate 2 approval |
-| `promote` | Re-verify, copy exact approved paths, validate, and commit | Canonical sources and commit SHA |
+| Key | |
+|---|---|
+| `gaps` | one entry for every marker in the text, in its order: `marker`, `context` (stands once in the text), `page`, `cause`, `extent`, `conjecture`, as in [`gaps.md`](gaps.md) |
+| `printed` | the printed number of each page: `{"7": "३"}` |
+| `decisions` | every place that was decided: `page`, `before`, `chosen`, `after`, and `open: true` if it is still in doubt |
+| `unsure` | what a reader doubted and nobody looked at again: `page`, `word` |
+| `shared` | what else stands on a page that is kept: `page`, `title`, `by` |
 
-If an approved artifact changes, its approval is invalid. Agent tasks write only
-inside the run directory. Canonical archive paths are not mutated before the
-approved `promote` transaction.
+## Taking it in
 
-## Minimal command sequence
-
-Run from `ocr/`:
+On a branch of its own, never on `main`:
 
 ```bash
-python -m archive_ocr book init /absolute/path/book.pdf --author AUTHOR_ID
-python -m archive_ocr book status RUN_ID
-python -m archive_ocr book ready RUN_ID
+python3 pipeline/import_book.py FOLDER --author AUTHOR_ID   # holds every file against its fingerprint, writes the sheet
+python3 pipeline/import_book.py FOLDER                      # shows what would come in, and a sign for exactly that
+python3 pipeline/import_book.py FOLDER --yes SIGN           # after a person's yes
 ```
 
-For each ready agent task, claim it before execution:
+The folder says what is printed. The sheet, `book.json` in the ignored `.ingest-work/books/`, says what only the archive can: author, rights, address,
+genre, collection, publisher, the name of the source, one more sentence for the description. `??` stands where somebody still has to
+say something; the program never fills it in itself. A word in the sheet that it does not know is refused, not passed over.
 
-```bash
-python -m archive_ocr book claim RUN_ID NODE_ID --worker WORKER_ID
-python -m archive_ocr book prompt RUN_ID NODE_ID --token CLAIM_TOKEN
-python -m archive_ocr book complete RUN_ID NODE_ID --token CLAIM_TOKEN --artifact ARTIFACT_PATH
-```
+| In the sheet | |
+|---|---|
+| `rights` | `status` and `basis`. Filled in only if the author's other works all rest on a death more than 50 years ago. Anything else, such as a contribution, was said of those works only and has to be said anew ([`Rights.md`](../Rights.md)) |
+| `adults_only` | of the book: true or false, has to be said. Of a text: the same, or null for "as the book" |
+| `adults_chapters`, `notice` | of a text, as in `metadata.schema.json` |
+| `"skip": "why"` | the text stays out |
+| `"scan": false` | the text comes in, the pages it stands on do not |
+| `pages_allowed` | `{"8": "why"}`: page 8 may be public although a text on it stays out |
 
-`preflight`, `ocr`, `qa`, `stage`, and `promote` have guarded coordinator
-commands; use `python -m archive_ocr book --help` and the subcommand help for
-their exact arguments. A failed task is recorded with `book fail`; expired
-claims are requeued by `book resume` without repeating accepted artifacts.
+No PDF comes in that shows a page of a text that stays out, neither the file of the whole book nor that of a neighbour on the same
+page. A text that asks the reader's age never has a PDF, and no reason opens its pages.
 
-Gate 1 requires the exact merged structure-plan hash, then expands that plan:
+What is shown before the yes: the rights, every new file, who may read each text, every place that is still in doubt or damaged, every
+page on which somebody else's words stand too, and works that are perhaps here already. The texts come in unchanged, to the last byte.
 
-```bash
-python -m archive_ocr book hash STRUCTURE_PLAN.json
-python -m archive_ocr book approve RUN_ID structure STRUCTURE_PLAN.json --sha SHA256 --approver NAME
-python -m archive_ocr book expand RUN_ID
-```
+The sign stands for the files, the commit message and the branch. If any of them changes, the yes no longer holds. Nothing that is
+there is overwritten or taken away, not even a file that looks the same but was never committed. Everything comes in, as one commit of
+exactly these files, or nothing does. It is never pushed.
 
-After each QA report, the deterministic transition adds either a targeted
-verifier or the staging tail:
-
-```bash
-python -m archive_ocr book advance-qa RUN_ID artifacts/qa-N-report.json
-```
-
-Gate 2 requires a verified, hash-bound staging manifest before promotion:
-
-```bash
-python -m archive_ocr book verify-stage RUN_ID STAGING_MANIFEST.json
-python -m archive_ocr book hash STAGING_MANIFEST.json
-python -m archive_ocr book approve RUN_ID promotion STAGING_MANIFEST.json --sha SHA256 --approver NAME
-python -m archive_ocr book promote RUN_ID STAGING_MANIFEST.json --token CLAIM_TOKEN
-```
-
-## Fidelity and stopping rules
-
-- Reconciliation is by complete semantic section, never arbitrary fixed page windows.
-- Printed stanza or verse numbers are transcribed only when visible; apparent
-  sequence is not evidence for inventing a missing number.
-- Genuine printed numbering gaps and manuscript lacunae are preserved.
-- Page furniture is excluded; authorial notes and public-domain author prefaces remain.
-- Footnotes are checked by a task independent of the main reconciler.
-- High-risk QA creates targeted verification for named pages only.
-- After two unsuccessful targeted verification rounds, the graph stops for
-  human correction. It does not silently accept the text.
-- `ocr-done` does not mean `proofread: true`; formal proofreading is a separate stage.
+`python3 pipeline/import_book.py --known` lists the titles and first lines of all works, for a tool that wants to ask first
+whether a text is here already.

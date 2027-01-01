@@ -99,7 +99,7 @@ When another copy, edition or scan shows the missing text:
 
 ## 5. In the book OCR workflow
 
-A reconciler leaves `[…]` or `[?]` and records a blocking uncertainty. QA routes it
-to a verifier. If the verifier confirms the print is missing, the coordinator records
-the reviewer's decision to keep the gap, writes the gap records when staging the work,
-and staging fails if markers and records disagree.
+Whoever transcribes leaves `[…]` or `[?]` and says what can be seen. Somebody else looks at
+the place again; only if they, too, find the print missing does the marker stay. The gaps come
+with the book (`docs/ocr-workflow.md`), `pipeline/import_book.py` writes the records, and nothing
+comes in while markers and records disagree.
