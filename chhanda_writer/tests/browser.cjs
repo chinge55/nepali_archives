@@ -372,6 +372,37 @@ const ready = page => page.waitForSelector('#chhanda-tool[data-ready=true]');
     await page.click('#undo'); assert.equal(await text(page), 'पहिलेको मस्यौदा');
     await page.click('#redo'); assert.equal(await text(page), 'नयाँ');
   });
+  // The switch stands on the page before the script that serves it, for seconds on a slow connection.
+  async function beforeReady(page, act) {
+    let hold = true; const held = [];
+    await page.setRequestInterception(true);
+    page.on('request', request => hold && request.url().includes('/kavita-lekhan/metres.json') ? held.push(request) : request.continue());
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await act();
+    hold = false; for (const request of held) await request.continue();
+    await ready(page); await pause(300);
+  }
+  const switched = page => page.$eval('#roman-mode', n => n.checked);
+  test('Roman conversion switched off before the page was ready stays off', async page => {
+    await beforeReady(page, async () => { await page.click('#roman-mode'); await page.type('#poem', 'hello world '); });
+    assert.equal(await switched(page), false);
+    await page.type('#poem', 'again '); await pause(300);
+    assert.equal(await text(page), 'hello world again ');
+    await page.reload({ waitUntil: 'networkidle0' }); await ready(page);
+    assert.equal(await text(page), 'hello world again '); assert.equal(await switched(page), false);
+    // Switched on again, it serves the words that come, not those that stand there.
+    await page.click('#roman-mode'); await page.focus('#poem');
+    await page.keyboard.down('Control'); await page.keyboard.press('End'); await page.keyboard.up('Control');
+    await page.keyboard.type('mero ');
+    await page.waitForFunction(() => document.querySelector('#poem').value === 'hello world again मेरो ');
+  });
+  test('a switch pressed before the page was ready counts for the stored draft too', async page => {
+    await write(page, 'पहिलेको मस्यौदा '); assert.equal(await switched(page), true);
+    await beforeReady(page, () => page.click('#roman-mode'));
+    assert.equal(await text(page), 'पहिलेको मस्यौदा '); assert.equal(await switched(page), false);
+    await page.focus('#poem'); await page.keyboard.type('hello '); await pause(300);
+    assert.equal(await text(page), 'पहिलेको मस्यौदा hello ');
+  });
   // The browser fills the sheet itself after Back, and in a tab that a phone had put away.
   test('Back brings the draft with its metre, and English words stay as they were', async page => {
     await choose(page, 'malini'); await page.click('#roman-mode');

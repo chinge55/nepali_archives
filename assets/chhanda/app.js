@@ -27,7 +27,7 @@ async function start() {
   ]);
   const METRES = createMetres(data.metres);
   const poem = $('poem'), marks = createMarks(poem, $('poem-measure'), $('poem-underlines'));
-  let state = { version: 2, text: poem.value, metre: FREE, overrides: {}, finalFlexible: true, mode: 'devanagari', automatic: true };
+  let state = { version: 2, text: poem.value, metre: FREE, overrides: {}, finalFlexible: true, mode: 'devanagari', automatic: $('roman-mode').checked };
   let parts = [], readings = [], beats = [], active = 0, composing = false, timer, picked = -1;
   let typingEngine = null, typingLoading = false, typingAttempt = 0, dirtyRoman = null;
   let vocabulary = [...VOCABULARY], undo = [], redo = [], suggestionTimer;
@@ -522,7 +522,7 @@ async function start() {
 
   // On a slow connection somebody may have begun to write before this script came. After Back, or in a tab the
   // phone had put away, the browser fills the sheet itself: then it is the stored draft, with all its choices.
-  const early = state.text;
+  const early = state.text, off = !state.automatic;
   let kept = false;
   try {
     const stored = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'), draft = stored && validProject(stored);
@@ -534,7 +534,9 @@ async function start() {
       if (state.text) $('draft-status').textContent = 'अघिल्लो मस्यौदा यहीँ छ। यही यन्त्रमा सुरक्षित रहन्छ।';
     }
   } catch { notice('अघिल्लो मस्यौदा खुल्न सकेन। लेख्न सकिन्छ; राखेको फाइल भए खोल्नुहोस्।'); }
-  if (/[A-Za-z]/.test(early) && !kept) dirtyRoman = { start: 0, end: early.length };
+  // Roman typing switched off in the meantime stays off, whatever the draft was written with.
+  if (off) Object.assign(state, { automatic: false, mode: 'devanagari' });
+  if (/[A-Za-z]/.test(early) && !kept && romanEnabled()) dirtyRoman = { start: 0, end: early.length };
   const requestedMetre = new URL(location.href).searchParams.get('metre');
   if (METRES.some(metre => metre.id === requestedMetre) && requestedMetre !== state.metre) {
     remember(); state.metre = requestedMetre;
