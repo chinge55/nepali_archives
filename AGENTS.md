@@ -40,7 +40,7 @@ Per-work text extraction (Stage 1): `extract.py` (PDF text layer) · `ocr.py`
 (Tesseract scans) · `from_html.py` (one scraped page) · `kavitakosh_crawl.py` +
 `kavitakosh_build.py` (Kavita Kosh trees). **Scanned books** are read and proofread outside this
 repository, with any tool that keeps to [`docs/ocr-workflow.md`](docs/ocr-workflow.md); they arrive as one folder, and
-`import_book.py` takes it in: it checks every file, asks for what only the archive can say (author, rights, address, genre),
+`import_book.py` takes it in: it checks every file, asks for what only the archive can say (author, rights, who may read it, address, genre),
 shows exactly what would come in, and commits only after a person's yes to that. It never pushes. See the
 `process-book-archive` skill.
 

@@ -118,16 +118,28 @@ python3 pipeline/import_book.py FOLDER                      # shows what would c
 python3 pipeline/import_book.py FOLDER --yes SIGN           # after a person's yes
 ```
 
-The folder says what is printed. The sheet, `book.json` in the ignored `.ingest-work/books/`, says what only the archive can: author, basis of the rights, address,
+The folder says what is printed. The sheet, `book.json` in the ignored `.ingest-work/books/`, says what only the archive can: author, rights, address,
 genre, collection, publisher, the name of the source, one more sentence for the description. `??` stands where somebody still has to
-say something; the program never fills it in itself. Of a text it can also say `"skip": "why"`, or `"scan": false` if its pages
-must not be public.
+say something; the program never fills it in itself. A word in the sheet that it does not know is refused, not passed over.
 
-What is shown before the yes: every new file, every place that is still in doubt or damaged, every page on which somebody else's
-words stand too, and works that are perhaps here already. The texts come in unchanged, to the last byte.
+| In the sheet | |
+|---|---|
+| `rights` | `status` and `basis`. Filled in only if the author's other works all rest on a death more than 50 years ago. Anything else, such as a contribution, was said of those works only and has to be said anew ([`Rights.md`](../Rights.md)) |
+| `adults_only` | of the book: true or false, has to be said. Of a text: the same, or null for "as the book" |
+| `adults_chapters`, `notice` | of a text, as in `metadata.schema.json` |
+| `"skip": "why"` | the text stays out |
+| `"scan": false` | the text comes in, the pages it stands on do not |
+| `pages_allowed` | `{"8": "why"}`: page 8 may be public although a text on it stays out |
+
+No PDF comes in that shows a page of a text that stays out, neither the file of the whole book nor that of a neighbour on the same
+page. A text that asks the reader's age never has a PDF, and no reason opens its pages.
+
+What is shown before the yes: the rights, every new file, who may read each text, every place that is still in doubt or damaged, every
+page on which somebody else's words stand too, and works that are perhaps here already. The texts come in unchanged, to the last byte.
 
 The sign stands for the files, the commit message and the branch. If any of them changes, the yes no longer holds. Nothing that is
-there is overwritten. Everything comes in, as one commit of exactly these files, or nothing does. It is never pushed.
+there is overwritten or taken away, not even a file that looks the same but was never committed. Everything comes in, as one commit of
+exactly these files, or nothing does. It is never pushed.
 
 `python3 pipeline/import_book.py --known` lists the titles and first lines of all works, for a tool that wants to ask first
 whether a text is here already.

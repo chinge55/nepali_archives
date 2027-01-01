@@ -69,8 +69,13 @@ Fill in the sheet where `??` stands. Ask the person what you do not know; do not
 - `source`: title, edition, publisher, year, who digitized it. `{pages}` is replaced by the printed pages of each text.
 - `id` and `title_roman` are suggestions of `devanagari_slug.py`. Look at each.
 - A text that is **here already** gets `"skip": "why"`; add the collection sentence to the existing description instead of a second copy.
-- A text **we ask the reader's age for** gets `"scan": false`: never a file of it ([AGENTS.md](../../AGENTS.md), works for adults). Raise such content with the person at once.
+- **Who may read it** comes first. `adults_only` has to be said for every book: raise unsuitable content with the person at once, do not write `false` unread.
+  Such a text gets `"adults_only": true` (or `adults_chapters`) and a `notice` in the person's words; its PDF then stays out by itself.
+  `"scan": false` alone keeps only the pages out: the text would still be open to everybody. What nobody may read gets `skip`.
+- **Rights** are filled in only where they come from the author's death. For a contribution, ask what was given, and for which works.
 - “May this page be public?”: somebody else's words stand on a page that is kept. The person decides; if not, `"scan": false`.
+- “Would show what stays out”: a text that is left out stands on the same page. If that page may be public, for example because
+  the text is here already, say why in `pages_allowed`; otherwise `"scan": false`.
 
 The sign changes when a file, the message or the branch changes; then show it again. If the command was broken off, give it again. It
 validates the whole archive, commits only the new files, and never pushes.
