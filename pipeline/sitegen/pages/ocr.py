@@ -138,7 +138,7 @@ def write_ocr_page(context, page):
 <p>सुरुदेखि अन्त्यसम्म मूलसँग फेरि एक पटक नमिलाएसम्म हामी कुनै पाठलाई “प्रुफरिड” भन्दैनौँ।
 <a href="../about.html#galti">गल्ती देख्नुभयो भने हामीलाई लेख्नुहोस्।</a></p>
 <p>यो विधि खुला छ, र कुनै खास कम्पनीको सेवा चाहिँदैन:
-<a href="{METHOD}" target="_blank" rel="noopener">स्रोत कोड र चलाउने विधि</a> (संस्करण १)।</p>
+<a href="{METHOD}" target="_blank" rel="noopener">विधिको पूरा विवरण</a>।</p>
 </article>"""
     out = context.site / "ocr"
     out.mkdir(parents=True, exist_ok=True)

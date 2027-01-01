@@ -38,9 +38,11 @@ author's own prefaces** (e.g. Devkota's भूमिका / author's notes are 
 
 Per-work text extraction (Stage 1): `extract.py` (PDF text layer) · `ocr.py`
 (Tesseract scans) · `from_html.py` (one scraped page) · `kavitakosh_crawl.py` +
-`kavitakosh_build.py` (Kavita Kosh trees). For **scanned books** see the
-`process-book-archive` skill — that's the proven render→OCR→agent-reconcile→
-materialize method.
+`kavitakosh_build.py` (Kavita Kosh trees). **Scanned books** are read and proofread outside this
+repository, with any tool that keeps to [`docs/ocr-workflow.md`](docs/ocr-workflow.md); they arrive as one folder, and
+`import_book.py` takes it in: it checks every file, asks for what only the archive can say (author, rights, address, genre),
+shows exactly what would come in, and commits only after a person's yes to that. It never pushes. See the
+`process-book-archive` skill.
 
 **The repo holds ONLY sources** — `text.txt`, `metadata.json`, the source PDF/HTML.
 Every build artifact (`reader.html`, `reader.epub`, `archives/index.json`, the
@@ -206,7 +208,8 @@ author dir == `author.id`; `text.txt` non-empty in its `script` (Devanagari, or 
 - **OCR page** (`pipeline/sitegen/pages/ocr.py`, `assets/ocr/`): `/ocr/` tells how one real book went from scan to
   archive, in our own drawings. The printed words are traced from its scan, the readings are what the two OCRs really
   gave, and the numbers come from the records of its run: never invent or round them. If the workflow changes, change
-  `GRAPH` there and `docs/ocr-workflow.md` together. It is shown as a graph because it is one: a line drawn there is a
+  `GRAPH` there and `docs/ocr-workflow.md` together (the page and the first part of that document tell of one finished book;
+  the rest of the document is what holds for every book). It is shown as a graph because it is one: a line drawn there is a
   real dependency (the 12 double nodes are one work with its two agents). Tests hold the example against the text in the archive.
 - **Patro pages** (`pipeline/sitegen/pages/patro.py`): `/patro/` is today, its month, the राशिफल and all twelve
   months of the running Bikram Sambat year; `/patro/2083/` is a year alone (written for every year the data covers
@@ -300,7 +303,7 @@ Agent Skills format). If your tool has no skill auto-discovery, read the relevan
 `skills/<name>/SKILL.md` before starting that kind of task — they are plain
 markdown and encode hard-won lessons you should not re-derive.
 
-- **`process-book-archive`** — digitize a folder of scanned book PDFs.
+- **`process-book-archive`** — bring a scanned book into the archive, from the scan to the commit.
 - **`add-web-work`** — scrape poem(s) from a website into works (dedupe first!).
 - **`clean-work-text`** — strip editorial/front/back matter from a text.txt.
 - **`proofread-work`** — proofread against the source, flip `text.proofread`.

@@ -7,7 +7,6 @@ workstation paths, and deployment notes remain local.
 """
 from __future__ import annotations
 
-import json
 import re
 import subprocess
 from pathlib import Path
@@ -60,16 +59,6 @@ def main() -> int:
             problems.append(f"workstation path in public file: {rel}")
         if SECRET_VALUE.search(text):
             problems.append(f"possible credential in public file: {rel}")
-
-    profiles_path = ROOT / "ocr" / "agent_profiles.json"
-    profiles = json.loads(profiles_path.read_text(encoding="utf-8"))
-    for profile_name, bindings in profiles.get("profiles", {}).items():
-        for capability, binding in bindings.items():
-            if isinstance(binding, dict) and binding.get("model"):
-                problems.append(
-                    "concrete agent binding in public profile: "
-                    f"{profile_name}.{capability}"
-                )
 
     generation_path = ROOT / "horoscope" / "generation.yaml"
     if PRIVATE_GENERATION_KEY.search(generation_path.read_text(encoding="utf-8")):

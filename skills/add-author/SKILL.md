@@ -33,11 +33,9 @@ old one. Check a recorded weekday or lunar day against the converted date.
 Unlisted authors fall back to metadata names (no life dates shown) — so the site
 won't break without it, but add it.
 
-**Add it before `process-book-archive`.** `book init` recognizes an author either
-from an existing work's `metadata.json` or from this registry — and a brand-new
-author has no works yet, so the registry entry is the only thing that resolves
-them. Without it the run halts at `blocked_reason: unknown_author`; add the entry
-and `book refresh-author <run-id>` releases it.
+**Add it before a scanned book of theirs comes in.** `pipeline/import_book.py` knows an
+author from an existing work's `metadata.json` or from this registry, and a new author has
+no works yet. Without the entry it refuses the book.
 
 ## 3. Rights-basis string (canonical per author)
 
@@ -89,5 +87,5 @@ never content words (राम्, फूल stay).
 ## Then
 
 Works themselves follow the normal paths (`add-web-work` for scraped pages,
-`process-book-archive` for scan folders). Finish with `python3 pipeline/validate.py`
+`process-book-archive` for scanned books). Finish with `python3 pipeline/validate.py`
 (it enforces author-dir == author.id) and the `ship` skill.
