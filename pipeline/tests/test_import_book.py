@@ -389,15 +389,38 @@ class ImportBook(unittest.TestCase):
         self.assertEqual(sorted(p.rsplit("/", 1)[1] for p in self.git("show", "--name-only", "--format=").split()), ["kabita.pdf", "mero_kitab.pdf", "metadata.json", "text.txt"])
 
     def stops_dead(self, seen, at):
-        """The command, in a process that is gone in the moment it calls this part of git."""
+        """Stop the process just after linking a text or as it calls git."""
         done = subprocess.run([sys.executable, "-c", f"""
 import os, sys
 sys.path.insert(0, {str(self.root / "pipeline")!r})
 import import_book
-real = import_book._git
-import_book._git = lambda *a, **k: os._exit(9) if a[0] == {at!r} else real(*a, **k)
+if {at!r} == "link":
+    link = os.link
+    def stop_after_link(part, target):
+        link(part, target)
+        if target.name == "text.txt":
+            os._exit(9)
+    os.link = stop_after_link
+else:
+    real = import_book._git
+    import_book._git = lambda *a, **k: os._exit(9) if a[0] == {at!r} else real(*a, **k)
 import_book.main([{str(self.folder)!r}, "--yes", {seen!r}])"""], capture_output=True, text=True)
         self.assertEqual(done.returncode, 9, done.stdout + done.stderr)
+
+    def test_retry_leaves_a_moved_text_alone(self):
+        self.sheet()
+        seen = self.sign()
+        self.stops_dead(seen, "link")  # the text is there, but not yet in the log
+        self.assertIn("move it away", self.go("--yes", seen)[1])
+        text = self.root / "archives/authors/phalano/kabita/text.txt"
+        backup = text.rename(self.root.parent / "backup.txt")
+        expected = (self.folder / "kabita.txt").read_bytes()
+        self.assertEqual(backup.read_bytes(), expected)
+        code, said = self.go("--yes", seen)
+        self.assertEqual(code, 0, said)
+        self.assertEqual(backup.read_bytes(), expected)
+        self.assertEqual(text.read_bytes(), expected)
+        self.assertFalse(backup.samefile(text))
 
     def test_broken_off_it_goes_on(self):
         self.sheet()

@@ -33,6 +33,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import date
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -449,7 +450,7 @@ def take_back(log: Path) -> int:
 
 def take_in(stage: Path, paths: list[Path], message: str, log: Path) -> str:
     """Copy, validate the whole archive, commit exactly these files. All or nothing. Returns the commit."""
-    new, part = _free(stage, paths), log.with_name("part")
+    new = _free(stage, paths)
     names = [p.as_posix() for p in new]
     try:
         with log.open("w", encoding="utf-8") as written:
@@ -460,17 +461,19 @@ def take_in(stage: Path, paths: list[Path], message: str, log: Path) -> str:
                 for folder in reversed([f for f in path.parents if not (ROOT / f).exists()]):
                     (ROOT / folder).mkdir()
                     wrote(folder.as_posix(), None)
-                shutil.copyfile(stage / path, part)
-                os.link(part, ROOT / path)                 # whole or not at all, and never over a file that came there meanwhile
-                wrote(name, _seal(part.read_bytes()))
-                part.unlink()
+                # A copy left by a crash may still be hard-linked to a file somebody moved aside.
+                with tempfile.TemporaryDirectory(dir=stage) as scratch:
+                    part = Path(scratch) / path.name
+                    shutil.copyfile(stage / path, part)
+                    seal = _seal(part.read_bytes())
+                    os.link(part, ROOT / path)             # never overwrite a file that arrived meanwhile
+                    wrote(name, seal)
         checked = subprocess.run([sys.executable, str(ROOT / "pipeline" / "validate.py")], cwd=ROOT, capture_output=True, text=True)
         if checked.returncode:
             raise Refused(f"the archive does not validate with it:\n{checked.stdout}{checked.stderr}")
         _git("add", "--", *names)
         _git("commit", "--only", "-m", message, "--", *names)
     except BaseException as error:
-        part.unlink(missing_ok=True)
         try:
             take_back(log)
         except Refused as still:
